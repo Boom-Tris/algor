@@ -1,0 +1,1453 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>รวมแนวโจทย์ยอดนิยมวิชา Algorithm | ข้อสอบเขียน Logic ในกระดาษ &amp; สอบ Lab C++</title>
+  <meta name="description" content="สรุปรวมแนวโจทย์อัลกอริทึมที่นิยมออกสอบข้อเขียน (Logic Code ตราชั่ง, อาเรย์ 2 มิติ) และสอบปฏิบัติการ Lab C++ (2D Array, DP, DFS/BFS, Warshall, Struct Sort) พร้อมวิธีคิดทีละขั้นและโค้ดต้นแบบ" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Prompt, Sarabun, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- KaTeX for crisp math rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Sarabun', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            display: ['Prompt', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f5f4ef;
+      --surface: #ffffff;
+      --ink: #1b2925;
+      --muted: #647069;
+      --line: #dedfd7;
+      --green: #355747;
+      --green-dark: #233d32;
+      --green-wash: #e8eee8;
+      --amber-wash: #f6efe0;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+
+    h1, h2, h3, h4, .font-heading {
+      font-family: 'Prompt', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    .katex {
+      font-size: 1.04em;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    .site-header {
+      background: rgba(255, 255, 255, 0.97);
+      border-color: var(--line);
+    }
+
+    .page-shell {
+      max-width: 1220px;
+    }
+
+    #patterns-container,
+    #patterns-container > article,
+    #patterns-container .grid > * {
+      min-width: 0;
+    }
+
+    #patterns-container pre {
+      max-width: 100%;
+      overflow-x: auto;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--green-dark);
+      color: #f8f6ee;
+      font: 600 14px/1 'JetBrains Mono', monospace;
+      letter-spacing: -0.06em;
+    }
+
+    .hero-banner {
+      border-radius: 18px;
+      background: var(--green-dark);
+      color: #f7f6f0;
+      padding: 32px 36px;
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 5px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #eeede7;
+    }
+
+    .filter-tab {
+      min-height: 40px;
+      padding: 8px 15px;
+      border: 0;
+      border-radius: 9px;
+      background: transparent;
+      color: #556159;
+      font: 500 13.5px/1.4 'Prompt', sans-serif;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .filter-tab:hover {
+      color: var(--green-dark);
+    }
+
+    .filter-tab[aria-selected="true"] {
+      background: #ffffff;
+      color: var(--green-dark);
+      box-shadow: 0 1px 3px rgba(27, 41, 37, 0.12);
+    }
+
+    .pattern-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: 0 2px 8px rgba(27, 41, 37, 0.04);
+      scroll-margin-top: 96px;
+    }
+
+    .toc-link {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 0;
+      background: transparent;
+      color: #3f4d46;
+      font-size: 13.5px;
+      line-height: 1.45;
+      cursor: pointer;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+
+    .toc-link:hover {
+      background: var(--green-wash);
+      color: var(--green-dark);
+    }
+
+    .toc-link.is-active {
+      background: var(--green-dark);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .toc-link.is-active .toc-num {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+    }
+
+    .toc-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: #eaede9;
+      color: var(--green-dark);
+      font: 600 11px/1 'JetBrains Mono', monospace;
+      flex-shrink: 0;
+    }
+
+    button:focus-visible,
+    input:focus-visible {
+      outline: 3px solid #a47737;
+      outline-offset: 2px;
+    }
+
+    @media (max-width: 767px) {
+      .hero-banner {
+        padding: 24px 20px;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-emerald-100 selection:text-emerald-950">
+
+  <!-- Sticky Header -->
+  <header class="site-header sticky top-0 z-30 border-b">
+    <div class="page-shell mx-auto px-4 sm:px-6 lg:px-8 py-3">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="brand-mark flex items-center justify-center shrink-0" aria-hidden="true">ALG</div>
+          <div>
+            <div class="text-base sm:text-lg font-bold text-slate-900 leading-tight font-heading">
+              คัมภีร์รวมแนวโจทย์ยอดนิยม · วิชาอัลกอริทึม (C++)
+            </div>
+            <p class="text-xs sm:text-sm text-slate-500">
+              สรุปครบว่าข้อสอบมักออกแนวไหนบ้าง · สอนไล่วิธีคิดทีละขั้น · พร้อมโค้ดเขียนตอบจริง
+            </p>
+          </div>
+        </div>
+        <a href="algor.html" class="inline-flex min-h-10 shrink-0 items-center justify-center rounded-lg border border-slate-300 bg-white px-3 text-sm font-semibold text-emerald-900 transition hover:bg-emerald-50">
+          กลับหน้าฝึกข้อสอบ
+        </a>
+
+        <!-- Search Input -->
+        <div class="relative w-full md:w-72">
+          <label for="search-input" class="sr-only">ค้นหาชื่อแนวโจทย์หรือคำสำคัญ</label>
+          <input
+            id="search-input"
+            type="search"
+            oninput="handleSearch(this.value)"
+            placeholder="ค้นหา เช่น ตราชั่ง, เกาะ, DP, 99999..."
+            class="w-full min-h-10 rounded-xl border border-slate-300 bg-[#f9f9f6] pl-9 pr-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white"
+          />
+          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-3 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="page-shell flex-1 w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- Hero Intro -->
+    <section class="hero-banner mb-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
+        <div class="lg:col-span-9">
+          <p class="font-mono text-xs tracking-widest text-emerald-200 uppercase">EXAM PATTERN ENCYCLOPEDIA · NO QUIZ, PURE EXPLANATION</p>
+          <h1 class="mt-2 text-2xl sm:text-4xl font-bold leading-tight font-heading">
+            รวม 12 แนวโจทย์ยอดฮิตที่มักเจอในห้องสอบ (ข้อเขียน Logic &amp; สอบ Lab C++)
+          </h1>
+          <p class="mt-2.5 text-sm sm:text-base text-emerald-100/90 max-w-3xl leading-relaxed">
+            รวบรวมให้เห็นภาพรวมทั้งหมดว่าเวลาสอบวิชา <strong>Design &amp; Analysis of Algorithms</strong> โจทย์มีรูปแบบไหนบ้าง แยกตาม <strong>ข้อสอบเขียนวิธีคิดในกระดาษ</strong>, <strong>สอบ Lab อาเรย์ 2 มิติ</strong> และ <strong>โจทย์จัดอันดับ/DP/Greedy</strong> อ่านไล่ดูตัวอย่างโจทย์ วิธีคิด ตารางจำลองการทำงาน และโค้ดต้นแบบได้ในหน้าเดียว
+          </p>
+        </div>
+        <div class="lg:col-span-3 lg:border-l lg:border-white/20 lg:pl-6 flex lg:block items-baseline gap-4 pt-3 lg:pt-0 border-t border-white/20 lg:border-t-0">
+          <div class="font-mono text-3xl sm:text-4xl font-semibold text-amber-300">12 แนว</div>
+          <div class="text-xs sm:text-sm text-emerald-100 mt-1">แบ่งเป็น 3 หมวดหลัก<br>พร้อมตารางจุดสังเกตโจทย์</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Curriculum Transparency Note -->
+    <div class="mb-6 rounded-xl border border-amber-200 bg-amber-50/85 px-4 py-3 text-xs sm:text-sm text-amber-950 leading-relaxed">
+      <strong>หมายเหตุที่มาของแนวโจทย์:</strong> เนื่องจากข้อสอบจริงภายในของสาขาวิทยาการคอมพิวเตอร์ มจพ. ไม่ได้เผยแพร่ต้นฉบับสู่สาธารณะ ทั้ง 12 แนวด้านล่างจึงรวบรวมจาก <strong>โจทย์มาตรฐานยอดนิยมของวิชาอัลกอริทึมระดับมหาวิทยาลัย</strong> และยึดรูปแบบโค้ด C++ ตามโครงสร้างวิชาเรียนของคุณโดยตรง (อาเรย์ `M[100][100]`, ค่าอนันต์ `99999`, `Quick Sort` และ `Memoization`)
+    </div>
+
+    <!-- Quick Spotting Cheat Matrix ("เห็นโจทย์พูดแบบนี้ ต้องใช้อะไร?") -->
+    <section class="mb-7 rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-xs" aria-labelledby="matrix-heading">
+      <div class="bg-emerald-950 px-5 py-3.5 text-white flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div>
+          <h2 id="matrix-heading" class="text-base sm:text-lg font-bold font-heading">โพยสแกนโจทย์ไว: เห็นคำสำคัญแบบนี้ในข้อสอบ ต้องหยิบเทคนิคไหนมาใช้?</h2>
+        </div>
+        <span class="text-xs font-mono text-emerald-200">กดที่ชื่อแนวในตารางเพื่อกระโดดไปอ่านวิธีคิดละเอียด</span>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full min-w-[760px] border-collapse text-left text-xs sm:text-sm">
+          <thead class="bg-slate-100 text-slate-800 border-b border-slate-200">
+            <tr>
+              <th class="p-3 font-heading">รูปแบบโจทย์ที่เจอในห้องสอบ</th>
+              <th class="p-3 font-heading">คำใบ้ในโจทย์ (Keywords)</th>
+              <th class="p-3 font-heading">เทคนิค / โครงโค้ดที่ใช้</th>
+              <th class="p-3 font-heading text-right">ความเร็ว Big-O</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200">
+            <tr class="hover:bg-emerald-50/50 cursor-pointer" onclick="jumpToPattern('p1')">
+              <td class="p-3 font-semibold text-emerald-900">1. ตราชั่งซ้าย-ขวา หาเหรียญปลอม 1 ตัว (รู้เบา/หนัก)</td>
+              <td class="p-3 text-slate-600">ชั่งน้อยครั้งสุด, เหรียญปลอมเบากว่า/หนักกว่า</td>
+              <td class="p-3 font-mono text-xs">Divide &amp; Conquer แบ่ง 3 กอง (k, k, เศษ)</td>
+              <td class="p-3 text-right font-mono">$O(\log_3 n)$</td>
+            </tr>
+            <tr class="hover:bg-emerald-50/50 cursor-pointer" onclick="jumpToPattern('p2')">
+              <td class="p-3 font-semibold text-emerald-900">2. หาตัวน้ำหนักต่างจากพวก 1 ตัว (ไม่รู้เบาหรือหนัก)</td>
+              <td class="p-3 text-slate-600">มี 1 ชิ้นน้ำหนักเพี้ยน ไม่ทราบว่ามากกว่าหรือน้อยกว่า</td>
+              <td class="p-3 font-mono text-xs">เทียบ 3 ตัวแรกหาน้ำหนักจริงมาตรฐานก่อน</td>
+              <td class="p-3 text-right font-mono">$O(\log n)$ / $O(n)$</td>
+            </tr>
+            <tr class="hover:bg-emerald-50/50 cursor-pointer" onclick="jumpToPattern('p3')">
+              <td class="p-3 font-semibold text-emerald-900">3. หาค่า Min-Max พร้อมกัน &amp; จุดเด่น (Maxima Points)</td>
+              <td class="p-3 text-slate-600">เขียนฟังก์ชันแบ่งครึ่งหาค่าสูงสุด-ต่ำสุด, จุดไม่ถูกครอบงำ</td>
+              <td class="p-3 font-mono text-xs">Divide &amp; Conquer หั่นครึ่งซ้าย-ขวา</td>
+              <td class="p-3 text-right font-mono">$O(n)$ / $O(n\log n)$</td>
+            </tr>
+            <tr class="hover:bg-emerald-50/50 cursor-pointer" onclick="jumpToPattern('p4')">
+              <td class="p-3 font-semibold text-emerald-900">4. ดัชนีตาราง 2 มิติในกระดาษ (กากบาท, ขอบ, หมุนรูป)</td>
+              <td class="p-3 text-slate-600">ทแยงหลัก-รอง, บวกกรอบนอก, Transpose, หมุน 90°</td>
+              <td class="p-3 font-mono text-xs">สูตรพิกัด M[i][i], M[i][n-1-i], j=i+1</td>
+              <td class="p-3 text-right font-mono">$O(n)$ / $O(n^2)$</td>
+            </tr>
+            <tr class="hover:bg-emerald-50/50 cursor-pointer" onclick="jumpToPattern('p5')">
+              <td class="p-3 font-semibold text-emerald-900">5. เดินตาราง 2 มิติ เก็บแต้มสูงสุด / จ่ายน้อยสุด</td>
+              <td class="p-3 text-slate-600">เดินขวาหรือลงล่าง จาก (0,0) ไป (R-1,C-1)</td>
+              <td class="p-3 font-mono text-xs">2D DP: dp[i][j] = M[i][j] + max(บน, ซ้าย)</td>
+              <td class="p-3 text-right font-mono">$O(R \cdot C)$</td>
+            </tr>
+            <tr class="hover:bg-emerald-50/50 cursor-pointer" onclick="jumpToPattern('p6')">
+              <td class="p-3 font-semibold text-emerald-900">6. นับจำนวนเส้นทางเดินตาราง &amp; มีสิ่งกีดขวาง</td>
+              <td class="p-3 text-slate-600">Unique Paths, ช่องที่เป็นกำแพง/หลุมห้ามเดินเหยียบ</td>
+              <td class="p-3 font-mono text-xs">Top-Down memo[m][n] หรือ Bottom-Up ตั้งช่องขวาง = 0</td>
+              <td class="p-3 text-right font-mono">$O(R \cdot C)$</td>
+            </tr>
+            <tr class="hover:bg-emerald-50/50 cursor-pointer" onclick="jumpToPattern('p7')">
+              <td class="p-3 font-semibold text-emerald-900">7. นับจำนวนเกาะ / บ่อน้ำ / พื้นที่ใหญ่สุดในแผนที่</td>
+              <td class="p-3 text-slate-600">เลข 1 ติดกัน 4 ทิศ หรือ 8 ทิศ นับเป็นกลุ่มเดียวกัน</td>
+              <td class="p-3 font-mono text-xs">Flood Fill (DFS Recursive ระบายทับเป็น 0)</td>
+              <td class="p-3 text-right font-mono">$O(R \cdot C)$</td>
+            </tr>
+            <tr class="hover:bg-emerald-50/50 cursor-pointer" onclick="jumpToPattern('p8')">
+              <td class="p-3 font-semibold text-emerald-900">8. เดินเขาวงกตหาก้าวสั้นที่สุดจาก S ไป E</td>
+              <td class="p-3 text-slate-600">เดินได้ 4 ทิศ (อ้อมกำแพงได้) ถามจำนวนก้าวน้อยสุด</td>
+              <td class="p-3 font-mono text-xs">BFS ใช้ queue&lt;pair&lt;int,int&gt;&gt; แผ่ทีละชั้น</td>
+              <td class="p-3 text-right font-mono">$O(R \cdot C)$</td>
+            </tr>
+            <tr class="hover:bg-emerald-50/50 cursor-pointer" onclick="jumpToPattern('p9')">
+              <td class="p-3 font-semibold text-emerald-900">9. จุดอานม้า (Saddle Point), ยอดเขา 8 ทิศ &amp; กรอบ K×K</td>
+              <td class="p-3 text-slate-600">น้อยสุดในแถวแต่มากสุดในหลัก, สูงกว่ารอบข้าง 8 ทิศ</td>
+              <td class="p-3 font-mono text-xs">อาเรย์ช่วย rowMin/colMax &amp; ลูปกรอบ 3×3</td>
+              <td class="p-3 text-right font-mono">$O(R \cdot C)$</td>
+            </tr>
+            <tr class="hover:bg-emerald-50/50 cursor-pointer" onclick="jumpToPattern('p10')">
+              <td class="p-3 font-semibold text-emerald-900">10. เส้นทางสั้นสุดทุกคู่จุดยอดบนเมทริกซ์ (99999)</td>
+              <td class="p-3 text-slate-600">ตารางระยะทางกราฟ, ไม่มีเส้นเชื่อมแทนด้วย 99999</td>
+              <td class="p-3 font-mono text-xs">Floyd-Warshall ลูป 3 ชั้น (จุดแวะ k อยู่นอกสุด!)</td>
+              <td class="p-3 text-right font-mono">$O(V^3)$</td>
+            </tr>
+            <tr class="hover:bg-emerald-50/50 cursor-pointer" onclick="jumpToPattern('p11')">
+              <td class="p-3 font-semibold text-emerald-900">11. จัดอันดับหลายเงื่อนไข + เช็กอันดับร่วม (แข่งวิ่ง)</td>
+              <td class="p-3 text-slate-600">เรียงคะแนนมากไปน้อย ถ้าเท่ากันดูเวลาน้อยชนะ + หา Rank</td>
+              <td class="p-3 font-mono text-xs">struct + cmp + Quick Sort + เช็ก r = i + 1</td>
+              <td class="p-3 text-right font-mono">$O(n \log n)$</td>
+            </tr>
+            <tr class="hover:bg-emerald-50/50 cursor-pointer" onclick="jumpToPattern('p12')">
+              <td class="p-3 font-semibold text-emerald-900">12. ถุงเป้ 0/1 Knapsack (DP 2D) vs ตระกูล Greedy</td>
+              <td class="p-3 text-slate-600">หยิบของไม่เกินน้ำหนัก W (แบ่งชิ้นไม่ได้ vs แบ่งตักได้)</td>
+              <td class="p-3 font-mono text-xs">แบ่งไม่ได้ใช้ตาราง dp[i][w] · แบ่งได้เรียง v/w</td>
+              <td class="p-3 text-right font-mono">$O(nW)$ / $O(n\log n)$</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Category Filter Bar -->
+    <div class="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div class="filter-tabs" role="tablist" aria-label="หมวดหมู่แนวโจทย์">
+        <button id="tab-all" type="button" role="tab" aria-selected="true" onclick="setCategory('all')" class="filter-tab">ทั้งหมด (12 แนว)</button>
+        <button id="tab-paper" type="button" role="tab" aria-selected="false" onclick="setCategory('paper')" class="filter-tab">ข้อเขียน Logic ในกระดาษ (4)</button>
+        <button id="tab-lab2d" type="button" role="tab" aria-selected="false" onclick="setCategory('lab2d')" class="filter-tab">สอบ Lab อาเรย์ 2 มิติ (6)</button>
+        <button id="tab-core" type="button" role="tab" aria-selected="false" onclick="setCategory('core')" class="filter-tab">แนวผสม Sort / DP / Greedy (2)</button>
+      </div>
+      <div id="result-count" class="text-xs sm:text-sm font-heading font-medium text-slate-600">
+        แสดง 12 แนวโจทย์
+      </div>
+    </div>
+
+    <!-- 2-Column Content Layout: Sticky Table of Contents + Detailed Pattern Cards -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Left Sticky Sidebar TOC -->
+      <aside class="min-w-0 lg:col-span-4 xl:col-span-3 lg:sticky lg:top-20 space-y-4">
+        <nav class="rounded-2xl border border-slate-200 bg-white p-4" aria-label="สารบัญแนวโจทย์">
+          <div class="flex items-center justify-between mb-2.5 pb-2 border-b border-slate-100">
+            <h2 class="text-sm font-bold text-slate-900 font-heading">สารบัญแนวโจทย์</h2>
+            <span class="text-[11px] font-mono text-slate-400">คลิกเพื่อข้ามไปอ่าน</span>
+          </div>
+          <div id="toc-list" class="space-y-1 max-h-[65vh] overflow-y-auto pr-1"></div>
+        </nav>
+
+        <!-- Paper Writing Rubric Cheat Card -->
+        <div class="rounded-2xl bg-slate-900 text-slate-100 p-4 text-xs sm:text-sm leading-relaxed">
+          <div class="font-heading font-semibold text-amber-300 mb-2">เกณฑ์ตรวจ Logic Code ในกระดาษ</div>
+          <ol class="list-decimal pl-4 space-y-1.5 text-slate-200">
+            <li><strong>หัวฟังก์ชันชัด:</strong> บอกชื่อ อาเรย์ และช่วงดัชนี เช่น <code>solve(w, low, high)</code></li>
+            <li><strong>มี Base Case บรรทัดแรก:</strong> หยุดเมื่อเหลือ $1$ ชิ้น หรือตกขอบตาราง</li>
+            <li><strong>ไม่หลุดขอบอาเรย์:</strong> เช็กขอบก่อนเปิดตารางเสมอ</li>
+            <li><strong>ปิดท้ายด้วย $T(n)$:</strong> เขียนสรุป Big-O ท้ายข้อทุกครั้ง</li>
+          </ol>
+        </div>
+      </aside>
+
+      <!-- Right Main Detailed Cards -->
+      <div id="patterns-container" class="min-w-0 lg:col-span-8 xl:col-span-9 space-y-7"></div>
+
+    </div>
+  </main>
+
+  <footer class="mt-12 border-t border-slate-200 bg-white/70 py-5 text-center text-xs sm:text-sm text-slate-500">
+    คู่มือสรุปแนวโจทย์และการเขียนโค้ด C++ วิชาการออกแบบและวิเคราะห์อัลกอริทึม · สำหรับอ่านทบทวนวิธีคิดก่อนสอบข้อเขียนและสอบปฏิบัติการ
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 12 POPULAR ALGORITHM EXAM & LAB PATTERNS (PURE EXPLANATION + CODE + DRY RUN)
+    // =========================================================================
+    const PATTERNS = [
+      // -------------------- หมวด 1: ข้อสอบเขียน Logic ในกระดาษ --------------------
+      {
+        id: 'p1',
+        num: '01',
+        category: 'paper',
+        badge: 'ข้อสอบเขียน LOGIC ในกระดาษ · DIVIDE & CONQUER',
+        title: 'ตราชั่งสองแขนซ้าย–ขวา หาเหรียญปลอม 1 เหรียญ (รู้ว่าเบาหรือหนักกว่า)',
+        complexity: 'T(n) = T(⌈n/3⌉) + 1 = Θ(log₃ n)',
+        whatIsAsked: `มีเหรียญหรือลูกตุ้ม $n$ ชิ้นที่ดูเหมือนกันทุกประการ แต่มี <strong>ของปลอมปนอยู่ $1$ ชิ้น</strong> ซึ่งโจทย์บอกชัดเจนว่า <em>"เบากว่าของจริง"</em> (หรือหนักกว่าของจริง) มีตราชั่งสองแขนที่เปรียบเทียบน้ำหนักซ้าย–ขวาได้ จงเขียน Logic Code / Pseudocode หาตำแหน่งของปลอมโดยใช้จำนวนครั้งในการชั่งน้อยที่สุด`,
+        howToThink: [
+          `<strong>อย่าเพิ่งรีบแบ่งครึ่ง 2 กอง!</strong> คนส่วนใหญ่มักแบ่งครึ่งซ้าย–ขวา ซึ่งใช้เวลา $O(\\log_2 n)$ ได้คะแนนแต่ยังไม่ใช่วิธีที่เร็วที่สุด`,
+          `<strong>ใช้ประโยชน์จาก 3 ผลลัพธ์ของตราชั่ง:</strong> การชั่งซ้ายเทียบขวา $1$ ครั้ง บอกผลได้ $3$ ทาง (ซ้ายเอียง, ขวาเอียง, สมดุลเท่ากัน) ดังนั้นเราจึง <strong>แบ่งเหรียญออกเป็น 3 กอง</strong> คือ กองซ้ายขนาด $k = \\lfloor n/3 \\rfloor$, กองขวาขนาด $k = \\lfloor n/3 \\rfloor$, และกองที่เหลือวางไว้นอกตาชั่ง!`,
+          `<strong>จัดการเศษเมื่อหาร 3 ไม่ลงตัว:</strong> กฎเหล็กคือ <strong>จำนวนเหรียญบนจานซ้ายและจานขวาต้องเท่ากันเป๊ะ ($k$ เท่ากัน) เสมอ!</strong> เศษที่เหลือ $1$ หรือ $2$ เหรียญ ให้โยนไปรวมกับกองนอกตาชั่ง เช่น มี $8$ เหรียญ ให้แบ่งเป็น $(3, 3, 2)$ เอา $3$ ชั่งกับ $3$`,
+          `<strong>ดักจุดตายตอนเหลือ 2 ชิ้น:</strong> เมื่อลดขนาดจนเหลือ ` + '`len == 2`' + ` ค่า ` + '`k = 2 / 3`' + ` จะกลายเป็น $0$! จึงต้องเขียน ` + '`if (len == 2)`' + ` ดักจับเทียบกันตรง ๆ 1 ครั้งก่อนเสมอ`
+        ],
+        dryRunHtml: `
+          <div class="text-xs sm:text-sm font-heading font-semibold text-emerald-950 mb-2">ตัวอย่างไล่รอบการชั่ง: สมมติมี $n = 8$ เหรียญ (ของปลอมเบากว่า ซ่อนอยู่ที่ดัชนี 6)</div>
+          <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+            <table class="w-full min-w-[520px] text-left text-xs sm:text-sm border-collapse">
+              <thead class="bg-slate-100 text-slate-700">
+                <tr><th class="p-2.5">ครั้งที่ชั่ง</th><th class="p-2.5">ช่วงดัชนีที่เหลือ</th><th class="p-2.5">แบ่ง 3 กอง (ซ้าย vs ขวา | พักนอกตาชั่ง)</th><th class="p-2.5">ผลตราชั่ง &amp; กองที่ไปต่อ</th></tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200">
+                <tr>
+                  <td class="p-2.5 font-semibold">ครั้งที่ 1</td>
+                  <td class="p-2.5 font-mono">[0..7] (8 เหรียญ)</td>
+                  <td class="p-2.5 font-mono">[0,1,2] vs [3,4,5] | พัก [6,7]</td>
+                  <td class="p-2.5">ซ้าย == ขวา (ของจริงหมด!) $\\to$ ตัดทิ้ง 6 เหรียญ ไปค้นต่อใน <code>[6,7]</code></td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 font-semibold">ครั้งที่ 2</td>
+                  <td class="p-2.5 font-mono">[6..7] (2 เหรียญ)</td>
+                  <td class="p-2.5 font-mono">เข้าเงื่อนไข len == 2: ชั่ง [6] vs [7]</td>
+                  <td class="p-2.5"><code>w[6] &lt; w[7]</code> $\\to$ ตอบดัชนี <strong>6</strong> ทันที! (ชั่งรวมแค่ 2 ครั้งจบ)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        `,
+        codeTitle: 'โค้ดเขียนตอบในกระดาษ & C++ (กรณีรู้ว่าของปลอม "เบากว่า")',
+        code: `// ฟังก์ชันจำลองการชั่งน้ำหนักรวมตั้งแต่ตำแหน่ง L ถึง R
+int sumRange(int w[], int L, int R) {
+    int sum = 0;
+    for (int i = L; i <= R; i++) sum += w[i];
+    return sum;
+}
+
+// คืนค่า index ของเหรียญปลอมที่เบากว่าปกติ ในช่วง [low..high]
+int findFakeCoin(int w[], int low, int high) {
+    int len = high - low + 1;
+
+    // 1. Base Case: เหลือเหรียญเดียว ตอบตัวนั้นทันที
+    if (len == 1) return low;
+
+    // 2. เหลือ 2 เหรียญ ต้องดักไว้ (เพราะ 2/3 ได้ 0)
+    if (len == 2) return (w[low] < w[high]) ? low : high;
+
+    // 3. แบ่ง 3 กอง: ซ้าย k เหรียญ, ขวา k เหรียญ, นอกตาชั่งที่เหลือ
+    int k = len / 3;
+    int sumLeft  = sumRange(w, low, low + k - 1);
+    int sumRight = sumRange(w, low + k, low + 2 * k - 1);
+
+    // 4. ตัดสินผลจากตราชั่ง 3 ทาง (เลือกเรียกซ้ำแค่ 1 กิ่ง!)
+    if (sumLeft < sumRight)
+        return findFakeCoin(w, low, low + k - 1);         // ซ้ายเบากว่า
+    else if (sumRight < sumLeft)
+        return findFakeCoin(w, low + k, low + 2 * k - 1); // ขวาเบากว่า
+    else
+        return findFakeCoin(w, low + 2 * k, high);        // เท่ากัน -> อยู่นอกตาชั่ง!
+}`,
+        pitfall: 'ตอนตั้งสมการ T(n) ระวังเขียนผิดเป็น 3T(n/3) + 1! แม้เราแบ่ง 3 กอง แต่เราเดินเข้าไปค้นต่อแค่ "กองเดียว" สมการที่ถูกจึงเป็น T(n) = T(n/3) + 1 = O(log₃ n) เท่านั้น (ถ้าโจทย์เปลี่ยนเป็นของปลอม "หนักกว่า" แค่กลับเครื่องหมาย < เป็น > ทั้ง 3 จุดครับ)'
+      },
+
+      {
+        id: 'p2',
+        num: '02',
+        category: 'paper',
+        badge: 'ข้อสอบเขียน LOGIC ในกระดาษ · CASE ANALYSIS',
+        title: 'หาตัวที่น้ำหนักต่างจากพวก 1 ตัว (กรณี "ไม่รู้ว่าเบาหรือหนักกว่า")',
+        complexity: 'แบบเช็กอาเรย์ O(n) · แบบตราชั่งเทียบของจริง O(log n)',
+        whatIsAsked: `โจทย์พลิกแพลงจากข้อแรก: มีวัตถุ $n$ ชิ้น ($n \\ge 3$) มีของปลอมปนอยู่ $1$ ชิ้นที่น้ำหนักไม่เท่ากับชิ้นอื่น แต่ <strong>โจทย์ไม่ยอมบอกว่าของปลอมหนักกว่าหรือเบากว่า</strong> จงเขียน Logic หาตำแหน่งของปลอม`,
+        howToThink: [
+          `<strong>ปัญหาคืออะไร?</strong> ถ้าเราไม่รู้ว่าตัวปลอมเบาหรือหนัก ตอนชั่งแล้วตาชั่งเอียง เราจะฟันธงไม่ได้เลยว่าฝั่งที่จมลงเป็นของปลอมที่หนัก หรือฝั่งที่ลอยขึ้นเป็นของปลอมที่เบากันแน่!`,
+          `<strong>กุญแจสำคัญคือ "หาน้ำหนักของจริงมาตรฐาน (Real Weight) ให้เจอก่อน":</strong> หยิบ $3$ ชิ้นแรก คือ <code>w[0], w[1], w[2]</code> มาเช็กคู่แรกก่อน`,
+          `ถ้า <code>w[0] == w[1]</code> แปลว่าทั้งคู่เป็นของจริง $100\\%$ (เพราะของปลอมมีแค่ชิ้นเดียว!) เราได้น้ำหนักมาตรฐาน <code>realW = w[0]</code> ทันที แล้วเอาไปไล่เทียบหรือแบ่งครึ่งเทียบกับตัวที่เหลือได้เลย`,
+          `แต่ถ้า <code>w[0] != w[1]</code> แปลว่าตัวปลอมอยู่ใน $2$ ตัวแรกนี้แน่ ๆ ดังนั้นตัวที่สาม <code>w[2]</code> ต้องเป็นของจริง $100\\%$! เอา <code>w[0]</code> ไปเทียบกับ <code>w[2]</code> อีกแค่ครั้งเดียวก็จบเกมทันที!`
+        ],
+        dryRunHtml: `
+          <div class="rounded-xl border border-slate-200 bg-white p-3.5 text-xs sm:text-sm">
+            <strong>สรุปแผนผังการตัดสินใจใน 3 ชิ้นแรก:</strong>
+            <ul class="mt-1.5 list-disc pl-5 space-y-1">
+              <li>กรณี <code>[10, 10, 10, 7, 10]</code>: เช็ก <code>w[0] == w[1]</code> (10 เท่ากับ 10) $\\to$ รู้ทันทีว่าของจริงหนัก $10$ $\\to$ วิ่งหาตัวที่ไม่ใช่ $10$ เจอดัชนี $3$</li>
+              <li>กรณี <code>[15, 10, 10, 10]</code>: เช็ก <code>w[0] != w[1]</code> (15 ต่างจาก 10) $\\to$ เทียบกับของจริง <code>w[2]</code> (10) พบว่า <code>w[0] != w[2]</code> $\\to$ ตอบดัชนี $0$ ทันที!</li>
+            </ul>
+          </div>
+        `,
+        codeTitle: 'โค้ด Logic สั้นกระชับสำหรับเขียนตอบในกระดาษ (และรันจริงผ่านทุกเคส)',
+        code: `// หาตำแหน่งตัวที่ค่าต่างจากพวก 1 ตัว (เมื่อ n >= 3 และไม่รู้ว่ามากหรือน้อยกว่า)
+int findDifferentOne(int w[], int n) {
+    // 1. เช็กคู่แรกก่อน ถ้าไม่เท่ากัน เอา w[2] (ซึ่งเป็นของจริงแน่ ๆ) มาตัดสินจบเลย!
+    if (w[0] != w[1]) {
+        if (w[0] == w[2]) return 1; // w[0] เหมือนของจริง แปลว่า w[1] ปลอม
+        else return 0;              // ไม่เหมือนของจริง แปลว่า w[0] ปลอม
+    }
+
+    // 2. ถ้าหลุดมาถึงตรงนี้ แปลว่า w[0] และ w[1] เป็นของจริงแน่นอน!
+    int realWeight = w[0];
+
+    // 3. หาตัวที่น้ำหนักไม่ตรงกับของจริงในช่วงที่เหลือ (ตั้งแต่ index 2 เป็นต้นไป)
+    for (int i = 2; i < n; i++) {
+        if (w[i] != realWeight) return i;
+    }
+    return -1;
+}`,
+        pitfall: 'ถ้าอาจารย์บังคับให้ได้ O(log n) บนตราชั่งสองแขน: พอรู้ช่วงของจริงแล้ว (สมมติแบ่ง 3 กอง A, B, C ขนาด k เท่ากัน ชั่ง A กับ B ถ้าเท่ากันแปลว่า A,B เป็นของจริง) ให้หยิบของจริงจาก A มา m ลูก ชั่งเทียบกับครึ่งหนึ่งของกองผู้ต้องสงสัยขนาด m ลูก ถ้าตาชั่งสมดุลก็ตัดครึ่งนั้นทิ้ง บีบครึ่งไปเรื่อย ๆ ใน O(log n) ครั้งครับ!'
+      },
+
+      {
+        id: 'p3',
+        num: '03',
+        category: 'paper',
+        badge: 'ข้อสอบเขียน LOGIC ในกระดาษ · DIVIDE & CONQUER',
+        title: 'หาค่าสูงสุด–ต่ำสุดพร้อมกัน (Min-Max) & จุดเด่นไม่ถูกครอบงำ (Maxima Set)',
+        complexity: 'Min-Max: T(n) = 2T(n/2) + 2 = O(n) · Maxima: O(n log n)',
+        whatIsAsked: `อยู่ในเอกสารบท <strong>Divide and Conquer</strong> ของวิชาเรียนโดยตรง มักออกข้อเขียน 2 แบบคือ:<br>1) จงเขียนอัลกอริทึมแบบแบ่งแยกและเอาชนะเพื่อหาทั้ง <strong>ค่าต่ำสุดและค่าสูงสุด (Min-Max)</strong> ในอาเรย์พร้อมกัน พร้อมตั้งสมการนับจำนวนการเปรียบเทียบ<br>2) กำหนดจุดพิกัด $(x, y)$ บนระนาบ จงหา <strong>จุดเด่น (Maxima / Dominating Points)</strong> คือจุดที่ไม่มีจุดอื่นใดที่มีทั้งค่า $x$ และ $y$ มากกว่าตัวมันพร้อมกัน`,
+        howToThink: [
+          `<strong>สำหรับ Min-Max แบบแบ่งครึ่ง:</strong> แทนที่จะวนหา Min รอบหนึ่ง และ Max อีกรอบหนึ่ง (เสีย $2n - 2$ ครั้ง) เราหั่นอาเรย์ครึ่งซ้ายและครึ่งขวาไปเรื่อย ๆ จนเหลือ $1$ ตัว (เป็นทั้ง Min และ Max) หรือเหลือ $2$ ตัว (เทียบกันแค่ <strong>$1$ ครั้ง</strong> รู้ทั้งตัวน้อยและตัวมาก!)`,
+          `ตอนรวมผล (Combine): เอา Min ซ้ายเทียบ Min ขวา ($1$ ครั้ง) และเอา Max ซ้ายเทียบ Max ขวา ($1$ ครั้ง) รวมใช้การเปรียบเทียบแค่ $\\frac{3}{2}n - 2$ ครั้ง น้อยกว่าวนลูปตรง ๆ!`,
+          `<strong>สำหรับจุดเด่น Maxima Set บนระนาบ 2 มิติ:</strong> เรียงพิกัดตามแกน $x$ จากน้อยไปมากก่อน แล้วแบ่งครึ่งซ้าย $L$ และขวา $R$ สังเกตว่าจุดฝั่งขวา $R$ มีค่า $x$ มากกว่าฝั่งซ้ายทั้งหมดอยู่แล้ว! ดังนั้นจุดในฝั่งซ้าย $L$ จะรอดเป็นจุดเด่นได้ <strong>ก็ต่อเมื่อมีค่า $y$ สูงกว่าค่า $y_{\\max}$ ของฝั่งขวาทั้งหมดเท่านั้น</strong>!`
+        ],
+        dryRunHtml: `
+          <div class="rounded-xl border border-slate-200 bg-white p-3.5 text-xs sm:text-sm">
+            <strong>สมการเปรียบเทียบของ Min-Max ที่ออกข้อเขียนบ่อยมาก:</strong>
+            <p class="mt-1">$$T(1) = 0,\\quad T(2) = 1,\\quad T(n) = 2T(n/2) + 2 \\implies T(n) = \\frac{3}{2}n - 2 = \\Theta(n)$$</p>
+          </div>
+        `,
+        codeTitle: 'โค้ด C++ / Logic Code หาคู่ค่า (Min, Max) แบบ Divide & Conquer',
+        code: `struct PairMM {
+    int mn, mx;
+};
+
+PairMM findMinMax(int a[], int low, int high) {
+    // 1. Base Case เหลือ 1 ตัว: ไม่เสียการเปรียบเทียบเลย (0 ครั้ง)
+    if (low == high) return {a[low], a[low]};
+
+    // 2. Base Case เหลือ 2 ตัว: เปรียบเทียบแค่ 1 ครั้ง รู้ทั้งคู่!
+    if (high == low + 1) {
+        if (a[low] < a[high]) return {a[low], a[high]};
+        else return {a[high], a[low]};
+    }
+
+    // 3. Divide & Conquer: แบ่งครึ่งซ้ายและขวา
+    int mid = (low + high) / 2;
+    PairMM left  = findMinMax(a, low, mid);
+    PairMM right = findMinMax(a, mid + 1, high);
+
+    // 4. Combine: เทียบ Min กับ Min (1 ครั้ง) และ Max กับ Max (1 ครั้ง)
+    int bestMin = (left.mn < right.mn) ? left.mn : right.mn;
+    int bestMax = (left.mx > right.mx) ? left.mx : right.mx;
+    return {bestMin, bestMax};
+}`,
+        pitfall: 'ถ้าไม่เขียนดักกรณีเหลือ 2 ตัว (high == low + 1) แล้วปล่อยให้ลงไปหยุดที่เหลือ 1 ตัวอย่างเดียว จำนวนการเปรียบเทียบจะกลายเป็น 2n - 2 ซึ่งเท่ากับลูปธรรมดา ไม่ได้ประหยัดขึ้นตามทฤษฎี ดังนั้นในกระดาษสอบต้องเขียนดักกรณี 2 ตัวด้วยเสมอครับ!'
+      },
+
+      {
+        id: 'p4',
+        num: '04',
+        category: 'paper',
+        badge: 'ข้อสอบเขียน LOGIC ในกระดาษ · 2D MATRIX INDEXING',
+        title: 'ไล่ดัชนีตาราง 2 มิติในกระดาษ (ทแยงกากบาท, ขอบตาราง, Transpose & หมุน 90°)',
+        complexity: 'ทแยงมุม O(n) · ขอบ/Transpose/หมุนตาราง O(n²)',
+        whatIsAsked: `ข้อสอบมักกำหนดตาราง 2 มิติ <code>M[n][n]</code> หรือ <code>M[R][C]</code> แล้วสั่งให้เขียนโค้ดสั้น ๆ ทำอย่างใดอย่างหนึ่งต่อไปนี้โดยห้ามบวกซ้ำและห้ามหลุดขอบ:<br>• หาผลรวมรูปกากบาท (เส้นทแยงหลัก + เส้นทแยงรอง)<br>• หาผลรวมเฉพาะช่องที่อยู่กรอบนอกสุดทั้ง 4 ด้าน<br>• สลับแถวเป็นคอลัมน์ในตารางเดิม (In-place Transpose) หรือหมุนตารางตามเข็มนาฬิกา $90^\\circ$`,
+        howToThink: [
+          `<strong>ทริคแกะสูตรดัชนีโดยไม่ต้องท่องจำ:</strong> วาดตารางจิ๋วขนาด $3 \\times 3$ (ดัชนี $0, 1, 2$) ลงมุมกระดาษทดเสมอ!`,
+          `<strong>เส้นทแยงมุมกากบาท:</strong> ทแยงหลักคือ <code>M[i][i]</code>, ทแยงรองคือ <code>M[i][n - 1 - i]</code> ใช้ลูปเดียววิ่ง <code>i = 0..n-1</code> ได้เลย แต่ถ้า $n$ เป็นเลขคี่ ช่องกลางตาราง <code>M[n/2][n/2]</code> จะโดนบวกซ้ำ 2 รอบ ต้องลบออก 1 ครั้งตอนจบ!`,
+          `<strong>ทำ Transpose ในตารางเดิม:</strong> ห้ามวน <code>j = 0</code> ถึง <code>n-1</code> เด็ดขาด เพราะสลับไปแล้วจะโดนสลับกลับที่เดิม! ต้องวนสลับเฉพาะเหนือเส้นทแยงมุมหลัก คือเริ่ม <strong><code>j = i + 1</code></strong>`,
+          `<strong>หมุนตามเข็ม 90 องศา:</strong> ดูแถวบนสุด <code>(0,0), (0,1), (0,2)</code> พอหมุนปุ๊บจะไปตั้งเป็นคอลัมน์ขวาสุด <code>(0,2), (1,2), (2,2)</code> เห็นชัดทันทีว่าแถวใหม่คือ <code>j</code> และคอลัมน์ใหม่คือ <code>n - 1 - i</code>!`
+        ],
+        dryRunHtml: `
+          <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+            <table class="w-full min-w-[540px] text-left text-xs sm:text-sm border-collapse">
+              <thead class="bg-slate-100 text-slate-700">
+                <tr><th class="p-2.5">โจทย์ย่อยยอดฮิต</th><th class="p-2.5">สูตรดัชนีที่ใช้ตอบ</th><th class="p-2.5">จุดดักคะแนน</th></tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200">
+                <tr><td class="p-2.5 font-semibold">ผลรวมกากบาท X</td><td class="p-2.5 font-mono">sum += M[i][i] + M[i][n-1-i];</td><td class="p-2.5">ถ้า <code>n % 2 == 1</code> ต้องสั่ง <code>sum -= M[n/2][n/2];</code></td></tr>
+                <tr><td class="p-2.5 font-semibold">ผลรวมกรอบนอก 4 ด้าน</td><td class="p-2.5 font-mono">if (i==0 || i==R-1 || j==0 || j==C-1)</td><td class="p-2.5">เขียนในลูป 2 ชั้น มุมทั้ง 4 จะไม่ถูกบวกซ้ำ</td></tr>
+                <tr><td class="p-2.5 font-semibold">Transpose ในตารางเดิม</td><td class="p-2.5 font-mono">for(j = i + 1; j &lt; n; j++) swap(M[i][j], M[j][i]);</td><td class="p-2.5">ถ้าเริ่ม <code>j = 0</code> ตารางจะไม่เปลี่ยนเลย!</td></tr>
+                <tr><td class="p-2.5 font-semibold">หมุนตามเข็ม 90° ลงตาราง B</td><td class="p-2.5 font-mono">B[j][n - 1 - i] = M[i][j];</td><td class="p-2.5">ถ้าหมุนทวนเข็ม 90° ใช้ <code>B[n - 1 - j][i] = M[i][j];</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+        `,
+        codeTitle: 'รวม 3 โค้ดสั้นเขียนตอบโจทย์ดัชนี 2 มิติ',
+        code: `// 1. ผลรวมเส้นทแยงหลัก + เส้นทแยงรอง ในเวลา O(n)
+int sumDiagonals(int M[][100], int n) {
+    int sum = 0;
+    for (int i = 0; i < n; i++) {
+        sum += M[i][i] + M[i][n - 1 - i];
+    }
+    if (n % 2 == 1) sum -= M[n / 2][n / 2]; // หักจุดตัดตรงกลางที่ซ้ำออก 1 ครั้ง
+    return sum;
+}
+
+// 2. สลับแถวเป็นคอลัมน์ในตารางเดิม (In-place Transpose)
+void transpose(int M[][100], int n) {
+    for (int i = 0; i < n; i++) {
+        for (int j = i + 1; j < n; j++) {   // เริ่มที่ i + 1 เท่านั้น!
+            swap(M[i][j], M[j][i]);
+        }
+    }
+}
+
+// 3. หมุนตารางตามเข็มนาฬิกา 90 องศาในตารางเดิม (ไม่ต้องสร้างตาราง B เพิ่ม!)
+void rotate90Clockwise(int M[][100], int n) {
+    transpose(M, n);                        // ขั้น 1: สลับแถวกับคอลัมน์
+    for (int i = 0; i < n; i++) {           // ขั้น 2: กลับด้านซ้าย-ขวาทีละแถว
+        for (int L = 0, R = n - 1; L < R; L++, R--) {
+            swap(M[i][L], M[i][R]);
+        }
+    }
+}`,
+        pitfall: 'หากโจทย์ถามเช็ก "เมทริกซ์สมมาตร (Symmetric Matrix)" ห้ามเขียน if (M[i][j] == M[j][i]) return true; ในลูปเด็ดขาด! ต้องเช็กหาตัวผิด if (M[i][j] != M[j][i]) return false; แล้วปล่อยให้จบลูปทั้งหมดก่อนค่อย return true; นอกลูปครับ'
+      },
+
+      // -------------------- หมวด 2: สอบ Lab อาเรย์ 2 มิติ (C++) --------------------
+      {
+        id: 'p5',
+        num: '05',
+        category: 'lab2d',
+        badge: 'สอบ LAB C++ อาเรย์ 2 มิติ · DYNAMIC PROGRAMMING',
+        title: 'เดินสำรวจตาราง 2 มิติ เก็บแต้มสูงสุด / เสียค่าผ่านทางน้อยสุด (Grid Walk)',
+        complexity: 'Time: O(R · C) · Space: O(R · C)',
+        whatIsAsked: `หัวข้อบังคับในบท DP ของวิชาเรียน: กำหนดตารางตัวเลข <code>M[R][C]</code> เริ่มเดินจากมุมบนซ้าย <code>(0, 0)</code> ไปยังมุมล่างขวา <code>(R-1, C-1)</code> โดยก้าวได้แค่ <strong>ไปทางขวา</strong> หรือ <strong>ลงด้านล่าง</strong> เท่านั้น จงหาผลรวมแต้มที่เก็บได้มากที่สุด (หรือบางข้อถามค่าผ่านทางรวมที่น้อยที่สุด)`,
+        howToThink: [
+          `<strong>ทำไมใช้ Greedy (เลือกช่องที่เลขเยอะกว่าตรงหน้า) ไม่ได้?</strong> เพราะการเลี้ยวไปเก็บเลข $5$ ตรงหน้า อาจพาเราไปติดโซนเลข $1$ ยาวเหยียด ในขณะที่ยอมเหยียบเลข $2$ อีกทางอาจไปเจอกองสมบัติเลข $100$ ข้างหลัง! จึงต้องใช้ <strong>Dynamic Programming</strong> คำนวณทุกช่อง`,
+          `<strong>สร้างตาราง <code>dp[i][j]</code>:</strong> แทนแต้มรวมดีที่สุดเมื่อเดินมาถึงช่อง <code>(i, j)</code>`,
+          `<strong>ก่อนมาเหยียบช่อง <code>(i, j)</code> มาจากไหนได้บ้าง?</strong> มาจากข้างบน <code>(i-1, j)</code> หรือข้างซ้าย <code>(i, j-1)</code> เท่านั้น ดังนั้นเลือกทางที่ได้แต้มสะสมเยอะกว่าแล้วบวกช่องตัวเอง: <code>dp[i][j] = M[i][j] + max(dp[i-1][j], dp[i][j-1])</code>`,
+          `<strong>ตั้งค่าขอบบนและขอบซ้ายก่อน:</strong> แถวบนสุดเดินมาจากซ้ายได้อย่างเดียว (บวกสะสมจากซ้ายไปขวา) และคอลัมน์ซ้ายสุดเดินลงมาจากบนได้อย่างเดียว (บวกสะสมจากบนลงล่าง)`
+        ],
+        dryRunHtml: `
+          <div class="text-xs sm:text-sm font-heading font-semibold text-emerald-950 mb-2">ตัวอย่างตารางจริง $3 \\times 3$: จากตาราง <code>M</code> แปลงเป็นตารางสะสมแต้มสูงสุด <code>dp</code></div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+            <div class="rounded-xl border border-slate-200 bg-white p-3">
+              <div class="font-semibold text-slate-700 mb-1">ตารางข้อมูลโจทย์ <code>M[3][3]</code></div>
+              <pre class="font-mono bg-slate-50 p-2.5 rounded-lg text-slate-800">[ 2,  5,  1 ]\n[ 4,  1,  8 ]\n[ 3,  2,  2 ]</pre>
+            </div>
+            <div class="rounded-xl border border-emerald-200 bg-emerald-50/50 p-3">
+              <div class="font-semibold text-emerald-900 mb-1">ตาราง <code>dp[3][3]</code> (คำตอบขวาล่าง = <strong>18</strong>)</div>
+              <pre class="font-mono bg-white p-2.5 rounded-lg text-emerald-950">[ 2,  7,  8 ]  &lt;- บวกสะสมจากซ้าย\n[ 6,  8, 16 ]  &lt;- เช่น 16 = 8 + max(8,8)\n[ 9, 11, 18 ]  &lt;- 18 = 2 + max(16,11)</pre>
+            </div>
+          </div>
+        `,
+        codeTitle: 'โค้ด C++ สอบ Lab มาตรฐาน (เปลี่ยน max เป็น min ได้ทันทีถ้าโจทย์ถามค่าน้อยสุด)',
+        code: `#include <bits/stdc++.h>
+using namespace std;
+
+int M[105][105];
+int dp[105][105];
+
+int main() {
+    int R, C;
+    cin >> R >> C;
+    for (int i = 0; i < R; i++)
+        for (int j = 0; j < C; j++)
+            cin >> M[i][j];
+
+    // 1. จุดเริ่มต้นมุมบนซ้าย
+    dp[0][0] = M[0][0];
+
+    // 2. ขอบแถวบนสุด (มาจากซ้ายได้อย่างเดียว)
+    for (int j = 1; j < C; j++)
+        dp[0][j] = dp[0][j - 1] + M[0][j];
+
+    // 3. ขอบคอลัมน์ซ้ายสุด (มาจากบนได้อย่างเดียว)
+    for (int i = 1; i < R; i++)
+        dp[i][0] = dp[i - 1][0] + M[i][0];
+
+    // 4. ช่องด้านใน: ค่าช่องตัวเอง + ค่ามากสุดระหว่าง (บน, ซ้าย)
+    for (int i = 1; i < R; i++) {
+        for (int j = 1; j < C; j++) {
+            dp[i][j] = M[i][j] + max(dp[i - 1][j], dp[i][j - 1]);
+        }
+    }
+
+    cout << dp[R - 1][C - 1] << "\n";
+    return 0;
+}`,
+        pitfall: 'บางปีโจทย์เปลี่ยนกติกาเป็น "เริ่มจากช่องไหนก็ได้ในแถวบนสุด เดินลงตรง / ทแยงซ้ายล่าง / ทแยงขวาล่าง ไปจบช่องไหนก็ได้ในแถวล่างสุด" วิธีแก้คือตั้งแถวบนสุด dp[0][j] = M[0][j] ทุกช่อง แล้วข้างในดู 3 ทิศบน: max({ซ้ายบน, บนตรง, ขวาบน}) ตอนจบหาค่ามากสุดในแถวล่างสุด dp[R-1][0..C-1] ครับ!'
+      },
+
+      {
+        id: 'p6',
+        num: '06',
+        category: 'lab2d',
+        badge: 'สอบ LAB C++ อาเรย์ 2 มิติ · TOP-DOWN MEMOIZATION',
+        title: 'นับจำนวนเส้นทางเดินตาราง & กรณีมีสิ่งกีดขวาง (Unique Paths I & II)',
+        complexity: 'Time: O(R · C) · Space: O(R · C)',
+        whatIsAsked: `หุ่นยนต์เดินจากมุมซ้ายบนไปมุมขวาล่างโดยก้าวได้แค่ขวาหรือลงล่าง แต่ในตาราง <code>grid[R][C]</code> มีบางช่องเป็น <strong>สิ่งกีดขวาง/หลุม (แทนด้วยเลข 1)</strong> ที่ห้ามเหยียบ ส่วนทางเดินปกติแทนด้วยเลข <code>0</code> จงนับว่ามีเส้นทางที่แตกต่างกันทั้งหมดกี่วิธี`,
+        howToThink: [
+          `<strong>เขียนสไตล์ Top-Down Memoization (โครงเดียวกับที่คุณถนัดที่สุด!):</strong> โครง <code>solve(r, c)</code> สะดวกมากสำหรับข้อที่มีสิ่งกีดขวาง เพราะไม่ต้องระวังจุดหลอกตอนวนลูปตั้งค่าแถวขอบบนและขอบซ้าย!`,
+          `<strong>เติมเงื่อนไขหยุดเพิ่มแค่ 1 บรรทัด:</strong> ทันทีที่เช็กว่าไม่หลุดขอบตารางแล้ว ถ้าพบว่าช่องนั้นเป็นหินขวาง <code>if (grid[r][c] == 1) return 0;</code> ให้คืนค่า $0$ เส้นทางทันที!`,
+          `เมื่อส่งค่า $0$ กลับไป ช่องข้าง ๆ ที่เรียกมาบวกก็จะได้บวก $0$ (แปลว่าทางนั้นตันไม่มีวิธีเดินมา) อย่างถูกต้องอัตโนมัติทุกกรณี แม้กระทั่งกรณีโหดสุดที่หินวางทับจุดเริ่ม <code>(0,0)</code> หรือจุดจบ!`
+        ],
+        dryRunHtml: `
+          <div class="rounded-xl border border-slate-200 bg-white p-3.5 text-xs sm:text-sm">
+            <strong>เทียบจุดเด่นทำไม Top-Down Memoization ถึงเซฟชีวิตในห้องสอบข้อนี้:</strong>
+            <p class="mt-1 text-slate-600">ถ้าเขียนแบบ Bottom-Up ลูปตาราง แล้วช่องขอบบน <code>(0, 1)</code> มีหินขวาง คนมักเผลอตั้ง <code>dp[0][2] = 1</code> ทั้งที่ทางขาดไปแล้ว (ต้องได้ $0$) แต่ถ้าเขียนแบบ Top-Down ด้านล่างนี้ ระบบเรียกซ้ำจะเช็กชนหินแล้วตัดเป็น $0$ ให้เองโดยไม่มีวันลืมครับ!</p>
+          </div>
+        `,
+        codeTitle: 'โค้ด C++ แนว Top-Down Recursion + Memoization รองรับสิ่งกีดขวางครบทุกจุด',
+        code: `#include <bits/stdc++.h>
+using namespace std;
+
+int grid[105][105];
+int memo[105][105];
+
+// จำนวนวิธีเดินจาก (0,0) มาถึงช่อง (r, c)
+int solve(int r, int c) {
+    // 1. เดินหลุดนอกขอบซ้ายหรือขอบบน -> 0 วิธี
+    if (r < 0 || c < 0) return 0;
+
+    // 2. ชนสิ่งกีดขวาง (แม้จะเป็นช่อง 0,0 ก็ถูกดักตรงนี้ทันที!) -> 0 วิธี
+    if (grid[r][c] == 1) return 0;
+
+    // 3. ถึงจุดเริ่มต้นมุมซ้ายบน -> นับเป็น 1 เส้นทางสำเร็จ
+    if (r == 0 && c == 0) return 1;
+
+    // 4. ถ้าเคยจดคำตอบช่องนี้ไว้แล้ว ดึงไปใช้ทันทีใน O(1)
+    if (memo[r][c] != -1) return memo[r][c];
+
+    // 5. รวมจำนวนวิธีที่เดินลงมาจากข้างบน (r-1, c) + เดินมาจากซ้าย (r, c-1)
+    return memo[r][c] = solve(r - 1, c) + solve(r, c - 1);
+}
+
+int main() {
+    int R, C;
+    cin >> R >> C;
+    for (int i = 0; i < R; i++)
+        for (int j = 0; j < C; j++) {
+            cin >> grid[i][j];
+            memo[i][j] = -1; // ตั้งค่าเริ่มต้นสมุดจดเป็น -1 ทุกช่อง
+        }
+
+    cout << solve(R - 1, C - 1) << "\n";
+    return 0;
+}`,
+        pitfall: 'ต้องเช็กตกขอบ (r < 0 || c < 0) เป็นบรรทัดแรกสุดก่อนเช็ก grid[r][c] == 1 และ memo[r][c] != -1 เสมอ ไม่อย่างนั้นจะเปิดอาเรย์ดัชนีติดลบจนเกิด Runtime Error ทันทีครับ!'
+      },
+
+      {
+        id: 'p7',
+        num: '07',
+        category: 'lab2d',
+        badge: 'สอบ LAB C++ อาเรย์ 2 มิติ · FLOOD FILL / DFS',
+        title: 'นับจำนวนเกาะ / บ่อน้ำ / พื้นที่ติดกัน และหาขนาดกลุ่มใหญ่สุด (Flood Fill)',
+        complexity: 'Time: O(R · C) · Space: O(R · C)',
+        whatIsAsked: `ข้อสอบ Lab ยอดฮิตอันดับต้น ๆ ของสาขาวิทยาการคอมพิวเตอร์: รับตารางแผนที่ขนาด $R \\times C$ ที่ประกอบด้วยเลข <code>1</code> (พื้นดิน/บ่อน้ำ/คราบน้ำมัน) และ <code>0</code> (พื้นที่ว่าง) โดยช่องเลข <code>1</code> ที่อยู่ติดกันใน 4 ทิศ (บน, ล่าง, ซ้าย, ขวา — หรือบางข้อกำหนด 8 ทิศรวมแนวทแยง) ถือว่าเป็นก้อนเดียวกัน โจทย์จะถาม 2 แบบคือ <strong>1) มีทั้งหมดกี่เกาะ?</strong> และ <strong>2) เกาะที่ใหญ่ที่สุดมีพื้นที่กี่ช่อง?</strong>`,
+        howToThink: [
+          `<strong>ภาพจำง่ายที่สุดคือ "ถังสีเทระบายทับ (Paint Bucket)":</strong> วนลูป 2 ชั้นสแกนดูทุกช่องในตาราง ถ้าไปสะดุดเจอเลข <code>1</code> แปลว่า <em>"เจอเกาะลูกใหม่แล้ว!"</em>`,
+          `<strong>จมเกาะทิ้งทันทีเพื่อไม่ให้นับซ้ำ:</strong> พอเจอ <code>1</code> ปุ๊บ เราส่งฟังก์ชัน Recursive <code>dfsArea(r, c)</code> ลงไปเปลี่ยนช่องนั้นให้กลายเป็น <code>0</code> แล้วสั่งให้มันกระจายไปเปลี่ยนเลข <code>1</code> ที่ติดกันรอบข้างให้กลายเป็น <code>0</code> จนเกลี้ยงทั้งเกาะ! (วิธีนี้ประหยัดมาก ไม่ต้องสร้างตาราง <code>visited</code> แยกเลย)`,
+          `<strong>ได้คำตอบทั้ง 2 คำถามในฟังก์ชันเดียว:</strong> ให้ <code>dfsArea</code> คืนค่าพื้นที่เป็น <code>1 + ผลรวมทั้ง 4 ทิศ</code> เราก็ได้ทั้งจำนวนเกาะ (<code>islands++</code>) และขนาดเกาะใหญ่สุด (<code>maxArea</code>) พร้อมกันเลย!`
+        ],
+        dryRunHtml: `
+          <div class="rounded-xl border border-slate-200 bg-white p-3.5 text-xs sm:text-sm">
+            <strong>ตัวอย่างแผนที่ $3 \\times 4$ (นับติดกัน 4 ทิศ):</strong>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-2">
+              <pre class="font-mono bg-slate-50 p-2.5 rounded-lg text-slate-800">1 1 0 0\n1 0 0 1\n0 0 1 1</pre>
+              <div class="text-slate-700 self-center space-y-1">
+                <div>• รอบเจอ <code>(0,0)</code>: ระบายก้อนซ้ายบนได้พื้นที่ <strong>3 ช่อง</strong> (เกาะที่ 1)</div>
+                <div>• รอบเจอ <code>(1,3)</code>: ระบายก้อนขวาล่างได้พื้นที่ <strong>3 ช่อง</strong> (เกาะที่ 2)</div>
+                <div>• สรุป: มี <strong>2 เกาะ</strong> และขนาดใหญ่สุดคือ <strong>3 ช่อง</strong></div>
+              </div>
+            </div>
+          </div>
+        `,
+        codeTitle: 'โค้ด C++ สั้นกุด ตอบได้ทั้ง "จำนวนเกาะ" และ "ขนาดเกาะใหญ่สุด" ในชุดเดียว',
+        code: `#include <bits/stdc++.h>
+using namespace std;
+
+int M[105][105];
+int R, C;
+
+// ระบายเกาะทั้งก้อนให้เป็น 0 พร้อมคืนค่าจำนวนช่องของเกาะนั้น
+int dfsArea(int r, int c) {
+    // 1. ตกขอบตาราง หรือเป็นน้ำ (0) อยู่แล้ว -> พื้นที่เป็น 0
+    if (r < 0 || r >= R || c < 0 || c >= C || M[r][c] == 0) return 0;
+
+    // 2. เปลี่ยนเป็น 0 ทันทีเพื่อไม่ให้เดินวนกลับมาซ้ำ (สำคัญมาก!)
+    M[r][c] = 0;
+
+    // 3. นับช่องตัวเอง 1 ช่อง + พื้นที่ที่ขยายต่อได้ทั้ง 4 ทิศ
+    return 1 + dfsArea(r - 1, c)
+             + dfsArea(r + 1, c)
+             + dfsArea(r, c - 1)
+             + dfsArea(r, c + 1);
+}
+
+int main() {
+    cin >> R >> C;
+    for (int i = 0; i < R; i++)
+        for (int j = 0; j < C; j++)
+            cin >> M[i][j];
+
+    int islands = 0, maxArea = 0;
+    for (int i = 0; i < R; i++) {
+        for (int j = 0; j < C; j++) {
+            if (M[i][j] == 1) { // เจอเกาะลูกใหม่
+                islands++;
+                maxArea = max(maxArea, dfsArea(i, j));
+            }
+        }
+    }
+    cout << "Islands: " << islands << ", Max Area: " << maxArea << "\n";
+    return 0;
+}`,
+        pitfall: 'อ่านโจทย์ให้ดีว่านับเพื่อนบ้าน "4 ทิศ (บน-ล่าง-ซ้าย-ขวา)" หรือ "8 ทิศ (รวมมุมทแยงด้วย)" ถ้านับ 8 ทิศ ให้เปลี่ยนส่วน return เป็นวนลูป dr = -1..1 และ dc = -1..1 บวก dfsArea(r + dr, c + dc) เข้าไปด้วยกันได้เลยครับ!'
+      },
+
+      {
+        id: 'p8',
+        num: '08',
+        category: 'lab2d',
+        badge: 'สอบ LAB C++ อาเรย์ 2 มิติ · BFS SHORTEST PATH',
+        title: 'เดินเขาวงกต 2 มิติ หาก้าวสั้นที่สุดจากจุดเริ่ม S ไปจุดหมาย E (BFS Queue)',
+        complexity: 'Time: O(R · C) · Space: O(R · C)',
+        whatIsAsked: `รับแผนที่เขาวงกตขนาด $R \\times C$ ที่มีตัวอักษร <code>S</code> (จุดเริ่ม), <code>E</code> (ทางออก), <code>.</code> (ทางเดิน) และ <code>#</code> (กำแพง) เดินได้ 4 ทิศทาง (ขึ้น, ลง, ซ้าย, ขวา) จงหา <strong>จำนวนก้าวที่น้อยที่สุด</strong> ที่เดินจาก <code>S</code> ไปถึง <code>E</code> (ถ้าไปไม่ถึงให้พิมพ์ <code>-1</code>)`,
+        howToThink: [
+          `<strong>แยกให้ออกว่าทำไมข้อนี้ห้ามใช้ DP แบบข้อ 5 และไม่ควรใช้ DFS!</strong> เพราะเขาวงกตเดินวกขึ้นบนและย้อนซ้ายเพื่ออ้อมกำแพงได้ (ไม่ได้เดินแค่ขวา-ล่าง) และถ้าใช้ DFS มันจะเดินดิ่งไปทางอ้อมโลกก่อน ไม่ได้ทางที่สั้นที่สุด`,
+          `<strong>พระเอกของเขาวงกตไม่มีน้ำหนักคือ BFS (Breadth-First Search):</strong> ใช้ <code>queue</code> กระจายการเดินออกเป็นวงคลื่นทีละก้าว (ก้าวที่ $1 \\to$ ก้าวที่ $2 \\to$ ก้าวที่ $3 \\dots$)`,
+          `สร้างตารางระยะทาง <code>dist[R][C]</code> ตั้งค่าเริ่มต้นเป็น <code>-1</code> ทั้งตาราง (ใช้แทนทั้งตัวเก็บจำนวนก้าวและเช็กว่าเคยเดินมาหรือยังในตัวเดียว!) ทันทีที่คลื่นแตะจุด <code>E</code> ครั้งแรก ค่า <code>dist</code> นั้นคือระยะสั้นที่สุด $100\\%$!`
+        ],
+        dryRunHtml: `
+          <div class="rounded-xl border border-slate-200 bg-white p-3.5 text-xs sm:text-sm">
+            <strong>ภาพวงคลื่นระยะก้าว <code>dist</code> จากจุดเริ่ม S (เลข 0):</strong>
+            <pre class="mt-2 font-mono bg-slate-50 p-2.5 rounded-lg text-slate-800">แผนที่โจทย์:        ตารางก้าวสั้นสุด dist:\nS . # E            0  1  #  5  &lt;- ถึง E ใน 5 ก้าว!\n. . . .     ===&gt;   1  2  3  4\n# # . #            #  #  4  #</pre>
+          </div>
+        `,
+        codeTitle: 'โค้ด C++ มาตรฐาน BFS เดินเขาวงกต 2 มิติด้วย Queue',
+        code: `#include <bits/stdc++.h>
+using namespace std;
+
+char maze[105][105];
+int distStep[105][105];
+int dr[] = {-1, 1, 0, 0}; // บน, ล่าง, ซ้าย, ขวา
+int dc[] = {0, 0, -1, 1};
+
+int main() {
+    int R, C, sr = 0, sc = 0, er = 0, ec = 0;
+    cin >> R >> C;
+    for (int i = 0; i < R; i++) {
+        for (int j = 0; j < C; j++) {
+            cin >> maze[i][j];
+            distStep[i][j] = -1; // -1 แปลว่ายังไม่เคยเดินมาถึง
+            if (maze[i][j] == 'S') { sr = i; sc = j; }
+            if (maze[i][j] == 'E') { er = i; ec = j; }
+        }
+    }
+
+    queue<pair<int, int>> q;
+    distStep[sr][sc] = 0;
+    q.push({sr, sc});
+
+    while (!q.empty()) {
+        auto [r, c] = q.front();
+        q.pop();
+
+        if (r == er && c == ec) break; // เจอจุดหมายแล้ว หยุดได้ทันที!
+
+        for (int k = 0; k < 4; k++) {
+            int nr = r + dr[k], nc = c + dc[k];
+            // ไม่ตกขอบ + ไม่ชนกำแพง # + ยังไม่เคยเดินมาก่อน (dist == -1)
+            if (nr >= 0 && nr < R && nc >= 0 && nc < C &&
+                maze[nr][nc] != '#' && distStep[nr][nc] == -1) {
+                distStep[nr][nc] = distStep[r][c] + 1;
+                q.push({nr, nc});
+            }
+        }
+    }
+
+    cout << distStep[er][ec] << "\n"; // ถ้าไปไม่ถึงจะพิมพ์ -1 อัตโนมัติ!
+    return 0;
+}`,
+        pitfall: 'ต้องอัปเดต distStep[nr][nc] = distStep[r][c] + 1 ทันทีในจังหวะที่กำลังจะสั่ง q.push({nr, nc}) ห้ามรอไปอัปเดตตอน q.pop() เด็ดขาด เพราะไม่อย่างนั้นจุดเดียวกันจะถูกยัดเข้าคิวซ้ำหลายรอบจนโปรแกรมค้างติด TLE!'
+      },
+
+      {
+        id: 'p9',
+        num: '09',
+        category: 'lab2d',
+        badge: 'สอบ LAB C++ อาเรย์ 2 มิติ · MATRIX CONDITION SCAN',
+        title: 'สแกนหาจุดพิเศษในตาราง — จุดอานม้า (Saddle Point), ยอดเขา 8 ทิศ & กรอบย่อย K×K',
+        complexity: 'Time: O(R · C)',
+        whatIsAsked: `กลุ่มโจทย์วัดความแม่นเรื่องลูปซ้อนบนตาราง 2 มิติที่ออกสอบ Lab แทบทุกเทอม ได้แก่:<br>• <strong>Saddle Point (จุดอานม้า):</strong> หาช่องที่มีค่าน้อยที่สุดในแถวตัวเอง แต่ดันมีค่ามากที่สุดในคอลัมน์ตัวเอง<br>• <strong>Peak Cell / Minesweeper 8 ทิศ:</strong> นับช่องที่มีค่ามากกว่าเพื่อนบ้านรอบตัวทั้ง 8 ทิศ (หรือนับจำนวนระเบิดรอบตัว 8 ช่อง)<br>• <strong>Max Submatrix $K \\times K$:</strong> หาผลรวมมากที่สุดของกรอบสี่เหลี่ยมย่อยขนาด $K \\times K$ ในตาราง`,
+        howToThink: [
+          `<strong>ทริค Saddle Point ไม่ต้องซ้อนลูปงง:</strong> สร้างอาเรย์ 1 มิติ 2 ตัว คือ <code>rowMin[i]</code> เก็บค่าน้อยสุดของแถว $i$ และ <code>colMax[j]</code> เก็บค่ามากสุดของคอลัมน์ $j$ เตรียมไว้ก่อนในลูปรอบแรก แล้วรอบสองแค่เช็กว่า <code>M[i][j] == rowMin[i] && M[i][j] == colMax[j]</code> ง่ายและเร็วสุด!`,
+          `<strong>ทริคเช็กรอบตัว 8 ทิศแบบไม่ต้องพิมพ์พิกัด 8 บรรทัด:</strong> ใช้ลูปกรอบจิ๋ว <code>for (int r = i-1; r &lt;= i+1; r++)</code> ซ้อน <code>for (int c = j-1; c &lt;= j+1; c++)</code> แล้วสั่ง <code>continue</code> ข้ามเมื่อตกขอบและเมื่อเป็นจุดตัวเอง <code>(r == i && c == j)</code>`,
+          `<strong>ทริคไม่หลุดขอบของกรอบ $K \\times K$:</strong> มุมซ้ายบน <code>(i, j)</code> ของกรอบย่อย วิ่งได้ถึงแค่ <code>i &lt;= R - K</code> และ <code>j &lt;= C - K</code> เท่านั้น!`
+        ],
+        dryRunHtml: `
+          <div class="rounded-xl border border-slate-200 bg-white p-3.5 text-xs sm:text-sm">
+            <strong>ตัวอย่าง Saddle Point ในตาราง $3 \\times 3$:</strong>
+            <p class="mt-1">แถว 0: <code>[3, 8, 5]</code> (น้อยสุด = 3) · แถว 1: <code>[7, 9, 12]</code> (น้อยสุด = <strong>7</strong>) · แถว 2: <code>[2, 6, 4]</code> (น้อยสุด = 2)<br>เมื่อดูคอลัมน์ 0: <code>[3, 7, 2]</code> ค่ามากสุดของคอลัมน์คือ <strong>7</strong> $\\implies$ ช่อง <code>(1, 0) = 7</code> คือจุดอานม้า!</p>
+          </div>
+        `,
+        codeTitle: 'โค้ด C++ ทั้ง 2 ท่ายอดฮิต: Saddle Point และ เช็กยอดเขา 8 ทิศ',
+        code: `#include <bits/stdc++.h>
+using namespace std;
+
+int M[105][105], rowMin[105], colMax[105];
+
+int main() {
+    int R, C;
+    cin >> R >> C;
+    for (int i = 0; i < R; i++) rowMin[i] = 999999;
+    for (int j = 0; j < C; j++) colMax[j] = -999999;
+
+    // 1. รับค่าพร้อมหา rowMin ของแต่ละแถว และ colMax ของแต่ละคอลัมน์ในรอบเดียว
+    for (int i = 0; i < R; i++) {
+        for (int j = 0; j < C; j++) {
+            cin >> M[i][j];
+            rowMin[i] = min(rowMin[i], M[i][j]);
+            colMax[j] = max(colMax[j], M[i][j]);
+        }
+    }
+
+    // 2. เช็กทั้ง Saddle Point และ นับยอดเขาสูงกว่ารอบตัว 8 ทิศ
+    int peaks = 0;
+    for (int i = 0; i < R; i++) {
+        for (int j = 0; j < C; j++) {
+            if (M[i][j] == rowMin[i] && M[i][j] == colMax[j]) {
+                cout << "Saddle Point at (" << i << "," << j << ") = " << M[i][j] << "\n";
+            }
+
+            // เช็กรอบตัว 8 ทิศด้วยลูปกรอบ 3x3 สั้น ๆ
+            bool isPeak = true;
+            for (int r = i - 1; r <= i + 1; r++) {
+                for (int c = j - 1; c <= j + 1; c++) {
+                    if (r < 0 || r >= R || c < 0 || c >= C) continue; // ตกขอบข้าม
+                    if (r == i && c == j) continue;                   // ตัวเองข้าม
+                    if (M[r][c] >= M[i][j]) isPeak = false;
+                }
+            }
+            if (isPeak) peaks++;
+        }
+    }
+    cout << "Total Peaks: " << peaks << "\n";
+    return 0;
+}`,
+        pitfall: 'ตอนหาค่ามากสุด (colMax หรือ maxSum) ห้ามตั้งค่าเริ่มต้นเป็น 0 เผื่อในตารางมีแต่ตัวเลขติดลบ! ให้ตั้งเป็นค่าติดลบต่ำ ๆ เช่น -999999 หรือหยิบค่าช่องแรกของตารางมาตั้งต้นเสมอครับ'
+      },
+
+      {
+        id: 'p10',
+        num: '10',
+        category: 'lab2d',
+        badge: 'สอบ LAB C++ อาเรย์ 2 มิติ · GRAPH MATRIX (99999)',
+        title: 'เส้นทางสั้นที่สุดทุกคู่จุดยอดบนเมทริกซ์ — Floyd-Warshall & Warshall',
+        complexity: 'Time: O(V³) · Space: O(V²)',
+        whatIsAsked: `ตรงตามมาตรฐานโค้ดในเอกสารเรียนวิชา Algorithm ของคุณเป๊ะ: กำหนดกราฟถ่วงน้ำหนักที่มี $V$ จุดยอด เก็บในเมทริกซ์ 2 มิติ <code>M[100][100]</code> (ถ้าไม่มีเส้นเชื่อมให้ใส่ค่าอนันต์ <strong><code>99999</code></strong> และระยะจากจุดตัวเองไปตัวเองเป็น <code>0</code>) จงหาระยะทางสั้นที่สุดระหว่างทุกคู่จุดยอด (หรือเช็กว่าจุด $i$ เดินไปถึงจุด $j$ ได้หรือไม่ด้วย Warshall's Algorithm)`,
+        howToThink: [
+          `<strong>จำหัวใจแค่ประโยคเดียว:</strong> <em>"ลองแวะผ่านจุดกลาง $k$ ดูสิ ว่าสั้นกว่าเดินตรงจาก $i$ ไป $j$ เดิมไหม?"</em>`,
+          `<strong>ลำดับลูปห้ามสลับเด็ดขาด:</strong> ตัวแปรจุดแวะพัก <strong><code>k</code> ต้องอยู่ลูปนอกสุดเสมอ!</strong> (<code>k</code> $\\to$ <code>i</code> $\\to$ <code>j</code>) เพื่อให้การแวะหลายทอดต่อยอดกันได้ครบทุกคู่`,
+          `<strong>ทำไมเอกสารเรียนใช้ <code>99999</code> แทน <code>INT_MAX</code>?</strong> เพราะบรรทัด <code>M[i][k] + M[k][j]</code> ถ้านำ <code>INT_MAX</code> มาบวกเลขบวก มันจะล้น (Integer Overflow) กลายเป็นเลขติดลบแล้วทำตารางพังทั้งใบ! แต่ <code>99999 + 99999 = 199998</code> ไม่ล้นตัวแปร <code>int</code> แน่นอน`
+        ],
+        dryRunHtml: `
+          <div class="rounded-xl border border-slate-200 bg-white p-3.5 text-xs sm:text-sm">
+            <strong>เทียบ 2 พี่น้องที่ใช้โครงลูปเดียวกันเป๊ะ:</strong>
+            <ul class="mt-1 list-disc pl-5 space-y-1">
+              <li><strong>Warshall's Algorithm (เช็กแค่ว่าเดินถึงกันไหม 0/1):</strong> <code>M[i][j] = M[i][j] || (M[i][k] &amp;&amp; M[k][j]);</code></li>
+              <li><strong>Floyd-Warshall's Algorithm (หาระยะทางรวมสั้นที่สุด):</strong> <code>M[i][j] = min(M[i][j], M[i][k] + M[k][j]);</code></li>
+            </ul>
+          </div>
+        `,
+        codeTitle: 'โค้ด C++ อัลกอริทึม Floyd-Warshall ตามรูปแบบเอกสารเรียน (M[100][100] & 99999)',
+        code: `#include <bits/stdc++.h>
+using namespace std;
+
+const int INF = 99999;
+int M[100][100];
+
+int main() {
+    int V;
+    cin >> V;
+
+    // รับเมทริกซ์ระยะทางเริ่มต้น (ไม่มีเส้นเชื่อมรับค่าเป็น 99999)
+    for (int i = 0; i < V; i++)
+        for (int j = 0; j < V; j++)
+            cin >> M[i][j];
+
+    // กฎเหล็ก: k (จุดแวะตรงกลาง) ต้องอยู่ลูปนอกสุดเสมอ!
+    for (int k = 0; k < V; k++) {
+        for (int i = 0; i < V; i++) {
+            for (int j = 0; j < V; j++) {
+                if (M[i][k] + M[k][j] < M[i][j]) {
+                    M[i][j] = M[i][k] + M[k][j];
+                }
+            }
+        }
+    }
+
+    // แสดงตารางระยะทางสั้นที่สุดทุกคู่
+    for (int i = 0; i < V; i++) {
+        for (int j = 0; j < V; j++) {
+            if (M[i][j] >= INF) cout << "INF ";
+            else cout << M[i][j] << " ";
+        }
+        cout << "\n";
+    }
+    return 0;
+}`,
+        pitfall: 'หากโจทย์ให้รับข้อมูลแบบรายการเส้นเชื่อม (u, v, w) แทนที่จะป้อนเป็นตารางสำเร็จรูป อย่าลืมวนลูปตั้งค่าเริ่มต้นตารางก่อนรับเส้นเชื่อม โดยให้ M[i][i] = 0 (ตัวเองไปตัวเองระยะ 0) และช่องอื่น M[i][j] = 99999 ทุกช่องก่อนนะครับ!'
+      },
+
+      // -------------------- หมวด 3: แนวผสม Sort / DP / Greedy ยอดนิยม --------------------
+      {
+        id: 'p11',
+        num: '11',
+        category: 'core',
+        badge: 'สอบ LAB C++ ยอดนิยม · MULTI-KEY SORT & RANKING',
+        title: 'จัดอันดับการแข่งขันหลายเงื่อนไข + เช็กอันดับร่วม (Struct + Quick Sort)',
+        complexity: 'Time: O(n log n) · Space: O(n)',
+        whatIsAsked: `โจทย์สถานการณ์จริงยอดฮิตในแล็บเรื่อง Sorting: รับข้อมูลผู้เข้าแข่งขัน/นักเรียน $n$ คน แต่ละคนมีหลายค่าผูกกัน เช่น <strong>รหัสประจำตัว + คะแนนรวม + เวลาที่ใช้</strong> ให้เรียงลำดับตามกติกาหลายชั้น (เช่น คะแนนมากชนะ $\\to$ ถ้าคะแนนเท่ากัน เวลาน้อยชนะ) พร้อมพิมพ์ <strong>อันดับที่ (Rank)</strong> โดยคนที่มีสถิติเท่ากันต้องได้อันดับร่วม และคนถัดไปข้ามเลขลำดับตามจริง`,
+        howToThink: [
+          `<strong>ห้ามสร้างหลายอาเรย์แยกกันเด็ดขาด:</strong> มัดรวมข้อมูล 1 คนไว้ใน <code>struct Runner</code> ก้อนเดียว เวลา <code>swap</code> ข้อมูลจะได้เกาะคู่กันไปเสมอไม่เพี้ยน`,
+          `<strong>แยกสมองส่วนตัดสินแพ้ชนะออกมาไว้ในฟังก์ชัน <code>cmp(a, b)</code>:</strong> เช็กทีละชั้นด้วย <code>if</code> ถ้าไม่เท่ากันตัดสินเลย ถ้าเท่ากันให้ไหลลงไปเช็กเงื่อนไขรอง`,
+          `<strong>ทริคหาอันดับร่วมแบบสั้นที่สุด 2 บรรทัด:</strong> ตั้ง <code>int r = 1;</code> ถ้าคนปัจจุบันแพ้คนก่อนหน้าจริง ๆ (เช็กด้วย <code>cmp(a[i-1], a[i])</code>) ค่อยอัปเดตเป็น <code>r = i + 1;</code> แต่ถ้าเสมอกันก็ใช้เลข <code>r</code> เดิมได้ทันที!`
+        ],
+        dryRunHtml: `
+          <div class="rounded-xl border border-slate-200 bg-white p-3.5 text-xs sm:text-sm">
+            <strong>ตัวอย่างผลลัพธ์การข้ามเลขลำดับด้วย <code>r = i + 1</code>:</strong>
+            <p class="mt-1">ดัชนี <code>i=0</code> (คะแนน 95) $\\to$ <strong>ที่ 1</strong> | ดัชนี <code>i=1</code> (คะแนน 85, เวลา 12) $\\to$ <strong>ที่ 2</strong> | ดัชนี <code>i=2</code> (คะแนน 85, เวลา 12 เท่ากันเป๊ะ) $\\to$ <strong>ที่ 2 ร่วม</strong> | ดัชนี <code>i=3</code> (คะแนน 70) $\\to$ <code>r = 3 + 1 =</code> <strong>ที่ 4</strong>!</p>
+          </div>
+        `,
+        codeTitle: 'โค้ด C++ ฉบับกระชับจำง่าย (Quick Sort โครงสั้น + เรียง 2 ชั้น + อันดับร่วม)',
+        code: `#include <iostream>
+#include <vector>
+#include <algorithm>
+using namespace std;
+
+struct Runner {
+    int id, score, time;
+};
+
+// กติกา 2 ชั้น: คะแนนมากชนะ -> ถ้าเท่ากัน เวลาน้อยชนะ
+bool cmp(Runner a, Runner b) {
+    if (a.score != b.score) return a.score > b.score;
+    return a.time < b.time;
+}
+
+void qs(vector<Runner> &a, int low, int high) {
+    int i = low, j = high;
+    Runner p = a[(low + high) / 2];
+    while (i <= j) {
+        while (cmp(a[i], p)) i++;
+        while (cmp(p, a[j])) j--;
+        if (i <= j) {
+            swap(a[i], a[j]);
+            i++; j--;
+        }
+    }
+    if (low < j) qs(a, low, j);
+    if (i < high) qs(a, i, high);
+}
+
+int main() {
+    int n;
+    cin >> n;
+    vector<Runner> a(n);
+    for (int i = 0; i < n; i++) cin >> a[i].id >> a[i].score >> a[i].time;
+
+    qs(a, 0, n - 1); // ถ้าโจทย์ไม่ห้ามไลบรารี ใช้ sort(a.begin(), a.end(), cmp); แทนได้เลย
+
+    int r = 1;
+    for (int i = 0; i < n; i++) {
+        if (i > 0 && cmp(a[i - 1], a[i])) r = i + 1;
+        cout << r << " " << a[i].id << " " << a[i].score << " " << a[i].time << "\n";
+    }
+    return 0;
+}`,
+        pitfall: 'ในฟังก์ชัน cmp ห้ามใส่เครื่องหมายเท่ากับ (ห้ามเขียน >= หรือ <=) เด็ดขาด! และถ้าต้องการเช็กอันดับร่วมด้วย cmp(a[i-1], a[i]) อย่าใส่เงื่อนไขเทียบ id ลงไปใน cmp เพราะ id ของแต่ละคนไม่เท่ากัน จะทำให้ไม่ได้อันดับร่วมครับ'
+      },
+
+      {
+        id: 'p12',
+        num: '12',
+        category: 'core',
+        badge: 'ข้อเขียน & สอบ LAB · 2D DP TABLE vs GREEDY',
+        title: 'แยกคู่แฝดออกสอบคู่กันเสมอ: ถุงเป้ 0/1 Knapsack (ตาราง DP 2 มิติ) vs Greedy',
+        complexity: '0/1 Knapsack DP: O(n · W) · Fractional Greedy: O(n log n)',
+        whatIsAsked: `โจทย์คู่แฝดที่อาจารย์ชอบออกเทียบกันทั้งในข้อเขียนและสอบ Lab: มีสิ่งของ $n$ ชิ้น แต่ละชิ้นมีน้ำหนัก $w_i$ และมูลค่า $v_i$ มีกระเป๋ารับน้ำหนักได้ไม่เกิน $W$ จงหามูลค่ารวมมากที่สุด!<br>• <strong>แบบที่ 1 (Fractional Knapsack):</strong> แบ่งตักสิ่งของบางส่วนได้ (เช่น ทองผง ข้าวสาร น้ำมัน)<br>• <strong>แบบที่ 2 (0/1 Knapsack):</strong> หยิบได้แค่เต็มชิ้น ($1$) หรือไม่หยิบเลย ($0$) ห้ามหั่นแบ่งเด็ดขาด!`,
+        howToThink: [
+          `<strong>ถ้าแบ่งส่วนตักได้ $\\implies$ ใช้ Greedy ทันที:</strong> คำนวณความคุ้มค่าต่อหน่วยน้ำหนัก ($v_i / w_i$) เรียงจากคุ้มสุดไปน้อยสุด แล้วหยิบใส่กระเป๋าไล่ลงมาจนเต็ม (ชิ้นสุดท้ายตักใส่ตามที่ว่างเหลือ)`,
+          `<strong>ถ้าห้ามแบ่งชิ้น (0/1) $\\implies$ ห้ามใช้ Greedy เด็ดขาด! ต้องกางอาเรย์ 2 มิติ <code>dp[i][w]</code>:</strong> เพราะของที่ต่อหน่วยคุ้มกว่า อาจกินที่จนใส่ของชิ้นรองสองชิ้นที่รวมกันแล้วแพงกว่าไม่ได้!`,
+          `<strong>วิธีคิดตาราง 2 มิติ <code>dp[i][w]</code> (พิจารณาของชิ้นที่ $1..i$ ความจุกระเป๋า $w$):</strong><br>1) ถ้าน้ำหนักของชิ้นนี้เกินความจุ (<code>weight[i] &gt; w</code>) หยิบไม่ได้แน่ ๆ $\\to$ ลอกค่าแถวบนลงมา <code>dp[i-1][w]</code><br>2) ถ้าหยิบไหว $\\to$ เทียบระหว่าง <strong>ไม่หยิบ</strong> (<code>dp[i-1][w]</code>) กับ <strong>หยิบชิ้นนี้</strong> (ได้ค่า <code>val[i] + dp[i-1][w - weight[i]]</code>) อันไหนมากกว่าเอาอันนั้น!`
+        ],
+        dryRunHtml: `
+          <div class="rounded-xl border border-slate-200 bg-white p-3.5 text-xs sm:text-sm">
+            <strong>อีกหนึ่งโจทย์คู่แฝดทำนองเดียวกันคือ "การเลือกกิจกรรม (Activity Selection)":</strong>
+            <p class="mt-1">หากทุกกิจกรรมมีค่าเท่ากัน ถามแค่ <em>"เข้าประชุมได้มากที่สุดกี่งานโดยเวลาไม่ชนกัน"</em> ใช้ <strong>Greedy เรียงตามเวลาจบ (Finish Time) น้อยไปมาก</strong> ตอบได้ทันทีใน $O(n \\log n)$ ไม่ต้องเสียเวลาสร้างตาราง DP!</p>
+          </div>
+        `,
+        codeTitle: 'โค้ด C++ ตาราง 2 มิติสำหรับ 0/1 Knapsack (มาตรฐานบทเรียน DP)',
+        code: `#include <bits/stdc++.h>
+using namespace std;
+
+int weightArr[105], valArr[105];
+int dp[105][1005]; // dp[พิจารณาของ i ชิ้นแรก][ความจุกระเป๋า w]
+
+int main() {
+    int n, W;
+    cin >> n >> W;
+    for (int i = 1; i <= n; i++) {
+        cin >> weightArr[i] >> valArr[i];
+    }
+
+    // วนเติมตาราง 2 มิติ ตั้งแต่ชิ้นที่ 1 ถึง n และความจุ 0 ถึง W
+    for (int i = 1; i <= n; i++) {
+        for (int w = 0; w <= W; w++) {
+            if (weightArr[i] > w) {
+                // หนักเกินความจุ w -> หยิบไม่ได้ ลอกค่าจากแถวบนลงมา
+                dp[i][w] = dp[i - 1][w];
+            } else {
+                // เลือกค่ามากสุดระหว่าง "ไม่หยิบชิ้นนี้" กับ "หยิบชิ้นนี้ + พื้นที่ที่เหลือ"
+                dp[i][w] = max(dp[i - 1][w], valArr[i] + dp[i - 1][w - weightArr[i]]);
+            }
+        }
+    }
+
+    cout << dp[n][W] << "\n";
+    return 0;
+}`,
+        pitfall: 'สังเกตในโค้ด 0/1 Knapsack เราเริ่มรับของชิ้นแรกที่ดัชนี i = 1 (ไม่ใช่ 0) เพื่อให้แถวที่ 0 (dp[0][w] = 0) ทำหน้าที่เป็น Base Case ตอนยังไม่มีของสักชิ้น ทำให้เขียนลูป i - 1 ได้เลยโดยไม่หลุดขอบตารางครับ!'
+      }
+    ];
+
+    // =========================================================================
+    // STATE & FILTERING
+    // =========================================================================
+    let activeCategory = 'all';
+    let searchQuery = '';
+    let activeTocId = 'p1';
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function highlightCpp(raw) {
+      let escaped = escapeHtml(raw);
+      // Highlight comments line by line safely
+      return escaped.split('\n').map(line => {
+        const commentIdx = line.indexOf('//');
+        let codePart = commentIdx >= 0 ? line.slice(0, commentIdx) : line;
+        let commentPart = commentIdx >= 0 ? `<span class="text-slate-400">${line.slice(commentIdx)}</span>` : '';
+
+        codePart = codePart.replace(
+          /\b(\d+)\b/g,
+          '<span class="text-amber-300">$1</span>'
+        );
+        codePart = codePart.replace(
+          /\b(int|void|bool|char|double|return|if|else|for|while|break|continue|const|struct|vector|queue|pair|auto|using|namespace|true|false)\b/g,
+          '<span class="text-emerald-300 font-semibold">$1</span>'
+        );
+        return codePart + commentPart;
+      }).join('\n');
+    }
+
+    function renderMath() {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false },
+            { left: '\\(', right: '\\)', display: false },
+            { left: '\\[', right: '\\]', display: true }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    function getFilteredPatterns() {
+      const q = searchQuery.trim().toLowerCase();
+      return PATTERNS.filter(item => {
+        const matchCat = activeCategory === 'all' || item.category === activeCategory;
+        if (!matchCat) return false;
+        if (!q) return true;
+        const haystack = [
+          item.title,
+          item.badge,
+          item.complexity,
+          item.whatIsAsked,
+          item.howToThink.join(' '),
+          item.code,
+          item.pitfall
+        ].join(' ').toLowerCase();
+        return haystack.includes(q);
+      });
+    }
+
+    function setCategory(cat) {
+      activeCategory = cat;
+      ['all', 'paper', 'lab2d', 'core'].forEach(key => {
+        const btn = document.getElementById(`tab-${key}`);
+        if (btn) btn.setAttribute('aria-selected', String(key === cat));
+      });
+      renderPage();
+    }
+
+    function handleSearch(val) {
+      searchQuery = val;
+      renderPage();
+    }
+
+    function jumpToPattern(id) {
+      // Ensure visible if filtered out
+      const visible = getFilteredPatterns().some(p => p.id === id);
+      if (!visible) {
+        activeCategory = 'all';
+        searchQuery = '';
+        document.getElementById('search-input').value = '';
+        ['all', 'paper', 'lab2d', 'core'].forEach(key => {
+          document.getElementById(`tab-${key}`).setAttribute('aria-selected', String(key === 'all'));
+        });
+        renderPage();
+      }
+      activeTocId = id;
+      updateTocHighlight();
+      const target = document.getElementById(`card-${id}`);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function copyCode(patternId, btnEl) {
+      const item = PATTERNS.find(p => p.id === patternId);
+      if (!item) return;
+
+      const markCopied = () => {
+        const original = btnEl.dataset.label || 'คัดลอกโค้ด';
+        btnEl.dataset.label = original;
+        btnEl.textContent = 'คัดลอกแล้ว ✓';
+        btnEl.classList.add('bg-emerald-700', 'text-white');
+        clearTimeout(btnEl._timer);
+        btnEl._timer = setTimeout(() => {
+          btnEl.textContent = original;
+          btnEl.classList.remove('bg-emerald-700', 'text-white');
+        }, 1800);
+      };
+
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(item.code).then(markCopied).catch(() => {
+            fallbackCopy(item.code, markCopied);
+          });
+        } else {
+          fallbackCopy(item.code, markCopied);
+        }
+      } catch (e) {
+        fallbackCopy(item.code, markCopied);
+      }
+    }
+
+    function fallbackCopy(text, onSuccess) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        onSuccess();
+      } catch (err) {
+        // Ignore silently in restricted sandboxes
+      }
+    }
+
+    function updateTocHighlight() {
+      document.querySelectorAll('.toc-link').forEach(btn => {
+        btn.classList.toggle('is-active', btn.dataset.id === activeTocId);
+      });
+    }
+
+    function renderPage() {
+      const list = getFilteredPatterns();
+      const tocEl = document.getElementById('toc-list');
+      const container = document.getElementById('patterns-container');
+      const countEl = document.getElementById('result-count');
+
+      countEl.textContent = `แสดง ${list.length} จาก ${PATTERNS.length} แนวโจทย์`;
+
+      if (list.length === 0) {
+        tocEl.innerHTML = `<p class="text-xs text-slate-400 py-2 px-2">ไม่พบหัวข้อที่ค้นหา</p>`;
+        container.innerHTML = `
+          <div class="rounded-2xl border border-slate-200 bg-white p-10 text-center">
+            <h3 class="text-lg font-bold text-slate-900 font-heading">ไม่พบแนวโจทย์ที่ตรงกับคำค้นหา</h3>
+            <p class="text-sm text-slate-500 mt-1">ลองล้างคำค้นหาหรือเปลี่ยนหมวดหมู่ด้านบนเพื่อดูแนวโจทย์ทั้งหมด</p>
+            <button type="button" onclick="document.getElementById('search-input').value=''; searchQuery=''; setCategory('all');" class="mt-4 px-4 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-950 text-white text-sm font-heading font-semibold cursor-pointer">
+              แสดงทั้งหมด 12 แนวโจทย์
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      if (!list.some(p => p.id === activeTocId)) {
+        activeTocId = list[0].id;
+      }
+
+      tocEl.innerHTML = list.map(item => `
+        <button type="button" data-id="${item.id}" onclick="jumpToPattern('${item.id}')" class="toc-link ${item.id === activeTocId ? 'is-active' : ''}">
+          <span class="toc-num">${item.num}</span>
+          <span class="line-clamp-2">${item.title}</span>
+        </button>
+      `).join('');
+
+      const catBadgeColors = {
+        paper: 'bg-amber-100 text-amber-900 border-amber-200',
+        lab2d: 'bg-emerald-100 text-emerald-900 border-emerald-200',
+        core: 'bg-sky-100 text-sky-900 border-sky-200'
+      };
+
+      container.innerHTML = list.map(item => `
+        <article id="card-${item.id}" class="pattern-card p-5 sm:p-7">
+          <!-- Card Header -->
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-semibold border ${catBadgeColors[item.category]}">
+              แนวที่ ${item.num} · ${item.badge}
+            </span>
+            <span class="px-3 py-1 rounded-lg bg-slate-100 text-slate-800 font-mono text-xs font-semibold border border-slate-200">
+              ${item.complexity}
+            </span>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900 leading-snug font-heading">
+            ${item.title}
+          </h2>
+
+          <!-- 1. หน้าตาโจทย์ที่เจอในห้องสอบ -->
+          <div class="mt-4 rounded-xl border border-slate-200 bg-[#f9f9f6] p-4">
+            <div class="text-xs font-heading font-bold uppercase tracking-wider text-emerald-800 mb-1">
+              1. หน้าตาโจทย์ที่มักออกสอบถามอะไร?
+            </div>
+            <p class="text-sm sm:text-base text-slate-800 leading-relaxed m-0">
+              ${item.whatIsAsked}
+            </p>
+          </div>
+
+          <!-- 2. วิธีคิดทีละขั้น -->
+          <div class="mt-5">
+            <h3 class="text-base font-bold text-slate-900 font-heading mb-2.5">
+              2. วิธีคิดทีละขั้น (เจอโจทย์ปุ๊บ ต้องไล่ความคิดยังไง?)
+            </h3>
+            <ol class="list-decimal pl-5 space-y-2 text-sm sm:text-base text-slate-700 leading-relaxed">
+              ${item.howToThink.map(step => `<li>${step}</li>`).join('')}
+            </ol>
+          </div>
+
+          <!-- 3. ตารางจำลอง / Dry Run -->
+          <div class="mt-5">
+            ${item.dryRunHtml}
+          </div>
+
+          <!-- 4. โค้ดต้นแบบ -->
+          <div class="mt-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <h3 class="text-sm sm:text-base font-bold text-slate-900 font-heading">
+                3. ${item.codeTitle}
+              </h3>
+              <button
+                type="button"
+                onclick="copyCode('${item.id}', this)"
+                class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs font-heading font-semibold transition-colors cursor-pointer"
+              >คัดลอกโค้ด</button>
+            </div>
+            <pre class="p-4 rounded-xl bg-slate-900 text-slate-100 font-mono text-xs sm:text-sm overflow-x-auto leading-relaxed"><code>${highlightCpp(item.code)}</code></pre>
+          </div>
+
+          <!-- 5. จุดหลอก / ข้อควรระวัง -->
+          <div class="mt-4 rounded-xl border border-rose-200 bg-rose-50/75 p-4 text-xs sm:text-sm text-rose-950 leading-relaxed">
+            <strong class="font-heading text-rose-900">จุดหลอกในห้องสอบที่ต้องระวัง:</strong> ${item.pitfall}
+          </div>
+        </article>
+      `).join('');
+
+      renderMath();
+    }
+
+    // Scroll spy to highlight current pattern in TOC
+    window.addEventListener('scroll', () => {
+      const cards = document.querySelectorAll('.pattern-card');
+      let currentId = activeTocId;
+      for (const card of cards) {
+        const rect = card.getBoundingClientRect();
+        if (rect.top <= 150) {
+          currentId = card.id.replace('card-', '');
+        }
+      }
+      if (currentId !== activeTocId) {
+        activeTocId = currentId;
+        updateTocHighlight();
+      }
+    }, { passive: true });
+
+    window.addEventListener('DOMContentLoaded', renderPage);
+    window.addEventListener('load', renderMath);
+  </script>
+</body>
+</html>

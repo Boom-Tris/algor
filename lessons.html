@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#064e3b">
+  <title>บทเรียนอัลกอริทึม | ห้องฝึกอัลกอริทึม</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #172033;
+      background: #f1f5f9;
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    * { box-sizing: border-box; }
+
+    body { margin: 0; }
+
+    a { color: #047857; }
+
+    .topbar {
+      background: #064e3b;
+      color: white;
+      padding: 14px 20px;
+    }
+
+    .topbar-inner,
+    main {
+      width: min(100% - 32px, 820px);
+      margin-inline: auto;
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .topbar a { color: #d1fae5; }
+
+    main { padding-block: 28px 56px; }
+
+    .eyebrow {
+      margin: 0;
+      color: #047857;
+      font-size: .875rem;
+      font-weight: 800;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+
+    h1 { margin: 4px 0 8px; font-size: clamp(1.7rem, 5vw, 2rem); line-height: 1.3; }
+    h2 { margin: 28px 0 8px; font-size: 1.25rem; line-height: 1.4; }
+    h3 { margin: 20px 0 6px; font-size: 1.0625rem; line-height: 1.45; }
+    p { margin: 8px 0; }
+    ul, ol { margin: 8px 0; padding-left: 1.5rem; }
+    li + li { margin-top: 5px; }
+
+    .lead { color: #475569; }
+
+    .lesson-index,
+    .lesson-page,
+    .note,
+    .formula,
+    .source-card {
+      border: 1px solid #dbe3ec;
+      border-radius: 14px;
+      background: white;
+      padding: 18px;
+    }
+
+    .lesson-index { margin-top: 22px; }
+
+    .lesson-list {
+      display: grid;
+      gap: 10px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin-top: 16px;
+    }
+
+    .lesson-link {
+      display: flex;
+      min-height: 58px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border: 1px solid #dbe3ec;
+      border-radius: 10px;
+      background: #f8fafc;
+      padding: 12px 14px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .lesson-link:hover { background: #ecfdf5; border-color: #6ee7b7; }
+
+    .formula {
+      margin-block: 14px;
+      background: #f8fafc;
+      font-size: 1.05rem;
+      overflow-x: auto;
+      text-align: center;
+    }
+
+    .formula .katex-display { margin-block: 4px; }
+
+    .note { margin-block: 14px; background: #fffbeb; border-color: #fde68a; }
+
+    .source-card {
+      margin-top: 24px;
+      background: #ecfdf5;
+      border-color: #a7f3d0;
+    }
+
+    .source-card a {
+      display: inline-flex;
+      min-height: 44px;
+      align-items: center;
+      font-weight: 800;
+    }
+
+    .lesson-navigation {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .lesson-navigation a {
+      display: inline-flex;
+      min-height: 44px;
+      align-items: center;
+      border-radius: 9px;
+      background: #064e3b;
+      color: white;
+      padding: 8px 14px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .lesson-navigation a:hover { background: #022c22; }
+
+    .lesson-page[hidden],
+    [hidden] { display: none !important; }
+
+    @media (max-width: 600px) {
+      .lesson-list { grid-template-columns: 1fr; }
+      .lesson-index, .lesson-page { padding: 15px; }
+      .lesson-navigation { align-items: stretch; flex-direction: column; }
+      .lesson-navigation a { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <strong>คู่มือเรียนอัลกอริทึม</strong>
+      <a href="algor.html">กลับหน้าฝึกข้อสอบ</a>
+    </div>
+  </header>
+
+  <main>
+    <section id="lesson-index">
+      <p class="eyebrow">อ่านแยกเป็นบท</p>
+      <h1>เลือก Week หรือหัวข้อที่ต้องการ</h1>
+      <p class="lead">เลือกบทเรียนเพื่ออ่านแนวคิด สูตร ตัวอย่าง และข้อควรระวัง บทที่อ้างอิงเอกสารมีลิงก์ PDF ต้นฉบับแยกไว้ท้ายบท</p>
+      <div class="lesson-index">
+        <nav class="lesson-list" aria-label="รายการบทเรียน">
+          <a class="lesson-link" href="?lesson=analysis">Week 1 · วิเคราะห์ประสิทธิภาพ</a>
+          <a class="lesson-link" href="?lesson=pre-exam">แบบฝึกก่อนสอบ · Recurrence และ Summation</a>
+          <a class="lesson-link" href="?lesson=search-sort">Searching และ Sorting</a>
+          <a class="lesson-link" href="?lesson=dac-1">Divide and Conquer · Part 1</a>
+          <a class="lesson-link" href="?lesson=dac-2">Divide and Conquer · Part 2</a>
+          <a class="lesson-link" href="?lesson=greedy-1">Greedy Algorithm · Part 1</a>
+          <a class="lesson-link" href="?lesson=greedy-2">Greedy Algorithm · Part 2</a>
+          <a class="lesson-link" href="?lesson=graph">Graph Exploration</a>
+          <a class="lesson-link" href="?lesson=weighted-graph">Weighted Graph</a>
+          <a class="lesson-link" href="?lesson=dp-1">Dynamic Programming · Part 1</a>
+          <a class="lesson-link" href="?lesson=dp-2">Dynamic Programming · Part 2</a>
+          <a class="lesson-link" href="?lesson=backtracking">Backtracking</a>
+          <a class="lesson-link" href="exam-patterns.html">แนวโจทย์ข้อเขียนและ Lab C++ · 12 แบบ</a>
+        </nav>
+      </div>
+    </section>
+
+    <section id="lesson-not-found" class="note" hidden>
+      <h1>ไม่พบหัวข้อที่เลือก</h1>
+      <p>เลือกบทเรียนจากสารบัญเพื่อเปิดหน้าอ่านที่ถูกต้อง</p>
+      <a href="lessons.html">กลับสารบัญบทเรียน</a>
+    </section>
+
+    <article id="lesson-analysis" class="lesson-page" data-lesson="analysis" data-title="Week 1 · วิเคราะห์ประสิทธิภาพ" hidden>
+      <p class="eyebrow">Week 1 · Analysis of Algorithm Efficiency</p>
+      <h1>วิเคราะห์ประสิทธิภาพของอัลกอริทึม</h1>
+      <p class="lead">บทนี้สอนให้ประเมินว่าเวลาทำงานและจำนวนงานเปลี่ยนอย่างไรเมื่อขนาดอินพุตเพิ่มขึ้น โดยนับงานพื้นฐานก่อนสรุปเป็น Big-O</p>
+      <h2>1. กำหนดขนาดอินพุตและงานพื้นฐาน</h2>
+      <p>เริ่มจากนิยาม n ให้ตรงกับข้อมูลที่อัลกอริทึมรับเข้า เช่น จำนวนสมาชิกในอาร์เรย์ จำนวนบิตของจำนวนเต็ม หรือจำนวนจุดยอดในกราฟ จากนั้นเลือก basic operation ที่สะท้อนต้นทุน เช่น การเปรียบเทียบ การคูณ หรือการเข้าถึงสมาชิก แล้วนับจำนวนครั้งที่เกิดขึ้นเป็น T(n).</p>
+      <p>อย่านับทุกคำสั่งเป็นหน่วยเดียวกันโดยไม่ดูบริบท การวิเคราะห์เชิงทฤษฎีมักสมมติว่าการดำเนินการพื้นฐานแต่ละครั้งมีต้นทุนคงที่ เพื่อดูแนวโน้มเมื่อ n โตขึ้น</p>
+      <h2>2. วิเคราะห์ลูปและกรณีของอินพุต</h2>
+      <ul>
+        <li>ลูปเพิ่มทีละค่าคงที่ทำงานประมาณ n รอบ จึงเป็น Θ(n); ลูปคูณหรือหารตัวแปรทุกครั้งมักมีจำนวนรอบ Θ(log n).</li>
+        <li>ลูปซ้อนให้นับขอบเขตของแต่ละชั้น: ถ้าชั้นในทำ n รอบทุกครั้งจะได้ Θ(n²); ถ้ารอบที่ i ทำ i ครั้ง ให้รวม 1+2+…+n.</li>
+        <li>Best case คืออินพุตที่ทำงานน้อยสุด, worst case คือทำงานมากสุด, average case ต้องระบุสมมติฐานการกระจายอินพุตก่อนหาเฉลี่ย.</li>
+      </ul>
+      <div class="formula">$$1+2+\cdots+n=\frac{n(n+1)}2=\Theta(n^2)$$</div>
+      <h2>3. สัญกรณ์ O, Ω และ Θ</h2>
+      <ul>
+        <li>O(g(n)) ใช้ระบุขอบเขตบนเชิง asymptotic.</li>
+        <li>Ω(g(n)) ใช้ระบุขอบเขตล่าง.</li>
+        <li>Θ(g(n)) ใช้เมื่อขอบเขตบนและล่างเติบโตระดับเดียวกัน.</li>
+      </ul>
+      <p>เมื่อลดรูปผลลัพธ์ ให้ตัดค่าคงที่และพจน์ที่โตช้ากว่า เช่น 4n²+3n+10 เป็น Θ(n²) แต่ต้องรักษาสมมติฐานของโจทย์และกรณีข้อมูลให้ชัด</p>
+      <h2>4. สร้าง recurrence จาก recursion</h2>
+      <p>เขียน base case ก่อน แล้วระบุจำนวนครั้งที่เรียกตัวเอง ขนาดอินพุตย่อย และงานที่ทำนอกการเรียกซ้ำ เช่น การรวมผลหรือการเปรียบเทียบ</p>
+      <p><code>foo(n)</code> เรียก <code>foo(n−1)</code> และ <code>foo(n−2)</code></p>
+      <div class="formula">$$T(n)=T(n-1)+T(n-2)+\Theta(1)$$</div>
+      <p>recurrence นี้มีสองกิ่งที่ลดขนาดทีละหนึ่ง จึงไม่สามารถแทนด้วย T(n/2) ได้ การคลี่สมการย้อนกลับจะแสดงการเรียกซ้ำจำนวนมาก; หากต้องการคำนวณค่าฟีโบนักชีซ้ำควรพิจารณา dynamic programming ในบทถัดไป</p>
+      <h2>5. วิธีทำโจทย์วิเคราะห์ให้ตรวจคำตอบได้</h2>
+      <ol>
+        <li>ระบุ n และงานพื้นฐานที่จะนับ.</li>
+        <li>แยกลูปที่ต่อกันออกจากลูปที่ซ้อนกัน แล้วเขียนผลรวมจำนวนรอบ.</li>
+        <li>ถ้าเป็น recursion ให้เขียน base case และ recurrence ก่อนแก้.</li>
+        <li>หาผลแบบ exact เมื่อทำได้ แล้วค่อยสรุป O/Ω/Θ พร้อมระบุ best, average หรือ worst case.</li>
+      </ol>
+      <div class="note"><strong>หมายเหตุแหล่งข้อมูล:</strong> Week1_algorithm_analysis.pdf มีข้อความไทยบางส่วนเพี้ยนจากการเข้ารหัส จึงสรุปหัวข้อที่ตรวจสอบได้ และใช้ pre_exam.pdf ประกอบโจทย์ตัวอย่าง</div>
+      <div class="source-card"><strong>PDF ต้นฉบับ</strong><br><a href="รวม/Week1_algorithm_analysis.pdf" target="_blank" rel="noopener">เปิด Week1_algorithm_analysis.pdf แยกแท็บ ↗</a></div>
+    </article>
+
+    <article id="lesson-pre-exam" class="lesson-page" data-lesson="pre-exam" data-title="แบบฝึกก่อนสอบ · Recurrence และ Summation" hidden>
+      <p class="eyebrow">แบบฝึกก่อนสอบกลางภาค</p>
+      <h1>ฝึกวิเคราะห์โค้ด, recurrence และอัลกอริทึม</h1>
+      <p class="lead">เอกสารนี้เป็นชุดโจทย์รวม ตั้งแต่การนับลูปไปจนถึง Divide and Conquer เหมาะใช้ทบทวนโดยเขียนวิธีทำทุกขั้น ไม่ดูเฉพาะคำตอบ Big-O</p>
+      <h2>1. นับงานในโค้ดและแก้ recurrence</h2>
+      <p>เริ่มด้วยเลือกคำสั่งหลักแล้วนับจำนวนครั้งที่ทำงาน สำหรับ recurrence ให้ระบุค่าเริ่มต้น และใช้การแทนค่าย้อนกลับจนเห็นรูปแบบของผลรวม</p>
+      <p><code>foo(N)</code> หยุดที่ <code>N=0</code> หรือ <code>N=1</code>; มิฉะนั้นเรียก <code>foo(N−1)</code> และ <code>foo(N−2)</code></p>
+      <div class="formula">$$T(N)=T(N-1)+T(N-2)+\Theta(1)$$</div>
+      <p>สองการเรียกเกิดขึ้นในกรณีเดียวกัน จึงนับทั้งสองกิ่ง ไม่ใช่เลือกกิ่งใดกิ่งหนึ่ง แบบฝึกให้แสดง backward substitution ด้วย จึงควรแสดงการแทนค่าอย่างน้อยสองสามชั้นและชี้ว่า base case หยุดตรงไหน</p>
+      <h2>2. ผลรวมที่ควรจำก่อนเริ่ม</h2>
+      <ul>
+        <li>Σ1 ตั้งแต่ a ถึง b คือจำนวนพจน์ b−a+1.</li>
+        <li>Σi เป็นผลรวมเลขคณิต และ Σi(i+1) แยกเป็น Σi²+Σi.</li>
+        <li>ผลรวม 1/[i(i+1)] แยกเศษส่วนย่อยได้เป็น 1/i−1/(i+1) แล้วหักล้างกันเป็น telescoping sum.</li>
+        <li>ผลรวมสองชั้นให้คำนวณชั้นในก่อน แล้วจัดรูปตามตัวแปรชั้นนอก.</li>
+      </ul>
+      <div class="formula">$$\sum_{i=1}^{n}i=\frac{n(n+1)}2$$
+        $$\sum_{i=1}^{n}i^2=\frac{n(n+1)(2n+1)}6$$
+        $$\sum_{i=1}^{n}\frac1{i(i+1)}=1-\frac1{n+1}$$</div>
+      <h2>3. ฝึก trace Sorting และนับ comparison</h2>
+      <p>เมื่อเรียงอาร์เรย์ A=[5,3,2,7,9,10,8,4,1] ให้เขียนสถานะหลังแต่ละรอบ แยกจำนวน comparisons กับจำนวน swaps/shifts เพราะสองตัวนับไม่ใช่สิ่งเดียวกัน</p>
+      <ul>
+        <li>Insertion Sort: เริ่มจากส่วนที่เรียงแล้วด้านซ้าย เลื่อนค่าที่มากกว่า key และแทรก key ที่ตำแหน่งว่าง.</li>
+        <li>Shell Sort: ใช้ gap sequence ของ Knuth โดยอัปเดต h=3h+1 แล้วทำ insertion pass แยกตาม gap ก่อนลด gap ลง.</li>
+        <li>Quick Sort: เลือก pivot ด้วย median-of-three จากค่าต้น กลาง ท้าย แล้ว partition ให้ถูกเงื่อนไขก่อนเรียกซ้ำ.</li>
+      </ul>
+      <h2>4. โจทย์คูณเลขและเมทริกซ์</h2>
+      <p><strong>Karatsuba:</strong> เขียน x=a·10ᵐ+b และ y=c·10ᵐ+d แล้วคำนวณ z₂=ac, z₀=bd และ z₁=(a+b)(c+d)−z₂−z₀; ผลคือ z₂·10²ᵐ+z₁·10ᵐ+z₀ ใช้การคูณย่อยสามครั้งแทนสี่ครั้ง</p>
+      <p><strong>Strassen:</strong> แบ่งเมทริกซ์ 2×2 เป็นบล็อกย่อยและคำนวณผลิตภัณฑ์ M1–M7 จากนั้นประกอบเป็น C11,C12,C21,C22; ฝึกเขียนทั้งค่าของ Mi และผลลัพธ์สุดท้าย ไม่ข้ามขั้น</p>
+      <h2>5. Maxima set</h2>
+      <p>สำหรับเซตจุดสองมิติ จุด p ถูกครอบงำถ้ามีจุด q ที่มีทั้งพิกัด x และ y ไม่น้อยกว่า p และมีอย่างน้อยหนึ่งพิกัดมากกว่า วิธี Divide and Conquer แบ่งจุดตามแกนหนึ่ง แก้สองฝั่ง แล้วใช้ค่าขอบเขตจากฝั่งที่มี x มากกว่าเพื่อตัดจุดที่ถูกครอบงำในฝั่งซ้าย</p>
+      <div class="source-card"><strong>PDF ต้นฉบับ</strong><br><a href="รวม/pre_exam.pdf" target="_blank" rel="noopener">เปิด pre_exam.pdf แยกแท็บ ↗</a></div>
+    </article>
+
+    <article id="lesson-search-sort" class="lesson-page" data-lesson="search-sort" data-title="Searching และ Sorting" hidden>
+      <p class="eyebrow">Searching &amp; Sorting</p>
+      <h1>การค้นหาและการเรียงลำดับ</h1>
+      <p class="lead">เลือกวิธีตามเงื่อนไขข้อมูลก่อนเสมอ: ข้อมูลเรียงแล้วหรือไม่, key กระจายสม่ำเสมอหรือไม่, ต้องการผลเรียงทั้งหมดหรือเพียงอันดับที่ k</p>
+      <h2>1. Searching</h2>
+      <h3>Sequential / Linear Search</h3>
+      <p>ตรวจจากสมาชิกตัวแรกไปทีละตำแหน่งจนพบ key หรือครบทั้งชุด ไม่ต้องเรียงข้อมูลล่วงหน้า Best case Θ(1), worst case Θ(n), และถ้าตำแหน่งที่พบกระจายเท่า ๆ กัน average case ก็เป็น Θ(n).</p>
+      <h3>Binary Search</h3>
+      <p>ต้องใช้ข้อมูลเรียงแล้ว เก็บขอบเขตซ้าย/ขวา ตรวจค่ากลาง แล้วทิ้งครึ่งหนึ่งที่ไม่มีทางมี key ทำซ้ำจนพบหรือช่วงค้นหาว่าง</p>
+      <div class="formula">$$T(n)=T\left(\left\lfloor\frac n2\right\rfloor\right)+\Theta(1)=\Theta(\log n)$$</div>
+      <h3>Interpolation Search</h3>
+      <p>ประมาณตำแหน่งจากค่า key เทียบกับค่าที่ปลายช่วง จึงอาจลดช่วงค้นหาได้เร็วเมื่อข้อมูลเรียงและกระจายสม่ำเสมอ แต่ข้อมูลกระจุกตัวอาจทำให้ประสิทธิภาพแย่จนใกล้ Θ(n).</p>
+      <h2>2. Comparison Sorting พื้นฐาน</h2>
+      <ul>
+        <li><strong>Bubble:</strong> เปรียบเทียบสมาชิกติดกันและดันค่ามากไปท้าย; มี early-stop แล้ว best Θ(n), average/worst Θ(n²).</li>
+        <li><strong>Selection:</strong> สแกนส่วนที่เหลือเพื่อเลือกค่าน้อยสุดมาวาง; comparisons ประมาณ n(n−1)/2 ทุกกรณี จึง Θ(n²).</li>
+        <li><strong>Insertion:</strong> แทรก key เข้า sorted prefix; best Θ(n) เมื่อเกือบเรียงแล้ว, worst Θ(n²), พื้นที่เสริม Θ(1).</li>
+        <li><strong>Shell:</strong> ทำ insertion sort บนสมาชิกที่ห่างกันตาม gap แล้วลด gap; ผลขึ้นกับ gap sequence ซึ่งสไลด์ฝึก Knuth sequence.</li>
+      </ul>
+      <h2>3. Divide-and-Conquer Sorting</h2>
+      <p><strong>Merge Sort:</strong> แบ่งครึ่ง เรียงสองส่วน แล้ว merge ใช้ Θ(n log n) ทุกกรณีและพื้นที่เสริม Θ(n).</p>
+      <p><strong>Quick Sort:</strong> เลือก pivot แล้ว partition; ถ้าแบ่งสมดุล average Θ(n log n), ถ้าแบ่งเอียงสุด worst Θ(n²). การเลือก pivot จึงสำคัญต่อเวลาจริง</p>
+      <div class="formula">$$T_{\mathrm{merge}}(n)=2T\left(\frac n2\right)+\Theta(n)=\Theta(n\log n)$$
+        $$T_{\mathrm{quick}}(n)=T(k)+T(n-k-1)+\Theta(n)$$</div>
+      <h2>4. เลือกอัลกอริทึมให้ตรงกับโจทย์</h2>
+      <p>Comparison sort ทั่วไปมี lower bound Ω(n log n) ในกรณี worst/average ภายใต้แบบจำลองการเปรียบเทียบ ส่วน Counting/Bucket ใช้คุณสมบัติของค่าหรือช่วงข้อมูล ไม่ได้เปรียบเทียบทุกคู่ จึงอาจทำได้ใกล้เชิงเส้นเมื่อสมมติฐานเรื่องช่วงและการกระจายเหมาะสม</p>
+      <p>ถ้าต้องหาเพียงลำดับที่ k ไม่ต้องเรียงทั้งชุด: Quickselect ทำ partition แล้วเลือกค้นต่อเฉพาะฝั่งที่มีอันดับ k โดยเฉลี่ย Θ(n).</p>
+      <div class="source-card"><strong>PDF ต้นฉบับ</strong><br><a href="รวม/Search_and_Sort_algorithms.pdf" target="_blank" rel="noopener">เปิด Search_and_Sort_algorithms.pdf แยกแท็บ ↗</a></div>
+    </article>
+
+    <article id="lesson-dac-1" class="lesson-page" data-lesson="dac-1" data-title="Divide and Conquer · Part 1" hidden>
+      <p class="eyebrow">Divide and Conquer · Part 1</p>
+      <h1>แบ่งปัญหา แก้ปัญหาย่อย และ Quickselect</h1>
+      <p class="lead">D&amp;C แบ่งปัญหาให้เล็กลง ใช้ recursion แก้แต่ละส่วน และรวมคำตอบกลับ จุดสำคัญคือ base case และขนาดปัญหาย่อยต้องลดลงจริง</p>
+      <h2>1. โครงสร้างอัลกอริทึม</h2>
+      <ol>
+        <li><strong>Divide:</strong> แบ่งอินพุตเป็นปัญหาย่อย.</li>
+        <li><strong>Conquer:</strong> แก้ปัญหาย่อยด้วย recursion; ถ้าถึงขนาดเล็กให้ตอบตรง ๆ ด้วย base case.</li>
+        <li><strong>Combine:</strong> รวมคำตอบย่อยเป็นคำตอบของปัญหาเดิม.</li>
+      </ol>
+      <p>Recurrence บอกจำนวน subproblem, ขนาดต่อ subproblem และต้นทุนที่เกิดนอก recursion เช่น \(T(n)=2T\left(\frac n2\right)+\Theta(n)\). ต้องระบุเงื่อนไขหยุด เช่น \(n\le1\) แล้วจึงแก้ recurrence</p>
+      <h2>2. นับจำนวนค่าซ้ำในอาร์เรย์ที่เรียงแล้ว</h2>
+      <p>เมื่ออาร์เรย์เรียงจากน้อยไปมาก ค่าที่เท่ากับ target จะอยู่ติดกัน วิธีหาช่วงเริ่ม/จบด้วย binary search ทำให้ไม่ต้อง scan ทั้งอาร์เรย์: หา first occurrence และ first position ที่มากกว่า target แล้วลบตำแหน่งกัน</p>
+      <div class="formula">$$\text{จำนวน target}=\operatorname{upper\_bound}(target)-\operatorname{lower\_bound}(target)$$
+        $$T(n)=\Theta(\log n)$$</div>
+      <p>ถ้าสแกนจากตำแหน่งแรกที่พบไปจนค่าต่าง จะมีต้นทุนเพิ่มตามจำนวนผลลัพธ์ k; อธิบายให้ชัดว่าต้องนับ occurrences ทั้งหมดหรือแค่คืนช่วงตำแหน่ง</p>
+      <h2>3. Quickselect หาอันดับ k</h2>
+      <p>เลือก pivot แล้วแบ่งข้อมูลเป็น L (&lt; pivot), E (= pivot), G (&gt; pivot). ให้ k เป็นอันดับแบบเริ่มนับที่ 1:</p>
+      <ul>
+        <li>ถ้า k≤|L| ให้ทำต่อเฉพาะ L.</li>
+        <li>ถ้า |L|&lt;k≤|L|+|E| คำตอบคือ pivot.</li>
+        <li>ถ้า k&gt;|L|+|E| ให้ค้น G ด้วยอันดับใหม่ k′=k−|L|−|E|.</li>
+      </ul>
+      <p>ต่างจาก Quick Sort ตรงที่ Quickselect ทิ้งอีกฝั่งได้และไม่ต้องเรียงสมาชิกทั้งหมด ค่าเฉลี่ย Θ(n) เมื่อ pivot แบ่งได้เหมาะสม แต่ pivot แย่มากซ้ำ ๆ ทำให้ worst case Θ(n²). ถ้ากำหนดให้ใช้สมาชิกตำแหน่งสุดท้ายเป็น pivot ให้ trace partition ตามเงื่อนไขนั้นทุกครั้ง</p>
+      <div class="source-card"><strong>PDF ต้นฉบับ</strong><br><a href="รวม/DAC_part1_student.pdf" target="_blank" rel="noopener">เปิด DAC_part1_student.pdf แยกแท็บ ↗</a></div>
+    </article>
+
+    <article id="lesson-dac-2" class="lesson-page" data-lesson="dac-2" data-title="Divide and Conquer · Part 2" hidden>
+      <p class="eyebrow">Divide and Conquer · Part 2</p>
+      <h1>คูณเมทริกซ์, Strassen และ Maxima Set</h1>
+      <h2>1. คูณเมทริกซ์แบบตรง</h2>
+      <p>สำหรับ C=A×B แต่ละช่อง C[i][j] เป็นผลรวมของ A[i][k]B[k][j] จำนวน n พจน์ มีสามลูป จึงใช้ Θ(n³) เวลาในกรณีเมทริกซ์ n×n.</p>
+      <h2>2. แบ่งเมทริกซ์แบบ Divide and Conquer</h2>
+      <p>แบ่ง A และ B เป็นบล็อก 2×2 แล้วคำนวณ C ทั้งสี่บล็อกจากผลคูณย่อย 8 ครั้ง การรวมผลทำงาน Θ(n²).</p>
+      <div class="formula">$$T(n)=8T\left(\frac n2\right)+\Theta(n^2)=\Theta(n^3)$$</div>
+      <p>แม้จะใช้ recursion แต่จำนวนการคูณย่อยยังเป็น 8 จึงไม่ได้ลดอันดับเวลาเมื่อเทียบกับวิธีตรง</p>
+      <h2>3. Strassen</h2>
+      <p>Strassen สร้างผลคูณย่อย 7 ค่า M1–M7 จากการบวก/ลบ block matrices แล้วนำมารวมเป็น C11,C12,C21,C22. ลดงานคูณจาก 8 เป็น 7 ครั้ง แลกกับการบวก/ลบเมทริกซ์เพิ่ม</p>
+      <div class="formula">$$T(n)=7T\left(\frac n2\right)+\Theta(n^2)=\Theta\left(n^{\log_2 7}\right)\approx\Theta(n^{2.807})$$</div>
+      <div class="note">ใน DAC_part2.pdf มีสไลด์ระบุ O(n^2.378) แต่ไม่สอดคล้องกับ recurrence 7T(n/2)+Θ(n²); ค่าจาก recurrence ที่แสดงคือประมาณ Θ(n^2.807).</div>
+      <h2>4. Maxima Set ของจุดสองมิติ</h2>
+      <p>จุด p=(xₚ,yₚ) เป็น maxima หากไม่มีจุดอื่นที่มีทั้ง x และ y มากกว่าหรือเท่ากันและมีอย่างน้อยหนึ่งพิกัดมากกว่า. วิธี brute force เปรียบเทียบทุกคู่ ใช้ Θ(n²).</p>
+      <p>วิธี D&amp;C แบ่งจุดตาม x, แก้ maxima ของแต่ละฝั่ง แล้วรวมผล: เมื่อเรียงฝั่งซ้าย/ขวาตาม x ค่าสูงสุดของ y ในฝั่งขวาช่วยตัดจุดฝั่งซ้ายที่ถูกครอบงำ ต้องเขียนกฎ tie ของพิกัดเท่ากันให้ชัดก่อน implement.</p>
+      <div class="source-card"><strong>PDF ต้นฉบับ</strong><br><a href="รวม/DAC_part2.pdf" target="_blank" rel="noopener">เปิด DAC_part2.pdf แยกแท็บ ↗</a></div>
+    </article>
+
+    <article id="lesson-greedy-1" class="lesson-page" data-lesson="greedy-1" data-title="Greedy Algorithm · Part 1" hidden>
+      <p class="eyebrow">Greedy Algorithm · Part 1</p>
+      <h1>เลือกคำตอบเฉพาะหน้าและพิสูจน์ความถูกต้อง</h1>
+      <p class="lead">Greedy เลือกทางเลือกที่ดูดีที่สุดในขั้นปัจจุบัน แล้วไม่ย้อนแก้การตัดสินใจเดิม วิธีนี้เร็วและเรียบง่าย แต่จะได้ optimum ก็ต่อเมื่อพิสูจน์คุณสมบัติของปัญหาได้</p>
+      <h2>1. Coin Changing</h2>
+      <p>ด้วยเหรียญ 1, 2, 5, 10 บาทและยอด 57 บาท เลือกเหรียญใหญ่สุดที่ไม่เกินยอดคงเหลือ: 10 ห้าครั้ง เหลือ 7, เลือก 5, เหลือ 2, แล้วเลือก 2 รวม 7 เหรียญ</p>
+      <p>การพิสูจน์สำหรับระบบเหรียญนี้ใช้การแทนชุดเหรียญย่อยที่เกินความจำเป็น เช่น เหรียญ 1 บาทสองเหรียญแทนด้วย 2 บาทหนึ่งเหรียญ และเหรียญ 2 บาทสามเหรียญแทนด้วย 5 บาทกับ 1 บาท ทำให้คำตอบ optimal ไม่ต้องมีชุดที่ละเมิดรูปแบบดังกล่าว</p>
+      <div class="note">Greedy ไม่ถูกต้องกับชุดเหรียญทั่วไป: {1,3,4}, ยอด 6 ให้ greedy เป็น 4+1+1 (3 เหรียญ) แต่ optimum คือ 3+3 (2 เหรียญ)</div>
+      <h2>2. Job Assignment</h2>
+      <p>โจทย์มอบหมายงานให้คนหรือเครื่องตามเกณฑ์ เช่น เลือกงานที่มีต้นทุนต่ำสุดในขณะนั้น แล้วตัดแถว/คอลัมน์ที่ใช้แล้วออก การเรียงลำดับการเลือกอาจเปลี่ยนผลรวมได้ จึงต้องตรวจว่ากฎเลือกเฉพาะหน้าพิสูจน์ optimum ได้หรือไม่; ไม่ใช่ทุก cost matrix จะใช้ greedy ง่าย ๆ ได้</p>
+      <h2>3. Knapsack: 0/1 กับ Fractional</h2>
+      <p><strong>0/1 Knapsack:</strong> เลือกของทั้งชิ้นหรือไม่เลือก การเรียงตาม value/weight แล้วหยิบตามลำดับอาจพลาด optimum เพราะชิ้นสุดท้ายใส่เพิ่มไม่ได้และไม่มีการแบ่งชิ้น.</p>
+      <p><strong>Fractional Knapsack:</strong> อนุญาตแบ่งของได้ เรียง density vᵢ/wᵢ จากมากไปน้อย แล้วหยิบเต็มชิ้นก่อนและหยิบเศษของชิ้นถัดไป วิธีนี้ optimum เพราะทุกหน่วยน้ำหนักที่ใส่ควรมาจาก density สูงสุดที่ยังเหลือ</p>
+      <h2>4. Activity Selection</h2>
+      <p>ถ้าต้องเลือกกิจกรรมไม่ทับซ้อนให้ได้จำนวนมาก มาตรฐานคือเรียงตามเวลาเสร็จจากน้อยไปมาก เลือกกิจกรรมแรกที่เข้ากัน แล้วทำซ้ำกับกิจกรรมที่เริ่มหลังเวลาจบของกิจกรรมที่เลือกไว้</p>
+      <div class="source-card"><strong>PDF ต้นฉบับ</strong><br><a href="รวม/greedy_p1.pdf" target="_blank" rel="noopener">เปิด greedy_p1.pdf แยกแท็บ ↗</a></div>
+    </article>
+
+    <article id="lesson-greedy-2" class="lesson-page" data-lesson="greedy-2" data-title="Greedy Algorithm · Part 2" hidden>
+      <p class="eyebrow">Greedy Algorithm · Part 2</p>
+      <h1>Greedy บนกราฟ: Dijkstra และ Minimum Spanning Tree</h1>
+      <h2>1. แทนกราฟเพื่อเลือกโครงสร้างข้อมูล</h2>
+      <p>Adjacency matrix ใช้พื้นที่ Θ(V²) และตรวจ edge ระหว่างคู่จุดได้ทันที; adjacency list ใช้ Θ(V+E) และไล่เพื่อนบ้านได้ประหยัดเมื่อกราฟ sparse. กราฟถ่วงน้ำหนักเก็บคู่ (neighbor, weight).</p>
+      <h2>2. Dijkstra: เส้นทางสั้นที่สุดจากแหล่งเดียว</h2>
+      <ol>
+        <li>ตั้ง dist[source]=0 และ dist ของจุดอื่นเป็น ∞; เก็บ parent เพื่อสร้างเส้นทางกลับ.</li>
+        <li>เลือกจุดที่ยังไม่ finalize ซึ่งมี dist ต่ำสุด.</li>
+        <li>สำหรับ edge (u,v,w), ถ้า dist[u]+w น้อยกว่า dist[v] ให้อัปเดต dist[v] และ parent[v].</li>
+        <li>ทำซ้ำจนทุกจุดที่เข้าถึงได้ถูก finalize หรือจนถึงปลายทางเป้าหมาย.</li>
+      </ol>
+      <div class="note">Dijkstra ต้องใช้น้ำหนัก edge ไม่ติดลบ เพราะเมื่อ finalize จุดหนึ่งแล้วจะถือว่าระยะนั้นดีที่สุด ถ้ามี edge ติดลบ สมมตินี้ใช้ไม่ได้</div>
+      <h2>3. Minimum Spanning Tree</h2>
+      <p>MST เชื่อมทุก vertex ในกราฟไม่กำกับที่เชื่อมต่อกัน โดยไม่มี cycle และมีผลรวมน้ำหนักต่ำสุด; มี V−1 edges.</p>
+      <ul>
+        <li><strong>Prim:</strong> เริ่มจากจุดหนึ่ง แล้วเพิ่ม edge น้ำหนักต่ำสุดที่เชื่อมจากต้นไม้ปัจจุบันไปยังจุดนอกต้นไม้.</li>
+        <li><strong>Kruskal:</strong> เรียง edge จากน้ำหนักน้อยไปมาก แล้วเพิ่ม edge ที่ไม่ทำให้เกิด cycle; ใช้ disjoint-set ช่วยตรวจการเชื่อมต่อ.</li>
+      </ul>
+      <p>Shortest path กับ MST เป็นคนละเป้าหมาย: shortest path ลดระยะจาก source ไปแต่ละปลายทาง ส่วน MST ลดน้ำหนักรวมของโครงข่ายที่เชื่อมทุกจุด</p>
+      <div class="source-card"><strong>PDF ต้นฉบับ</strong><br><a href="รวม/greedy_p2.pdf" target="_blank" rel="noopener">เปิด greedy_p2.pdf แยกแท็บ ↗</a></div>
+    </article>
+
+    <article id="lesson-graph" class="lesson-page" data-lesson="graph" data-title="Graph Exploration" hidden>
+      <p class="eyebrow">Graph Exploration</p>
+      <h1>โครงสร้างกราฟ, BFS และ DFS</h1>
+      <h2>1. ประเภทและการแทนกราฟ</h2>
+      <p>กราฟ G=(V,E) มี vertex และ edge; อาจมีทิศทาง/ไม่มีทิศทาง และมีน้ำหนัก/ไม่มีน้ำหนัก.</p>
+      <ul>
+        <li>Adjacency matrix: A[u][v] บอกว่ามี edge หรือไม่ ใช้ Θ(V²) พื้นที่.</li>
+        <li>Adjacency list: เก็บเพื่อนบ้านของแต่ละ vertex ใช้ Θ(V+E) พื้นที่ เหมาะกับกราฟ sparse.</li>
+      </ul>
+      <h2>2. Breadth-First Search</h2>
+      <p>BFS ใช้ queue สำรวจเป็นชั้น เริ่มจาก source ทำเครื่องหมาย visited ทันทีเมื่อใส่คิว แล้วนำออกทีละจุดเพื่อเพิ่มเพื่อนบ้านที่ยังไม่เคยพบ การทำเครื่องหมายป้องกันการใส่ vertex ซ้ำและวนไม่จบในกราฟที่มี cycle.</p>
+      <p>บันทึก parent[v]=u เมื่อค้นพบ v จาก u ทำให้ย้อนสร้างเส้นทางได้ ระยะ BFS ในกราฟไม่มีน้ำหนักคือจำนวน edges ที่สั้นที่สุดจาก source; เวลา Θ(V+E) เมื่อใช้ adjacency list.</p>
+      <h2>3. Depth-First Search</h2>
+      <p>DFS ลงไปตามเพื่อนบ้านที่ยังไม่เคยเยี่ยมก่อน ใช้ recursion หรือ explicit stack; เมื่อไม่มีทางไปต่อจึงย้อนกลับ การใช้ visited สำคัญเช่นเดียวกับ BFS.</p>
+      <p>DFS ใช้ตรวจ connected components, วนสำรวจกราฟ และเป็นพื้นฐานของการวิเคราะห์โครงสร้างหลายแบบ แต่ไม่ได้ให้ shortest path โดยทั่วไป</p>
+      <h2>4. Parent และการสร้างเส้นทาง</h2>
+      <p>เมื่อพบปลายทาง ให้ไล่ parent จากปลายทางย้อนกลับถึง source แล้วกลับลำดับ เส้นทางของ BFS จะสั้นที่สุดในจำนวน edges สำหรับกราฟไม่มีน้ำหนัก; ถ้ามีน้ำหนักต้องใช้อัลกอริทึม shortest path ที่คำนึงถึงน้ำหนัก</p>
+      <div class="source-card"><strong>PDF ต้นฉบับ</strong><br><a href="รวม/graph_exploration.pdf" target="_blank" rel="noopener">เปิด graph_exploration.pdf แยกแท็บ ↗</a></div>
+    </article>
+
+    <article id="lesson-weighted-graph" class="lesson-page" data-lesson="weighted-graph" data-title="Weighted Graph" hidden>
+      <p class="eyebrow">Weighted Graph</p>
+      <h1>กราฟถ่วงน้ำหนัก, Dijkstra และ Prim</h1>
+      <h2>1. Edge weight และระยะทาง</h2>
+      <p>น้ำหนักของ edge แทนค่าใช้จ่าย ระยะทาง หรือเวลา เส้นทางมีน้ำหนักรวมเท่ากับผลบวกของ edge ทุกเส้น เป้าหมาย shortest path คือทำให้ผลรวมจากจุดเริ่มไปยังปลายทางต่ำที่สุด ไม่ใช่ทำให้จำนวน edge น้อยที่สุด</p>
+      <h2>2. ขั้นตอน Dijkstra</h2>
+      <p>เริ่มด้วย dist[source]=0, ค่าอื่นเป็น ∞ และ parent เป็นว่าง ใช้การเลือกจุด dist ต่ำสุดที่ยังไม่เสร็จ แล้วผ่อนคลาย (relax) edge ออกทุกเส้น:</p>
+      <div class="formula">$$\text{ถ้า }dist[u]+w(u,v)<dist[v]\text{ แล้ว}$$
+        $$dist[v]=dist[u]+w(u,v),\qquad parent[v]=u$$</div>
+      <p>เวอร์ชัน adjacency matrix มักสแกนหา vertex ขั้นต่ำด้วย Θ(V²); เวอร์ชัน adjacency list ร่วมกับ priority queue เหมาะกับกราฟ sparse และลดเวลาการเลือกจุดได้ ทั้งสองแบบต้องจัดการจุดที่เข้าไม่ถึงซึ่งยังมีค่า ∞.</p>
+      <div class="note">ข้อจำกัดสำคัญ: edge weights ต้องไม่ติดลบ จึงใช้ Dijkstra กับกราฟที่มีน้ำหนักติดลบไม่ได้</div>
+      <h2>3. สร้างเส้นทางจาก parent</h2>
+      <p>เมื่อ dist ปลายทางเสร็จแล้ว ไล่ parent จากปลายทางกลับไป source และกลับลำดับ หาก parent ไม่มีค่าและปลายทางไม่ใช่ source แปลว่าไม่มีเส้นทางจาก source ไปถึงปลายทาง</p>
+      <h2>4. Prim สำหรับ Minimum Spanning Tree</h2>
+      <p>Prim เลือก edge น้ำหนักน้อยที่สุดที่ออกจากชุด vertex ที่เชื่อมแล้วไปยัง vertex ที่ยังไม่อยู่ในต้นไม้ ทำซ้ำจนครบ V จุด ต้นไม้มี V−1 edges; ถ้ากราฟไม่เชื่อมต่อจะได้ต้นไม้ได้ไม่ครบทุกจุด</p>
+      <p>อย่าสับสน Prim กับ Dijkstra: ทั้งคู่เก็บค่า “ดีที่สุดชั่วคราว” แต่ Prim ลดน้ำหนัก edge ที่ใช้ขยายต้นไม้ ส่วน Dijkstra ลดระยะรวมจาก source.</p>
+      <div class="source-card"><strong>PDF ต้นฉบับ</strong><br><a href="รวม/weighted_graph.pdf" target="_blank" rel="noopener">เปิด weighted_graph.pdf แยกแท็บ ↗</a></div>
+    </article>
+
+    <article id="lesson-dp-1" class="lesson-page" data-lesson="dp-1" data-title="Dynamic Programming · Part 1" hidden>
+      <p class="eyebrow">Dynamic Programming · Part 1</p>
+      <h1>Memoization, Fibonacci, Binomial และ Subset Sum</h1>
+      <h2>1. เงื่อนไขที่เหมาะกับ Dynamic Programming</h2>
+      <p>DP ใช้เมื่อปัญหามี optimal substructure และมี overlapping subproblems: คำตอบใหญ่สร้างจากคำตอบย่อย และมีการเรียกปัญหาย่อยเดิมซ้ำกัน จึงเก็บผลที่คำนวณแล้วไว้ใช้ซ้ำ</p>
+      <div class="formula">$$\text{Dynamic Programming}=\text{Recurrence}+\text{Memoization}$$</div>
+      <h2>2. Fibonacci: Top-down และ Bottom-up</h2>
+      <p>recursion ตรงเรียก f(n−1) และ f(n−2) ซ้ำกันจำนวนมาก; memoization บันทึกค่าที่คำนวณแล้ว ทำให้แต่ละ n คำนวณครั้งเดียว เวลา Θ(n) และพื้นที่ Θ(n) รวม stack.</p>
+      <p>Top-down เริ่มจากโจทย์ใหญ่แล้วเรียกย่อยเมื่อจำเป็น; Bottom-up เริ่มที่ base case แล้วเติมตารางขึ้นไปโดยไม่ใช้ recursion. เอกสารใช้ลำดับ 1,1,2,3,… ดังนั้นตัวอย่างนั้นกำหนด f(0)=f(1)=1; ใช้สัญญาเริ่มต้นให้สม่ำเสมอทั้งโจทย์และตาราง</p>
+      <h2>3. Binomial Coefficient</h2>
+      <p>สัมประสิทธิ์ทวินาม C(n,k) นับจำนวนวิธีเลือก k สิ่งจาก n สิ่ง:</p>
+      <div class="formula">$$C(n,k)=C(n-1,k-1)+C(n-1,k)$$
+        $$C(n,0)=C(n,n)=1$$</div>
+      <p>สร้าง Pascal triangle จากแถวก่อนหน้า หรือใช้ memoization ตาม recurrence; มี O(nk) states หากคำนวณเฉพาะ 0≤k≤n.</p>
+      <h2>4. Subset Sum</h2>
+      <p>กำหนด dp[i][s] ว่าทำผลรวม s ได้จาก i ตัวแรกหรือไม่ สถานะเกิดจากเลือก/ไม่เลือกตัวที่ i:</p>
+      <div class="formula">$$dp[i][s]=dp[i-1][s]\lor dp[i-1][s-a_i]$$</div>
+      <p>เริ่ม dp[0][0]=true และสถานะผลรวมอื่นเป็น false; ถ้าต้องการเพียงตัดสินว่ามี subset หรือไม่ เวลา O(nS) เมื่อ S คือเป้าหมายและค่าทั้งหมดไม่ติดลบ ใช้พื้นที่ลดเหลือ O(S) ได้โดยวน s จากมากไปน้อยเพื่อไม่หยิบ item เดิมซ้ำ</p>
+      <h2>5. ขั้นตอนออกแบบ DP</h2>
+      <ol>
+        <li>กำหนด state ให้บอก subproblem ได้ครบ.</li>
+        <li>กำหนด base case ที่ตอบได้ทันที.</li>
+        <li>เขียน recurrence จากการเลือก/แยกกรณี.</li>
+        <li>คำนวณจำนวน states × งานต่อ state เพื่อหาความซับซ้อน.</li>
+      </ol>
+      <div class="source-card"><strong>PDF ต้นฉบับ</strong><br><a href="รวม/Dynamic_programming_1.pdf" target="_blank" rel="noopener">เปิด Dynamic_programming_1.pdf แยกแท็บ ↗</a></div>
+    </article>
+
+    <article id="lesson-dp-2" class="lesson-page" data-lesson="dp-2" data-title="Dynamic Programming · Part 2" hidden>
+      <p class="eyebrow">Dynamic Programming · Part 2</p>
+      <h1>0/1 Knapsack และ Floyd–Warshall</h1>
+      <h2>1. ทำไม Greedy density ไม่พอสำหรับ 0/1 Knapsack</h2>
+      <p>ของแต่ละชิ้นมีน้ำหนัก wᵢ และมูลค่า vᵢ; เลือกได้ทั้งชิ้นหรือไม่เลือก ภายใต้น้ำหนักรวมไม่เกิน W. การเรียงตาม vᵢ/wᵢ ไม่รับประกัน optimum เพราะไม่สามารถแบ่งชิ้นเพื่อเติมพื้นที่ที่เหลือได้</p>
+      <h2>2. กำหนด state และ recurrence</h2>
+      <p>ให้ M(i,j) เป็นมูลค่าสูงสุดจากของ i ชิ้นแรก เมื่อน้ำหนักกระเป๋าเหลือได้ไม่เกิน j. ถ้าของชิ้น i หนักเกิน j ต้องข้าม; ถ้าใส่ได้ให้เลือก max ระหว่างข้ามกับใส่:</p>
+      <div class="formula">$$M(i,j)=
+        \begin{cases}
+        M(i-1,j), &amp; w_i&gt;j,\\
+        \max\left(M(i-1,j),v_i+M(i-1,j-w_i)\right), &amp; w_i\le j
+        \end{cases}$$</div>
+      <p>base case M(0,j)=0 และ M(i,0)=0. เติมตารางจากแถวของของชิ้นน้อยไปมากและ capacity น้อยไปมาก ใช้ Θ(nW) เวลาและ Θ(nW) พื้นที่; หากเก็บเฉพาะค่ามากสุดลดพื้นที่เป็น Θ(W) โดยวน capacity ย้อนจาก W ลงมา</p>
+      <h2>3. All-Pairs Shortest Path</h2>
+      <p>Floyd–Warshall หาระยะสั้นสุดของทุกคู่ i,j โดยพิจารณา vertex k เป็นจุดกลางที่อนุญาตเพิ่มทีละตัว:</p>
+      <div class="formula">$$D_k[i,j]=\min\left(D_{k-1}[i,j],D_{k-1}[i,k]+D_{k-1}[k,j]\right)$$</div>
+      <p>เริ่มจากเมทริกซ์น้ำหนัก edge: D[i][i]=0, ไม่มี edge ใช้ ∞, มี edge ใช้น้ำหนักตรง จากนั้นวน k รอบนอก แล้ว i,j ด้านใน เวลา Θ(V³), พื้นที่ Θ(V²) เมื่ออัปเดตเมทริกซ์เดิมได้</p>
+      <p>ถ้ามีวงจรน้ำหนักติดลบ shortest path อาจไม่มีค่าต่ำสุด; หลังจบ algorithm ตรวจ D[i][i]&lt;0 เพื่อระบุ negative cycle. Floyd–Warshall รองรับ edge น้ำหนักลบได้เมื่อไม่มี negative cycle</p>
+      <div class="source-card"><strong>PDF ต้นฉบับ</strong><br><a href="รวม/DP2_student.pdf" target="_blank" rel="noopener">เปิด DP2_student.pdf แยกแท็บ ↗</a></div>
+    </article>
+
+    <article id="lesson-backtracking" class="lesson-page" data-lesson="backtracking" data-title="Backtracking" hidden>
+      <p class="eyebrow">Backtracking</p>
+      <h1>สร้างคำตอบทีละส่วนและตัดกิ่งที่เป็นไปไม่ได้</h1>
+      <p class="lead">Backtracking สำรวจทางเลือกแบบ depth-first แต่ตรวจเงื่อนไขระหว่างทาง หาก prefix ปัจจุบันขยายต่อเป็นคำตอบไม่ได้ ให้ย้อนสถานะและลองทางเลือกอื่น</p>
+      <h2>1. รูปแบบ recursion</h2>
+      <ol>
+        <li>ถ้าคำตอบครบ ให้บันทึกหรือรายงานคำตอบ.</li>
+        <li>วนทางเลือกที่เป็นไปได้สำหรับตำแหน่งถัดไป.</li>
+        <li>เลือกทางเลือกและตรวจ constraint.</li>
+        <li>ถ้ายังถูกเงื่อนไขให้เรียก recursion; หลังกลับมาต้อง undo การเลือก.</li>
+      </ol>
+      <p>การ undo สำคัญเมื่อใช้ shared array/set เพราะไม่เช่นนั้นสถานะจากกิ่งก่อนจะรั่วไปยังกิ่งถัดไป</p>
+      <h2>2. Permutation และข้อจำกัดการจัดที่นั่ง</h2>
+      <p>Permutation เลือกสมาชิกที่ยังไม่ใช้มาเติมตำแหน่งถัดไป จำนวนลำดับทั้งหมด n! หากไม่มีเงื่อนไข; ถ้ามีข้อจำกัด เช่น ห้ามเด็กหญิงสองคนนั่งติดกัน ให้ตรวจเพื่อนบ้านทันทีเมื่อวางตำแหน่งใหม่และตัดกิ่งที่ผิดเงื่อนไข</p>
+      <h2>3. Subset Sum</h2>
+      <p>สำหรับแต่ละค่ามีสองทางเลือกคือเลือกหรือไม่เลือก ตัวอย่าง A={25,10,9,2,1} เป้าหมาย 12 มี {10,2} และ {9,2,1}. ระหว่างค้นหา ถ้าผลรวมเกินเป้าหมายและค่าที่เหลือไม่ติดลบ สามารถ prune ได้</p>
+      <h2>4. N-Queens และ Sudoku</h2>
+      <p><strong>N-Queens:</strong> วางควีนทีละแถว ตรวจคอลัมน์และแนวทแยงกับควีนเดิม ถ้าตำแหน่งใดปลอดภัยค่อยเรียกแถวถัดไป; เมื่อแถวหนึ่งไม่มีช่องปลอดภัยให้ย้อนกลับ.</p>
+      <p><strong>Sudoku:</strong> เลือกช่องว่าง ทดลองเลขที่ไม่ซ้ำในแถว คอลัมน์ และกล่อง 3×3; เมื่อลองทุกค่าแล้วยังไปต่อไม่ได้ ให้ล้างช่องและย้อน.</p>
+      <h2>5. ขอบเขตเวลาและ pruning</h2>
+      <p>ถ้ามี b ทางเลือกต่อระดับลึก d จำนวนโหนดอาจถึง O(bᵈ) ใน worst case. Pruning ลดกิ่งที่ตรวจจริงได้มากเมื่อ constraint มีพลัง แต่ไม่ทำให้ worst case ดีขึ้นโดยอัตโนมัติ; หากแทบตัดกิ่งไม่ได้ ยังต้องสำรวจแบบ exponential</p>
+      <div class="source-card"><strong>PDF ต้นฉบับ</strong><br><a href="รวม/backtracking.pdf" target="_blank" rel="noopener">เปิด backtracking.pdf แยกแท็บ ↗</a></div>
+    </article>
+
+    <article id="lesson-exam-patterns" class="lesson-page" data-lesson="exam-patterns" data-title="แนวโจทย์ข้อเขียนและ Lab C++" hidden>
+      <p class="eyebrow">ข้อเขียน · Lab C++ · 12 แนวโจทย์</p>
+      <h1>แนวโจทย์อัลกอริทึม 12 แบบ</h1>
+      <p class="lead">ใช้บทนี้ทบทวนวิธีเลือกอัลกอริทึมและจุดพลาดที่พบบ่อย ก่อนลงมือเขียนโค้ด ให้เช็กเงื่อนไข ขอบเขตข้อมูล และรูปแบบคำตอบที่โจทย์ต้องการทุกครั้ง</p>
+
+      <h2>ข้อเขียนและ Divide and Conquer</h2>
+      <h3>1. ใช้ตราชั่งหาเหรียญปลอมที่รู้ว่าเบาหรือหนัก</h3>
+      <p>เมื่อทราบทิศทางความต่างล่วงหน้า ให้ชั่งกองซ้ายและขวาที่มีจำนวนเท่ากัน แล้วใช้ผลสามแบบเพื่อเลือกกองเดียวที่ยังมีเหรียญปลอม แบ่งผู้ต้องสงสัยเป็นสามกองใกล้เคียงกัน ใช้กองละ \(k=\lceil n/3\rceil\) เหรียญสำหรับชั่ง และวางส่วนที่เหลือนอกตาชั่ง</p>
+      <div class="formula">$$T(n)=T(\lceil n/3\rceil)+1=\Theta(\log_3 n)$$</div>
+      <p>ใช้จำนวนครั้งชั่งเป็นต้นทุนคงที่ และแยกกรณีฐานเหลือ 1 หรือ 2 เหรียญให้ชัด สูตรนี้ใช้ไม่ได้ตรง ๆ หากโจทย์ไม่บอกว่าของปลอมหนักหรือเบา</p>
+
+      <h3>2. หาของปลอมเมื่อไม่รู้ว่าเบาหรือหนัก</h3>
+      <p>ผลตาชั่งเอียงอย่างเดียวบอกไม่ได้ว่าฝั่งใดมีของปลอม เพราะของปลอมอาจหนักหรือเบาได้ ต้องออกแบบการชั่งให้แยกทั้งตำแหน่งและทิศทาง หรือใช้ค่าตัวอย่างตรวจเทียบเมื่อโจทย์อนุญาตให้ชั่งน้ำหนักเป็นตัวเลข</p>
+      <p class="note"><strong>ระวัง:</strong> อย่าสรุปว่าใช้เวลา Θ(log n) โดยไม่มีขั้นตอนชั่งที่พิสูจน์ได้ และอย่านำอัลกอริทึมกรณี “รู้ว่าเบากว่า” มาใช้กับกรณีนี้</p>
+
+      <h3>3. หา Min-Max และ Maxima Set</h3>
+      <p>การหา Min และ Max พร้อมกันแบ่งอาร์เรย์เป็นสองส่วน แล้วรวมด้วยการเทียบค่า min ของสองฝั่งหนึ่งครั้งและ max อีกหนึ่งครั้ง เมื่อ n เป็นกำลังสอง จำนวนการเปรียบเทียบเป็นประมาณ \(3n/2-2\) ครั้ง</p>
+      <p>สำหรับ Maxima Set ให้เรียงจุดตาม x ก่อน แล้วไล่จาก x มากไปน้อย โดยเก็บค่า y สูงสุดที่พบ จุดจะไม่ถูกครอบงำเมื่อ y สูงกว่าค่าสูงสุดจากจุดที่มี x มากกว่า ต้องกำหนดกติกาจัดการพิกัดซ้ำให้ตรงกับโจทย์</p>
+
+      <h3>4. ไล่ดัชนีและขอบเขตของอาเรย์ 2 มิติ</h3>
+      <p>แยกเงื่อนไขของแต่ละลวดลายก่อนเขียนลูป: เส้นทแยงมุมหลักใช้ \(M[i][i]\), เส้นทแยงมุมรองของตารางจัตุรัสใช้ \(M[i][n-1-i]\) และการกลับเมทริกซ์ใช้ได้เมื่อมิติของข้อมูลรองรับ</p>
+      <div class="formula"><code>for (int i = 0; i &lt; n; i++) sum += M[i][i] + M[i][n - 1 - i];</code></div>
+      <p>ถ้าบวกเส้นทแยงมุมทั้งสองเส้นและ n เป็นจำนวนคี่ ช่องกลางจะถูกนับซ้ำหนึ่งครั้ง ให้หักออกหนึ่งครั้ง ส่วน transpose แบบ in-place ใช้ได้กับเมทริกซ์จัตุรัสเท่านั้น</p>
+
+      <h2>โจทย์ Lab อาเรย์ 2 มิติและกราฟ</h2>
+      <h3>5. เดินตารางเพื่อเก็บแต้มมากสุดหรือจ่ายน้อยสุด</h3>
+      <p>เมื่อเดินได้เฉพาะขวาและลง ช่อง \((i,j)\) มาจากด้านบนหรือด้านซ้าย จึงคำนวณคำตอบสะสมตามลำดับแถวและคอลัมน์ได้</p>
+      <div class="formula">$$dp[i][j]=M[i][j]+\max(dp[i-1][j],dp[i][j-1])$$</div>
+      <p>ตั้งค่าแถวแรกและคอลัมน์แรกตามทางที่เดินได้จริงก่อน สำหรับโจทย์หาค่าน้อยสุดให้เปลี่ยนเป็น min และกำหนดค่าเริ่มต้นที่ไม่ทำให้คำตอบผิดเมื่อมีค่าติดลบ</p>
+
+      <h3>6. นับเส้นทางในตารางที่มีสิ่งกีดขวาง</h3>
+      <p>ถ้าเดินได้เฉพาะขวาและลง จำนวนทางถึงช่องหนึ่งมาจากด้านบนบวกด้านซ้าย ช่องสิ่งกีดขวางมี 0 ทาง และช่องเริ่มต้นมี 1 ทางเมื่อไม่มีสิ่งกีดขวาง</p>
+      <div class="formula">$$dp[i][j]=\begin{cases}0 &amp; \text{ถ้าช่องถูกบล็อก}\\1 &amp; \text{ถ้าเป็นจุดเริ่ม}\\dp[i-1][j]+dp[i][j-1] &amp; \text{กรณีอื่น}\end{cases}$$</div>
+      <p>คำตอบใช้เวลาและพื้นที่ \(O(RC)\) จำนวนเส้นทางอาจโตเกินชนิดจำนวนเต็มที่เลือก จึงตรวจขอบเขตหรือใช้ชนิดข้อมูลตามข้อกำหนด</p>
+
+      <h3>7. นับเกาะและหาพื้นที่กลุ่มด้วย Flood Fill</h3>
+      <p>สแกนทุกช่อง หากพบพื้นดินที่ยังไม่เคยเยี่ยมชม ให้เพิ่มจำนวนเกาะแล้วใช้ DFS หรือ BFS เดินเก็บช่องที่เชื่อมถึงกัน พื้นที่ของกลุ่มคือจำนวนช่องที่ถูกเยี่ยมชมในรอบนั้น</p>
+      <p>ทำเครื่องหมาย visited ทันทีเมื่อใส่ช่องลงคิวหรือเริ่มเรียกซ้ำ เพื่อไม่ให้นับซ้ำ ระบุให้ชัดว่าเชื่อมกันแบบ 4 ทิศหรือ 8 ทิศ; ตารางใหญ่มากควรใช้คิว/สแตกแทน recursion ลึก</p>
+
+      <h3>8. หาเส้นทางสั้นที่สุดในเขาวงกต</h3>
+      <p>กราฟที่ทุกก้าวมีน้ำหนักเท่ากันใช้ BFS: เริ่มจาก S ตั้งระยะเป็น 0 แล้วสำรวจช่องทีละระดับ ช่องที่เข้าได้ครั้งแรกมีระยะสั้นที่สุด หากไปไม่ถึง E ให้คืนค่าตามที่โจทย์กำหนด เช่น -1</p>
+      <div class="formula"><code>dist[nr][nc] = dist[r][c] + 1; queue.push({nr, nc});</code></div>
+      <p>ตั้งระยะหรือ visited ตอนเพิ่มช่องเข้าคิว ไม่ใช่ตอนนำออกจากคิว เพื่อป้องกันการเพิ่มช่องเดิมหลายครั้ง ถ้าก้าวมีน้ำหนักต่างกันให้ใช้ Dijkstra แทน BFS</p>
+
+      <h3>9. ตรวจจุดพิเศษและกรอบย่อยในเมทริกซ์</h3>
+      <p>โจทย์ Saddle Point, จุดสูงกว่าเพื่อนบ้าน และผลรวมกรอบ \(K\times K\) เป็นคนละปัญหา: นิยามเกณฑ์ให้ครบก่อนลงลูป เช่น “ต่ำสุดในแถวและสูงสุดในคอลัมน์” สำหรับ Saddle Point</p>
+      <p>การสแกนเพื่อนบ้าน 8 ทิศต้องข้ามตำแหน่งตัวเองและตรวจขอบตาราง ส่วนผลรวมทุกกรอบย่อยคำนวณตรง ๆ ได้ใน \(O(RCK^2)\); ถ้าต้องการให้เร็วขึ้น ใช้ prefix sum สองมิติให้แต่ละกรอบตอบได้ใน \(O(1)\) หลังเตรียมตาราง</p>
+
+      <h3>10. Floyd–Warshall และ Warshall</h3>
+      <p>Floyd–Warshall หาระยะสั้นที่สุดทุกคู่ โดยลองใช้จุด k เป็นจุดกลางและปรับ \(D[i][j]\) ด้วย \(\min(D[i][j],D[i][k]+D[k][j])\) ส่วน Warshall ใช้ตรวจการเข้าถึงได้ ไม่ใช่การหาระยะทาง</p>
+      <div class="formula"><code>for (int k = 0; k &lt; V; k++)<br>&nbsp;&nbsp;for (int i = 0; i &lt; V; i++)<br>&nbsp;&nbsp;&nbsp;&nbsp;for (int j = 0; j &lt; V; j++)</code></div>
+      <p>เวลา \(O(V^3)\), พื้นที่ \(O(V^2)\); เก็บค่าอนันต์ให้เหมาะกับชนิดข้อมูลและตรวจว่าเส้นทางย่อยมีอยู่ก่อนบวก เพื่อป้องกัน overflow ค่า \(D[i][i]&lt;0\) หลังจบอาจบ่งชี้วงจรน้ำหนักลบ</p>
+
+      <h2>Sorting และ Dynamic Programming</h2>
+      <h3>11. เรียงข้อมูลหลายเงื่อนไขและจัดอันดับร่วม</h3>
+      <p>เก็บข้อมูลของแต่ละคนไว้ใน struct เดียว แล้วเขียน comparator ตามลำดับกติกา เช่น คะแนนมากก่อน จากนั้นเวลาน้อยก่อน Comparator ต้องเป็น strict ordering และไม่ใช้ \(\le\) หรือ \(\ge\)</p>
+      <p>การจัดอันดับร่วมต้องเทียบเฉพาะฟิลด์ที่เป็นเกณฑ์ตัดสิน หากคะแนนและเวลาตรงกันให้คงอันดับเดิม; คนถัดไปอาจได้อันดับตามตำแหน่งจริง เช่น 1, 1, 3 หากโจทย์กำหนด competition ranking</p>
+
+      <h3>12. แยก 0/1 Knapsack ออกจาก Fractional Knapsack</h3>
+      <p>Fractional Knapsack แบ่งของได้ จึงเรียงตามมูลค่าต่อน้ำหนักแล้วเลือกจากคุ้มมากไปน้อย ส่วน 0/1 Knapsack หยิบได้ทั้งชิ้นหรือไม่หยิบ ใช้ Greedy แบบเดียวกันไม่ได้โดยทั่วไป</p>
+      <div class="formula">$$dp[i][w]=\max\bigl(dp[i-1][w],\,v_i+dp[i-1][w-w_i]\bigr)$$</div>
+      <p>สำหรับ 0/1 Knapsack ใช้เวลา \(O(nW)\) ซึ่งเป็น pseudo-polynomial เพราะขึ้นกับค่าความจุ W ด้วย กรณีน้ำหนักชิ้นที่ i เกิน w ให้คัดลอก \(dp[i-1][w]\); มิฉะนั้นเลือกค่าที่มากกว่าระหว่างหยิบกับไม่หยิบ</p>
+
+      <h2>เช็กลิสต์ก่อนส่งคำตอบ</h2>
+      <ol>
+        <li>เขียน input, ขนาดข้อมูล และข้อจำกัดการเดิน/การเลือกให้ชัด</li>
+        <li>กำหนดกรณีฐาน ขอบตาราง และกรณีไม่มีคำตอบ</li>
+        <li>ตรวจว่าใช้อัลกอริทึมตรงกับโจทย์ เช่น BFS สำหรับกราฟไม่มีน้ำหนัก และ DP สำหรับ 0/1 Knapsack</li>
+        <li>ไล่ตัวอย่างเล็ก ๆ ด้วยมือ แล้วตรวจความซับซ้อนและชนิดข้อมูล</li>
+      </ol>
+    </article>
+
+    <nav id="lesson-navigation" class="lesson-navigation" aria-label="นำทางบทเรียน" hidden>
+      <a id="lesson-previous" href="#">บทก่อนหน้า</a>
+      <a href="lessons.html">สารบัญบทเรียน</a>
+      <a id="lesson-next" href="#">บทถัดไป</a>
+    </nav>
+  </main>
+
+  <script>
+    const lessonPages = [...document.querySelectorAll('[data-lesson]')];
+    const lessonIds = lessonPages.map(page => page.dataset.lesson);
+    const requestedLesson = new URLSearchParams(window.location.search).get('lesson');
+    const activePage = lessonPages.find(page => page.dataset.lesson === requestedLesson);
+    const lessonIndex = document.getElementById('lesson-index');
+    const notFound = document.getElementById('lesson-not-found');
+    const navigation = document.getElementById('lesson-navigation');
+
+    if (requestedLesson === 'exam-patterns') {
+      window.location.replace('exam-patterns.html');
+    } else if (requestedLesson && !activePage) {
+      lessonIndex.hidden = true;
+      notFound.hidden = false;
+    } else if (activePage) {
+      lessonIndex.hidden = true;
+      activePage.hidden = false;
+      navigation.hidden = false;
+      document.title = `${activePage.dataset.title} | คู่มือเรียนอัลกอริทึม`;
+
+      const currentIndex = lessonIds.indexOf(requestedLesson);
+      const previous = lessonPages[currentIndex - 1];
+      const next = lessonPages[currentIndex + 1];
+      const previousLink = document.getElementById('lesson-previous');
+      const nextLink = document.getElementById('lesson-next');
+
+      if (previous) previousLink.href = `?lesson=${encodeURIComponent(previous.dataset.lesson)}`;
+      else previousLink.hidden = true;
+      if (next) nextLink.href = `?lesson=${encodeURIComponent(next.dataset.lesson)}`;
+      else nextLink.hidden = true;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      if (!window.renderMathInElement) return;
+      window.renderMathInElement(document.body, {
+        delimiters: [
+          { left: '$$', right: '$$', display: true },
+          { left: '$', right: '$', display: false },
+          { left: '\\(', right: '\\)', display: false },
+          { left: '\\[', right: '\\]', display: true }
+        ],
+        throwOnError: false
+      });
+    });
+  </script>
+</body>
+</html>
