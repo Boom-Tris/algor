@@ -1,0 +1,1244 @@
+<!doctype html>
+<html lang="th">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>คู่มือแกะซัมเมชั่นลูปซ้อน 12 กรณีออกสอบ + โพยจดเข้าสอบแก้ไวใน 3 บรรทัด</title>
+  <meta name="description"
+    content="สรุปแนวข้อสอบข้อเขียนและปรนัยการวิเคราะห์ลูปซ้อนด้วย Summation 12 กรณี พร้อมโพยจดเข้าสอบวิธีมองโค้ดและเขียนแก้สมการไวใน 3 บรรทัด อ้างอิงสูตรจาก summation.pdf โดยใช้ตัวแปรโจทย์ i, j, k, n" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Prompt, Sarabun, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Sarabun', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            display: ['Prompt', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f5f4ef;
+      --surface: #ffffff;
+      --ink: #1b2925;
+      --muted: #5d6962;
+      --line: #dedfd7;
+      --green: #355747;
+      --green-dark: #233d32;
+      --green-wash: #e8eee8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.7;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    .font-heading {
+      font-family: 'Prompt', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    .katex {
+      font-size: 1.04em;
+    }
+
+    .katex-display {
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 4px 0;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+
+    .page-shell {
+      max-width: 1180px;
+    }
+
+    .site-header {
+      background: rgba(255, 255, 255, 0.97);
+      border-color: var(--line);
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--green-dark);
+      color: #f8f6ee;
+      font: 600 18px/1 'JetBrains Mono', monospace;
+    }
+
+    .hero-panel {
+      border-radius: 18px;
+      background: var(--green-dark);
+      color: #f7f6f0;
+      padding: 28px 32px;
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 5px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #eeede7;
+    }
+
+    .filter-tab {
+      min-height: 38px;
+      padding: 7px 14px;
+      border: 0;
+      border-radius: 9px;
+      background: transparent;
+      color: #556159;
+      font: 500 13px/1.4 'Prompt', sans-serif;
+      cursor: pointer;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+
+    .filter-tab:hover {
+      color: var(--green-dark);
+    }
+
+    .filter-tab[aria-selected="true"] {
+      background: #ffffff;
+      color: var(--green-dark);
+      box-shadow: 0 1px 3px rgba(27, 41, 37, 0.12);
+    }
+
+    .case-card {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: 0 2px 10px rgba(27, 41, 37, 0.04);
+      scroll-margin-top: 96px;
+    }
+
+    .step-box {
+      border-left: 3px solid var(--green);
+      background: #f9faf8;
+      border-radius: 0 12px 12px 0;
+    }
+
+    .shortcut-box {
+      border: 1px solid #e6d5a8;
+      background: #fdf9ec;
+      border-radius: 12px;
+    }
+
+    .sim-box {
+      border: 1px solid #d5e1d7;
+      background: #f1f5f0;
+      border-radius: 12px;
+    }
+
+    button:focus-visible,
+    input:focus-visible {
+      outline: 3px solid #a47737;
+      outline-offset: 2px;
+    }
+
+    @media (max-width: 767px) {
+      .hero-panel {
+        padding: 22px 18px;
+      }
+    }
+  </style>
+</head>
+
+<body class="min-h-screen flex flex-col antialiased selection:bg-emerald-100 selection:text-emerald-950">
+
+  <!-- Sticky Header -->
+  <header class="site-header sticky top-0 z-30 border-b">
+    <div
+      class="page-shell mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="brand-mark flex items-center justify-center shrink-0" aria-hidden="true">∑</div>
+        <div>
+          <div class="text-base sm:text-lg font-bold text-slate-900 leading-tight font-heading">
+            คู่มือแกะซัมเมชั่นลูปซ้อน 12 กรณีออกสอบ + โพยจดเข้าสอบ
+          </div>
+          <p class="text-xs sm:text-sm text-slate-500">
+            อ้างอิงสูตรจาก summation.pdf · ใช้เฉพาะตัวแปรโจทย์ (i, j, k, n) · มีโพยเขียนแก้ไว 3 บรรทัด + ทดลองค่า n
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="#exam-playbook"
+          class="px-3 py-2 rounded-xl text-xs sm:text-sm font-heading font-semibold bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 transition">
+          โพยแก้ไว
+        </a>
+        <a href="#formula-ref"
+          class="px-3 py-2 rounded-xl text-xs sm:text-sm font-heading font-semibold bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 transition">
+          สูตรจาก PDF
+        </a>
+        <a href="#summary-table"
+          class="px-3 py-2 rounded-xl text-xs sm:text-sm font-heading font-semibold bg-emerald-900 hover:bg-emerald-950 text-white transition">
+          ตารางสรุป
+        </a>
+
+        <a href="index.html"
+          class="px-3 py-2 rounded-xl text-xs sm:text-sm font-heading font-semibold bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 transition">
+          กลับหน้าหลัก
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="page-shell flex-1 w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- Hero -->
+    <section class="hero-panel mb-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-end">
+        <div class="lg:col-span-9">
+          <p class="font-mono text-xs tracking-widest text-emerald-200 uppercase">NESTED LOOP SUMMATION &amp; BIG-O EXAM
+            PLAYBOOK</p>
+          <h1 class="mt-1.5 text-2xl sm:text-3xl font-bold leading-snug font-heading">
+            รวม 12 รูปแบบลูปซ้อนออกสอบ + โพยจดเข้าสอบเขียนแก้ไวใน 3 บรรทัด
+          </h1>
+          <p class="mt-2 text-sm sm:text-base text-emerald-100/90 leading-relaxed max-w-3xl">
+            อัปเดตเพิ่มอีก <strong>4 กรณีดักหลอกระดับตำนาน</strong> (<code>if (j % i == 0)</code>, เงื่อนไขราก
+            <code>i * i &lt;= n</code>, ลูปหารครึ่ง <code>i = i / 2</code> แบบ Geometric $0 &lt; a &lt; 1$, และลูปกระโดด
+            <code>j = j + i</code> แบบ Harmonic $O(n\log n)$) พร้อม <strong>โพยวิธีมองโค้ดและเขียนสมการแก้ไวใน 3
+              บรรทัด</strong> ให้จดเข้าห้องสอบแล้วตอบได้ทันที — ทุกข้อใช้เฉพาะตัวแปร <strong><code>i</code>,
+              <code>j</code>, <code>k</code>, <code>n</code></strong> ไม่มี <code>m</code> ครับ
+          </p>
+        </div>
+        <div
+          class="lg:col-span-3 lg:border-l lg:border-white/20 lg:pl-6 flex lg:block items-baseline gap-4 pt-3 lg:pt-0 border-t border-white/20 lg:border-t-0">
+          <div class="font-mono text-3xl sm:text-4xl font-semibold text-amber-300">12 กรณี</div>
+          <div class="text-xs sm:text-sm text-emerald-100 mt-1">โพยแก้ไว 3 บรรทัดจดเข้าสอบ<br>+ วิธีเต็ม + ทดลองค่า n สด
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Exam Cheat Sheet — Spot & Solve in 3 Lines -->
+    <section id="exam-playbook"
+      class="mb-6 rounded-2xl bg-white border-2 border-amber-300 p-5 sm:p-6 scroll-mt-24 shadow-sm">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div>
+          <span class="text-xs font-mono font-semibold text-amber-800 uppercase">EXAM CHEAT SHEET · จดเข้าห้องสอบ</span>
+          <h2 class="text-lg sm:text-xl font-bold text-slate-900 font-heading">โพยวิธีมองโค้ด &amp; เขียนสมการแก้ไวใน 3
+            บรรทัด (เจอปุ๊บตอบได้ทันที!)</h2>
+        </div>
+      </div>
+
+      <!-- 5-Pattern Fast Recognition Table -->
+      <div class="overflow-x-auto mb-5">
+        <table class="w-full text-xs sm:text-sm border-collapse border border-slate-200 rounded-xl overflow-hidden">
+          <thead>
+            <tr class="bg-amber-950 text-amber-50 text-left font-heading text-xs">
+              <th class="py-2.5 px-3">เห็นอะไรในโค้ด? (จุดสังเกต)</th>
+              <th class="py-2.5 px-3">สมการตั้งต้น / สูตรที่ใช้แก้ไว</th>
+              <th class="py-2.5 px-3">เขียนแก้สั้น ๆ 1–2 บรรทัดแล้วสรุป</th>
+              <th class="py-2.5 px-3">ตัวอย่างกรณี</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 bg-white">
+            <tr class="hover:bg-amber-50/40">
+              <td class="py-2.5 px-3 font-semibold text-slate-900">1. ลูปบวกปกติ (<code>++</code> หรือ
+                <code>+= c</code>)<br><span class="text-xs font-normal text-slate-500">ขอบบนเป็น $i, j, i^2, j^2,
+                  n$</span>
+              </td>
+              <td class="py-2.5 px-3">$\sum_{x=1}^{U} x^p \approx \frac{U^{p+1}}{p+1}$</td>
+              <td class="py-2.5 px-3">ยุบจาก <strong>ใน $\to$ นอก</strong>: บวกกำลัง $+1$ แล้วเอาขอบบน $U$ เสียบแทน
+                (ข้าม <code>0/1</code>, <code>&lt;/&lt;=</code>, <code>+=c</code> ได้เลย)</td>
+              <td class="py-2.5 px-3 font-mono text-xs text-emerald-900 whitespace-nowrap">กรณี 1–7</td>
+            </tr>
+            <tr class="hover:bg-amber-50/40">
+              <td class="py-2.5 px-3 font-semibold text-slate-900">2. มี <code>if (j % i == 0)</code> ดักข้างใน<br><span
+                  class="text-xs font-normal text-slate-500">ลูป <code>k</code> ทำเฉพาะรอบที่ <code>j</code> หาร
+                  <code>i</code> ลงตัว</span></td>
+              <td class="py-2.5 px-3">$j \in \{i, 2i, 3i, \dots, U\}$</td>
+              <td class="py-2.5 px-3">ดึง $i$ ออกหน้าวงเล็บ แล้วใช้ $\sum 1\dots \frac{U}{i}$ (งานหายไป $1$ ดีกรีของ $i$
+                เช่น $O(n^5) \to O(n^4)$)</td>
+              <td class="py-2.5 px-3 font-mono text-xs text-emerald-900 whitespace-nowrap">กรณี 9</td>
+            </tr>
+            <tr class="hover:bg-amber-50/40">
+              <td class="py-2.5 px-3 font-semibold text-slate-900">3. เงื่อนไขยกกำลังในหัวลูป<br><span
+                  class="text-xs font-normal text-slate-500">เช่น <code>i * i &lt;= n</code></span></td>
+              <td class="py-2.5 px-3">$i^2 \le n \iff i \le \sqrt{n}$</td>
+              <td class="py-2.5 px-3">เปลี่ยนขอบบนของซิกม่าเป็น $\sqrt{n}$ ทันที แล้วแทนลงสูตรพหุนามปกติ (เช่น
+                $\sum_{i=1}^{\sqrt{n}} i \approx \frac{(\sqrt{n})^2}{2} = O(n)$)</td>
+              <td class="py-2.5 px-3 font-mono text-xs text-emerald-900 whitespace-nowrap">กรณี 10</td>
+            </tr>
+            <tr class="hover:bg-amber-50/40">
+              <td class="py-2.5 px-3 font-semibold text-slate-900">4. ลูปคูณ/หาร (<code>i *= 2</code> หรือ
+                <code>i /= 2</code>)<br><span class="text-xs font-normal text-slate-500">ซ้อนกับลูปใน
+                  <code>j &lt;= i</code></span>
+              </td>
+              <td class="py-2.5 px-3">Geometric: $\sum a^i = \frac{a^{k+1}-1}{a-1}$</td>
+              <td class="py-2.5 px-3">ถ้าลูปในวิ่งถึง <code>i</code> $\to$ ได้ $1+2+4+\dots+n = 2n-1 = \mathbf{O(n)}$
+                (แต่ถ้าลูปในวิ่งถึง <code>n</code> คงที่ $\to \mathbf{O(n\log n)}$)</td>
+              <td class="py-2.5 px-3 font-mono text-xs text-emerald-900 whitespace-nowrap">กรณี 8, 11</td>
+            </tr>
+            <tr class="hover:bg-amber-50/40">
+              <td class="py-2.5 px-3 font-semibold text-slate-900">5. ลูปในกระโดดตามตัวแปรนอก<br><span
+                  class="text-xs font-normal text-slate-500">เช่น <code>j = j + i</code> หรือ
+                  <code>j &lt;= n / i</code></span></td>
+              <td class="py-2.5 px-3">Harmonic: $\sum_{i=1}^{n} \frac{n}{i} = n\sum_{i=1}^{n}\frac{1}{i}$</td>
+              <td class="py-2.5 px-3">จำค่าคงที่ Harmonic $\sum_{i=1}^{n}\frac{1}{i} \approx \ln n$ ดังนั้นตอบ
+                <strong>$O(n\log n)$</strong> ทันที!
+              </td>
+              <td class="py-2.5 px-3 font-mono text-xs text-emerald-900 whitespace-nowrap">กรณี 12</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Concrete 3-Line Exam Paper Template -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="rounded-xl border border-emerald-200 bg-emerald-50/70 p-4 text-xs sm:text-sm text-emerald-950">
+          <div class="font-heading font-bold mb-1.5">ตัวอย่างเขียนแก้ 3 บรรทัดลงกระดาษสอบ (แบบพหุนาม)</div>
+          <p class="text-xs text-emerald-800 mb-2">โจทย์: <code>i=1..n</code> ซ้อน <code>j=1..i*i</code> ซ้อน
+            <code>k=1..j</code>
+          </p>
+          <ol class="list-decimal pl-5 space-y-1 font-medium">
+            <li>ตั้งซิกม่า: $T(n) = \sum_{i=1}^{n} \sum_{j=1}^{i^2} \sum_{k=1}^{j} 1$</li>
+            <li>ยุบใน $\to$ กลาง: $\sum_{k=1}^{j} 1 = j \implies \sum_{j=1}^{i^2} j = \frac{i^2(i^2+1)}{2} = \frac{i^4 +
+              i^2}{2}$</li>
+            <li>ยุบนอก &amp; สรุป: $T(n) = \frac{1}{2}\left(\sum_{i=1}^{n} i^4 + \sum_{i=1}^{n} i^2\right) \implies
+              \mathbf{O(n^5)}$ <em>(จาก $\sum i^4 = O(n^5)$)</em></li>
+          </ol>
+        </div>
+
+        <div class="rounded-xl border border-amber-200 bg-amber-50/70 p-4 text-xs sm:text-sm text-amber-950">
+          <div class="font-heading font-bold mb-1.5">กฎเช็กไวก่อนส่งกระดาษสอบ (กันพลาด 100%)</div>
+          <ul class="list-disc pl-5 space-y-1">
+            <li><strong>ถ้าโจทย์ถามเลขรอบจริง (เช่น $n=4$):</strong> หยุดยุบแค่บรรทัดที่ 2 แล้วเอาค่า $i$
+              ที่วิ่งจริงมาเสียบทีละตัวแล้วบวกเลย (ไวและแม่นกว่าแทนสูตรกำลัง 4)</li>
+            <li><strong>ถ้ามีลูปซ้อนแต่ขอบบนไม่ขึ้นกับตัวแปรนอก (เช่น <code>j &lt;= n</code>):</strong>
+              ดึงออกมาเป็นค่าคงที่แล้ว <strong>คูณ</strong> จำนวนรอบลูปนอกตรง ๆ ห้ามบวกกำลัง!</li>
+            <li><strong>เจอ <code>i *= 2</code> หรือ <code>i /= 2</code>:</strong> เช็กทันทีว่าลูปในขึ้นกับ
+              <code>i</code> (ตอบ $O(n)$) หรือคงที่ <code>n</code> (ตอบ $O(n\log n)$)
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: Reference Formulas from summation.pdf -->
+    <section id="formula-ref" class="mb-6 rounded-2xl bg-white border border-slate-200 p-5 sm:p-6 scroll-mt-24">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div>
+          <span class="text-xs font-mono font-semibold text-emerald-800 uppercase">REFERENCE FROM SUMMATION.PDF</span>
+          <h2 class="text-lg sm:text-xl font-bold text-slate-900 font-heading">1. สูตร Summation &amp; Geometric
+            Summation ที่ใช้ในเอกสาร</h2>
+        </div>
+        <button type="button" onclick="toggleRef()" id="btn-toggle-ref"
+          class="px-3 py-1.5 rounded-lg text-xs font-heading font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">
+          พับตารางสูตร
+        </button>
+      </div>
+
+      <div id="ref-body" class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Polynomial Summations -->
+        <div class="lg:col-span-7 overflow-x-auto">
+          <div class="text-xs font-heading font-semibold text-slate-600 mb-2">สูตรผลรวมพหุนาม (Polynomial Summation)
+          </div>
+          <table class="w-full text-sm border-collapse border border-slate-200 rounded-xl overflow-hidden">
+            <thead>
+              <tr class="bg-emerald-950 text-white text-left font-heading text-xs">
+                <th class="py-2.5 px-3">รูปแบบ</th>
+                <th class="py-2.5 px-3">สูตรปิดจบ</th>
+                <th class="py-2.5 px-3">Big-O</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 bg-white">
+              <tr class="hover:bg-slate-50">
+                <td class="py-2.5 px-3">$\sum_{i=1}^{n} 1$</td>
+                <td class="py-2.5 px-3">$n$</td>
+                <td class="py-2.5 px-3 font-semibold text-emerald-800">$O(n)$</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-2.5 px-3">$\sum_{i=1}^{n} i$</td>
+                <td class="py-2.5 px-3">$\frac{n(n+1)}{2}$</td>
+                <td class="py-2.5 px-3 font-semibold text-emerald-800">$O(n^2)$</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-2.5 px-3">$\sum_{i=1}^{n} i^2$</td>
+                <td class="py-2.5 px-3">$\frac{n(n+1)(2n+1)}{6}$</td>
+                <td class="py-2.5 px-3 font-semibold text-emerald-800">$O(n^3)$</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-2.5 px-3">$\sum_{i=1}^{n} i^3$</td>
+                <td class="py-2.5 px-3">$\left[\frac{n(n+1)}{2}\right]^2$</td>
+                <td class="py-2.5 px-3 font-semibold text-emerald-800">$O(n^4)$</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-2.5 px-3">$\sum_{i=1}^{n} i^4$</td>
+                <td class="py-2.5 px-3">$\frac{n(n+1)(2n+1)(3n^2+3n-1)}{30}$</td>
+                <td class="py-2.5 px-3 font-semibold text-emerald-800">$O(n^5)$</td>
+              </tr>
+              <tr class="bg-amber-50/70">
+                <td class="py-2.5 px-3 font-semibold">กฎทั่วไป $\sum i^p$</td>
+                <td class="py-2.5 px-3 text-xs text-slate-700">บวกกำลัง $+1$ แล้วแทนขอบบน (พจน์นำ $\approx
+                  \frac{n^{p+1}}{p+1}$)</td>
+                <td class="py-2.5 px-3 font-bold text-amber-900">$O(n^{p+1})$</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Geometric Summation + 4 Rules -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+            <div class="text-xs font-heading font-semibold text-slate-700 mb-1.5">Geometric Summation (จาก
+              summation.pdf)</div>
+            <div class="text-sm mb-2">$$S_n = \sum_{i=0}^{n} a^i = \frac{a^{n+1} - 1}{a - 1}$$</div>
+            <ul class="text-xs sm:text-sm space-y-1 text-slate-700 list-disc pl-4">
+              <li><strong>$a &gt; 1$:</strong> $S_n \approx \frac{a^{n+1}}{a - 1} \implies$ <strong>$O(a^n)$</strong>
+                (พจน์ท้ายสุดชนะ)</li>
+              <li><strong>$a = 1$:</strong> $S_n = n + 1 \implies$ <strong>$O(n)$</strong></li>
+              <li><strong>$0 &lt; a &lt; 1$:</strong> $\lim a^{n+1} = 0 \implies S_n \approx \frac{1}{1 - a} \implies$
+                <strong>$O(1)$</strong>
+              </li>
+            </ul>
+          </div>
+
+          <div class="rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-xs sm:text-sm text-emerald-950">
+            <div class="font-heading font-bold mb-1">สูตรลัดดู Big-O ลูปซ้อนใน 3 วินาที</div>
+            <p class="m-0 leading-relaxed">
+              ไล่จาก <strong>ลูปในสุด $\to$ ออกนอกสุด</strong>: ทุกครั้งที่ยุบซิกม่าพหุนาม ให้ <strong>บวกกำลัง $+1$
+                แล้วเอาขอบบนมาแทนที่ตัวแปร</strong> (ส่วนขอบเริ่ม <code>0</code> หรือ <code>1</code>, เครื่องหมาย
+              <code>&lt;</code> หรือ <code>&lt;=</code>, และ <code>i += c</code> ไม่เปลี่ยนดีกรี Big-O!)
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filter Bar + Quick Jump -->
+    <div class="mb-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+      <div class="filter-tabs" role="tablist" aria-label="กรองกลุ่มกรณีออกสอบ">
+        <button id="ft-all" type="button" role="tab" aria-selected="true" onclick="setFilter('all')"
+          class="filter-tab">ทั้งหมด (12 กรณี)</button>
+        <button id="ft-core" type="button" role="tab" aria-selected="false" onclick="setFilter('core')"
+          class="filter-tab">ต้นฉบับ &amp; ข้อเก่า (3)</button>
+        <button id="ft-bound" type="button" role="tab" aria-selected="false" onclick="setFilter('bound')"
+          class="filter-tab">เปลี่ยนขอบบน i*i / j*j (3)</button>
+        <button id="ft-trap" type="button" role="tab" aria-selected="false" onclick="setFilter('trap')"
+          class="filter-tab">ดักหลอก, ราก, Geometric &amp; Harmonic (6)</button>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-1.5 text-xs">
+        <span class="text-slate-500 font-heading mr-1">ข้ามไปกรณีที่:</span>
+        <div id="quick-jump" class="flex flex-wrap gap-1.5"></div>
+      </div>
+    </div>
+
+    <!-- Cases Container -->
+    <div id="cases-container" class="space-y-6"></div>
+
+    <!-- Summary Comparison Table -->
+    <section id="summary-table" class="mt-8 rounded-2xl bg-white border border-slate-200 p-5 sm:p-6 scroll-mt-24">
+      <span class="text-xs font-mono font-semibold text-emerald-800 uppercase">QUICK EXAM CHEAT SHEET</span>
+      <h2 class="text-lg sm:text-xl font-bold text-slate-900 font-heading mb-4">ตารางเปรียบเทียบครบทั้ง 12 กรณี
+        (ไว้อ่านทวนใน 1 นาทีก่อนเข้าห้องสอบ)</h2>
+      <div class="overflow-x-auto">
+        <table class="w-full text-xs sm:text-sm border-collapse border border-slate-200">
+          <thead>
+            <tr class="bg-emerald-950 text-white text-left font-heading">
+              <th class="py-2.5 px-3">กรณี</th>
+              <th class="py-2.5 px-3">โครงสร้างลูป</th>
+              <th class="py-2.5 px-3">ผลหลังยุบชั้นกลาง</th>
+              <th class="py-2.5 px-3">สมการปิดจบ / พจน์นำ $T(n)$</th>
+              <th class="py-2.5 px-3">Big-O</th>
+            </tr>
+          </thead>
+          <tbody id="summary-tbody" class="divide-y divide-slate-200 bg-white"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="mt-12 border-t border-slate-200 bg-white/70 py-5 text-center text-xs sm:text-sm text-slate-500">
+    คู่มือแกะซัมเมชั่นลูปซ้อน 12 กรณีออกสอบ + โพยจดเข้าสอบ 3 บรรทัด · ใช้สูตรตาม summation.pdf และตัวแปรโจทย์ (i, j, k,
+    n)
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 12 EXAM-READY NESTED LOOP CASES (STRICTLY USING i, j, k, n — NO m/M!)
+    // =========================================================================
+    const CASES = [
+      {
+        id: 1,
+        group: 'core',
+        badge: 'ต้นฉบับใบงาน · ข้อเขียน/กา',
+        difficulty: 'ยาก',
+        title: 'กรณีที่ 1: โค้ดต้นฉบับ เริ่ม 0 เครื่องหมาย < (i*i ซ้อน j)',
+        bigO: 'O(n^5)',
+        shortLoop: 'i=0..n-1 · j=0..i²-1 · k=0..j-1',
+        midResult: "$\\frac{i^4 - i^2}{2}$",
+        closedSummary: "$\\approx \\frac{n^5}{10}$ (แทน $n-1$ ในสูตร PDF)",
+        code: `sum = 0;\nfor (i = 0; i < n; i++)\n    for (j = 0; j < i * i; j++)\n        for (k = 0; k < j; k++)\n            sum++;`,
+        steps: [
+          {
+            title: 'ขั้นที่ 1: แปลงโค้ดเป็นซัมเมชั่น (เรียงจากลูปนอก → ลูปใน)',
+            body: `เพราะทุกตัวใช้เครื่องหมาย <code>&lt;</code> ขอบบนจึงลดลง $1$ และคำสั่ง <code>sum++;</code> ด้านในสุดแทนด้วยเลข $1$:
+              $$T(n) = \\sum_{i=0}^{n-1} \\sum_{j=0}^{i^2 - 1} \\sum_{k=0}^{j - 1} 1$$`
+          },
+          {
+            title: 'ขั้นที่ 2: ยุบลูปในสุด (ตัวแปร k ตั้งแต่ 0 ถึง j - 1)',
+            body: `นับจำนวนเต็มตั้งแต่ $0$ ถึง $j - 1$ มีทั้งหมด $(j - 1) - 0 + 1 = j$ รอบ:
+              $$\\sum_{k=0}^{j - 1} 1 = j$$`
+          },
+          {
+            title: 'ขั้นที่ 3: ยุบลูปกลาง (ตัวแปร j ตั้งแต่ 0 ถึง i² - 1)',
+            body: `นำ $j$ มาซัมตั้งแต่ $j = 0$ ถึง $i^2 - 1$ (พจน์ $j = 0$ มีค่า $0$ จึงเท่ากับเริ่มที่ $j = 1$) ใช้สูตร $\\sum_{j=1}^{N} j = \\frac{N(N+1)}{2}$ โดยแทนขอบบนเป็น $i^2 - 1$:
+              $$\\sum_{j=0}^{i^2 - 1} j = \\frac{(i^2 - 1)\\big((i^2 - 1) + 1\\big)}{2} = \\frac{(i^2 - 1)i^2}{2} = \\frac{i^4 - i^2}{2}$$`
+          },
+          {
+            title: 'ขั้นที่ 4: ยุบลูปนอกสุด (ตัวแปร i ตั้งแต่ 0 ถึง n - 1) ตามสูตร summation.pdf',
+            body: `ดึง $\\frac{1}{2}$ ออกหน้าซิกม่าแล้วแยกเป็น $2$ ก้อน (พจน์ $i = 0$ ได้ $0$ จึงเริ่มที่ $i = 1$ ถึง $n - 1$):
+              $$T(n) = \\frac{1}{2} \\left[ \\sum_{i=1}^{n-1} i^4 - \\sum_{i=1}^{n-1} i^2 \\right]$$
+              แทนสูตร $\\sum i^4$ และ $\\sum i^2$ จากเอกสาร (เปลี่ยนขอบบนจาก $n$ เป็น $n - 1$) เมื่อจัดรูปจะได้สมการปิดจบเป๊ะ ๆ:
+              $$T(n) = \\frac{(n - 1)n(2n - 1)(3n^2 - 3n - 4)}{60} \\approx \\frac{n^5}{10}$$
+              <strong>สรุป Big-O:</strong> จากกฎ $\\sum i^4 = O(n^5)$ ได้คำตอบคือ <strong>$O(n^5)$</strong>`
+          }
+        ],
+        shortcut: `<strong>วิธีลัด 3 วินาที (กากบาท):</strong> ลูป <code>k</code> ทำ $j$ รอบ → ลูป <code>j</code> ซัม $j$ ถึง $i^2$ บวกกำลัง $+1$ เป็น $(i^2)^2 = i^4$ → ลูป <code>i</code> ซัม $i^4$ ถึง $n$ บวกกำลัง $+1$ เป็น <strong>$n^5 \\implies O(n^5)$</strong>`,
+        defaultN: 3,
+        maxN: 6,
+        simulate: function (n) {
+          let total = 0, breakdown = [];
+          for (let i = 0; i < n; i++) {
+            let sub = 0;
+            for (let j = 0; j < i * i; j++) {
+              for (let k = 0; k < j; k++) sub++;
+            }
+            total += sub;
+            breakdown.push(`i=${i} → ${sub} รอบ`);
+          }
+          return { total, breakdown };
+        }
+      },
+      {
+        id: 2,
+        group: 'core',
+        badge: 'ข้อเก่าที่ 1 · ข้อเขียนยอดฮิต',
+        difficulty: 'ปานกลาง',
+        title: 'กรณีที่ 2: เริ่ม 1 เครื่องหมาย <= (แทนสูตร summation.pdf ได้ตรง ๆ)',
+        bigO: 'O(n^5)',
+        shortLoop: 'i=1..n · j=1..i² · k=1..j',
+        midResult: "$\\frac{i^4 + i^2}{2}$",
+        closedSummary: "$\\frac{n(n+1)(2n+1)(3n^2+3n+4)}{60}$",
+        code: `sum = 0;\nfor (i = 1; i <= n; i++)\n    for (j = 1; j <= i * i; j++)\n        for (k = 1; k <= j; k++)\n            sum++;`,
+        steps: [
+          {
+            title: 'ขั้นที่ 1: แปลงโค้ดเป็นซัมเมชั่น (ตรงรูปมาตรฐานเริ่ม 1 ถึงขอบบน)',
+            body: `$$T(n) = \\sum_{i=1}^{n} \\sum_{j=1}^{i^2} \\sum_{k=1}^{j} 1$$`
+          },
+          {
+            title: 'ขั้นที่ 2: ยุบลูปในสุด (ตัวแปร k ตั้งแต่ 1 ถึง j)',
+            body: `ใช้สูตร $\\sum_{k=1}^{j} 1 = j$`
+          },
+          {
+            title: 'ขั้นที่ 3: ยุบลูปกลาง (ตัวแปร j ตั้งแต่ 1 ถึง i²)',
+            body: `ใช้สูตร $\\sum j = \\frac{\\text{ขอบบน}(\\text{ขอบบน}+1)}{2}$ โดยขอบบนคือ $i^2$:
+              $$\\sum_{j=1}^{i^2} j = \\frac{i^2(i^2 + 1)}{2} = \\frac{i^4 + i^2}{2}$$`
+          },
+          {
+            title: 'ขั้นที่ 4: ยุบลูปนอกสุด (ตัวแปร i ตั้งแต่ 1 ถึง n) ด้วยสูตรจาก PDF โดยตรง',
+            body: `$$T(n) = \\frac{1}{2} \\left[ \\sum_{i=1}^{n} i^4 + \\sum_{i=1}^{n} i^2 \\right]$$
+              แทนสูตรจากตารางหน้า 1 ของ <code>summation.pdf</code> ลงไปตรง ๆ:
+              $$T(n) = \\frac{1}{2} \\left[ \\frac{n(n+1)(2n+1)(3n^2+3n-1)}{30} + \\frac{n(n+1)(2n+1)}{6} \\right]$$
+              ทำส่วนเป็น $30$ แล้วดึงตัวร่วม $n(n+1)(2n+1)$ ออกมาบวกกัน:
+              $$T(n) = \\frac{n(n+1)(2n+1)\\big[(3n^2+3n-1) + 5\\big]}{60} = \\frac{n(n+1)(2n+1)(3n^2+3n+4)}{60}$$
+              <strong>สรุป Big-O:</strong> พจน์นำคือ $\\frac{6n^5}{60} = \\frac{n^5}{10} \\implies$ <strong>$O(n^5)$</strong>`
+          }
+        ],
+        shortcut: `<strong>จุดต่างจากกรณีที่ 1:</strong> เปลี่ยน <code>0, &lt;</code> เป็น <code>1, &lt;=</code> ทำให้เครื่องหมายตรงกลางเปลี่ยนจาก $-i^2$ เป็น $+i^2$ แต่ดีกรีสูงสุดยังเป็น <strong>$O(n^5)$</strong> เท่ากันเป๊ะ!`,
+        defaultN: 3,
+        maxN: 6,
+        simulate: function (n) {
+          let total = 0, breakdown = [];
+          for (let i = 1; i <= n; i++) {
+            let sub = 0;
+            for (let j = 1; j <= i * i; j++) {
+              for (let k = 1; k <= j; k++) sub++;
+            }
+            total += sub;
+            breakdown.push(`i=${i} → ${sub} รอบ`);
+          }
+          return { total, breakdown };
+        }
+      },
+      {
+        id: 3,
+        group: 'core',
+        badge: 'ข้อเก่าที่ 2 · ดักแทนค่า n=4',
+        difficulty: 'ยาก',
+        title: 'กรณีที่ 3: ลูปนอกกระโดดทีละ 2 (i = i + 2) — อธิบายด้วยตัวแปร i, j, k, n',
+        bigO: 'O(n^5)',
+        shortLoop: 'i=1,3,5..≤n · j=1..i² · k=1..j',
+        midResult: "$\\frac{i^4 + i^2}{2}$ (เฉพาะ $i$ คี่)",
+        closedSummary: "รวมเฉพาะ $i$ คี่ (เช่น $n=4 \\to 46$), $\\approx \\frac{n^5}{20}$",
+        code: `sum = 0;\nfor (i = 1; i <= n; i = i + 2)\n    for (j = 1; j <= i * i; j++)\n        for (k = 1; k <= j; k++)\n            sum++;`,
+        steps: [
+          {
+            title: 'ขั้นที่ 1: แปลงโค้ดเป็นซัมเมชั่นโดยคงตัวแปร i ไว้ตรง ๆ',
+            body: `ลูปกลาง <code>j</code> และลูปใน <code>k</code> ยังเดินทีละ $1$ เหมือนกรณีที่ 2 ทุกอย่าง แต่ลูปนอก <code>i</code> เดินเฉพาะเลขคี่ $i = 1, 3, 5, \\dots \\le n$:
+              $$T(n) = \\sum_{\\substack{i=1 \\\\ i \\text{ เพิ่มทีละ } 2}}^{n} \\sum_{j=1}^{i^2} \\sum_{k=1}^{j} 1$$`
+          },
+          {
+            title: 'ขั้นที่ 2: ยุบลูปใน k และลูปกลาง j (ได้สูตรเดิมเป๊ะ)',
+            body: `ยุบจากในออกนอกทีละชั้น:
+              $$\\sum_{k=1}^{j} 1 = j \\quad \\Longrightarrow \\quad \\sum_{j=1}^{i^2} j = \\frac{i^2(i^2 + 1)}{2} = \\frac{i^4 + i^2}{2}$$`
+          },
+          {
+            title: 'ขั้นที่ 3: ถ้าโจทย์ให้ค่า n มา (เช่น n = 4) แทนค่า i ทีละตัวได้เลย!',
+            body: `ไม่ต้องแตกสูตรกำลัง 4 ให้เสียเวลา! แค่ดูว่า <code>i</code> วิ่งค่าไหนบ้างแล้วเสียบลง $\\frac{i^4 + i^2}{2}$:
+              <ul class="list-disc pl-5 mt-1 space-y-0.5">
+                <li>เมื่อ $n = 4$: ค่า $i$ ที่เข้าเงื่อนไข $i \\le 4$ มีแค่ $i = 1$ และ $i = 3$</li>
+                <li>$i = 1 \\implies \\frac{1^4 + 1^2}{2} = \\mathbf{1}$ รอบ</li>
+                <li>$i = 3 \\implies \\frac{3^4 + 3^2}{2} = \\frac{81 + 9}{2} = \\mathbf{45}$ รอบ</li>
+                <li><strong>รวมทั้งหมด $= 1 + 45 = 46$ รอบเป๊ะ!</strong></li>
+              </ul>`
+          },
+          {
+            title: 'ขั้นที่ 4: ถ้าโจทย์ถาม Big-O (และพจน์นำเมื่อ n ใหญ่)',
+            body: `เพราะลูปนอก <code>i = i + 2</code> ข้ามเลขคู่ไปครึ่งหนึ่ง จำนวนพจน์ที่นำมาบวกจึงเหลือประมาณครึ่งหนึ่งของกรณีที่ 2 ($\\approx \\frac{n}{2}$ รอบ):
+              $$T(n) = \\sum_{\\substack{i=1 \\\\ i \\text{ คี่}}}^{n} \\frac{i^4 + i^2}{2} \\approx \\frac{1}{2} \\left( \\sum_{i=1}^{n} \\frac{i^4 + i^2}{2} \\right) \\approx \\frac{1}{2} \\cdot \\frac{n^5}{10} = \\frac{n^5}{20}$$
+              <strong>สรุป Big-O:</strong> ตัดสัมประสิทธิ์ $\\frac{1}{20}$ ออก ได้ <strong>$O(n^5)$</strong> (เช่นเดียวกับ <code>i += 3</code> หรือ <code>i += 6</code> แค่หารสัมประสิทธิ์ด้วย $3$ หรือ $6$ แต่ Big-O ยังเป็น $O(n^5)$ เหมือนเดิม!)`
+          }
+        ],
+        shortcut: `<strong>สูตรลัดจำง่าย:</strong> ลูปนอกกระโดดทีละค่าคงที่ <code>i = i + c</code> (เช่น $+2, +3, +6$) <strong>ไม่เปลี่ยน Big-O!</strong> แต่ถ้าโจทย์ถามเลขรอบจริง ให้ยุบแค่ลูปกลางแล้วไล่บวกค่า <code>i</code> ที่วิ่งจริงได้เลย`,
+        defaultN: 4,
+        maxN: 7,
+        simulate: function (n) {
+          let total = 0, breakdown = [];
+          for (let i = 1; i <= n; i += 2) {
+            let sub = 0;
+            for (let j = 1; j <= i * i; j++) {
+              for (let k = 1; k <= j; k++) sub++;
+            }
+            total += sub;
+            breakdown.push(`i=${i} → ${sub} รอบ`);
+          }
+          return { total, breakdown };
+        }
+      },
+      {
+        id: 4,
+        group: 'bound',
+        badge: 'แนวออกสอบ · สลับกำลังไปไว้ลูปใน',
+        difficulty: 'ปานกลาง',
+        title: 'กรณีที่ 4: ลูปกลางปกติ (j <= i) แต่ลูปในยกกำลังสอง (k <= j * j)',
+        bigO: 'O(n^4)',
+        shortLoop: 'i=1..n · j=1..i · k=1..j²',
+        midResult: "$\\frac{2i^3 + 3i^2 + i}{6}$",
+        closedSummary: "$\\approx \\frac{n^4}{12}$ (ใช้สูตร $\\sum i^3, \\sum i^2, \\sum i$)",
+        code: `sum = 0;\nfor (i = 1; i <= n; i++)\n    for (j = 1; j <= i; j++)\n        for (k = 1; k <= j * j; k++)\n            sum++;`,
+        steps: [
+          {
+            title: 'ขั้นที่ 1: แปลงโค้ดเป็นซัมเมชั่น',
+            body: `$$T(n) = \\sum_{i=1}^{n} \\sum_{j=1}^{i} \\sum_{k=1}^{j^2} 1$$`
+          },
+          {
+            title: 'ขั้นที่ 2: ยุบลูปในสุด (ตัวแปร k ตั้งแต่ 1 ถึง j²)',
+            body: `บวกเลข $1$ ทั้งหมด $j^2$ รอบ:
+              $$\\sum_{k=1}^{j^2} 1 = j^2$$`
+          },
+          {
+            title: 'ขั้นที่ 3: ยุบลูปกลาง (ตัวแปร j ตั้งแต่ 1 ถึง i) ด้วยสูตร ∑j² จาก PDF',
+            body: `ใช้สูตร $\\sum_{j=1}^{i} j^2 = \\frac{i(i+1)(2i+1)}{6}$ แล้วกระจายพหุนาม:
+              $$\\sum_{j=1}^{i} j^2 = \\frac{i(i+1)(2i+1)}{6} = \\frac{2i^3 + 3i^2 + i}{6}$$`
+          },
+          {
+            title: 'ขั้นที่ 4: ยุบลูปนอกสุด (ตัวแปร i ตั้งแต่ 1 ถึง n)',
+            body: `ดึง $\\frac{1}{6}$ ออกแล้วแยกซิกม่า 3 ก้อนตามตารางใน <code>summation.pdf</code>:
+              $$T(n) = \\frac{1}{6} \\left[ 2\\sum_{i=1}^{n} i^3 + 3\\sum_{i=1}^{n} i^2 + \\sum_{i=1}^{n} i \\right]$$
+              แทนสูตร $\\sum i^3 = \\left[\\frac{n(n+1)}{2}\\right]^2$, $\\sum i^2 = \\frac{n(n+1)(2n+1)}{6}$, $\\sum i = \\frac{n(n+1)}{2}$ จะได้พจน์นำคือ $\\frac{2}{6} \\cdot \\frac{n^4}{4} = \\frac{n^4}{12}$
+              <br><strong>สรุป Big-O:</strong> <strong>$O(n^4)$</strong>`
+          }
+        ],
+        shortcut: `<strong>วิธีลัด 3 วินาที:</strong> ลูป <code>k</code> ได้ $j^2$ → ซัม <code>j</code> ถึง $i$ บวกกำลัง $+1$ เป็น $i^3$ → ซัม <code>i</code> ถึง $n$ บวกกำลัง $+1$ เป็น <strong>$n^4 \\implies O(n^4)$</strong> (สังเกตว่าย้ายกำลังสองจากลูปกลางมาลูปใน ดีกรีลดจาก $n^5$ เหลือ $n^4$!)`,
+        defaultN: 3,
+        maxN: 6,
+        simulate: function (n) {
+          let total = 0, breakdown = [];
+          for (let i = 1; i <= n; i++) {
+            let sub = 0;
+            for (let j = 1; j <= i; j++) {
+              for (let k = 1; k <= j * j; k++) sub++;
+            }
+            total += sub;
+            breakdown.push(`i=${i} → ${sub} รอบ`);
+          }
+          return { total, breakdown };
+        }
+      },
+      {
+        id: 5,
+        group: 'bound',
+        badge: 'แนวออกสอบระดับยาก · กำลังสองซ้อนสองชั้น',
+        difficulty: 'ยาก',
+        title: 'กรณีที่ 5: ยกกำลังสองทั้งลูปกลางและลูปใน (j <= i*i และ k <= j*j)',
+        bigO: 'O(n^7)',
+        shortLoop: 'i=1..n · j=1..i² · k=1..j²',
+        midResult: "$\\frac{2i^6 + 3i^4 + i^2}{6}$",
+        closedSummary: "$\\approx \\frac{n^7}{21}$ (ใช้กฎ $\\sum i^6 = O(n^7)$)",
+        code: `sum = 0;\nfor (i = 1; i <= n; i++)\n    for (j = 1; j <= i * i; j++)\n        for (k = 1; k <= j * j; k++)\n            sum++;`,
+        steps: [
+          {
+            title: 'ขั้นที่ 1: แปลงโค้ดเป็นซัมเมชั่น',
+            body: `$$T(n) = \\sum_{i=1}^{n} \\sum_{j=1}^{i^2} \\sum_{k=1}^{j^2} 1$$`
+          },
+          {
+            title: 'ขั้นที่ 2: ยุบลูปในสุด (ตัวแปร k ตั้งแต่ 1 ถึง j²)',
+            body: `$$\\sum_{k=1}^{j^2} 1 = j^2$$`
+          },
+          {
+            title: 'ขั้นที่ 3: ยุบลูปกลาง (ตัวแปร j ตั้งแต่ 1 ถึง i²)',
+            body: `ใช้สูตร $\\sum j^2 = \\frac{\\text{ขอบบน}(\\text{ขอบบน}+1)(2\\cdot\\text{ขอบบน}+1)}{6}$ โดยแทนขอบบนเป็น $i^2$:
+              $$\\sum_{j=1}^{i^2} j^2 = \\frac{i^2(i^2 + 1)(2i^2 + 1)}{6} = \\frac{2i^6 + 3i^4 + i^2}{6}$$`
+          },
+          {
+            title: 'ขั้นที่ 4: ยุบลูปนอกสุด (ตัวแปร i ตั้งแต่ 1 ถึง n)',
+            body: `$$T(n) = \\frac{1}{6} \\left[ 2\\sum_{i=1}^{n} i^6 + 3\\sum_{i=1}^{n} i^4 + \\sum_{i=1}^{n} i^2 \\right]$$
+              ใช้กฎทั่วไปจากตารางใน <code>summation.pdf</code>: $\\sum_{i=1}^{n} i^p = O(n^{p+1})$ พจน์ที่โตเร็วที่สุดคือ $\\sum_{i=1}^{n} i^6 = O(n^7)$ (พจน์นำ $\\approx \\frac{2}{6} \\cdot \\frac{n^7}{7} = \\frac{n^7}{21}$)
+              <br><strong>สรุป Big-O:</strong> <strong>$O(n^7)$</strong>`
+          }
+        ],
+        shortcut: `<strong>วิธีลัด 3 วินาที:</strong> ลูป <code>k</code> ได้ $j^2$ → ซัม <code>j</code> บวกกำลัง $+1$ เป็นกำลัง $3$ แล้วแทนขอบบน $i^2$ ได้ $(i^2)^3 = i^6$ → ซัม <code>i</code> บวกกำลัง $+1$ เป็น <strong>$n^7 \\implies O(n^7)$</strong>`,
+        defaultN: 2,
+        maxN: 4,
+        simulate: function (n) {
+          let total = 0, breakdown = [];
+          for (let i = 1; i <= n; i++) {
+            let sub = 0;
+            for (let j = 1; j <= i * i; j++) {
+              for (let k = 1; k <= j * j; k++) sub++;
+            }
+            total += sub;
+            breakdown.push(`i=${i} → ${sub} รอบ`);
+          }
+          return { total, breakdown };
+        }
+      },
+      {
+        id: 6,
+        group: 'bound',
+        badge: 'แนวออกสอบพื้นฐาน · ข้อเขียนเก็บคะแนน',
+        difficulty: 'ง่าย',
+        title: 'กรณีที่ 6: ลูปสามเหลี่ยม 3 ชั้นมาตรฐาน (j <= i และ k <= j)',
+        bigO: 'O(n^3)',
+        shortLoop: 'i=1..n · j=1..i · k=1..j',
+        midResult: "$\\frac{i^2 + i}{2}$",
+        closedSummary: "$\\frac{n(n+1)(n+2)}{6}$",
+        code: `sum = 0;\nfor (i = 1; i <= n; i++)\n    for (j = 1; j <= i; j++)\n        for (k = 1; k <= j; k++)\n            sum++;`,
+        steps: [
+          {
+            title: 'ขั้นที่ 1: แปลงโค้ดเป็นซัมเมชั่น',
+            body: `$$T(n) = \\sum_{i=1}^{n} \\sum_{j=1}^{i} \\sum_{k=1}^{j} 1$$`
+          },
+          {
+            title: 'ขั้นที่ 2: ยุบลูปในสุด (k) และลูปกลาง (j)',
+            body: `$$\\sum_{k=1}^{j} 1 = j \\quad \\Longrightarrow \\quad \\sum_{j=1}^{i} j = \\frac{i(i + 1)}{2} = \\frac{i^2 + i}{2}$$`
+          },
+          {
+            title: 'ขั้นที่ 3: ยุบลูปนอกสุด (i) ด้วยสูตร ∑i² และ ∑i จาก PDF',
+            body: `$$T(n) = \\frac{1}{2} \\left[ \\sum_{i=1}^{n} i^2 + \\sum_{i=1}^{n} i \\right] = \\frac{1}{2} \\left[ \\frac{n(n+1)(2n+1)}{6} + \\frac{n(n+1)}{2} \\right]$$
+              ดึงตัวร่วม $\\frac{n(n+1)}{12}$ ออกมาบวกกัน:
+              $$T(n) = \\frac{n(n+1)\\big[(2n+1) + 3\\big]}{12} = \\frac{n(n+1)(2n+4)}{12} = \\frac{n(n+1)(n+2)}{6}$$
+              <strong>สรุป Big-O:</strong> พจน์นำ $\\frac{n^3}{6} \\implies$ <strong>$O(n^3)$</strong>`
+          }
+        ],
+        shortcut: `<strong>วิธีลัด 3 วินาที:</strong> <code>k</code> ได้ $j$ → ซัม <code>j</code> ถึง $i$ ได้ $i^2$ → ซัม <code>i</code> ถึง $n$ ได้ <strong>$n^3 \\implies O(n^3)$</strong>`,
+        defaultN: 4,
+        maxN: 7,
+        simulate: function (n) {
+          let total = 0, breakdown = [];
+          for (let i = 1; i <= n; i++) {
+            let sub = 0;
+            for (let j = 1; j <= i; j++) {
+              for (let k = 1; k <= j; k++) sub++;
+            }
+            total += sub;
+            breakdown.push(`i=${i} → ${sub} รอบ`);
+          }
+          return { total, breakdown };
+        }
+      },
+      {
+        id: 7,
+        group: 'trap',
+        badge: 'แนวดักหลอก · ลูปกลางไม่ขึ้นกับ i',
+        difficulty: 'ปานกลาง',
+        title: 'กรณีที่ 7: ลูปกลางวิ่งถึง n (j <= n อิสระจาก i) ซ้อนลูปใน k <= j',
+        bigO: 'O(n^3)',
+        shortLoop: 'i=1..n · j=1..n · k=1..j',
+        midResult: "$\\frac{n(n+1)}{2}$ (คงที่ต่อ $i$)",
+        closedSummary: "$\\frac{n^2(n+1)}{2} = \\frac{n^3 + n^2}{2}$",
+        code: `sum = 0;\nfor (i = 1; i <= n; i++)\n    for (j = 1; j <= n; j++)\n        for (k = 1; k <= j; k++)\n            sum++;`,
+        steps: [
+          {
+            title: 'ขั้นที่ 1: แปลงโค้ดเป็นซัมเมชั่น (สังเกตขอบบนของ j คือ n ไม่ใช่ i!)',
+            body: `$$T(n) = \\sum_{i=1}^{n} \\sum_{j=1}^{n} \\sum_{k=1}^{j} 1$$`
+          },
+          {
+            title: 'ขั้นที่ 2: ยุบลูปในสุด (k) และลูปกลาง (j)',
+            body: `$$\\sum_{k=1}^{j} 1 = j \\quad \\Longrightarrow \\quad \\sum_{j=1}^{n} j = \\frac{n(n + 1)}{2}$$`
+          },
+          {
+            title: 'ขั้นที่ 3: ยุบลูปนอกสุด (i) — ระวัง! ก้อนข้างในไม่มีตัวแปร i อยู่เลย',
+            body: `เพราะ $\\frac{n(n+1)}{2}$ ไม่มีตัวแปร $i$ จึงเปรียบเสมือน <strong>ค่าคงที่</strong> สำหรับลูป $i$ ดึงออกนอกซิกม่าได้ทันที แล้วใช้สูตร $\\sum_{i=1}^{n} 1 = n$:
+              $$T(n) = \\sum_{i=1}^{n} \\frac{n(n+1)}{2} = \\frac{n(n+1)}{2} \\sum_{i=1}^{n} 1 = \\frac{n(n+1)}{2} \\cdot n = \\frac{n^3 + n^2}{2}$$
+              <strong>สรุป Big-O:</strong> <strong>$O(n^3)$</strong>`
+          }
+        ],
+        shortcut: `<strong>จุดที่ต้องระวัง:</strong> เมื่อลูปกลางไม่ขึ้นกับ <code>i</code> ห้ามใช้สูตร $\\sum i^2$! ให้คูณด้วย $n$ (จำนวนรอบของลูป <code>i</code>) ตรง ๆ เลยครับ`,
+        defaultN: 3,
+        maxN: 6,
+        simulate: function (n) {
+          let total = 0, breakdown = [];
+          for (let i = 1; i <= n; i++) {
+            let sub = 0;
+            for (let j = 1; j <= n; j++) {
+              for (let k = 1; k <= j; k++) sub++;
+            }
+            total += sub;
+            breakdown.push(`i=${i} → ${sub} รอบ`);
+          }
+          return { total, breakdown };
+        }
+      },
+      {
+        id: 8,
+        group: 'trap',
+        badge: 'Geometric Summation · ตัวหลอกสุดคลาสสิก',
+        difficulty: 'ยาก',
+        title: 'กรณีที่ 8: ลูปนอกคูณทีละ 2 (i = i * 2) ซ้อนลูปใน j <= i — ใช้สูตร Geometric ใน PDF!',
+        bigO: 'O(n)',
+        shortLoop: 'i=1,2,4..≤n · j=1..i',
+        midResult: "$i$ (วิ่ง $1, 2, 4, \\dots, n$)",
+        closedSummary: "$2n - 1$ (เมื่อ $n = 2^p$)",
+        code: `sum = 0;\nfor (i = 1; i <= n; i = i * 2)\n    for (j = 1; j <= i; j++)\n        sum++;`,
+        steps: [
+          {
+            title: 'ขั้นที่ 1: ยุบลูปในสุด (ตัวแปร j ตั้งแต่ 1 ถึง i)',
+            body: `ในแต่ละรอบของ $i$ ลูปในทำงาน $\\sum_{j=1}^{i} 1 = i$ ครั้ง`
+          },
+          {
+            title: 'ขั้นที่ 2: ไล่ค่าของตัวแปร i ที่วิ่งจริง (คูณทีละ 2 จนถึง n)',
+            body: `ค่าของ $i$ จะเป็นกำลังของ $2$ คือ $i = 1, 2, 4, 8, \\dots, n$ (สมมติ $n = 2^p$) นำจำนวนรอบทุกชั้นมาบวกกัน:
+              $$T(n) = 1 + 2 + 4 + 8 + \\dots + n = 2^0 + 2^1 + 2^2 + \\dots + 2^{\\log_2 n}$$`
+          },
+          {
+            title: 'ขั้นที่ 3: ยุบด้วยสูตร Geometric Summation จาก summation.pdf (กรณี a = 2 > 1)',
+            body: `เทียบกับสูตร $S = 1 + a + a^2 + \\dots + a^k = \\frac{a^{k+1} - 1}{a - 1}$ โดยที่ $a = 2$ และพจน์สุดท้ายคือ $2^{\\log_2 n} = n$:
+              $$T(n) = \\frac{2 \\cdot n - 1}{2 - 1} = 2n - 1$$
+              <strong>สรุป Big-O:</strong> <strong>$O(n)$</strong> — <em>ห้ามเผลอตอบ $O(n \\log n)$ เด็ดขาด!</em> (จะตอบ $O(n \\log n)$ ก็ต่อเมื่อลูปในเป็น <code>j &lt;= n</code> คงที่ทุกรอบ ไม่ใช่ <code>j &lt;= i</code> ครับ!)`
+          }
+        ],
+        shortcut: `<strong>สูตรลัด Geometric ($a = 2 &gt; 1$):</strong> ตามตารางใน <code>summation.pdf</code> ผลรวม $1 + 2 + 4 + \\dots + n$ มีค่าเท่ากับ $2 \\times (\\text{พจน์ท้ายสุด}) - 1 = 2n - 1 \\implies$ <strong>$O(n)$</strong> ทันที!`,
+        defaultN: 8,
+        maxN: 16,
+        simulate: function (n) {
+          let total = 0, breakdown = [];
+          for (let i = 1; i <= n; i *= 2) {
+            let sub = 0;
+            for (let j = 1; j <= i; j++) sub++;
+            total += sub;
+            breakdown.push(`i=${i} → ${sub} รอบ`);
+          }
+          return { total, breakdown };
+        }
+      },
+      {
+        id: 9,
+        group: 'trap',
+        badge: 'ตัวหลอกระดับตำนาน · มี if (j % i == 0) ดักข้างใน',
+        difficulty: 'ยาก',
+        title: 'กรณีที่ 9: ลูป 3 ชั้นเหมือนกรณีที่ 2 แต่เพิ่มเงื่อนไข if (j % i == 0) ก่อนเข้าลูป k',
+        bigO: 'O(n^4)',
+        shortLoop: 'i=1..n · j=1..i² (if j%i==0) · k=1..j',
+        midResult: "$\\frac{i^3 + i^2}{2}$ (เฉพาะ $j$ ที่หาร $i$ ลงตัว)",
+        closedSummary: "$\\approx \\frac{n^4}{8}$ (ใช้สูตร $\\sum i^3, \\sum i^2$)",
+        code: `sum = 0;\nfor (i = 1; i <= n; i++)\n    for (j = 1; j <= i * i; j++)\n        if (j % i == 0)\n            for (k = 1; k <= j; k++)\n                sum++;`,
+        steps: [
+          {
+            title: 'ขั้นที่ 1: ดูว่าเงื่อนไข if (j % i == 0) เป็นจริงเมื่อค่า j เท่ากับอะไรบ้าง',
+            body: `ในแต่ละรอบของ $i$ ตัวแปร $j$ วิ่งตั้งแต่ $1$ ถึง $i^2$ แต่จะเข้าลูป <code>k</code> เฉพาะเมื่อ $j$ เป็นพหุคูณของ $i$ เท่านั้น นั่นคือ:
+              $$j \\in \\{ i,\\; 2i,\\; 3i,\\; \\dots,\\; i \\cdot i \\} \\quad (\\text{มีทั้งหมด } i \\text{ ตัว})$$`
+          },
+          {
+            title: 'ขั้นที่ 2: ยุบลูปในสุด (k) และรวมเฉพาะค่า j ที่ผ่าน if',
+            body: `แต่ละค่าของ $j$ ที่ผ่านเงื่อนไข ลูป <code>k</code> ทำงาน $j$ ครั้ง ดังนั้นผลรวมในรอบ $i$ คือการบวกพหุคูณของ $i$ แล้วดึง $i$ ออกหน้าวงเล็บ:
+              $$i + 2i + 3i + \\dots + i^2 = i(1 + 2 + 3 + \\dots + i) = i \\cdot \\frac{i(i + 1)}{2} = \\frac{i^3 + i^2}{2}$$`
+          },
+          {
+            title: 'ขั้นที่ 3: ยุบลูปนอกสุด (i ตั้งแต่ 1 ถึง n) ด้วยสูตร ∑i³ และ ∑i² จาก PDF',
+            body: `$$T(n) = \\frac{1}{2} \\left[ \\sum_{i=1}^{n} i^3 + \\sum_{i=1}^{n} i^2 \\right]$$
+              จากตารางใน <code>summation.pdf</code>: $\\sum_{i=1}^{n} i^3 = \\left[\\frac{n(n+1)}{2}\\right]^2 = O(n^4)$ (พจน์นำ $\\approx \\frac{1}{2} \\cdot \\frac{n^4}{4} = \\frac{n^4}{8}$)
+              <br><strong>สรุป Big-O:</strong> <strong>$O(n^4)$</strong> — <em>สังเกตว่าเทียบกับกรณีที่ 2 ($O(n^5)$) การมี <code>if (j % i == 0)</code> ทำให้ลูป <code>k</code> หายไป $1$ ดีกรีของ $i$ (เหลือ $O(n^4)$)!</em>`
+          }
+        ],
+        shortcut: `<strong>วิธีเขียนแก้ 3 บรรทัด:</strong> เห็น <code>if (j % i == 0)</code> ในช่วง $1..i^2$ → เขียน $i(1 + 2 + \\dots + i) = \\frac{i^3 + i^2}{2}$ → ซัม $i$ ถึง $n$ บวกกำลัง $+1$ ได้ <strong>$O(n^4)$</strong> ทันที!`,
+        defaultN: 3,
+        maxN: 6,
+        simulate: function (n) {
+          let total = 0, breakdown = [];
+          for (let i = 1; i <= n; i++) {
+            let sub = 0;
+            for (let j = 1; j <= i * i; j++) {
+              if (j % i === 0) {
+                for (let k = 1; k <= j; k++) sub++;
+              }
+            }
+            total += sub;
+            breakdown.push(`i=${i} → ${sub} รอบ`);
+          }
+          return { total, breakdown };
+        }
+      },
+      {
+        id: 10,
+        group: 'trap',
+        badge: 'เงื่อนไขรากที่สอง · ถอดรากขอบบน',
+        difficulty: 'ปานกลาง',
+        title: 'กรณีที่ 10: เงื่อนไขยกกำลังในหัวลูปนอก (i * i <= n) ซ้อนลูปสามเหลี่ยม j <= i',
+        bigO: 'O(n)',
+        shortLoop: 'i=1..√n (i*i≤n) · j=1..i',
+        midResult: "$i$ (วิ่งถึง $\\sqrt{n}$)",
+        closedSummary: "$\\frac{\\sqrt{n}(\\sqrt{n}+1)}{2} = \\frac{n + \\sqrt{n}}{2}$",
+        code: `sum = 0;\nfor (i = 1; i * i <= n; i++)\n    for (j = 1; j <= i; j++)\n        sum++;`,
+        steps: [
+          {
+            title: 'ขั้นที่ 1: แปลงเงื่อนไข i * i <= n เป็นขอบบนของซิกม่า',
+            body: `แก้อสมการ $i^2 \\le n$ จะได้ขอบบนของตัวแปร $i$ คือ $i \\le \\sqrt{n}$ (หรือ $\\lfloor \\sqrt{n} \\rfloor$):
+              $$T(n) = \\sum_{i=1}^{\\sqrt{n}} \\sum_{j=1}^{i} 1$$`
+          },
+          {
+            title: 'ขั้นที่ 2: ยุบลูปใน (j) และลูปนอก (i) ด้วยสูตร ∑i จาก summation.pdf',
+            body: `ยุบ $\\sum_{j=1}^{i} 1 = i$ แล้วแทนขอบบน $\\sqrt{n}$ ลงในสูตร $\\sum i = \\frac{\\text{ขอบบน}(\\text{ขอบบน}+1)}{2}$:
+              $$T(n) = \\sum_{i=1}^{\\sqrt{n}} i = \\frac{\\sqrt{n}(\\sqrt{n} + 1)}{2} = \\frac{n + \\sqrt{n}}{2}$$
+              <strong>สรุป Big-O:</strong> พจน์นำคือ $\\frac{n}{2} \\implies$ <strong>$O(n)$</strong> (ไม่ได้เป็น $O(n^2)$ แม้จะเป็นลูปซ้อน 2 ชั้น!)`
+          }
+        ],
+        shortcut: `<strong>วิธีเขียนแก้ 3 บรรทัด:</strong> เห็น <code>i * i &lt;= n</code> → เปลี่ยนขอบบนเป็น $\\sqrt{n}$ ทันที → ซัม $i$ ถึง $\\sqrt{n}$ ได้ $(\\sqrt{n})^2 = \\mathbf{O(n)}$!`,
+        defaultN: 9,
+        maxN: 25,
+        simulate: function (n) {
+          let total = 0, breakdown = [];
+          for (let i = 1; i * i <= n; i++) {
+            let sub = 0;
+            for (let j = 1; j <= i; j++) sub++;
+            total += sub;
+            breakdown.push(`i=${i} → ${sub} รอบ`);
+          }
+          return { total, breakdown };
+        }
+      },
+      {
+        id: 11,
+        group: 'trap',
+        badge: 'Geometric Summation · กรณี 0 < a < 1 ใน PDF',
+        difficulty: 'ปานกลาง',
+        title: 'กรณีที่ 11: ลูปนอกหารครึ่งลงเรื่อย ๆ (i = i / 2) ซ้อนลูปใน j <= i',
+        bigO: 'O(n)',
+        shortLoop: 'i=n, n/2, n/4..≥1 · j=1..i',
+        midResult: "$i$ (วิ่ง $n, \\frac{n}{2}, \\frac{n}{4}, \\dots, 1$)",
+        closedSummary: "$2n - 1$ (จาก $\\frac{1}{1 - 1/2} = 2$)",
+        code: `sum = 0;\nfor (i = n; i >= 1; i = i / 2)\n    for (j = 1; j <= i; j++)\n        sum++;`,
+        steps: [
+          {
+            title: 'ขั้นที่ 1: ยุบลูปในสุด (j) และไล่ค่าของ i ที่ลดลงครึ่งหนึ่งทุกรอบ',
+            body: `ในแต่ละรอบของ $i$ ลูปในทำงาน $\\sum_{j=1}^{i} 1 = i$ ครั้ง โดยค่าของ $i$ เริ่มจาก $n$ แล้วหาร $2$ ไปเรื่อย ๆ คือ $n, \\frac{n}{2}, \\frac{n}{4}, \\dots, 1$:
+              $$T(n) = n + \\frac{n}{2} + \\frac{n}{4} + \\dots + 1 = n \\left( 1 + \\frac{1}{2} + \\left(\\frac{1}{2}\\right)^2 + \\dots \\right)$$`
+          },
+          {
+            title: 'ขั้นที่ 2: ยุบด้วยสูตร Geometric Summation กรณี 0 < a < 1 จาก summation.pdf',
+            body: `เทียบกับหน้า 4 ของ <code>summation.pdf</code> โดยที่ $a = \\frac{1}{2}$ (เข้าเงื่อนไข $0 &lt; a &lt; 1$):
+              $$S = \\frac{1}{1 - a} = \\frac{1}{1 - \\frac{1}{2}} = 2 \\quad \\text{(ลู่เข้าค่าคงที่ } O(1)\\text{)}$$
+              นำกลับไปคูณ $n$ ด้านหน้า จะได้ $T(n) \\approx 2n$ (และค่าเป๊ะเมื่อ $n = 2^p$ คือ $2n - 1$)
+              <br><strong>สรุป Big-O:</strong> <strong>$O(n)$</strong>`
+          }
+        ],
+        shortcut: `<strong>วิธีเขียนแก้ 3 บรรทัด:</strong> ดึง $n$ ออกหน้าวงเล็บได้ $n(1 + \\frac{1}{2} + \\frac{1}{4} + \\dots) \\le n \\cdot \\frac{1}{1 - 1/2} = 2n \\implies \\mathbf{O(n)}$ (ตรงกับกรณี $0 &lt; a &lt; 1$ ใน PDF เป๊ะ!)`,
+        defaultN: 8,
+        maxN: 16,
+        simulate: function (n) {
+          let total = 0, breakdown = [];
+          for (let i = n; i >= 1; i = Math.floor(i / 2)) {
+            let sub = 0;
+            for (let j = 1; j <= i; j++) sub++;
+            total += sub;
+            breakdown.push(`i=${i} → ${sub} รอบ`);
+          }
+          return { total, breakdown };
+        }
+      },
+      {
+        id: 12,
+        group: 'trap',
+        badge: 'Harmonic Series · ตัวหลอก O(n log n)',
+        difficulty: 'ยาก',
+        title: 'กรณีที่ 12: ลูปในกระโดดทีละ i (j = j + i) — อนุกรมฮาร์มอนิก O(n log n)',
+        bigO: 'O(n \\log n)',
+        shortLoop: 'i=1..n · j=1..n (j += i)',
+        midResult: "$\\approx \\frac{n}{i}$ รอบ",
+        closedSummary: "$\\sum_{i=1}^{n} \\frac{n}{i} = n\\sum_{i=1}^{n}\\frac{1}{i} \\approx n\\ln n$",
+        code: `sum = 0;\nfor (i = 1; i <= n; i++)\n    for (j = 1; j <= n; j = j + i)\n        sum++;`,
+        steps: [
+          {
+            title: 'ขั้นที่ 1: นับจำนวนรอบของลูปใน (j เพิ่มทีละ i จนถึง n)',
+            body: `ในแต่ละรอบของ $i$:
+              <ul class="list-disc pl-5 mt-1 space-y-0.5">
+                <li>$i = 1$: <code>j</code> เดินทีละ $1$ ทำ $n$ รอบ</li>
+                <li>$i = 2$: <code>j</code> เดินทีละ $2$ ทำ $\\approx \\frac{n}{2}$ รอบ</li>
+                <li>$i = 3$: <code>j</code> เดินทีละ $3$ ทำ $\\approx \\frac{n}{3}$ รอบ</li>
+                <li>... จนถึง $i = n$: ทำ $1 = \\frac{n}{n}$ รอบ</li>
+              </ul>`
+          },
+          {
+            title: 'ขั้นที่ 2: ดึง n ออกหน้าซิกม่าแล้วใช้อนุกรมฮาร์มอนิก (Harmonic Series)',
+            body: `นำจำนวนรอบทุกรอบของ $i$ มาบวกกันแล้วดึงตัวร่วม $n$ ออกมา:
+              $$T(n) \\approx \\sum_{i=1}^{n} \\frac{n}{i} = n \\left( 1 + \\frac{1}{2} + \\frac{1}{3} + \\dots + \\frac{1}{n} \\right) = n \\sum_{i=1}^{n} \\frac{1}{i}$$
+              เนื่องจากอนุกรมฮาร์มอนิก $\\sum_{i=1}^{n} \\frac{1}{i} \\approx \\ln n = \\Theta(\\log n)$ จึงได้:
+              $$T(n) \\approx n \\ln n \\implies \\mathbf{O(n \\log n)}$$`
+          }
+        ],
+        shortcut: `<strong>วิธีเขียนแก้ 3 บรรทัด:</strong> เห็น <code>j = j + i</code> ถึง $n$ → แต่ละรอบทำ $\\frac{n}{i}$ ครั้ง → ดึง $n$ ออกได้ $n\\sum_{i=1}^{n}\\frac{1}{i} \\approx n\\ln n \\implies \\mathbf{O(n \\log n)}$ (ห้ามเผลอตอบ $O(n^2)$!)`,
+        defaultN: 6,
+        maxN: 12,
+        simulate: function (n) {
+          let total = 0, breakdown = [];
+          for (let i = 1; i <= n; i++) {
+            let sub = 0;
+            for (let j = 1; j <= n; j += i) sub++;
+            total += sub;
+            breakdown.push(`i=${i} → ${sub} รอบ`);
+          }
+          return { total, breakdown };
+        }
+      }
+    ];
+
+    // =========================================================================
+    // STATE & RENDERING
+    // =========================================================================
+    let currentFilter = 'all';
+    const simValues = {};
+    CASES.forEach(c => { simValues[c.id] = c.defaultN; });
+
+    function escapeHtml(str) {
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function highlightCode(raw) {
+      let s = escapeHtml(raw);
+      s = s.replace(/\b(\d+)\b/g, '<span class="text-amber-300">$1</span>');
+      s = s.replace(/\b(for|while|if|else)\b/g, '<span class="text-emerald-300 font-semibold">$1</span>');
+      return s;
+    }
+
+    function renderMath() {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false },
+            { left: '\\(', right: '\\)', display: false },
+            { left: '\\[', right: '\\]', display: true }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    function toggleRef() {
+      const body = document.getElementById('ref-body');
+      const btn = document.getElementById('btn-toggle-ref');
+      const hidden = body.classList.toggle('hidden');
+      btn.textContent = hidden ? 'แสดงตารางสูตร' : 'พับตารางสูตร';
+    }
+
+    function setFilter(group) {
+      currentFilter = group;
+      ['all', 'core', 'bound', 'trap'].forEach(k => {
+        const el = document.getElementById(`ft-${k}`);
+        if (el) el.setAttribute('aria-selected', String(k === group));
+      });
+      renderCases();
+      renderMath();
+    }
+
+    function updateSim(caseId, val) {
+      const c = CASES.find(x => x.id === caseId);
+      if (!c) return;
+      const n = Math.max(1, Math.min(c.maxN, parseInt(val, 10) || 1));
+      simValues[caseId] = n;
+      const res = c.simulate(n);
+      const outEl = document.getElementById(`sim-out-${caseId}`);
+      const nLabel = document.getElementById(`sim-n-${caseId}`);
+      if (nLabel) nLabel.textContent = n;
+      if (outEl) {
+        outEl.innerHTML = `
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <span class="text-xs sm:text-sm text-slate-700">จำนวนรอบที่โค้ดรันจริงเมื่อ <strong>$n = ${n}$</strong>:</span>
+            <span class="font-mono text-lg font-bold text-emerald-900">${res.total.toLocaleString()} รอบ</span>
+          </div>
+          <div class="mt-1.5 flex flex-wrap gap-1.5">
+            ${res.breakdown.map(b => `<span class="px-2 py-0.5 rounded-md bg-white border border-emerald-200 font-mono text-xs text-slate-700">${b}</span>`).join('')}
+          </div>`;
+        renderMath();
+      }
+    }
+
+    function renderQuickJump() {
+      document.getElementById('quick-jump').innerHTML = CASES.map(c =>
+        `<a href="#case-${c.id}" onclick="if(currentFilter!=='all'&&currentFilter!=='${c.group}')setFilter('all');" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:border-emerald-700 hover:text-emerald-900 font-mono font-semibold text-slate-700 transition">${c.id}</a>`
+      ).join('');
+    }
+
+    function renderSummaryTable() {
+      document.getElementById('summary-tbody').innerHTML = CASES.map(c => `
+        <tr class="hover:bg-slate-50">
+          <td class="py-2.5 px-3 font-mono font-bold text-emerald-900 whitespace-nowrap">กรณี ${c.id}</td>
+          <td class="py-2.5 px-3 font-mono text-xs text-slate-700">${c.shortLoop}</td>
+          <td class="py-2.5 px-3">${c.midResult}</td>
+          <td class="py-2.5 px-3">${c.closedSummary}</td>
+          <td class="py-2.5 px-3 font-bold text-emerald-900 whitespace-nowrap">$${c.bigO}$</td>
+        </tr>`).join('');
+    }
+
+    function renderCases() {
+      const list = currentFilter === 'all' ? CASES : CASES.filter(c => c.group === currentFilter);
+      const diffColors = {
+        'ง่าย': 'bg-emerald-50 text-emerald-800 border-emerald-200',
+        'ปานกลาง': 'bg-amber-50 text-amber-900 border-amber-200',
+        'ยาก': 'bg-rose-50 text-rose-800 border-rose-200'
+      };
+
+      document.getElementById('cases-container').innerHTML = list.map(c => {
+        const nVal = simValues[c.id];
+        const res = c.simulate(nVal);
+
+        const stepsHtml = c.steps.map(s => `
+          <div class="step-box p-3.5 sm:p-4">
+            <div class="text-sm font-heading font-bold text-emerald-950 mb-1">${s.title}</div>
+            <div class="text-sm text-slate-700 leading-relaxed">${s.body}</div>
+          </div>`).join('');
+
+        return `
+          <article id="case-${c.id}" class="case-card p-5 sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-1 rounded-lg bg-emerald-900 text-white font-mono font-bold text-xs">กรณีที่ ${c.id}</span>
+                <span class="text-xs font-heading font-medium text-slate-500">${c.badge}</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full border text-xs font-heading font-medium ${diffColors[c.difficulty]}">ระดับ: ${c.difficulty}</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-emerald-900 text-amber-300 text-xs font-mono font-bold">$${c.bigO}$</span>
+              </div>
+            </div>
+
+            <h3 class="text-base sm:text-lg font-bold text-slate-900 font-heading mb-3">${c.title}</h3>
+
+            <pre class="mb-4 p-4 rounded-xl bg-slate-900 text-slate-100 font-mono text-xs sm:text-sm overflow-x-auto leading-relaxed"><code>${highlightCode(c.code)}</code></pre>
+
+            <div class="space-y-3 mb-4">${stepsHtml}</div>
+
+            <div class="shortcut-box p-3.5 sm:p-4 text-sm text-amber-950 mb-4 leading-relaxed">
+              ${c.shortcut}
+            </div>
+
+            <!-- Interactive Live n Simulator -->
+            <div class="sim-box p-3.5 sm:p-4">
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-2">
+                <label for="slider-${c.id}" class="text-xs font-heading font-bold text-emerald-950">
+                  ทดลองแทนค่า $n$ เช็กจำนวนรอบจริงของโค้ดนี้: <span id="sim-n-${c.id}" class="font-mono text-sm text-emerald-800">${nVal}</span>
+                </label>
+                <input
+                  id="slider-${c.id}"
+                  type="range"
+                  min="1"
+                  max="${c.maxN}"
+                  value="${nVal}"
+                  oninput="updateSim(${c.id}, this.value)"
+                  class="w-40 accent-emerald-800 cursor-pointer"
+                />
+              </div>
+              <div id="sim-out-${c.id}">
+                <div class="flex flex-wrap items-baseline justify-between gap-2">
+                  <span class="text-xs sm:text-sm text-slate-700">จำนวนรอบที่โค้ดรันจริงเมื่อ <strong>$n = ${nVal}$</strong>:</span>
+                  <span class="font-mono text-lg font-bold text-emerald-900">${res.total.toLocaleString()} รอบ</span>
+                </div>
+                <div class="mt-1.5 flex flex-wrap gap-1.5">
+                  ${res.breakdown.map(b => `<span class="px-2 py-0.5 rounded-md bg-white border border-emerald-200 font-mono text-xs text-slate-700">${b}</span>`).join('')}
+                </div>
+              </div>
+            </div>
+          </article>`;
+      }).join('');
+    }
+
+    function init() {
+      renderQuickJump();
+      renderSummaryTable();
+      renderCases();
+      renderMath();
+    }
+
+    window.addEventListener('DOMContentLoaded', init);
+    window.addEventListener('load', renderMath);
+  </script>
+</body>
+
+</html>
