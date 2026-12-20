@@ -1,0 +1,1236 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ข้อสอบวิเคราะห์อัลกอริทึม O, Ω, Θ (แปลไทยครบ 32 ข้อ · Part A–E)</title>
+  <meta name="description" content="แบบทดสอบวิเคราะห์ความซับซ้อนของอัลกอริทึม O, Ω, Θ แปลไทยครบทั้ง 32 ข้อ (Part A–E) จากไฟล์ homework_3.pdf พร้อมโหมดฝึกทำ โหมดสอบจำลอง เฉลยลัดตามที่อาจารย์สอน และเฉลยละเอียด" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Prompt, Sarabun, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Sarabun', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            display: ['Prompt', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f5f4ef;
+      --surface: #ffffff;
+      --ink: #1b2925;
+      --muted: #647069;
+      --line: #dedfd7;
+      --green: #355747;
+      --green-dark: #233d32;
+      --green-wash: #e8eee8;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+
+    h1, h2, h3, h4, .font-heading {
+      font-family: 'Prompt', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    .katex { font-size: 1.04em; }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+
+    .site-header {
+      background: rgba(255, 255, 255, 0.97);
+      border-color: var(--line);
+    }
+
+    .page-shell { max-width: 1180px; }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--green-dark);
+      color: #f8f6ee;
+      font: 600 15px/1 'JetBrains Mono', monospace;
+    }
+
+    .mode-switch {
+      background: #f2f1eb;
+      border-color: var(--line);
+    }
+
+    .mode-btn {
+      min-height: 38px;
+      border-radius: 9px;
+      color: #526058;
+      cursor: pointer;
+    }
+
+    .mode-btn.is-active {
+      background: #ffffff;
+      color: var(--green-dark);
+      box-shadow: 0 1px 3px rgba(27, 41, 37, 0.14);
+    }
+
+    .hero-panel {
+      border-radius: 18px;
+      background: var(--green-dark);
+      color: #f7f6f0;
+      padding: 28px 32px;
+    }
+
+    .cat-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 5px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #eeede7;
+    }
+
+    .cat-tab {
+      min-height: 38px;
+      padding: 7px 13px;
+      border: 0;
+      border-radius: 9px;
+      background: transparent;
+      color: #556159;
+      font: 500 13px/1.4 'Prompt', sans-serif;
+      cursor: pointer;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+
+    .cat-tab:hover { color: var(--green-dark); }
+    .cat-tab[aria-selected="true"] {
+      background: #ffffff;
+      color: var(--green-dark);
+      box-shadow: 0 1px 3px rgba(27, 41, 37, 0.12);
+    }
+
+    .question-card {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: 0 2px 8px rgba(27, 41, 37, 0.04);
+      scroll-margin-top: 112px;
+    }
+
+    .option-card {
+      min-height: 52px;
+      border-radius: 11px;
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+    }
+
+    .option-card:not(.disabled):hover {
+      border-color: #7c9486;
+      background: #f5f8f4;
+      transform: translateY(-1px);
+    }
+
+    .shortcut-box {
+      border: 1px solid #e6d5a8;
+      border-radius: 11px;
+      background: #fdf9ec;
+    }
+
+    .detail-box {
+      border: 1px solid #d5e1d7;
+      border-radius: 11px;
+      background: #f1f5f0;
+    }
+
+    button:focus-visible {
+      outline: 3px solid #a47737;
+      outline-offset: 2px;
+    }
+
+    @media (max-width: 767px) {
+      .hero-panel { padding: 22px 18px; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-emerald-100 selection:text-emerald-950">
+
+  <!-- Sticky Header -->
+  <header class="site-header sticky top-0 z-30 border-b">
+    <div class="page-shell mx-auto px-4 sm:px-6 lg:px-8 py-3">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="brand-mark flex items-center justify-center shrink-0" aria-hidden="true">Θ(n)</div>
+          <div>
+            <div class="text-base sm:text-lg font-bold text-slate-900 leading-tight font-heading">
+              คลังข้อสอบ O, Ω, Θ แปลไทยครบ 32 ข้อ (Part A–E)
+            </div>
+            <p class="text-xs sm:text-sm text-slate-500">
+              แปลตรงจาก homework_3.pdf · มีทั้งเฉลยลัดตามที่อาจารย์สอนและเฉลยละเอียดทุกข้อ
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="mode-switch inline-flex rounded-xl p-1 border" role="group" aria-label="โหมดการทำข้อสอบ">
+            <button id="btn-mode-practice" type="button" onclick="setMode('practice')" class="mode-btn px-3 py-1.5 text-xs sm:text-sm font-heading font-semibold transition is-active">
+              โหมดฝึกทำ (เฉลยทันที)
+            </button>
+            <button id="btn-mode-exam" type="button" onclick="setMode('exam')" class="mode-btn px-3 py-1.5 text-xs sm:text-sm font-heading font-semibold transition">
+              โหมดสอบจำลอง (ส่งตอนจบ)
+            </button>
+          </div>
+
+          <button type="button" onclick="toggleCheatSheet()" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-heading font-semibold bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 transition cursor-pointer">
+            โพยสูตร O, Ω, Θ
+          </button>
+
+          <button type="button" onclick="resetAll()" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-heading font-medium bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 transition cursor-pointer">
+            เริ่มใหม่
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="mt-3 flex items-center gap-3">
+        <div class="h-1.5 flex-1 rounded-full bg-slate-200 overflow-hidden">
+          <div id="progress-bar" class="h-full bg-emerald-700 transition-all duration-300 rounded-full" style="width: 0%"></div>
+        </div>
+        <span id="progress-text" class="text-xs font-heading font-semibold text-slate-600 whitespace-nowrap">
+          ทำแล้ว 0 / 32 ข้อ
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="page-shell flex-1 w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- Hero Banner -->
+    <section class="hero-panel mb-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-end">
+        <div class="lg:col-span-9">
+          <p class="font-mono text-xs tracking-widest text-emerald-200 uppercase">ASYMPTOTIC ANALYSIS EXAM PRACTICE · HOMEWORK_3.PDF (THAI EDITION)</p>
+          <h1 class="mt-1.5 text-2xl sm:text-3xl font-bold leading-snug font-heading">
+            แบบฝึกหัดข้อสอบปรนัย O, Ω, Θ แปลไทยครบ 32 ข้อ (Part A – Part E)
+          </h1>
+          <p class="mt-2 text-sm sm:text-base text-emerald-100/90 leading-relaxed max-w-3xl">
+            ครอบคลุมครบทุกส่วนจากเอกสาร <strong>homework_3.pdf</strong>: <strong>Part A นิยามอย่างเป็นทางการ (1–8)</strong>, <strong>Part B การหาและกระชับขอบเขต (9–14)</strong>, <strong>Part C การเปรียบเทียบอัตราการเติบโต (15–18)</strong>, <strong>Part D การวิเคราะห์โค้ด (19–25)</strong> และ <strong>Part E การตีความและกับดักที่พบบ่อย (26–32)</strong> — ทุกข้อเฉลยคู่กันทั้ง <strong>เฉลยลัดตามที่อาจารย์สอน</strong> และ <strong>เฉลยละเอียด</strong> ครับ
+          </p>
+        </div>
+        <div class="lg:col-span-3 lg:border-l lg:border-white/20 lg:pl-6 flex lg:block items-baseline gap-4 pt-3 lg:pt-0 border-t border-white/20 lg:border-t-0">
+          <div class="font-mono text-3xl sm:text-4xl font-semibold text-amber-300">32 ข้อ</div>
+          <div class="text-xs sm:text-sm text-emerald-100 mt-1">เฉลยลัด + เฉลยละเอียดครบ<br>สลับโหมดฝึก/สอบจำลองได้</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Summary Banner -->
+    <section id="summary-section" class="hidden mb-6 rounded-2xl bg-white border border-slate-200 p-5 sm:p-6">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+        <div class="flex items-start sm:items-center gap-4">
+          <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-emerald-50 border-2 border-emerald-300 flex flex-col items-center justify-center shrink-0">
+            <span id="score-number" class="text-2xl sm:text-3xl font-heading font-bold text-emerald-800">0</span>
+            <span id="score-total" class="text-xs font-heading font-medium text-emerald-600">เต็ม 32</span>
+          </div>
+          <div>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-heading font-semibold bg-emerald-100 text-emerald-800 mb-1">
+              สรุปผลการทำข้อสอบ
+            </span>
+            <h2 id="score-title" class="text-lg sm:text-xl font-bold text-slate-900 font-heading">คะแนนรวมของคุณ</h2>
+            <p class="text-sm text-slate-600 mt-0.5">ดูคะแนนแยกตาม Part A–E และกดทำเฉพาะข้อที่ผิดซ้ำได้ทันที</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button id="btn-retry-wrong" type="button" onclick="retryWrongQuestions()" class="px-4 py-2.5 rounded-xl text-sm font-heading font-semibold bg-rose-600 hover:bg-rose-700 text-white transition cursor-pointer">
+            ทำเฉพาะข้อที่ตอบผิดอีกครั้ง
+          </button>
+          <button type="button" onclick="resetAll()" class="px-4 py-2.5 rounded-xl text-sm font-heading font-semibold bg-slate-900 hover:bg-slate-800 text-white transition cursor-pointer">
+            เริ่มทำใหม่ทั้งหมด
+          </button>
+        </div>
+      </div>
+      <div id="category-breakdown" class="mt-5 pt-5 border-t border-slate-100 grid grid-cols-2 sm:grid-cols-5 gap-3"></div>
+    </section>
+
+    <!-- Part Filter Bar -->
+    <div class="mb-5">
+      <div class="cat-tabs" role="tablist" aria-label="กรองตามหมวด Part A-E">
+        <button id="cat-all" type="button" role="tab" aria-selected="true" onclick="setCategoryFilter('all')" class="cat-tab">ทั้งหมด (32)</button>
+        <button id="cat-A" type="button" role="tab" aria-selected="false" onclick="setCategoryFilter('A')" class="cat-tab">Part A: นิยาม (8)</button>
+        <button id="cat-B" type="button" role="tab" aria-selected="false" onclick="setCategoryFilter('B')" class="cat-tab">Part B: ขอบเขต (6)</button>
+        <button id="cat-C" type="button" role="tab" aria-selected="false" onclick="setCategoryFilter('C')" class="cat-tab">Part C: อัตราโต (4)</button>
+        <button id="cat-D" type="button" role="tab" aria-selected="false" onclick="setCategoryFilter('D')" class="cat-tab">Part D: วิเคราะห์โค้ด (7)</button>
+        <button id="cat-E" type="button" role="tab" aria-selected="false" onclick="setCategoryFilter('E')" class="cat-tab">Part E: กับดัก (7)</button>
+        <button id="cat-wrong" type="button" role="tab" aria-selected="false" onclick="setCategoryFilter('wrong')" class="cat-tab hidden text-rose-700">เฉพาะข้อที่ผิด</button>
+      </div>
+    </div>
+
+    <!-- 2-Column Layout -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div id="questions-container" class="lg:col-span-8 space-y-5"></div>
+
+      <aside class="lg:col-span-4 lg:sticky lg:top-28 space-y-5">
+        <div class="rounded-2xl bg-white border border-slate-200 p-5">
+          <div class="flex items-center justify-between mb-3">
+            <h3 id="navigator-heading" class="text-sm font-bold text-slate-900 font-heading">แผนผังข้อสอบ (1–32)</h3>
+            <span id="nav-status-pill" class="text-xs font-heading font-semibold px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-800">
+              โหมดฝึกทำ
+            </span>
+          </div>
+
+          <div id="nav-legend" class="flex flex-wrap items-center gap-3 text-xs text-slate-500 mb-3 pb-3 border-b border-slate-100"></div>
+
+          <div id="navigator-grid" class="grid grid-cols-8 sm:grid-cols-8 lg:grid-cols-6 gap-1.5"></div>
+
+          <div id="exam-submit-box" class="hidden mt-4 pt-4 border-t border-slate-100">
+            <button type="button" onclick="submitExam()" class="w-full py-3 px-4 rounded-xl bg-emerald-800 hover:bg-emerald-950 text-white font-heading font-semibold text-sm transition cursor-pointer">
+              ส่งคำตอบทั้งหมดและตรวจคะแนน
+            </button>
+            <p class="text-xs text-center text-slate-500 mt-2">เปลี่ยนคำตอบได้ตลอดจนกว่าจะกดส่ง</p>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-slate-900 text-slate-100 p-5 text-xs sm:text-sm leading-relaxed">
+          <div class="font-heading font-semibold text-amber-300 mb-2">สรุปกฎเหล็ก 5 ข้อ (กันโดนหลอกใน Part A–E)</div>
+          <ul class="list-disc pl-4 space-y-1.5 text-slate-200">
+            <li><strong>$O$</strong> = ไม่เกิน ($\le$), <strong>$\Omega$</strong> = อย่างน้อย ($\ge$), <strong>$\Theta$</strong> = เท่ากันทั้งบนและล่าง</li>
+            <li>ฐานของ $\log$ ไม่ต่างกัน ($\log_2 n = \Theta(\log_{10} n)$)</li>
+            <li>$2^{n+1} = 2\cdot 2^n = \Theta(2^n)$ แต่ $2^{2n} = 4^n \neq \Theta(2^n)$</li>
+            <li>พหุนามกำลังบวกใด ๆ ($n^{0.5}$) ชนะ $(\log n)^k$ เสมอเมื่อ $n \to \infty$</li>
+            <li>อนุกรมฮาร์มอนิก $1 + \frac{1}{2} + \dots + \frac{1}{n} = \Theta(\log n)$</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="mt-12 border-t border-slate-200 bg-white/70 py-5 text-center text-xs sm:text-sm text-slate-500">
+    คลังข้อสอบ O, Ω, Θ แปลไทยครบ 32 ข้อ (Part A–E) จากไฟล์ homework_3.pdf · พร้อมเฉลยลัดและเฉลยละเอียด
+  </footer>
+
+  <!-- Quick Formula Cheat Sheet Modal -->
+  <div id="cheat-modal" class="hidden fixed inset-0 z-50 bg-slate-900/55 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="cheat-title">
+    <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[88vh] flex flex-col overflow-hidden shadow-2xl border border-slate-200">
+      <div class="bg-emerald-950 text-white px-5 py-3.5 flex items-center justify-between gap-3">
+        <div>
+          <p class="font-mono text-[11px] text-emerald-300">ASYMPTOTIC ANALYSIS CHEAT SHEET</p>
+          <h2 id="cheat-title" class="text-base sm:text-lg font-bold font-heading">โพยสูตรลัดตามที่อาจารย์สอน: นิยาม $O, \Omega, \Theta$ &amp; ลำดับการเติบโต</h2>
+        </div>
+        <button type="button" onclick="toggleCheatSheet()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-heading font-semibold cursor-pointer">ปิด ✕</button>
+      </div>
+      <div class="p-5 overflow-y-auto space-y-4 text-sm text-slate-700 leading-relaxed">
+        <div class="rounded-xl border border-emerald-200 bg-emerald-50 p-4">
+          <h3 class="font-bold text-emerald-950 font-heading mb-2">1. นิยามอย่างเป็นทางการ ($c, c_1, c_2, n_0 &gt; 0$)</h3>
+          <ul class="list-disc pl-5 space-y-1">
+            <li><strong>$f(n) = O(g(n))$:</strong> $f(n) \le c \cdot g(n)$ สำหรับทุก $n \ge n_0$ (ขอบเขตบน)</li>
+            <li><strong>$f(n) = \Omega(g(n))$:</strong> $f(n) \ge c \cdot g(n)$ สำหรับทุก $n \ge n_0$ (ขอบเขตล่าง)</li>
+            <li><strong>$f(n) = \Theta(g(n))$:</strong> $c_1 g(n) \le f(n) \le c_2 g(n)$ สำหรับทุก $n \ge n_0$ (เทียบเท่าเป็นทั้ง $O$ และ $\Omega$)</li>
+          </ul>
+        </div>
+        <div class="rounded-xl border border-amber-200 bg-amber-50 p-4">
+          <h3 class="font-bold text-amber-950 font-heading mb-2">2. สูตรลัดที่ออกสอบบ่อยมาก</h3>
+          <ul class="list-disc pl-5 space-y-1">
+            <li><strong>Stirling:</strong> $\log(n!) = \Theta(n \log n)$</li>
+            <li><strong>Harmonic:</strong> $H_n = 1 + \frac{1}{2} + \frac{1}{3} + \dots + \frac{1}{n} = \Theta(\log n)$</li>
+            <li><strong>ลูปสามเหลี่ยม:</strong> $\sum_{i=1}^{n} i = \frac{n(n+1)}{2} = \Theta(n^2)$ · 3 ชั้น $\sum\sum\sum 1 = \Theta(n^3)$</li>
+            <li><strong>ลูปกระโดด <code>step i</code>:</strong> $\sum_{i=1}^{n} \frac{n}{i} = n H_n = \Theta(n \log n)$</li>
+          </ul>
+        </div>
+        <div class="rounded-xl bg-emerald-950 text-white p-4 text-center">
+          <div class="text-xs font-heading font-semibold text-amber-300 mb-1">บันไดอัตราการเติบโต (ช้า $\to$ เร็ว)</div>
+          <div>$\Theta(1) &lt; \Theta(\log n) &lt; \Theta((\log n)^k) &lt; \Theta(\sqrt{n}) &lt; \Theta(n) &lt; \Theta(n\log n) &lt; \Theta(n^2) &lt; \Theta(n^3) &lt; \Theta(2^n) &lt; \Theta(3^n) &lt; \Theta(n!)$</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Non-blocking Confirm Modal -->
+  <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200">
+      <h3 class="text-lg font-bold text-slate-900 font-heading">ยังทำข้อสอบไม่ครบทุกข้อ</h3>
+      <p id="confirm-modal-text" class="text-sm text-slate-600 mt-1.5 leading-relaxed"></p>
+      <div class="mt-6 flex items-center justify-end gap-2.5">
+        <button type="button" onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl text-sm font-heading font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">กลับไปทำต่อ</button>
+        <button type="button" onclick="finalizeExamSubmission()" class="px-4 py-2 rounded-xl text-sm font-heading font-semibold bg-emerald-800 hover:bg-emerald-950 text-white cursor-pointer">ยืนยันส่งคำตอบ</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 32 EXACT QUESTIONS FROM HOMEWORK_3.PDF (TRANSLATED TO THAI)
+    // WITH BOTH TEACHER'S SHORTCUT & DETAILED EXPLANATION
+    // =========================================================================
+    const QUESTIONS = [
+      // ==================== PART A: นิยามอย่างเป็นทางการ (ข้อ 1–8) ====================
+      {
+        id: 1,
+        part: 'A',
+        partName: 'Part A — นิยามอย่างเป็นทางการ',
+        question: 'เงื่อนไขใดคือคำนิยามของ $f(n) = O(g(n))$? (โดยที่ $c, c_1, c_2$ และ $n_0$ แทนค่าคงที่บวก)',
+        options: [
+          { label: 'A', text: '$c_1 \\cdot g(n) \\le f(n) \\le c_2 \\cdot g(n)$ สำหรับทุก $n \\ge n_0$' },
+          { label: 'B', text: '$f(n) \\le c \\cdot g(n)$ สำหรับ $n$ จำนวนอนันต์ค่า' },
+          { label: 'C', text: '$f(n) \\le c \\cdot g(n)$ สำหรับทุก $n \\ge n_0$' },
+          { label: 'D', text: '$f(n) \\ge c \\cdot g(n)$ สำหรับทุก $n \\ge n_0$' }
+        ],
+        correctIndex: 2,
+        shortcut: 'จำสั้น ๆ: <strong>$O$ = ขอบเขตบน ($\le$)</strong> และต้องจริง <strong>สำหรับทุก (for all) $n \ge n_0$</strong> → ตอบ <strong>C</strong> ทันที!',
+        detail: 'ตามนิยามของ Big-O ฟังก์ชัน $f(n)$ จะโตไม่เกิน $g(n)$ ก็ต่อเมื่อมีค่าคงที่บวก $c$ และจุดเริ่มต้น $n_0$ ที่ทำให้ $f(n) \\le c \\cdot g(n)$ เป็นจริงสำหรับ <strong>ทุกค่า $n \\ge n_0$</strong> ส่วนตัวเลือก A คือนิยามของ $\\Theta$, ตัวเลือก B ผิดเพราะใช้คำว่า "จำนวนอนันต์ค่า" (ไม่ได้คุมทุกค่าตั้งแต่ $n_0$ เป็นต้นไป) และตัวเลือก D คือนิยามของ $\\Omega$'
+      },
+      {
+        id: 2,
+        part: 'A',
+        partName: 'Part A — นิยามอย่างเป็นทางการ',
+        question: 'เงื่อนไขใดคือคำนิยามของ $f(n) = \\Omega(g(n))$? (โดยที่ $c$ และ $n_0$ แทนค่าคงที่บวก)',
+        options: [
+          { label: 'A', text: '$f(n) \\ge c \\cdot g(n)$ สำหรับอย่างน้อยหนึ่งค่าของ $n \\ge n_0$' },
+          { label: 'B', text: '$f(n) = c \\cdot g(n)$ สำหรับทุก $n \\ge n_0$' },
+          { label: 'C', text: '$f(n) \\le c \\cdot g(n)$ สำหรับทุก $n \\ge n_0$' },
+          { label: 'D', text: '$f(n) \\ge c \\cdot g(n)$ สำหรับทุก $n \\ge n_0$' }
+        ],
+        correctIndex: 3,
+        shortcut: 'จำสั้น ๆ: <strong>$\\Omega$ = ขอบเขตล่าง ($\ge$)</strong> และต้องจริง <strong>ทุกค่า $n \ge n_0$</strong> → ตอบ <strong>D</strong>!',
+        detail: 'Big-Omega ($\\Omega$) คือขอบเขตล่าง (Lower Bound) แปลว่า $f(n)$ โตอย่างน้อยเท่ากับ $c \\cdot g(n)$ สำหรับ <strong>ทุก $n \\ge n_0$</strong> ตัวเลือก A ผิดเพราะบอกว่าแค่ "อย่างน้อยหนึ่งค่า" ส่วน B บังคับเครื่องหมายเท่ากับ และ C คือ Big-O'
+      },
+      {
+        id: 3,
+        part: 'A',
+        partName: 'Part A — นิยามอย่างเป็นทางการ',
+        question: 'ข้อความใดสมมูล (มีความหมายเหมือนกันเป๊ะ) กับ $f(n) = \\Theta(g(n))$?',
+        options: [
+          { label: 'A', text: '$f(n) = O(g(n))$ และ $f(n) = \\Omega(g(n))$' },
+          { label: 'B', text: '$f(n) = \\Omega(g(n))$ แต่ไม่เป็น $f(n) = O(g(n))$' },
+          { label: 'C', text: '$f(n) = O(g(n))$ แต่ไม่เป็น $f(n) = \\Omega(g(n))$' },
+          { label: 'D', text: '$f(n) = O(g(n))$ หรือ $f(n) = \\Omega(g(n))$' }
+        ],
+        correctIndex: 0,
+        shortcut: '<strong>$\\Theta$ = ประกบทั้งบนและล่าง</strong> ต้องเชื่อมด้วยคำว่า <strong>"และ (AND)"</strong> ไม่ใช่ "หรือ (OR)" → ตอบ <strong>A</strong>!',
+        detail: 'อสมการ $c_1 g(n) \\le f(n) \\le c_2 g(n)$ แยกได้เป็น $f(n) \\le c_2 g(n)$ (คือ $O$) <strong>และ</strong> $f(n) \\ge c_1 g(n)$ (คือ $\\Omega$) พร้อมกันทั้งสองเงื่อนไข (ระวังตัวเลือก D ที่หลอกใช้คำว่า "หรือ")'
+      },
+      {
+        id: 4,
+        part: 'A',
+        partName: 'Part A — นิยามอย่างเป็นทางการ',
+        question: 'ในนิยามของ $O, \\Omega$ และ $\\Theta$ ค่าขีดเริ่ม $n_0$ มีจุดประสงค์เพื่ออะไร?',
+        options: [
+          { label: 'A', text: 'เป็นขนาดอินพุตที่ใหญ่ที่สุดที่อัลกอริทึมสามารถรองรับได้' },
+          { label: 'B', text: 'ช่วยให้ขอบเขตสามารถละเลยพฤติกรรมของ $f$ เมื่ออินพุตมีขนาดเล็กได้' },
+          { label: 'C', text: 'ต้องเลือกให้มีค่าเท่ากับ $1$ เสมอ' },
+          { label: 'D', text: 'ใช้ปรับสเกล $g(n)$ เพื่อให้อสมการกลายเป็นสมการเท่ากัน' }
+        ],
+        correctIndex: 1,
+        shortcut: 'Asymptotic สนใจเฉพาะตอน <strong>$n$ ใหญ่ ๆ</strong> ดังนั้น $n_0$ มีไว้ <strong>ข้ามค่า $n$ เล็ก ๆ</strong> ที่อสมการยังไม่จริง → ตอบ <strong>B</strong>!',
+        detail: 'ในการวิเคราะห์เชิงเส้นกำกับ (Asymptotic Analysis) เราสนใจอัตราการเติบโตเมื่อ $n \\to \\infty$ ค่า $n_0$ จึงอนุญาตให้ไม่ต้องสนใจค่า $n$ เล็ก ๆ ในช่วงแรก (เช่น $100n$ อาจมากกว่า $n^2/100$ ตอน $n$ น้อย ๆ แต่พอพ้น $n_0 = 10^4$ ไปแล้ว $n^2/100$ จะแซงตลอดกาล)'
+      },
+      {
+        id: 5,
+        part: 'A',
+        partName: 'Part A — นิยามอย่างเป็นทางการ',
+        question: 'คู่ค่าคงที่ใดเป็นพยานยืนยันว่า $3n + 2 = O(n)$ นั่นคือทำให้อสมการ $3n + 2 \\le c \\cdot n$ เป็นจริงสำหรับทุก $n \\ge n_0$?',
+        options: [
+          { label: 'A', text: '$c = 4, \\; n_0 = 2$' },
+          { label: 'B', text: '$c = 2, \\; n_0 = 10$' },
+          { label: 'C', text: '$c = 4, \\; n_0 = 1$' },
+          { label: 'D', text: '$c = 3, \\; n_0 = 1$' }
+        ],
+        correctIndex: 0,
+        shortcut: 'ลองเอา $n = n_0$ เสียบเช็กเลย! ข้อ C ได้ $3(1)+2 = 5 \\le 4$ (ผิด!) ข้อ A ได้ $3(2)+2 = 8 \\le 8$ (จริงและจริงตลอด!) → ตอบ <strong>A</strong>!',
+        detail: 'แก้อสมการ $3n + 2 \\le 4n \\iff 2 \\le n$ ดังนั้นเมื่อ $c = 4$ อสมการจะเป็นจริงสำหรับทุก $n \\ge 2$ พอดี! เช็กช้อยส์อื่น: B ได้ $3n+2 \\le 2n$ (ไม่มีทางจริงเมื่อ $n > 0$), C พังที่ $n = 1$ ($5 \\not\\le 4$), D ได้ $2 \\le 0$ (เท็จเสมอ)'
+      },
+      {
+        id: 6,
+        part: 'A',
+        partName: 'Part A — นิยามอย่างเป็นทางการ',
+        question: 'ถ้า $f(n) = O(g(n))$ ข้อความใดต่อไปนี้จะต้องเป็นจริงด้วยเสมอ?',
+        options: [
+          { label: 'A', text: '$g(n) = \\Theta(f(n))$' },
+          { label: 'B', text: '$g(n) = \\Omega(f(n))$' },
+          { label: 'C', text: '$f(n) = \\Omega(g(n))$' },
+          { label: 'D', text: '$g(n) = O(f(n))$' }
+        ],
+        correctIndex: 1,
+        shortcut: 'มองเป็นอสมการ: $f \\le g$ กลับด้านย่อมได้ <strong>$g \\ge f$</strong> นั่นคือ <strong>$g(n) = \\Omega(f(n))$</strong> → ตอบ <strong>B</strong>!',
+        detail: 'นี่คือสมบัติ <strong>Transpose Symmetry</strong>: จาก $f(n) \\le c \\cdot g(n)$ ย้าย $c$ มาหารจะได้ $g(n) \\ge \\frac{1}{c} \\cdot f(n)$ สำหรับทุก $n \\ge n_0$ ซึ่งตรงตามนิยาม $g(n) = \\Omega(f(n))$ เป๊ะ ส่วน A, C, D ไม่จำเป็นต้องจริง (เช่น $f(n) = n, g(n) = n^2$)'
+      },
+      {
+        id: 7,
+        part: 'A',
+        partName: 'Part A — นิยามอย่างเป็นทางการ',
+        question: 'ถ้า $f(n) = O(g(n))$ และ $g(n) = O(h(n))$ จะสามารถสรุปอะไรได้?',
+        options: [
+          { label: 'A', text: '$h(n) = O(f(n))$' },
+          { label: 'B', text: 'ไม่สามารถสรุปอะไรได้' },
+          { label: 'C', text: '$f(n) = \\Omega(h(n))$' },
+          { label: 'D', text: '$f(n) = O(h(n))$' }
+        ],
+        correctIndex: 3,
+        shortcut: 'สมบัติถ่ายทอด: $f \\le g$ และ $g \\le h \\implies$ <strong>$f \\le h$</strong> คือ <strong>$f(n) = O(h(n))$</strong> → ตอบ <strong>D</strong>!',
+        detail: 'จาก $f(n) \\le c_1 g(n)$ (เมื่อ $n \\ge n_1$) และ $g(n) \\le c_2 h(n)$ (เมื่อ $n \\ge n_2$) จะได้ $f(n) \\le (c_1 c_2) h(n)$ สำหรับทุก $n \\ge \\max(n_1, n_2)$ ดังนั้น $f(n) = O(h(n))$ เป็นจริงเสมอ (Transitivity)'
+      },
+      {
+        id: 8,
+        part: 'A',
+        partName: 'Part A — นิยามอย่างเป็นทางการ',
+        question: 'ถ้าทั้ง $f(n) = O(g(n))$ และ $g(n) = O(f(n))$ เป็นจริงทั้งคู่ จะสรุปผลอะไรได้?',
+        options: [
+          { label: 'A', text: '$f(n)$ เติบโตช้ากว่า $g(n)$ อย่างแท้จริง' },
+          { label: 'B', text: 'สรุปอะไรไม่ได้ เพราะสองข้อความขัดแย้งกัน' },
+          { label: 'C', text: '$f(n) = \\Theta(g(n))$' },
+          { label: 'D', text: '$f(n) = g(n)$ สำหรับทุกค่าของ $n$' }
+        ],
+        correctIndex: 2,
+        shortcut: '$f \\le g$ และ $g \\le f$ แปลว่าโตระดับเดียวกันเป๊ะ → <strong>$f(n) = \\Theta(g(n))$</strong> → ตอบ <strong>C</strong>!',
+        detail: 'จากข้อ 6: $g(n) = O(f(n))$ สมมูลกับ $f(n) = \\Omega(g(n))$ เมื่อรวมกับ $f(n) = O(g(n))$ จึงได้ $f(n) = \\Theta(g(n))$ (ระวังข้อ D ผิด เพราะ $f$ กับ $g$ ต่างกันด้วยค่าคงที่ได้ เช่น $2n$ กับ $5n$)'
+      },
+
+      // ==================== PART B: การหาขอบเขตและกระชับขอบเขต (ข้อ 9–14) ====================
+      {
+        id: 9,
+        part: 'B',
+        partName: 'Part B — การหาและกระชับขอบเขต',
+        question: 'สำหรับ $f(n) = 3n^2 + 5n + 100$ ข้อความทั้งสี่ข้อด้านล่างเป็น<strong>จริงทั้งหมด</strong> ข้อใดอธิบายอัตราการเติบโตของ $f$ ได้แม่นยำ (กระชับ) ที่สุด?',
+        options: [
+          { label: 'A', text: '$f(n) = O(n^2 \\log n)$' },
+          { label: 'B', text: '$f(n) = \\Omega(n)$' },
+          { label: 'C', text: '$f(n) = O(n^3)$' },
+          { label: 'D', text: '$f(n) = \\Theta(n^2)$' }
+        ],
+        correctIndex: 3,
+        shortcut: 'ดีกรีสูงสุดคือ $n^2$ และ <strong>$\\Theta$</strong> กระชับที่สุด (ประกบทั้งบนและล่าง) → ตอบ <strong>D</strong>!',
+        detail: 'พหุนามดีกรี $2$ มีอัตราการเติบโตตรงกับ $\\Theta(n^2)$ ส่วน $O(n^2 \\log n)$ และ $O(n^3)$ เป็นขอบเขตบนที่หลวมเกินไป และ $\\Omega(n)$ เป็นขอบเขตล่างที่หลวมเกินไป'
+      },
+      {
+        id: 10,
+        part: 'B',
+        partName: 'Part B — การหาและกระชับขอบเขต',
+        question: 'ข้อใดต่อไปนี้<strong>ไม่ใช่</strong>ขอบเขตบนที่ถูกต้อง (NOT a valid upper bound) สำหรับ $f(n) = n \\log n$?',
+        options: [
+          { label: 'A', text: '$O(n^2)$' },
+          { label: 'B', text: '$O(n^{1.5})$' },
+          { label: 'C', text: '$O(n \\log n)$' },
+          { label: 'D', text: '$O(n)$' }
+        ],
+        correctIndex: 3,
+        shortcut: 'หาตัวที่ <strong>เล็กกว่า $n \\log n$</strong> → มีแค่ <strong>$O(n)$</strong> ตัวเดียวที่เอาไม่อยู่! → ตอบ <strong>D</strong>!',
+        detail: 'ขอบเขตบน $O(g(n))$ ต้องโตเท่ากับหรือเร็วกว่า $n \\log n$: ทั้ง $n^2$, $n^{1.5}$ และ $n \\log n$ ต่างก็โตไม่ช้ากว่า $n \\log n$ จึงเป็นจริงหมด แต่ $n$ โตช้ากว่า $n \\log n$ ($\\lim \\frac{n\\log n}{n} = \\infty$) จึงเป็นขอบเขตบนไม่ได้'
+      },
+      {
+        id: 11,
+        part: 'B',
+        partName: 'Part B — การหาและกระชับขอบเขต',
+        question: 'กำหนดให้ $f(n) = 100n$ และ $g(n) = n^2 / 100$ ข้อความใดต่อไปนี้เป็นจริง?',
+        options: [
+          { label: 'A', text: '$f(n) = \\Theta(g(n))$' },
+          { label: 'B', text: '$f(n) = O(g(n))$' },
+          { label: 'C', text: '$g(n) = O(f(n))$' },
+          { label: 'D', text: '$f(n) = \\Omega(g(n))$ เพราะ $100n$ มีค่ามากกว่าจนถึง $n = 10^4$' }
+        ],
+        correctIndex: 1,
+        shortcut: 'ตัดค่าคงที่ $100$ ทิ้ง! เหลือเทียบ $n$ กับ $n^2$ → $n \\le n^2$ คือ <strong>$f(n) = O(g(n))$</strong> → ตอบ <strong>B</strong>!',
+        detail: 'เมื่อ $n \\ge 10{,}000$ จะได้ $100n \\le \\frac{n^2}{100}$ ตลอดไป (เลือก $c = 1, n_0 = 10^4$) ดังนั้น $f(n) = O(g(n))$ ตัวเลือก D เป็นกับดักเพราะ Asymptotic ไม่สนใจช่วง $n < 10^4$'
+      },
+      {
+        id: 12,
+        part: 'B',
+        partName: 'Part B — การหาและกระชับขอบเขต',
+        question: 'ฟังก์ชัน $\\log_2 n$ และ $\\log_{10} n$ เปรียบเทียบกันในเชิงเส้นกำกับ (asymptotically) ได้อย่างไร?',
+        options: [
+          { label: 'A', text: 'ต่างกันเพียงตัวคูณค่าคงที่ จึงอยู่ในชั้น $\\Theta$ เดียวกัน' },
+          { label: 'B', text: '$\\log_2 n$ โตเร็วกว่า โดยอัตราส่วน $\\log_2 n / \\log_{10} n$ เพิ่มขึ้นอย่างไร้ขอบเขต' },
+          { label: 'C', text: '$\\log_2 n$ โตเร็วกว่าเป็นจำนวน $n$ เท่า' },
+          { label: 'D', text: '$\\log_2 n$ โตเร็วกว่าเป็นจำนวน $\\log n$ เท่า' }
+        ],
+        correctIndex: 0,
+        shortcut: '<strong>ฐานของ $\\log$ ไม่มีผลต่อ Big-O / $\\Theta$</strong> เพราะเปลี่ยนฐานได้แค่คูณค่าคงที่ → ตอบ <strong>A</strong>!',
+        detail: 'จากสูตรเปลี่ยนฐานลอการิทึม $\\log_2 n = (\\log_2 10) \\cdot \\log_{10} n \\approx 3.322 \\cdot \\log_{10} n$ อัตราส่วนเป็นค่าคงที่คงตัวเสมอ จึงอยู่ในชั้น $\\Theta(\\log n)$ เดียวกัน'
+      },
+      {
+        id: 13,
+        part: 'B',
+        partName: 'Part B — การหาและกระชับขอบเขต',
+        question: 'ข้อความใดเกี่ยวกับเลขยกกำลังฐาน $2$ ต่อไปนี้เป็น<strong>จริง</strong>?',
+        options: [
+          { label: 'A', text: '$2^{n+1} = \\Theta(n \\cdot 2^n)$' },
+          { label: 'B', text: '$2^{n+1} = \\Theta(2^n)$' },
+          { label: 'C', text: '$2^{2n} = \\Theta(2^n)$' },
+          { label: 'D', text: '$2^n = \\Theta(n!)$' }
+        ],
+        correctIndex: 1,
+        shortcut: 'แตกกำลัง: $2^{n+1} = 2 \\cdot 2^n$ (คูณค่าคงที่ 2 → ตัดได้!) แต่ $2^{2n} = 4^n$ (คนละฐาน → ตัดไม่ได้!) → ตอบ <strong>B</strong>!',
+        detail: 'เช็กทีละข้อ: $2^{n+1} = 2 \\cdot 2^n$ ต่างจาก $2^n$ แค่ค่าคงที่ $2$ จึงเป็น $\\Theta(2^n)$ (B จริง!) ส่วน C ผิดเพราะ $2^{2n} = (2^2)^n = 4^n$ ซึ่ง $\\frac{4^n}{2^n} = 2^n \\to \\infty$, A ผิดเพราะอัตราส่วนเป็น $\\frac{2}{n} \\to 0$ และ D ผิดเพราะ $n!$ โตเร็วกว่า $2^n$ มหาศาล'
+      },
+      {
+        id: 14,
+        part: 'B',
+        partName: 'Part B — การหาและกระชับขอบเขต',
+        question: 'ค่าเชิงเส้นกำกับ (asymptotic value) ที่ถูกต้องของ $\\log(n!)$ คือข้อใด?',
+        options: [
+          { label: 'A', text: '$\\Theta(n \\log n)$' },
+          { label: 'B', text: '$\\Theta(\\log n)$' },
+          { label: 'C', text: '$\\Theta(n)$' },
+          { label: 'D', text: '$\\Theta(n^2)$' }
+        ],
+        correctIndex: 0,
+        shortcut: 'จำสูตรทอง Stirling: <strong>$\\log(n!) = \\Theta(n \\log n)$</strong> (พื้นฐานพิสูจน์ Lower Bound ของ Comparison Sort) → ตอบ <strong>A</strong>!',
+        detail: 'ขอบเขตบน: $n! \\le n^n \\implies \\log(n!) \\le n \\log n = O(n \\log n)$ และขอบเขตล่าง: $n! \\ge (n/2)^{n/2} \\implies \\log(n!) \\ge \\frac{n}{2}\\log(n/2) = \\Omega(n \\log n)$ จึงสรุปได้ว่า $\\log(n!) = \\Theta(n \\log n)$'
+      },
+
+      // ==================== PART C: การเปรียบเทียบอัตราการเติบโต (ข้อ 15–18) ====================
+      {
+        id: 15,
+        part: 'C',
+        partName: 'Part C — การเปรียบเทียบอัตราการเติบโต',
+        question: 'ฟังก์ชันใดต่อไปนี้เติบโต<strong>ช้าที่สุด</strong>เมื่อ $n \\to \\infty$?',
+        options: [
+          { label: 'A', text: '$(\\log n)^2$' },
+          { label: 'B', text: '$\\sqrt{n}$' },
+          { label: 'C', text: '$\\log n$' },
+          { label: 'D', text: '$n / \\log n$' }
+        ],
+        correctIndex: 2,
+        shortcut: 'เรียงจากช้า $\\to$ เร็ว: <strong>$\\log n$</strong> $< (\\log n)^2 < \\sqrt{n} < n / \\log n$ → ตอบ <strong>C</strong>!',
+        detail: 'ตระกูล $\\log$ โตช้ากว่าพหุนาม ($\\sqrt{n} = n^{0.5}$ และ $n/\\log n$) เสมอ และเมื่อเทียบภายในตระกูล $\\log$ ด้วยกัน $\\log n$ โตช้ากว่า $(\\log n)^2$'
+      },
+      {
+        id: 16,
+        part: 'C',
+        partName: 'Part C — การเปรียบเทียบอัตราการเติบโต',
+        question: 'ตัวเลือกใดเรียงลำดับฟังก์ชันจากเติบโต<strong>ช้าที่สุดไปเร็วที่สุด</strong>ได้ถูกต้อง?',
+        options: [
+          { label: 'A', text: '$\\sqrt{n}, \\; \\log n, \\; n \\log n, \\; 2^n, \\; n^2$' },
+          { label: 'B', text: '$\\log n, \\; \\sqrt{n}, \\; n^2, \\; n \\log n, \\; 2^n$' },
+          { label: 'C', text: '$\\log n, \\; n \\log n, \\; \\sqrt{n}, \\; n^2, \\; 2^n$' },
+          { label: 'D', text: '$\\log n, \\; \\sqrt{n}, \\; n \\log n, \\; n^2, \\; 2^n$' }
+        ],
+        correctIndex: 3,
+        shortcut: 'จำบันได: <strong>$\\log n < \\sqrt{n} < n\\log n < n^2 < 2^n$</strong> → ตอบ <strong>D</strong>!',
+        detail: 'เช็กทีละขั้น: ลอการิทึม ($\\log n$) $<$ ราก ($n^{0.5}$) $<$ $n\\log n$ $<$ พหุนาม ($n^2$) $<$ เอ็กซ์โพเนนเชียล ($2^n$) ตัวเลือก D เรียงถูกครบทุกคู่'
+      },
+      {
+        id: 17,
+        part: 'C',
+        partName: 'Part C — การเปรียบเทียบอัตราการเติบโต',
+        question: 'ฟังก์ชันคู่ใดอยู่ในชั้น $\\Theta$ <strong>เดียวกัน</strong>?',
+        options: [
+          { label: 'A', text: '$2^n$ และ $3^n$' },
+          { label: 'B', text: '$n$ และ $n \\log n$' },
+          { label: 'C', text: '$\\log n$ และ $\\sqrt{n}$' },
+          { label: 'D', text: '$n^2$ และ $n^2 + n \\log n$' }
+        ],
+        correctIndex: 3,
+        shortcut: 'พจน์นำของ $n^2 + n\\log n$ คือ <strong>$n^2$</strong> (ตัดพจน์รอง $n\\log n$ ทิ้งได้) จึงเท่ากับ $n^2$! → ตอบ <strong>D</strong>!',
+        detail: 'เนื่องจาก $n \\log n = o(n^2)$ จึงได้ $n^2 \\le n^2 + n \\log n \\le 2n^2$ (อยู่ใน $\\Theta(n^2)$ เดียวกัน) ส่วน A คนละฐานเอ็กซ์โพเนนเชียล ($\\frac{3^n}{2^n} = 1.5^n \\to \\infty$), B และ C ต่างก็โตไม่เท่ากัน'
+      },
+      {
+        id: 18,
+        part: 'C',
+        partName: 'Part C — การเปรียบเทียบอัตราการเติบโต',
+        question: 'เมื่อ $n \\to \\infty$ ฟังก์ชันใดเติบโตเร็วกว่ากันระหว่าง $n^{0.5}$ กับ $(\\log n)^3$?',
+        options: [
+          { label: 'A', text: '$(\\log n)^3$' },
+          { label: 'B', text: 'เติบโตด้วยอัตราเท่ากัน' },
+          { label: 'C', text: '$n^{0.5}$' },
+          { label: 'D', text: 'ขึ้นอยู่กับฐานของลอการิทึม' }
+        ],
+        correctIndex: 2,
+        shortcut: 'กฎเหล็กอาจารย์: <strong>พหุนามกำลังบวกใด ๆ ($n^\\epsilon$) ชนะ $(\\log n)^k$ เสมอ</strong> เมื่อ $n \\to \\infty$ → ตอบ <strong>C</strong>!',
+        detail: 'ใช้กฎโลปิตาลหรือแทน $n = 2^t$: จะได้เทียบ $2^{0.5t}$ (เอ็กซ์โพเนนเชียล) กับ $t^3$ (พหุนาม) ซึ่ง $2^{0.5t}$ โตแซง $t^3$ ขาดลอยเมื่อ $t \\to \\infty$ ดังนั้น $n^{0.5}$ โตเร็วกว่า $(\\log n)^3$ เสมอไม่ว่าจะใช้ $\\log$ ฐานใด'
+      },
+
+      // ==================== PART D: การวิเคราะห์โค้ด (ข้อ 19–25) ====================
+      {
+        id: 19,
+        part: 'D',
+        partName: 'Part D — การวิเคราะห์โค้ด',
+        question: 'เวลาการทำงาน (running time) ของโค้ดต่อไปนี้คือข้อใด? (ลูป <code>for i = a to b</code> รวมทั้ง $a$ และ $b$)',
+        code: `for i = 1 to n:\n    for j = 1 to n:\n        x = x + 1`,
+        options: [
+          { label: 'A', text: '$\\Theta(n^2)$' },
+          { label: 'B', text: '$\\Theta(n^3)$' },
+          { label: 'C', text: '$\\Theta(n)$' },
+          { label: 'D', text: '$\\Theta(n \\log n)$' }
+        ],
+        correctIndex: 0,
+        shortcut: 'ลูปซ้อนอิสระ 2 ชั้น (ชั้นละ $n$ รอบ) → คูณกัน $n \\times n = $ <strong>$\\Theta(n^2)$</strong> → ตอบ <strong>A</strong>!',
+        detail: 'ตั้งซัมเมชั่น $\\sum_{i=1}^{n} \\sum_{j=1}^{n} 1 = \\sum_{i=1}^{n} n = n^2$ คำสั่ง <code>x = x + 1</code> ทำงานเป๊ะ $n^2$ ครั้ง จึงได้ $\\Theta(n^2)$'
+      },
+      {
+        id: 20,
+        part: 'D',
+        partName: 'Part D — การวิเคราะห์โค้ด',
+        question: 'คำสั่ง <code>x = x + 1</code> ทำงานทั้งหมด<strong>กี่ครั้งเป๊ะ ๆ</strong>? (ขอบเขตลูปเป็นแบบรวมหัวท้าย ดังนั้นลูปในวิ่ง $j = i, i+1, \\dots, n$)',
+        code: `for i = 1 to n:\n    for j = i to n:\n        x = x + 1`,
+        options: [
+          { label: 'A', text: '$2n$' },
+          { label: 'B', text: '$n^2$' },
+          { label: 'C', text: '$n(n + 1) / 2$' },
+          { label: 'D', text: '$n(n - 1) / 2$' }
+        ],
+        correctIndex: 2,
+        shortcut: 'ลองแทน $n = 2$: $i=1$ ทำ $2$ ครั้ง ($j=1,2$), $i=2$ ทำ $1$ ครั้ง ($j=2$) รวม $3$ ครั้ง → เช็กช้อยส์ $\\frac{2(3)}{2} = 3$ → ตอบ <strong>C</strong>!',
+        detail: 'ในแต่ละรอบ $i$ ลูปในทำงาน $n - i + 1$ ครั้ง เมื่อรวมตั้งแต่ $i = 1$ ถึง $n$ จะได้ $n + (n - 1) + (n - 2) + \\dots + 1 = \\sum_{k=1}^{n} k = \\frac{n(n + 1)}{2}$'
+      },
+      {
+        id: 21,
+        part: 'D',
+        partName: 'Part D — การวิเคราะห์โค้ด',
+        question: 'เวลาการทำงานของโค้ดต่อไปนี้คือข้อใด?',
+        code: `i = 1\nwhile i < n:\n    i = i × 2`,
+        options: [
+          { label: 'A', text: '$\\Theta(n)$' },
+          { label: 'B', text: '$\\Theta(\\log n)$' },
+          { label: 'C', text: '$\\Theta(n \\log n)$' },
+          { label: 'D', text: '$\\Theta(\\sqrt{n})$' }
+        ],
+        correctIndex: 1,
+        shortcut: 'เห็น <code>i = i × 2</code> (คูณทีละคงที่จนถึง $n$) → จำนวนรอบคือ <strong>$\\Theta(\\log n)$</strong> ทันที! → ตอบ <strong>B</strong>!',
+        detail: 'หลังผ่านไป $k$ รอบ ค่าของ $i$ จะเท่ากับ $2^k$ ลูปหยุดเมื่อ $2^k \\ge n \\implies k = \\lceil \\log_2 n \\rceil$ รอบ จึงใช้เวลา $\\Theta(\\log n)$'
+      },
+      {
+        id: 22,
+        part: 'D',
+        partName: 'Part D — การวิเคราะห์โค้ด',
+        question: 'เวลาการทำงานของโค้ดต่อไปนี้คือข้อใด?',
+        code: `for i = 1 to n:\n    j = 1\n    while j < n:\n        j = j × 2`,
+        options: [
+          { label: 'A', text: '$\\Theta(n \\log n)$' },
+          { label: 'B', text: '$\\Theta(\\log n)$' },
+          { label: 'C', text: '$\\Theta(n^2)$' },
+          { label: 'D', text: '$\\Theta(n)$' }
+        ],
+        correctIndex: 0,
+        shortcut: 'ลูปนอก $n$ รอบ × ลูปในอิสระ $\\log_2 n$ รอบ = <strong>$\\Theta(n \\log n)$</strong> → ตอบ <strong>A</strong>!',
+        detail: 'ลูป <code>while</code> ด้านในเริ่ม <code>j = 1</code> แล้วคูณ $2$ จนถึง $n$ (ไม่ขึ้นกับ $i$) จึงทำ $\\Theta(\\log n)$ รอบคงที่ในทุกรอบของลูปนอก <code>for i = 1 to n</code> เมื่อคูณกันจึงได้ $\\Theta(n \\log n)$'
+      },
+      {
+        id: 23,
+        part: 'D',
+        partName: 'Part D — การวิเคราะห์โค้ด',
+        question: 'เวลาการทำงานของโค้ดลูปสามเหลี่ยม 3 ชั้นต่อไปนี้คือข้อใด?',
+        code: `for i = 1 to n:\n    for j = 1 to i:\n        for k = 1 to j:\n            x = x + 1`,
+        options: [
+          { label: 'A', text: '$\\Theta(n^3)$' },
+          { label: 'B', text: '$\\Theta(n^3 \\log n)$' },
+          { label: 'C', text: '$\\Theta(n^2 \\log n)$' },
+          { label: 'D', text: '$\\Theta(n^2)$' }
+        ],
+        correctIndex: 0,
+        shortcut: 'กฎบวกกำลัง $+1$ จากในออกนอก: <code>k</code> ได้ $j$ → <code>j</code> ได้ $i^2$ → <code>i</code> ได้ <strong>$\\Theta(n^3)$</strong> → ตอบ <strong>A</strong>!',
+        detail: 'ยุบซัมเมชั่นทีละชั้น: $\\sum_{i=1}^{n} \\sum_{j=1}^{i} \\sum_{k=1}^{j} 1 = \\sum_{i=1}^{n} \\sum_{j=1}^{i} j = \\sum_{i=1}^{n} \\frac{i^2 + i}{2} = \\frac{n(n+1)(n+2)}{6} = \\Theta(n^3)$'
+      },
+      {
+        id: 24,
+        part: 'D',
+        partName: 'Part D — การวิเคราะห์โค้ด',
+        question: 'เวลาการทำงานของโค้ดต่อไปนี้คือข้อใด? (ลูปในวิ่ง $j = 1, 1+i, 1+2i, \\dots$ จนถึง $n$)',
+        code: `for i = 1 to n:\n    for j = 1 to n step i:\n        x = x + 1`,
+        options: [
+          { label: 'A', text: '$\\Theta(n)$' },
+          { label: 'B', text: '$\\Theta(n \\log n)$' },
+          { label: 'C', text: '$\\Theta(n\\sqrt{n})$' },
+          { label: 'D', text: '$\\Theta(n^2)$' }
+        ],
+        correctIndex: 1,
+        shortcut: 'เห็น <code>step i</code> ถึง $n$ → ทำ $\\frac{n}{i}$ รอบ → ดึง $n$ ออกเป็น <strong>Harmonic $n \\sum \\frac{1}{i} = \\Theta(n \\log n)$</strong> → ตอบ <strong>B</strong>!',
+        detail: 'ในแต่ละรอบของ $i$ ลูปในกระโดดทีละ $i$ จึงทำประมาณ $\\frac{n}{i}$ รอบ เมื่อรวมตั้งแต่ $i = 1$ ถึง $n$ จะได้ $\\sum_{i=1}^{n} \\frac{n}{i} = n\\left(1 + \\frac{1}{2} + \\dots + \\frac{1}{n}\\right) = n \\cdot \\Theta(\\log n) = \\Theta(n \\log n)$'
+      },
+      {
+        id: 25,
+        part: 'D',
+        partName: 'Part D — การวิเคราะห์โค้ด',
+        question: 'อัลกอริทึมหนึ่งทำงานขั้นตอน A ใช้เวลา $\\Theta(n^2)$ แล้วทำขั้นตอน B ต่อ ใช้เวลา $\\Theta(n \\log n)$ เวลาการทำงานรวมทั้งหมดคือข้อใด?',
+        options: [
+          { label: 'A', text: '$\\Theta(n \\log n)$' },
+          { label: 'B', text: '$\\Theta(n^3)$' },
+          { label: 'C', text: '$\\Theta(n^2 \\log n)$' },
+          { label: 'D', text: '$\\Theta(n^2)$' }
+        ],
+        correctIndex: 3,
+        shortcut: 'ทำต่อกัน = <strong>บวกกัน = เลือกตัวที่โตเร็วกว่า (max)</strong> → $\\max(n^2, n\\log n) = $ <strong>$\\Theta(n^2)$</strong> → ตอบ <strong>D</strong>!',
+        detail: 'การทำงานแบบเรียงลำดับ (Sequential) ให้นำเวลามาบวกกัน: $\\Theta(n^2) + \\Theta(n \\log n) = \\Theta(\\max(n^2, n \\log n)) = \\Theta(n^2)$ (ห้ามเผลอจับคูณกันเป็น $\\Theta(n^3 \\log n)$ นะครับ!)'
+      },
+
+      // ==================== PART E: การตีความและกับดักที่พบบ่อย (ข้อ 26–32) ====================
+      {
+        id: 26,
+        part: 'E',
+        partName: 'Part E — การตีความและกับดักที่พบบ่อย',
+        question: 'ตำราเล่มหนึ่งระบุว่า "อัลกอริทึม A ทำงานในเวลา $O(n^2)$" ข้อความนี้บอกอะไรกับเรา?',
+        options: [
+          { label: 'A', text: 'กรณีดีที่สุด (best case) ของ A คือ $n^2$' },
+          { label: 'B', text: 'A ทำงานอย่างน้อย $n^2$ การดำเนินการ' },
+          { label: 'C', text: '$n^2$ เป็นขอบเขตบนของอัตราการเติบโต (ภายใต้ตัวคูณค่าคงที่) โดย A อาจทำงานเร็วกว่านี้ได้มาก' },
+          { label: 'D', text: 'A ทำงานครบ $n^2$ การดำเนินการเป๊ะ ๆ เสมอ' }
+        ],
+        correctIndex: 2,
+        shortcut: '<strong>Big-O คือ "โตไม่เกิน" (Upper Bound)</strong> ไม่ใช่ "เท่ากับเป๊ะ" ดังนั้นอัลกอริทึมอาจเร็วกว่า $n^2$ ได้! → ตอบ <strong>C</strong>!',
+        detail: 'ความเข้าใจผิดยอดฮิตคือคิดว่า $O(n^2)$ แปลว่า "ต้องทำ $n^2$ รอบเสมอ" จริง ๆ แล้ว $O(n^2)$ บอกเพียงแค่ขอบเขตบนว่าอัตราการเติบโตไม่เกิน $c \\cdot n^2$ (เช่น อัลกอริทึม $O(n)$ ก็ถือว่าเป็น $O(n^2)$ ด้วย)'
+      },
+      {
+        id: 27,
+        part: 'E',
+        partName: 'Part E — การตีความและกับดักที่พบบ่อย',
+        question: 'Insertion Sort ใช้เวลา $\\Theta(n)$ ในกรณีดีที่สุด (best case) และ $\\Theta(n^2)$ ในกรณีเลวร้ายที่สุด (worst case) ข้อความใดต่อไปนี้ถูกต้อง?',
+        options: [
+          { label: 'A', text: 'เพราะสองกรณีต่างกัน จึงไม่มีกรณีใดเลยที่มีขอบเขต $\\Theta$ ได้' },
+          { label: 'B', text: 'เวลากรณีเลวร้ายที่สุดคือ $O(n^2)$ และเวลากรณีดีที่สุดคือ $\\Omega(n)$' },
+          { label: 'C', text: 'Big-O ใช้อธิบายได้เฉพาะกรณีเลวร้ายที่สุดเท่านั้น ดังนั้น $\\Theta(n)$ จึงไม่มีความหมาย' },
+          { label: 'D', text: 'เวลาการทำงานคือ $\\Theta(n^2)$ สำหรับทุกอินพุต' }
+        ],
+        correctIndex: 1,
+        shortcut: 'ถ้าเป็น $\\Theta(g)$ ย่อมเป็นทั้ง $O(g)$ และ $\\Omega(g)$ ด้วย! ดังนั้น Worst $= \\Theta(n^2) \\Rightarrow O(n^2)$ และ Best $= \\Theta(n) \\Rightarrow \\Omega(n)$ → ตอบ <strong>B</strong>!',
+        detail: 'แยกให้ออกระหว่าง <strong>กรณีอินพุต (Best/Worst case)</strong> กับ <strong>สัญลักษณ์ขอบเขต ($O, \\Omega, \\Theta$)</strong> แต่ละกรณีสามารถเขียนเป็น $\\Theta$ ของตัวเองได้ และเพราะ $\\Theta \\implies O$ และ $\\Theta \\implies \\Omega$ ข้อ B จึงถูกต้องสมบูรณ์'
+      },
+      {
+        id: 28,
+        part: 'E',
+        partName: 'Part E — การตีความและกับดักที่พบบ่อย',
+        question: 'อัลกอริทึม P ใช้ $1000n$ ขั้นตอน ส่วนอัลกอริทึม Q ใช้ $n^2 / 100$ ขั้นตอน เมื่อ $n$ มีขนาดใหญ่เพียงพอ (sufficiently large $n$) ข้อใดถูกต้อง?',
+        options: [
+          { label: 'A', text: 'Q เร็วกว่า เพราะ Q เร็วกว่าทุกค่า $n$ ที่ต่ำกว่าจุดตัด' },
+          { label: 'B', text: 'ทั้งสองอัลกอริทึมใช้เวลาเท่ากัน' },
+          { label: 'C', text: 'Q เร็วกว่า เพราะค่าคงที่ $1/100$ เล็กกว่า $1000$ มาก' },
+          { label: 'D', text: 'P เร็วกว่า' }
+        ],
+        correctIndex: 3,
+        shortcut: 'ดีกรีชนะค่าคงที่เสมอ! $O(n)$ (P) ชนะ $O(n^2)$ (Q) ขาดลอยเมื่อ $n$ ใหญ่พอ → ตอบ <strong>D</strong>!',
+        detail: 'หาจุดตัด: $1000n = \\frac{n^2}{100} \\implies n = 100{,}000$ ดังนั้นเมื่อ $n > 100{,}000$ อัลกอริทึม P ($1000n$) จะทำงานเร็วกว่า Q ($n^2/100$) ตลอดไปและยิ่งห่างขึ้นเรื่อย ๆ'
+      },
+      {
+        id: 29,
+        part: 'E',
+        partName: 'Part E — การตีความและกับดักที่พบบ่อย',
+        question: 'การที่การดำเนินการหนึ่งทำงานในเวลา $\\Theta(1)$ หมายความว่าอย่างไร?',
+        options: [
+          { label: 'A', text: 'ทำงานเสร็จภายใน 1 วินาทีเสมอ' },
+          { label: 'B', text: 'ประมวลผลคำสั่งเครื่องเพียง 1 คำสั่งเป๊ะ ๆ' },
+          { label: 'C', text: 'ต้นทุนเวลาถูกจำกัดไว้ทั้งด้านบนและด้านล่างด้วยค่าคงที่ซึ่งไม่ขึ้นอยู่กับขนาด $n$' },
+          { label: 'D', text: 'ต้นทุนเวลาลดลงเมื่อ $n$ เพิ่มขึ้น' }
+        ],
+        correctIndex: 2,
+        shortcut: '<strong>$\\Theta(1)$ = เวลาคงที่ (Constant Time)</strong> ไม่ขึ้นกับ $n$ (จะกี่คำสั่งหรือกี่มิลลิวินาทีก็ได้ขอแค่คงที่!) → ตอบ <strong>C</strong>!',
+        detail: 'ตามนิยาม $c_1 \\cdot 1 \\le f(n) \\le c_2 \\cdot 1$ นั่นคือไม่ว่าอินพุต $n$ จะใหญ่ขึ้นเท่าไร เวลาทำงานก็ยังคงถูกคุมไว้ระหว่างค่าคงที่ $c_1$ กับ $c_2$ เสมอ ไม่ได้แปลว่าต้อง 1 วินาทีหรือ 1 คำสั่งเครื่อง'
+      },
+      {
+        id: 30,
+        part: 'E',
+        partName: 'Part E — การตีความและกับดักที่พบบ่อย',
+        question: 'ค่าเชิงเส้นกำกับ (asymptotic value) ของผลรวม $1 + \\frac{1}{2} + \\frac{1}{3} + \\dots + \\frac{1}{n}$ คือข้อใด?',
+        options: [
+          { label: 'A', text: '$\\Theta(1)$' },
+          { label: 'B', text: '$\\Theta(\\log n)$' },
+          { label: 'C', text: '$\\Theta(n)$' },
+          { label: 'D', text: '$\\Theta(\\sqrt{n})$' }
+        ],
+        correctIndex: 1,
+        shortcut: 'จำชื่อและค่าติดปาก: <strong>อนุกรมฮาร์มอนิก $H_n = \\sum_{i=1}^{n}\\frac{1}{i} \\approx \\ln n = \\Theta(\\log n)$</strong> → ตอบ <strong>B</strong>!',
+        detail: 'ผลรวมนี้คือ Harmonic Number $H_n$ ซึ่งประมาณได้ด้วยอินทิกรัล $\\int_1^n \\frac{1}{x}\\,dx = \\ln n$ โดยมีค่า $\\ln n < H_n \\le \\ln n + 1$ จึงเป็น $\\Theta(\\log n)$ (ระวัง! มันไม่ได้ลู่เข้าค่าคงที่ $\\Theta(1)$ เหมือน $\\frac{1}{2^i}$)'
+      },
+      {
+        id: 31,
+        part: 'E',
+        partName: 'Part E — การตีความและกับดักที่พบบ่อย',
+        question: 'การค้นหาแบบทวิภาค (Binary Search) บนอาร์เรย์ที่เรียงลำดับแล้วขนาด $n$ ตัว ทำการเปรียบเทียบกี่ครั้งในกรณีเลวร้ายที่สุด (worst case)?',
+        options: [
+          { label: 'A', text: '$\\Theta(n \\log n)$' },
+          { label: 'B', text: '$\\Theta(1)$' },
+          { label: 'C', text: '$\\Theta(\\log n)$' },
+          { label: 'D', text: '$\\Theta(n)$' }
+        ],
+        correctIndex: 2,
+        shortcut: 'Binary Search ตัดข้อมูลทิ้งทีละครึ่ง ($T(n) = T(n/2) + 1$) → <strong>$\\Theta(\\log n)$</strong> → ตอบ <strong>C</strong>!',
+        detail: 'ในกรณีเลวร้ายที่สุด (หาไม่เจอหรือเจอที่ชั้นล่างสุด) ช่วงค้นหาจะลดขนาดลงครึ่งหนึ่งทุกครั้ง $n \\to n/2 \\to n/4 \\to \\dots \\to 1$ ใช้จำนวนรอบ $\\lfloor \\log_2 n \\rfloor + 1 = \\Theta(\\log n)$'
+      },
+      {
+        id: 32,
+        part: 'E',
+        partName: 'Part E — การตีความและกับดักที่พบบ่อย',
+        question: 'ข้อความใดต่อไปนี้เป็น<strong>เท็จ (FALSE)</strong>?',
+        options: [
+          { label: 'A', text: 'ถ้า $f(n) = O(g(n))$ แล้ว $f(n) = \\Theta(g(n))$' },
+          { label: 'B', text: 'ถ้า $f(n) = \\Theta(g(n))$ แล้ว $f(n) = O(g(n))$' },
+          { label: 'C', text: 'ถ้า $f(n) = \\Theta(g(n))$ แล้ว $g(n) = \\Theta(f(n))$' },
+          { label: 'D', text: 'ถ้า $f(n) = \\Theta(g(n))$ แล้ว $f(n) = \\Omega(g(n))$' }
+        ],
+        correctIndex: 0,
+        shortcut: '<strong>$\\Theta \\implies O$ ถูก แต่กลับด้าน $O \\implies \\Theta$ ผิด!</strong> (เช่น $n = O(n^2)$ แต่ $n \\neq \\Theta(n^2)$) → ตอบ <strong>A</strong>!',
+        detail: 'หากรู้เพียงว่า $f(n) = O(g(n))$ เรารู้แค่ขอบเขตบน ($f \\le c \\cdot g$) แต่ไม่รู้ขอบเขตล่าง จึงสรุปเป็น $\\Theta(g(n))$ ไม่ได้ (ตัวอย่างค้าน: $f(n) = n, g(n) = n^2$) ส่วน B, C (Symmetry ของ $\\Theta$) และ D เป็นจริงทั้งหมด'
+      }
+    ];
+
+    // =========================================================================
+    // STATE & RENDERING
+    // =========================================================================
+    let state = {
+      mode: 'practice',
+      userAnswers: {},
+      examSubmitted: false,
+      categoryFilter: 'all',
+      activeQuestionIds: QUESTIONS.map(q => q.id)
+    };
+
+    function escapeHtml(str) {
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function highlightCode(raw) {
+      let s = escapeHtml(raw);
+      s = s.replace(/\b(\d+)\b/g, '<span class="text-amber-300">$1</span>');
+      s = s.replace(/\b(for|to|step|while|if|else)\b/g, '<span class="text-emerald-300 font-semibold">$1</span>');
+      return s;
+    }
+
+    function renderMath() {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false },
+            { left: '\\(', right: '\\)', display: false },
+            { left: '\\[', right: '\\]', display: true }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    function getActiveQuestions() {
+      return QUESTIONS.filter(q => state.activeQuestionIds.includes(q.id));
+    }
+
+    function getFilteredQuestions() {
+      const base = getActiveQuestions();
+      if (state.categoryFilter === 'all') return base;
+      if (state.categoryFilter === 'wrong') {
+        return base.filter(q => state.userAnswers[q.id] !== undefined && state.userAnswers[q.id] !== q.correctIndex);
+      }
+      return base.filter(q => q.part === state.categoryFilter);
+    }
+
+    function isQuestionRevealed(q) {
+      return state.mode === 'practice' ? state.userAnswers[q.id] !== undefined : state.examSubmitted;
+    }
+
+    function setMode(newMode) {
+      if (state.mode === newMode) return;
+      state.mode = newMode;
+      state.examSubmitted = false;
+      document.getElementById('btn-mode-practice').classList.toggle('is-active', newMode === 'practice');
+      document.getElementById('btn-mode-exam').classList.toggle('is-active', newMode === 'exam');
+      const pill = document.getElementById('nav-status-pill');
+      pill.textContent = newMode === 'practice' ? 'โหมดฝึกทำ' : 'โหมดสอบจำลอง';
+      pill.className = newMode === 'practice'
+        ? 'text-xs font-heading font-semibold px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-800'
+        : 'text-xs font-heading font-semibold px-2 py-0.5 rounded-md bg-amber-50 text-amber-800';
+      if (state.categoryFilter === 'wrong') state.categoryFilter = 'all';
+      renderAll();
+    }
+
+    function setCategoryFilter(cat) {
+      state.categoryFilter = cat;
+      ['all', 'A', 'B', 'C', 'D', 'E', 'wrong'].forEach(k => {
+        const el = document.getElementById(`cat-${k}`);
+        if (el) el.setAttribute('aria-selected', String(k === cat));
+      });
+      renderQuestions();
+      renderMath();
+    }
+
+    function selectOption(qId, idx) {
+      if (state.mode === 'practice') {
+        if (state.userAnswers[qId] !== undefined) return;
+        state.userAnswers[qId] = idx;
+      } else {
+        if (state.examSubmitted) return;
+        state.userAnswers[qId] = idx;
+      }
+      renderAll();
+    }
+
+    function submitExam() {
+      const activeQs = getActiveQuestions();
+      const answered = activeQs.filter(q => state.userAnswers[q.id] !== undefined).length;
+      if (answered < activeQs.length) {
+        document.getElementById('confirm-modal-text').textContent =
+          `คุณทำไปแล้ว ${answered} จาก ${activeQs.length} ข้อ (ยังเหลืออีก ${activeQs.length - answered} ข้อ) ต้องการส่งคำตอบเลยหรือไม่?`;
+        document.getElementById('confirm-modal').classList.remove('hidden');
+        return;
+      }
+      finalizeExamSubmission();
+    }
+
+    function closeConfirmModal() {
+      document.getElementById('confirm-modal').classList.add('hidden');
+    }
+
+    function finalizeExamSubmission() {
+      closeConfirmModal();
+      state.examSubmitted = true;
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function retryWrongQuestions() {
+      const activeQs = getActiveQuestions();
+      const wrongIds = activeQs
+        .filter(q => state.userAnswers[q.id] !== undefined && state.userAnswers[q.id] !== q.correctIndex)
+        .map(q => q.id);
+      if (!wrongIds.length) return;
+      state.activeQuestionIds = wrongIds;
+      state.userAnswers = {};
+      state.examSubmitted = false;
+      state.categoryFilter = 'all';
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetAll() {
+      state.activeQuestionIds = QUESTIONS.map(q => q.id);
+      state.userAnswers = {};
+      state.examSubmitted = false;
+      state.categoryFilter = 'all';
+      ['all', 'A', 'B', 'C', 'D', 'E', 'wrong'].forEach(k => {
+        const el = document.getElementById(`cat-${k}`);
+        if (el) el.setAttribute('aria-selected', String(k === 'all'));
+      });
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function scrollToQuestion(qId) {
+      const q = QUESTIONS.find(x => x.id === qId);
+      if (q && state.categoryFilter !== 'all' && state.categoryFilter !== q.part) {
+        setCategoryFilter('all');
+      }
+      setTimeout(() => {
+        const el = document.getElementById(`qcard-${qId}`);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 30);
+    }
+
+    function toggleCheatSheet() {
+      const modal = document.getElementById('cheat-modal');
+      const opening = modal.classList.contains('hidden');
+      modal.classList.toggle('hidden', !opening);
+      document.body.classList.toggle('overflow-hidden', opening);
+      if (opening) renderMath();
+    }
+
+    document.addEventListener('keydown', e => {
+      const modal = document.getElementById('cheat-modal');
+      if (modal && !modal.classList.contains('hidden') && e.key === 'Escape') toggleCheatSheet();
+    });
+
+    function renderProgressAndSummary() {
+      const activeQs = getActiveQuestions();
+      const total = activeQs.length;
+      const answered = activeQs.filter(q => state.userAnswers[q.id] !== undefined).length;
+      const pct = total ? Math.round((answered / total) * 100) : 0;
+
+      document.getElementById('progress-bar').style.width = `${pct}%`;
+      document.getElementById('progress-text').textContent = `ทำแล้ว ${answered} / ${total} ข้อ`;
+      document.getElementById('exam-submit-box').classList.toggle(
+        'hidden',
+        !(state.mode === 'exam' && !state.examSubmitted)
+      );
+
+      const showSummary = (state.mode === 'exam' && state.examSubmitted) ||
+        (state.mode === 'practice' && answered === total && total > 0);
+      const summaryEl = document.getElementById('summary-section');
+      const wrongTab = document.getElementById('cat-wrong');
+
+      if (!showSummary) {
+        summaryEl.classList.add('hidden');
+        wrongTab.classList.add('hidden');
+        return;
+      }
+
+      summaryEl.classList.remove('hidden');
+      let correct = 0, wrong = 0;
+      activeQs.forEach(q => {
+        if (state.userAnswers[q.id] === q.correctIndex) correct++;
+        else wrong++;
+      });
+
+      document.getElementById('score-number').textContent = correct;
+      document.getElementById('score-total').textContent = `เต็ม ${total}`;
+      const ratio = total ? correct / total : 0;
+      document.getElementById('score-title').textContent =
+        ratio >= 0.8
+          ? `ยอดเยี่ยมมาก! คุณได้ ${correct} / ${total} คะแนน (${Math.round(ratio * 100)}%)`
+          : `ได้ ${correct} / ${total} คะแนน (${Math.round(ratio * 100)}%) — ทบทวนข้อที่ผิดเพิ่มเติมได้เลย`;
+
+      document.getElementById('btn-retry-wrong').classList.toggle('hidden', wrong === 0);
+      wrongTab.classList.toggle('hidden', wrong === 0);
+      if (wrong > 0) wrongTab.textContent = `เฉพาะข้อที่ผิด (${wrong})`;
+
+      const partLabels = {
+        A: 'Part A: นิยาม',
+        B: 'Part B: ขอบเขต',
+        C: 'Part C: อัตราโต',
+        D: 'Part D: วิเคราะห์โค้ด',
+        E: 'Part E: กับดัก'
+      };
+      document.getElementById('category-breakdown').innerHTML = ['A', 'B', 'C', 'D', 'E'].map(p => {
+        const list = activeQs.filter(q => q.part === p);
+        if (!list.length) return '';
+        const ok = list.filter(q => state.userAnswers[q.id] === q.correctIndex).length;
+        const full = ok === list.length;
+        return `
+          <div class="p-3 rounded-xl border ${full ? 'bg-emerald-50 border-emerald-200' : 'bg-slate-50 border-slate-200'}">
+            <div class="text-[11px] font-heading font-semibold text-slate-600">${partLabels[p]}</div>
+            <div class="mt-1 text-base font-heading font-bold ${full ? 'text-emerald-800' : 'text-slate-900'}">${ok} / ${list.length}</div>
+          </div>`;
+      }).join('');
+    }
+
+    function renderNavigator() {
+      const activeQs = getActiveQuestions();
+      document.getElementById('navigator-heading').textContent = `แผนผังข้อสอบ (${activeQs.length} ข้อ)`;
+
+      document.getElementById('nav-legend').innerHTML = state.mode === 'exam' && !state.examSubmitted
+        ? '<span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-700"></span> ตอบแล้ว</span><span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-slate-100 border border-slate-300"></span> ยังไม่ตอบ</span>'
+        : '<span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-600"></span> ถูก</span><span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-rose-500"></span> ผิด</span><span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-slate-100 border border-slate-300"></span> ยังไม่ทำ</span>';
+
+      document.getElementById('navigator-grid').innerHTML = activeQs.map(q => {
+        const ans = state.userAnswers[q.id];
+        const revealed = isQuestionRevealed(q);
+        let cls = 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100';
+        if (ans !== undefined) {
+          if (!revealed) cls = 'bg-emerald-700 text-white border-emerald-700 font-semibold';
+          else if (ans === q.correctIndex) cls = 'bg-emerald-600 text-white border-emerald-600 font-semibold';
+          else cls = 'bg-rose-500 text-white border-rose-500 font-semibold';
+        } else if (revealed) {
+          cls = 'bg-rose-100 text-rose-800 border-rose-300 font-semibold';
+        }
+        return `<button type="button" onclick="scrollToQuestion(${q.id})" class="h-9 rounded-lg border text-xs font-mono transition cursor-pointer ${cls}">${q.id}</button>`;
+      }).join('');
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById('questions-container');
+      const list = getFilteredQuestions();
+      if (!list.length) {
+        container.innerHTML = `
+          <div class="rounded-2xl bg-white border border-slate-200 p-10 text-center">
+            <p class="text-slate-600 font-heading text-sm">ไม่พบข้อสอบในตัวกรองที่เลือก</p>
+            <button type="button" onclick="setCategoryFilter('all')" class="mt-3 px-4 py-2 rounded-xl bg-emerald-800 text-white text-xs font-heading font-semibold cursor-pointer">แสดงทั้งหมด</button>
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = list.map(q => {
+        const userAns = state.userAnswers[q.id];
+        const revealed = isQuestionRevealed(q);
+        const isCorrect = userAns === q.correctIndex;
+        const cardRing = revealed
+          ? (isCorrect ? 'border-emerald-400 ring-1 ring-emerald-100' : 'border-rose-400 ring-1 ring-rose-100')
+          : '';
+
+        const codeHtml = q.code
+          ? `<pre class="my-3.5 p-4 rounded-xl bg-slate-900 text-slate-100 font-mono text-xs sm:text-sm overflow-x-auto leading-relaxed"><code>${highlightCode(q.code)}</code></pre>`
+          : '';
+
+        const optionsHtml = q.options.map((opt, idx) => {
+          const sel = userAns === idx;
+          const cor = idx === q.correctIndex;
+          let wrap = 'bg-white border-slate-200 cursor-pointer';
+          let badge = 'bg-slate-100 text-slate-700 border-slate-200';
+          let icon = '';
+
+          if (!revealed) {
+            if (sel) {
+              wrap = 'bg-emerald-50 border-emerald-700 ring-1 ring-emerald-700 cursor-pointer';
+              badge = 'bg-emerald-700 text-white border-emerald-700';
+            }
+          } else {
+            if (cor) {
+              wrap = 'disabled bg-emerald-50 border-emerald-600 cursor-default';
+              badge = 'bg-emerald-700 text-white border-emerald-700';
+              icon = '<span class="ml-auto text-xs font-heading font-semibold text-emerald-800 shrink-0">คำตอบที่ถูก ✓</span>';
+            } else if (sel) {
+              wrap = 'disabled bg-rose-50 border-rose-500 cursor-default';
+              badge = 'bg-rose-600 text-white border-rose-600';
+              icon = '<span class="ml-auto text-xs font-heading font-semibold text-rose-800 shrink-0">ที่เลือก ✕</span>';
+            } else {
+              wrap = 'disabled bg-slate-50/70 border-slate-200 opacity-65 cursor-default';
+            }
+          }
+
+          return `
+            <button type="button" onclick="selectOption(${q.id}, ${idx})" class="option-card w-full text-left p-3.5 border flex items-center gap-3 ${wrap}" ${revealed ? 'disabled' : ''}>
+              <span class="w-8 h-8 rounded-lg border font-heading font-bold text-sm flex items-center justify-center shrink-0 ${badge}">${opt.label}</span>
+              <span class="text-sm sm:text-base text-slate-800 leading-snug">${opt.text}</span>
+              ${icon}
+            </button>`;
+        }).join('');
+
+        const expHtml = revealed
+          ? `<div class="mt-4 space-y-2.5">
+              <div class="shortcut-box p-3.5 sm:p-4 text-sm text-amber-950 leading-relaxed">
+                <div class="font-heading font-bold text-amber-900 text-xs uppercase mb-1">เฉลยลัด (ตามที่อาจารย์สอน / คิดไวในห้องสอบ) · คำตอบคือ ${q.options[q.correctIndex].label}</div>
+                <div>${q.shortcut}</div>
+              </div>
+              <div class="detail-box p-3.5 sm:p-4 text-sm text-slate-700 leading-relaxed">
+                <div class="font-heading font-bold text-emerald-950 text-xs uppercase mb-1">เฉลยละเอียด · ${isCorrect ? 'ตอบถูกต้อง!' : 'ทบทวนหลักการ'}</div>
+                <div>${q.detail}</div>
+              </div>
+            </div>`
+          : '';
+
+        return `
+          <article id="qcard-${q.id}" class="question-card p-5 sm:p-6 ${cardRing}">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-1 rounded-lg bg-emerald-800 text-white font-mono font-bold text-xs">ข้อ ${q.id}</span>
+                <span class="text-xs font-heading font-medium text-slate-500">${q.partName}</span>
+              </div>
+            </div>
+            <div class="text-base sm:text-[17px] font-medium text-slate-900 leading-relaxed">${q.question}</div>
+            ${codeHtml}
+            <div class="mt-4 space-y-2.5">${optionsHtml}</div>
+            ${expHtml}
+          </article>`;
+      }).join('');
+    }
+
+    function renderAll() {
+      renderProgressAndSummary();
+      renderNavigator();
+      renderQuestions();
+      renderMath();
+    }
+
+    window.addEventListener('DOMContentLoaded', renderAll);
+    window.addEventListener('load', renderMath);
+  </script>
+</body>
+</html>
