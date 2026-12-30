@@ -1,0 +1,859 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>คลังโจทย์อัลกอริทึมแยก 3 เล่ม | DPV · Jeff Erickson · Kleinberg & Tardos</title>
+  <meta name="description" content="คลังโจทย์ฝึกทำวิชาออกแบบและวิเคราะห์อัลกอริทึมแยกอิสระ 3 เล่ม (Dasgupta-Papadimitriou-Vazirani, Jeff Erickson, Kleinberg & Tardos) แยกหมวดหัวข้อภายในแต่ละเล่ม พร้อมช่องทด ตัวเลือก A-D คำใบ้ และเฉลยละเอียด" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Prompt, Sarabun, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Sarabun', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            display: ['Prompt', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f5f4ef;
+      --surface: #ffffff;
+      --ink: #1b2925;
+      --muted: #5d6962;
+      --line: #dedfd7;
+      --green: #355747;
+      --green-dark: #233d32;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.68;
+    }
+
+    h1, h2, h3, h4, .font-heading { font-family: 'Prompt', -apple-system, BlinkMacSystemFont, sans-serif; }
+    .katex { font-size: 1.03em; }
+    .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+
+    .page-shell { max-width: 1180px; }
+    .site-header { background: rgba(255, 255, 255, 0.97); border-color: var(--line); }
+
+    .brand-mark {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: var(--green-dark); color: #f8f6ee;
+      font: 600 13px/1 'JetBrains Mono', monospace;
+    }
+
+    .book-tabs {
+      display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px;
+      border-radius: 12px; background: #eeede7; border: 1px solid var(--line);
+    }
+    .book-tab {
+      min-height: 38px; padding: 7px 14px; border: 0; border-radius: 9px;
+      background: transparent; color: #556159; font: 600 13px/1.3 'Prompt', sans-serif;
+      cursor: pointer; transition: background .14s ease, color .14s ease;
+    }
+    .book-tab:hover { color: var(--green-dark); }
+    .book-tab[aria-selected="true"] {
+      background: #ffffff; color: var(--green-dark);
+      box-shadow: 0 1px 3px rgba(27,41,37,.14);
+    }
+
+    .hero-panel { border-radius: 18px; background: var(--green-dark); color: #f7f6f0; padding: 26px 30px; }
+
+    .topic-tabs {
+      display: flex; flex-wrap: wrap; gap: 6px; padding: 5px;
+      border: 1px solid var(--line); border-radius: 12px; background: #eeede7;
+    }
+    .topic-tab {
+      min-height: 36px; padding: 6px 13px; border: 0; border-radius: 8px;
+      background: transparent; color: #556159; font: 500 12.5px/1.35 'Prompt', sans-serif;
+      cursor: pointer;
+    }
+    .topic-tab[aria-selected="true"] {
+      background: #ffffff; color: var(--green-dark);
+      box-shadow: 0 1px 3px rgba(27,41,37,.12);
+    }
+
+    .prob-card {
+      background: #ffffff; border: 1px solid var(--line); border-radius: 16px;
+      box-shadow: 0 2px 8px rgba(27,41,37,.04);
+    }
+    .option-card {
+      min-height: 46px; border-radius: 10px;
+      transition: border-color .15s ease, background .15s ease, transform .15s ease;
+    }
+    .option-card:not(.disabled):hover {
+      border-color: #7c9486; background: #f5f8f4; transform: translateY(-1px);
+    }
+    .hint-box { border: 1px solid #e6d5a8; border-radius: 11px; background: #fdf9ec; }
+    .sol-box { border: 1px solid #d5e1d7; border-radius: 11px; background: #f1f5f0; }
+
+    button:focus-visible, textarea:focus-visible { outline: 3px solid #a47737; outline-offset: 2px; }
+    @media (max-width: 767px) { .hero-panel { padding: 20px 16px; } }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-emerald-100 selection:text-emerald-950">
+
+  <!-- Sticky Header -->
+  <header class="site-header sticky top-0 z-30 border-b">
+    <div class="page-shell mx-auto px-4 sm:px-6 lg:px-8 py-3">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="brand-mark flex items-center justify-center shrink-0" aria-hidden="true">3BK</div>
+          <div>
+            <div class="text-base sm:text-lg font-bold text-slate-900 leading-tight font-heading">
+              คลังโจทย์อัลกอริทึมแยก 3 เล่ม (ไม่รวมเล่มกัน)
+            </div>
+            <p class="text-xs sm:text-sm text-slate-500">
+              แยกอิสระ: DPV (2006) · Jeff Erickson · Kleinberg &amp; Tardos — มีทั้งช่องทด + ตัวเลือก A–D + คำใบ้และเฉลยละเอียด
+            </p>
+          </div>
+        </div>
+
+        <nav class="book-tabs" role="tablist" aria-label="เลือกหนังสือ">
+          <button id="tab-dpv" type="button" role="tab" aria-selected="true" onclick="selectBook('dpv')" class="book-tab">
+            เล่ม 1: DPV (20 ข้อ)
+          </button>
+          <button id="tab-erickson" type="button" role="tab" aria-selected="false" onclick="selectBook('erickson')" class="book-tab">
+            เล่ม 2: Jeff Erickson (10 ข้อ)
+          </button>
+          <button id="tab-kt" type="button" role="tab" aria-selected="false" onclick="selectBook('kt')" class="book-tab">
+            เล่ม 3: Kleinberg &amp; Tardos (12 ข้อ)
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="page-shell flex-1 w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <div id="book-hero" class="mb-5"></div>
+
+    <!-- Per-Book Progress -->
+    <div class="mb-4 flex flex-wrap items-center gap-3">
+      <div class="h-2 flex-1 min-w-[160px] rounded-full bg-slate-200 overflow-hidden">
+        <div id="book-progress-bar" class="h-full bg-emerald-700 transition-all duration-300 rounded-full" style="width: 0%"></div>
+      </div>
+      <span id="book-progress-text" class="text-xs font-heading font-semibold text-slate-600 whitespace-nowrap">ทำแล้ว 0 / 0 ข้อ</span>
+    </div>
+
+    <!-- Topic Filter Pills -->
+    <div class="mb-5">
+      <div id="topic-filter-bar" class="topic-tabs" role="tablist" aria-label="กรองตามหัวข้อของหนังสือเล่มนี้"></div>
+    </div>
+
+    <!-- Problems List -->
+    <div id="problems-container" class="space-y-5"></div>
+  </main>
+
+  <footer class="mt-12 border-t border-slate-200 bg-white/70 py-5 text-center text-xs sm:text-sm text-slate-500">
+    คลังโจทย์อัลกอริทึมแยกอิสระ 3 เล่ม (DPV · Jeff Erickson · Kleinberg &amp; Tardos) · มีทั้งช่องทด ตัวเลือก A–D คำใบ้ และเฉลยละเอียด
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 3 SEPARATE BOOKS — NEVER MERGED!
+    // =========================================================================
+    const BOOKS = {
+      dpv: {
+        id: 'dpv',
+        badge: 'BOOK 1 · DASGUPTA, PAPADIMITRIOU & VAZIRANI (2006)',
+        title: 'เล่มที่ 1: Algorithms — Dasgupta, Papadimitriou & Vazirani (DPV)',
+        desc: 'ดึงตรงจากไฟล์ PDF ที่แนบมา ครบทุกข้อที่เกี่ยวข้องกับเนื้อหาสอบ: Big-O & Summation (Ch. 0–1), Recurrence Relations & Master Theorem (Ch. 2), และ Searching, Sorting, Selection, Heap & Divide-and-Conquer (Ch. 2, 4, 6)',
+        topics: [
+          { key: 'all', label: 'ทั้งหมดของเล่ม DPV (20 ข้อ)' },
+          { key: 'bigo', label: 'Ch. 0–1: Big-O, Summation & Logs (7)' },
+          { key: 'rec', label: 'Ch. 2: Recurrence & Master Theorem (4)' },
+          { key: 'sort', label: 'Ch. 2, 4, 6: Search, Sort, Heap & D&C (9)' }
+        ],
+        problems: [
+          {
+            id: 'dpv_01', topic: 'bigo', ref: 'DPV Ex 0.1 (a–q)', diff: 'กลาง–ยาก',
+            title: 'เปรียบเทียบ $f(n)$ กับ $g(n)$ ครบทั้ง 17 คู่ (ระบุว่า $O, \\Omega$ หรือ $\\Theta$)',
+            body: `ระบุว่าแต่ละคู่ต่อไปนี้ $f = O(g)$, $f = \\Omega(g)$ หรือ $f = \\Theta(g)$ (กดเลือก $O$, $\\Omega$ หรือ $\\Theta$ ได้ครบทั้ง 17 คู่ด้านล่าง):`,
+            hint: 'จำกฎทอง: ตัดค่าคงที่, $n^\\epsilon$ ชนะ $(\\log n)^k$, $a^{\\log_2 n} = n^{\\log_2 a}$, และข้อ (j)/(p) ให้เทค $\\log_2$ ทั้งสองฝั่ง!',
+            sol: '(a) $\\Theta$ | (b) $O$ | (c) $\\Theta$ | (d) $\\Theta$ | (e) $\\Theta$ | (f) $\\Theta$ | (g) $\\Omega$ ($n^{0.01}$ ชนะ $\\log^2 n$) | (h) $\\Omega$ | (i) $\\Omega$ | (j) $\\Omega$ (เทค $\\lg$: $(\\lg n)\\lg\\lg n$ ชนะ $\\lg n$) | (k) $\\Omega$ | (l) $O$ ($5^{\\lg n} = n^{\\lg 5} \\approx n^{2.32}$) | (m) $O$ | (n) $\\Theta$ | (o) $\\Omega$ | (p) $O$ (เทค $\\lg$: $\\lg n \\cdot \\lg\\lg n \\lt (\\lg n)^2$) | (q) $\\Theta$'
+          },
+          {
+            id: 'dpv_02', topic: 'bigo', ref: 'DPV Ex 0.2', diff: 'กลาง',
+            title: 'พิสูจน์ผลรวมอนุกรมเรขาคณิต $g(n) = 1 + c + c^2 + \\dots + c^n$',
+            body: 'จงแสดงว่าสำหรับจำนวนจริงบวก $c$: (a) $g(n) = \\Theta(1)$ เมื่อ $c \\lt 1$, (b) $g(n) = \\Theta(n)$ เมื่อ $c = 1$, และ (c) $g(n) = \\Theta(c^n)$ เมื่อ $c \\gt 1$',
+            hint: 'ใช้สูตร $g(n) = \\frac{c^{n+1}-1}{c-1}$ สำหรับ $c \\neq 1$ แล้วประกบขอบเขตบนและล่าง',
+            sol: '(a) $c \\lt 1$: $1 \\le g(n) \\lt \\frac{1}{1-c} \\implies \\Theta(1)$ | (b) $c = 1$: มี $1$ บวกกัน $n+1$ ตัว $= n+1 = \\Theta(n)$ | (c) $c \\gt 1$: $c^n \\le g(n) \\le \\frac{c}{c-1} c^n \\implies \\Theta(c^n)$'
+          },
+          {
+            id: 'dpv_03', topic: 'bigo', ref: 'DPV Ex 0.3', diff: 'ยาก',
+            title: 'พิสูจน์การเติบโตแบบ Exponential ของเลขฟีโบนัชชี $F_n$',
+            body: 'กำหนด $F_0=0, F_1=1, F_n = F_{n-1} + F_{n-2}$: (a) ใช้ Induction พิสูจน์ว่า $F_n \\ge 2^{0.5n}$ สำหรับ $n \\ge 6$ (b) หาค่า $c \\lt 1$ ที่ $F_n \\le 2^{cn}$ ทุก $n \\ge 0$ (c) ค่า $c$ มากที่สุดที่ $F_n = \\Omega(2^{cn})$ คือเท่าไร?<div class="mt-2 text-xs sm:text-sm text-emerald-950 bg-emerald-50 border border-emerald-200 rounded-lg px-3 py-1.5"><strong>สำหรับตัวเลือก A–D ด้านล่าง:</strong> ตอบคำถามข้อ <strong>(c)</strong> ค่า $c$ มากที่สุดที่ $F_n = \\Omega(2^{cn})$ คือข้อใด?</div>',
+            hint: 'เช็ก Base Case $n=6$ ($F_6=8 \\ge 8$) และ $n=7$ ($F_7=13 \\ge 8\\sqrt{2} \\approx 11.31$) แล้วใช้อัตราส่วนทองคำ $\\phi = \\frac{1+\\sqrt{5}}{2} \\approx 1.618$',
+            sol: '(a) ขั้นอุปนัย: $F_n = F_{n-1}+F_{n-2} \\ge 2^{0.5(n-1)} + 2^{0.5(n-2)} = 2^{0.5n}(2^{-0.5}+2^{-1}) \\approx 1.207 \\cdot 2^{0.5n} \\ge 2^{0.5n}$ | (b) เลือก $c = \\log_2 \\phi \\approx 0.6942$ (หรือเลือก $c = 0.7$ ก็ได้) | (c) $c = \\log_2\\left(\\frac{1+\\sqrt{5}}{2}\\right) \\approx 0.6942$'
+          },
+          {
+            id: 'dpv_04', topic: 'bigo', ref: 'DPV Ex 0.4', diff: 'ยาก',
+            title: 'คำนวณ $F_n$ ด้วยการยกกำลังเมทริกซ์ $2 \\times 2$ (`fib3`)',
+            body: 'ใช้สมการ $\\begin{pmatrix}F_n \\\\ F_{n+1}\\end{pmatrix} = \\begin{pmatrix}0 & 1 \\\\ 1 & 1\\end{pmatrix}^n \\begin{pmatrix}F_0 \\\\ F_1\\end{pmatrix}$ จงแสดงว่าสามารถคำนวณ $X^n$ ได้โดยใช้การคูณเมทริกซ์เพียง $O(\\log n)$ ครั้ง และหากคิด Bit Complexity เมื่อการคูณเลข $n$ บิตใช้เวลา $M(n) = O(n^2)$ เวลารวมจะเป็น $O(M(n))$',
+            hint: 'ใช้ Repeated Squaring ($X^8 = ((X^2)^2)^2$) และใน Bit Complexity ขนาดบิตเพิ่มทีละ 2 เท่า ($n/4, n/2, n$) จึงเป็นอนุกรมเรขาคณิต!',
+            sol: 'Repeated Squaring ใช้การคูณเมทริกซ์ $O(\\log n)$ ครั้ง แต่ละขั้นตอนขนาดบิตของเลขในเมทริกซ์โตเป็น $2\\times$ จึงได้เวลารวม $M(n) + M(n/2) + M(n/4) + \\dots = O(M(n))$'
+          },
+          {
+            id: 'dpv_13', topic: 'bigo', ref: 'DPV Ex 1.3', diff: 'กลาง',
+            title: 'ความลึกต่ำสุดของ $d$-ary Tree ที่มี $n$ โหนด',
+            body: 'ใน $d$-ary tree ที่ทุกโหนดมีลูกได้ไม่เกิน $d$ ตัว จงแสดงว่าต้นไม้ที่มี $n$ โหนดต้องมีความลึกอย่างน้อย $\\Omega(\\log n / \\log d)$ พร้อมหาสูตรความลึกต่ำสุดเป๊ะ ๆ',
+            hint: 'ต้นไม้สูง $h$ มีโหนดได้มากสุด $1 + d + d^2 + \\dots + d^h = \\frac{d^{h+1}-1}{d-1}$',
+            sol: 'จาก $n \\le \\frac{d^{h+1}-1}{d-1} \\implies d^{h+1} \\ge n(d-1)+1 \\implies h \\ge \\lceil \\log_d(n(d-1)+1) \\rceil - 1 = \\Omega(\\log n / \\log d)$'
+          },
+          {
+            id: 'dpv_14', topic: 'bigo', ref: 'DPV Ex 1.4', diff: 'กลาง',
+            title: 'พิสูจน์ว่า $\\log(n!) = \\Theta(n \\log n)$',
+            body: 'จงแสดงโดยไม่ต้องใช้สูตร Stirling ว่า $\\log(n!) = \\Theta(n \\log n)$ (คำใบ้: เทียบ $n!$ กับ $n^n$ และ $(n/2)^{n/2}$)',
+            hint: 'ฝั่งบน: $n! \\le n^n$ · ฝั่งล่าง: $n! = 1\\cdot 2\\cdots n$ มีอย่างน้อย $n/2$ ตัวที่ $\\ge n/2$',
+            sol: 'ฝั่งบน: $\\log(n!) \\le \\log(n^n) = n\\log n = O(n\\log n)$ · ฝั่งล่าง: $n! \\ge (n/2)^{n/2} \\implies \\log(n!) \\ge \\frac{n}{2}\\log(n/2) = \\Omega(n\\log n)$ จึงได้ $\\Theta(n\\log n)$'
+          },
+          {
+            id: 'dpv_15', topic: 'bigo', ref: 'DPV Ex 1.5', diff: 'กลาง',
+            title: 'พิสูจน์ว่าอนุกรมฮาร์มอนิก $\\sum_{i=1}^{n} \\frac{1}{i} = \\Theta(\\log n)$',
+            body: 'จงพิสูจน์ว่าผลรวม $H_n = 1 + \\frac{1}{2} + \\frac{1}{3} + \\dots + \\frac{1}{n} = \\Theta(\\log n)$ โดยการจัดกลุ่มตามกำลังของ $2$',
+            hint: 'ขอบเขตบน: ปัดตัวส่วนลงเป็นกำลังของ $2$ · ขอบเขตล่าง: ปัดตัวส่วนขึ้นเป็นกำลังของ $2$',
+            sol: 'ขอบเขตบน: $1 + (\\frac{1}{2}+\\frac{1}{2}) + (\\frac{1}{4}+\\dots+\\frac{1}{4}) + \\dots \\le \\lceil\\lg n\\rceil + 1 = O(\\log n)$ · ขอบเขตล่าง: $1 + \\frac{1}{2} + (\\frac{1}{4}+\\frac{1}{4}) + (\\frac{1}{8}\\times 4) + \\dots \\ge 1 + \\frac{1}{2}\\lfloor\\lg n\\rfloor = \\Omega(\\log n)$'
+          },
+          {
+            id: 'dpv_23', topic: 'rec', ref: 'DPV Ex 2.3 (a, b)', diff: 'กลาง',
+            title: 'กระจายสมการเวียนเกิดทีละชั้น (Unrolling Recurrences)',
+            body: '(a) กระจาย $T(n) = 3T(n/2) + O(n)$ หาพจน์ทั่วไปชั้นที่ $k$ และค่า $k$ ณ จุดหยุด<br>(b) กระจาย $T(n) = T(n - 1) + O(1)$ (ซึ่งใช้ Master Theorem ไม่ได้)',
+            hint: '(a) พจน์ที่ $k$ คือ $3^k T(n/2^k) + cn\\sum_{i=0}^{k-1}(3/2)^i$ แทน $k = \\log_2 n$ · (b) แทน $k = n - 1$',
+            sol: '(a) $T(n) \\le 3^k T(n/2^k) + cn\\frac{(3/2)^k - 1}{1/2}$ เมื่อ $k = \\lg n$ ได้ $O(n^{\\lg 3}) \\approx O(n^{1.59})$ | (b) $T(n) \\le T(n-k) + ck$ แทน $k = n-1$ ได้ $O(n)$'
+          },
+          {
+            id: 'dpv_24', topic: 'rec', ref: 'DPV Ex 2.4', diff: 'กลาง',
+            title: 'เปรียบเทียบเวลาทำงานของ 3 อัลกอริทึม (เลือกตัวที่เร็วที่สุด)',
+            body: '• <strong>Algorithm A:</strong> แบ่งเป็น 5 ปัญหาย่อยขนาด $n/2$, รวมคำตอบ $O(n)$<br>• <strong>Algorithm B:</strong> แบ่งเป็น 2 ปัญหาย่อยขนาด $n - 1$, รวมคำตอบ $O(1)$<br>• <strong>Algorithm C:</strong> แบ่งเป็น 9 ปัญหาย่อยขนาด $n/3$, รวมคำตอบ $O(n^2)$<br>จงหา Big-O ของแต่ละตัวและบอกว่าควรเลือกตัวใด?',
+            hint: 'ตั้งสมการของทั้ง 3 ตัว: A=$5T(n/2)+O(n)$, B=$2T(n-1)+O(1)$, C=$9T(n/3)+O(n^2)$',
+            sol: 'A: $O(n^{\\log_2 5}) \\approx O(n^{2.32})$ | B: $O(2^n)$ (ช้าสุด!) | C: $\\log_3 9 = 2 = d \\implies O(n^2 \\log n)$ → <strong>เลือก Algorithm C เร็วที่สุด!</strong>'
+          },
+          {
+            id: 'dpv_25', topic: 'rec', ref: 'DPV Ex 2.5 (a–k)', diff: 'กลาง–ยาก',
+            title: 'แก้สมการ Recurrence Relations ครบทั้ง 11 ข้อ (a–k) หา $\\Theta$',
+            body: `แก้สมการ Recurrence Relations ทั้ง 11 ข้อต่อไปนี้เพื่อหาขอบเขต $\\Theta$ (กดเลือกคำตอบได้ครบทุกข้อย่อย a–k ด้านล่าง):`,
+            hint: 'ข้อ (a)–(f) ใช้ Master Theorem · ข้อ (g)–(j) สายลบกระจายตรง ๆ · ข้อ (k) เปลี่ยนตัวแปร $n = 2^m$',
+            sol: '(a) $\\Theta(n^{\\log_3 2})$ | (b) $\\Theta(n^{\\log_4 5})$ | (c) $\\Theta(n\\log n)$ | (d) $\\Theta(n^2\\log n)$ | (e) $\\Theta(n^3\\log n)$ | (f) $\\Theta(n^{3/2}\\log n)$ (เพราะ $\\log_{25} 49 = \\log_5 7 \\approx 1.21 \\lt 1.5$) | (g) $\\Theta(n)$ | (h) $\\Theta(n^{c+1})$ | (i) $\\Theta(c^n)$ | (j) $\\Theta(2^n)$ | (k) $\\Theta(\\log\\log n)$'
+          },
+          {
+            id: 'dpv_212', topic: 'rec', ref: 'DPV Ex 2.12', diff: 'ง่าย',
+            title: 'นับจำนวนบรรทัดที่ฟังก์ชัน Recursive <code>f(n)</code> พิมพ์ออกมา',
+            body: 'โค้ด: <code>function f(n): if n > 1: print_line("still going"); f(n/2); f(n/2)</code> จงเขียน Recurrence และหาจำนวนบรรทัดที่พิมพ์ในรูป $\\Theta$',
+            hint: 'เรียกซ้ำ 2 กิ่งขนาด $n/2$ + พิมพ์ 1 บรรทัด (งาน $+1$)',
+            sol: '$T(n) = 2T(n/2) + 1$ โดย $T(1) = 0$ → เมื่อ $n = 2^k$ พิมพ์ทั้งหมด $n - 1 = \\mathbf{\\Theta(n)}$ บรรทัด'
+          },
+          {
+            id: 'dpv_214', topic: 'sort', ref: 'DPV Ex 2.14 & 2.15', diff: 'กลาง',
+            title: 'ลบตัวซ้ำใน $O(n\\log n)$ และทำ 3-Way Split แบบ In-Place',
+            body: '<strong>2.14:</strong> จงออกแบบวิธีลบสมาชิกที่ซ้ำกันทั้งหมดออกจากอาร์เรย์ขนาด $n$ ในเวลา $O(n\\log n)$<br><strong>2.15:</strong> จงออกแบบ <code>split(S, v)</code> แบ่งอาร์เรย์เป็น 3 โซน ($\\lt v$, $= v$, $\\gt v$) แบบ In-place ใน $O(n)$',
+            hint: '2.14: เรียงก่อนแล้วสแกน 1 รอบ · 2.15: ใช้ Dutch National Flag 3 pointers (`low, mid, high`)',
+            sol: '2.14: เรียงด้วย Mergesort ($O(n\\log n)$) แล้วสแกนเทียบ `A[i] != A[i-1]` ($O(n)$) | 2.15: ตั้ง `low=0, mid=0, high=n-1` ถ้า `A[mid]<v` สลับ `low,mid` แล้ว `low++,mid++`; ถ้า `=v` แค่ `mid++`; ถ้า `>v` สลับ `mid,high` แล้ว `high--` ใช้เวลา $O(n)$ พื้นที่ $O(1)$'
+          },
+          {
+            id: 'dpv_216', topic: 'sort', ref: 'DPV Ex 2.16', diff: 'ยาก',
+            title: 'ค้นหาในอาร์เรย์เรียงลำดับขนาดอนันต์ (ไม่ทราบค่า $n$) ใน $O(\\log n)$',
+            body: 'กำหนดอาร์เรย์อนันต์ $A[1..\\infty]$ ที่ $n$ ช่องแรกเป็นจำนวนเต็มเรียงจากน้อยไปมาก ที่เหลือเป็น $\\infty$ โดย <strong>ไม่บอกค่า $n$</strong> จงหาตำแหน่งของ $x$ ในเวลา $O(\\log n)$',
+            hint: 'กระโดดเช็กทีละกำลังของ 2 ($A[1], A[2], A[4], A[8], \\dots$) เพื่อหาขอบเขตบนก่อน!',
+            sol: 'Exponential Search: ตรวจ $A[2^k]$ ($k=0,1,2,\\dots$) จนเจอ $A[2^k] \\ge x$ (รวมกรณี $\\infty$) ใช้ไม่เกิน $\\lceil\\lg n\\rceil + 1$ ครั้ง แล้วทำ Binary Search ในช่วง $[2^{k-1}, 2^k]$ อีก $O(\\log n)$ รวมเป็น $O(\\log n)$!'
+          },
+          {
+            id: 'dpv_217', topic: 'sort', ref: 'DPV Ex 2.17', diff: 'กลาง',
+            title: 'หาจุดตรึง $A[i] = i$ ในอาร์เรย์จำนวนเต็มที่เรียงและไม่ซ้ำกันใน $O(\\log n)$',
+            body: 'กำหนดอาร์เรย์จำนวนเต็มที่เรียงจากน้อยไปมากและไม่มีตัวซ้ำ $A[1..n]$ จงออกแบบอัลกอริทึม Divide-and-Conquer เวลา $O(\\log n)$ เพื่อตรวจว่ามี index $i$ ที่ $A[i] = i$ หรือไม่',
+            hint: 'พิจารณาฟังก์ชัน $B[i] = A[i] - i$ มันมีสมบัติไม่ลดลง (non-decreasing)!',
+            sol: 'เช็กกึ่งกลาง $m$: ถ้า $A[m] == m$ ตอบเจอ; ถ้า $A[m] \\gt m$ แสดงว่าฝั่งขวาทั้งหมด $A[j] \\gt j$ (ตัดขวาทิ้ง ค้นซ้าย); ถ้า $A[m] \\lt m$ ค้นขวา → $T(n) = T(n/2)+O(1) = O(\\log n)$'
+          },
+          {
+            id: 'dpv_219', topic: 'sort', ref: 'DPV Ex 2.19 (a, b)', diff: 'กลาง',
+            title: 'ผสานอาร์เรย์ที่เรียงแล้ว $k$ ชุด ชุดละ $n$ ตัว ($k$-way Merge)',
+            body: '(a) ถ้าผสานทีละชุด (ชุด 1+2 แล้วเอาผลไปรวมกับชุด 3, 4, ..., $k$) ใช้เวลาเท่าไร?<br>(b) ออกแบบวิธี Divide-and-Conquer ที่เร็วกว่ามาก!',
+            hint: '(a) $2n + 3n + \\dots + kn$ · (b) จับคู่ผสานเป็นต้นไม้ไบนารีสูง $\\log k$ ชั้น',
+            sol: '(a) $\\sum_{i=2}^{k} i\\cdot n = \\Theta(k^2 n)$ | (b) แบ่ง $k$ อาร์เรย์เป็น 2 กลุ่ม กลุ่มละ $k/2$ อาร์เรย์ ผสานแบบ Divide-and-Conquer ได้ $T(k) = 2T(k/2) + O(kn) = \\mathbf{O(kn \\log k)}$ (หรือใช้ Min-Heap ขนาด $k$ ก็ได้ $O(kn\\log k)$)'
+          },
+          {
+            id: 'dpv_220', topic: 'sort', ref: 'DPV Ex 2.20', diff: 'กลาง',
+            title: 'เรียงลำดับจำนวนเต็มในเวลา $O(n + M)$ และทำไมไม่ติด $\\Omega(n\\log n)$?',
+            body: 'จงแสดงว่าอาร์เรย์จำนวนเต็ม $x[1..n]$ เรียงได้ในเวลา $O(n + M)$ เมื่อ $M = \\max x_i - \\min x_i$ และอธิบายว่าทำไมจึงไม่ขัดแย้งกับ Lower Bound $\\Omega(n\\log n)$',
+            hint: 'ใช้ Counting Sort โดยเลื่อนดัชนีด้วย $x_i - \\min$',
+            sol: 'สร้างตารางนับขนาด $M+1$ ช่อง นับความถี่ของ `x[i] - min` ($O(n)$) แล้ววนพิมพ์คืนตามลำดับ ($O(n+M)$) ไม่ขัดกับ $\\Omega(n\\log n)$ เพราะไม่ได้ใช้การเปรียบเทียบ (Non-Comparison Sort) แต่อ้างอิงค่าตัวเลขเป็นดัชนีโดยตรง'
+          },
+          {
+            id: 'dpv_222', topic: 'sort', ref: 'DPV Ex 2.22', diff: 'ยาก',
+            title: 'หาสมาชิกที่น้อยสุดอันดับที่ $k$ จาก 2 อาร์เรย์ที่เรียงแล้วใน $O(\\log m + \\log n)$',
+            body: 'กำหนดอาร์เรย์ที่เรียงลำดับแล้ว 2 ชุดขนาด $m$ และ $n$ จงหาสมาชิกอันดับที่ $k$ ของการรวมทั้งสองชุดในเวลา $O(\\log m + \\log n)$',
+            hint: 'เทียบตัวกึ่งกลางของทั้งสองอาร์เรย์แล้วตัดทิ้งทีละครึ่งของอาร์เรย์ใดอาร์เรย์หนึ่ง!',
+            sol: 'เลือก $i = \\min(m, \\lfloor k/2\\rfloor)$ และ $j = k - i$: ถ้า $A[i] \\lt B[j]$ สมาชิก $A[1..i]$ ทั้งหมดน้อยกว่าคำตอบแน่นอน จึงตัด $A[1..i]$ ทิ้งแล้วหาอันดับที่ $k - i$ ต่อ; ทำซ้ำจน $k = 1$ ใช้เวลา $O(\\log k) = O(\\log m + \\log n)$'
+          },
+          {
+            id: 'dpv_223', topic: 'sort', ref: 'DPV Ex 2.23 (a, b)', diff: 'ยาก',
+            title: 'หา Majority Element (ปรากฏ $> n/2$ ครั้ง) โดยใช้แค่เครื่องหมาย <code>==</code>',
+            body: 'ไม่สามารถเทียบ <code>&gt;</code> หรือ <code>&lt;</code> ได้ (ทำได้แค่ <code>A[i] == A[j]</code> ใน $O(1)$): (a) ออกแบบอัลกอริทึม Divide-and-Conquer เวลา $O(n\\log n)$ (b) ลดเหลือ $O(n)$ ด้วยวิธีจับคู่!',
+            hint: '(a) ถ้าทั้งอาร์เรย์มี Majority มันต้องเป็น Majority ของครึ่งซ้ายหรือครึ่งขวาอย่างน้อย 1 ฝั่ง · (b) จับคู่ถ้าต่างกันทิ้งทั้งคู่ ถ้าเหมือนกันเก็บ 1 ตัว',
+            sol: '(a) หา Majority ของซ้ายและขวา ($2T(n/2)$) แล้วนับเช็กในอาร์เรย์เต็ม ($O(n)$) ได้ $O(n\\log n)$ | (b) จับคู่ทิ้งตัวต่าง เหลือไม่เกิน $n/2$ ตัวและยังคง Majority เดิมไว้ได้สมการ $T(n) = T(n/2) + O(n) = \\mathbf{O(n)}$ (หรือ Boyer-Moore Voting)'
+          },
+          {
+            id: 'dpv_416', topic: 'sort', ref: 'DPV Ex 4.16 (c)', diff: 'ยาก',
+            title: 'พิสูจน์ว่า <code>makeheap</code> (สร้าง Binary Heap) ใช้เวลา $O(n)$',
+            body: 'จงแสดงว่าขั้นตอน <code>makeheap</code> ที่เรียก <code>siftdown</code> ตั้งแต่ $n$ ลงมา $1$ ใช้เวลาไม่เกิน $\\sum_{i=1}^{n} \\log(n/i) = O(n)$',
+            hint: 'ใช้ $\\sum_{i=1}^{n} \\log(n/i) = n\\log n - \\log(n!)$ และ Stirling!',
+            sol: 'โหนดที่ตำแหน่ง $i$ อยู่ลึก $\\lfloor\\lg i\\rfloor$ จึงจมลงได้มากสุด $\\lg n - \\lg i = \\lg(n/i)$ ชั้น รวมทุกตัวได้ $n\\lg n - \\lg(n!) \\approx n\\lg e = \\mathbf{O(n)}$!'
+          },
+          {
+            id: 'dpv_61', topic: 'sort', ref: 'DPV Ex 6.1', diff: 'กลาง',
+            title: 'Maximum Contiguous Subsequence Sum ใน $O(n)$ (ตรงกับการบ้านข้อ 8!)',
+            body: 'กำหนดลำดับ <code>5, 15, -30, 10, -5, 40, 10</code> จงออกแบบอัลกอริทึมเวลา $O(n)$ หาผลรวมช่วงติดกันที่มากที่สุด (คำตอบคือ <code>10, -5, 40, 10</code> รวม $55$)',
+            hint: 'นิยาม $S(j)$ = ผลรวมสูงสุดของช่วงติดกันที่ <strong>จบที่ตำแหน่ง $j$ พอดี</strong>',
+            sol: 'Kadane / DP: $S(j) = \\max(a_j,\\; S(j-1) + a_j)$ (หรือ $\\max(0, S(j-1)+a_j)$ ถ้ายอมรับช่วงว่าง) วน 1 รอบได้คำตอบ $\\max_j S(j)$ ในเวลา $\\mathbf{O(n)}$ พื้นที่ $O(1)$'
+          }
+        ]
+      },
+
+      erickson: {
+        id: 'erickson',
+        badge: 'BOOK 2 · ALGORITHMS BY JEFF ERICKSON (UIUC)',
+        title: 'เล่มที่ 2: Algorithms — Jeff Erickson (แนวอัปเกรดพลังคิด 5x)',
+        desc: 'ชุดโจทย์เด่นจาก Chapter 1 (Recursion) และบท Recurrences ของ Jeff Erickson ที่ขึ้นชื่อเรื่องความเฉียบคมและฝึกคิดวิเคราะห์ระดับข้อสอบยาก (ไม่รวมกับเล่มอื่น)',
+        topics: [
+          { key: 'all', label: 'ทั้งหมดของเล่ม Jeff Erickson (10 ข้อ)' },
+          { key: 'rec', label: 'Recursion & Solving Recurrences (4)' },
+          { key: 'sort', label: 'Sorting, Selection & Binary Search (6)' }
+        ],
+        problems: [
+          {
+            id: 'er_1', topic: 'rec', ref: 'Erickson Ch.1 · Restricted Hanoi', diff: 'ยาก',
+            title: 'Tower of Hanoi แบบมีเงื่อนไข (ห้ามย้ายตรงระหว่างเสา 0 กับเสา 2)',
+            body: 'มีเสา 3 ต้น (0, 1, 2) ห้ามย้ายจานโดยตรงระหว่างเสา 0 กับ 2 (ทุกการย้ายต้องผ่านเสา 1) จงตั้งสมการ Recurrence $T(n)$ และหาจำนวนครั้งในการย้าย $n$ จานจากเสา 0 ไปเสา 2',
+            hint: 'ย้าย $n-1$ จานจาก 0→2 ($T(n-1)$) + ย้ายจานใหญ่ 0→1 (+1) + ย้าย $n-1$ จานจาก 2→0 ($T(n-1)$) + ย้ายจานใหญ่ 1→2 (+1) + ย้าย $n-1$ จานจาก 0→2 ($T(n-1)$)',
+            sol: '$T(n) = 3T(n-1) + 2,\\; T(0) = 0 \\implies \\mathbf{T(n) = 3^n - 1 = \\Theta(3^n)}$!'
+          },
+          {
+            id: 'er_2', topic: 'rec', ref: 'Erickson Appendix · Recurrence Trees', diff: 'ยาก',
+            title: 'แก้สมการ Recurrence 4 แบบด้วย Recursion Tree',
+            body: 'จงหาขอบเขต $\\Theta$ ของ: (a) $T(n) = 2T(n/2) + n/\\log n$, (b) $T(n) = T(n/2) + T(n/4) + T(n/8) + n$, (c) $T(n) = 2T(n - 1) + n^2$, (d) $T(n) = T(n - \\log n) + n$',
+            hint: '(b) เช็กผลรวม $\\frac{1}{2}+\\frac{1}{4}+\\frac{1}{8} = \\frac{7}{8} \\lt 1$ · (d) จำนวนชั้นคือ $O(n / \\log n)$',
+            sol: '(a) $\\Theta(n\\log\\log n)$ | (b) $\\Theta(n)$ (รากชนะเพราะ $7/8 \\lt 1$) | (c) $\\Theta(2^n)$ | (d) $\\Theta(n^2 / \\log n)$'
+          },
+          {
+            id: 'er_3', topic: 'rec', ref: 'Erickson Ch.1 · Karatsuba', diff: 'กลาง',
+            title: 'วิเคราะห์ Karatsuba Multiplication เมื่อแบ่งตัวเลขเป็น 3 ส่วนแทน 2 ส่วน',
+            body: 'หากแบ่งเลข $n$ หลักออกเป็น 3 ส่วน (ขนาด $n/3$) แล้วต้องเรียกคูณย่อย 5 ครั้ง (Toom-Cook 3-way) + บวกลบ $O(n)$ จะได้ความซับซ้อนเท่าไร เทียบกับ Karatsuba ($n^{\\log_2 3}$)?',
+            hint: 'ตั้งสมการ $T(n) = 5T(n/3) + O(n)$ แล้วใช้ Master Theorem',
+            sol: '$\\Theta(n^{\\log_3 5}) \\approx \\Theta(n^{1.465})$ ซึ่งเร็วกว่า Karatsuba ($n^{\\log_2 3} \\approx n^{1.585}$)!'
+          },
+          {
+            id: 'er_4', topic: 'rec', ref: 'Erickson Ch.1 · Binary Recursion', diff: 'กลาง',
+            title: 'แก้สมการ $T(n) = 2T(\\sqrt{n}) + \\log n$ และ $T(n) = \\sqrt{n}\\,T(\\sqrt{n}) + n$',
+            body: 'จงหา $\\Theta$ ของสมการทั้งสองตัวโดยใช้วิธีเปลี่ยนตัวแปร $n = 2^m$',
+            hint: 'ตัวแรกแปลงเป็น $S(m) = 2S(m/2) + m$ · ตัวสองหาร $n$ ตลอดก่อนแล้วเปลี่ยนตัวแปร!',
+            sol: 'ตัวแรก: $\\Theta(\\log n \\cdot \\log\\log n)$ · ตัวสอง: ให้ $U(n) = T(n)/n \\implies U(n) = U(\\sqrt{n}) + 1 = \\Theta(\\log\\log n) \\implies \\mathbf{T(n) = \\Theta(n \\log\\log n)}$!'
+          },
+          {
+            id: 'er_5', topic: 'sort', ref: 'Erickson Ch.1 · Stooge Sort', diff: 'ยาก',
+            title: 'วิเคราะห์ความถูกต้องและเวลาทำงานของ Stooge Sort',
+            body: '<code>StoogeSort(A[0..n-1])</code>: ถ้า `A[0] > A[n-1]` สลับ; ถ้า `n >= 3`: เรียกซ้ำกับ $2/3$ แรก, แล้ว $2/3$ หลัง, แล้ว $2/3$ แรกอีกครั้ง — จงตั้ง Recurrence และหา $\\Theta$',
+            hint: 'เรียกซ้ำ 3 ครั้ง แต่ละครั้งขนาด $\\lceil 2n/3 \\rceil$ + งานคงที่ $O(1)$',
+            sol: '$T(n) = 3T(2n/3) + O(1) \\implies \\Theta(n^{\\log_{3/2} 3}) \\approx \\mathbf{\\Theta(n^{2.7095})}$ (ช้ากว่า Insertion Sort เสียอีก!)'
+          },
+          {
+            id: 'er_6', topic: 'sort', ref: 'Erickson Ch.1 · Nuts and Bolts', diff: 'ยาก',
+            title: 'ปัญหาน็อตและสกรู (Nuts and Bolts Matching) ใน $O(n\\log n)$',
+            body: 'มีน็อต $n$ ตัวและสกรู $n$ ตัวที่จับคู่พอดีกันได้ 1 ต่อ 1 แต่ <strong>ห้ามเทียบน็อตกับน็อต หรือสกรูกับสกรู</strong> (เทียบได้แค่น็อตกับสกรูว่าเล็ก/พอดี/ใหญ่กว่า) จงจับคู่ทั้งหมดในเวลาเฉลี่ย $O(n\\log n)$',
+            hint: 'ใช้แนวคิด Randomized Quicksort! สุ่มน็อต 1 ตัวมา Partition กองสกรู แล้วเอาสกรูที่พอดีกันไป Partition กองน็อต!',
+            sol: '1) สุ่มน็อต $x$ หนึ่งตัวมาแบ่งกองสกรูเป็น $\\lt x$, $= x$ (เจอสกรูคู่ของมัน!), $\\gt x$ ($O(n)$) · 2) ใช้สกรูคู่ตัวนั้นแบ่งกองน็อตเป็น $\\lt, \\gt$ ($O(n)$) · 3) เรียกซ้ำทั้งฝั่งซ้ายและขวา ได้ Expected Time $\\mathbf{O(n\\log n)}$'
+          },
+          {
+            id: 'er_7', topic: 'sort', ref: 'Erickson Ch.1 · Median of Medians', diff: 'ยาก',
+            title: 'ทำไม Median-of-Medians ถึงแบ่งกลุ่มละ 5 (ถ้าเปลี่ยนเป็นกลุ่มละ 3 หรือ 7 จะเกิดอะไรขึ้น?)',
+            body: 'จงวิเคราะห์ Recurrence ของ <code>SELECT</code> เมื่อแบ่งกลุ่มละ <strong>3 ตัว</strong> เทียบกับกลุ่มละ <strong>5 ตัว</strong> และกลุ่มละ <strong>7 ตัว</strong>',
+            hint: 'เช็กผลรวมสัดส่วน $a_1 + a_2$ เทียบกับ $1$!',
+            sol: 'กลุ่มละ 3: $T(n) \\le T(n/3) + T(2n/3) + O(n) = \\Theta(n\\log n)$ (พัง! ไม่เป็น $O(n)$ เพราะ $1/3+2/3 = 1$) · กลุ่มละ 5: $T(n/5)+T(7n/10)+O(n) = O(n)$ ($9/10 \\lt 1$) · กลุ่มละ 7: $T(n/7)+T(5n/7)+O(n) = O(n)$ ($6/7 \\lt 1$ ก็ได้ $O(n)$!)'
+          },
+          {
+            id: 'er_8', topic: 'sort', ref: 'Erickson Ch.1 · Unimodal Peak', diff: 'กลาง',
+            title: 'หาจุดยอด (Peak) ในอาร์เรย์ Unimodal ในเวลา $O(\\log n)$',
+            body: 'อาร์เรย์ $A[1..n]$ เพิ่มขึ้นเรื่อย ๆ จนถึงจุดยอด $A[p]$ แล้วลดลงเรื่อย ๆ จงหาค่า $p$ ในเวลา $O(\\log n)$',
+            hint: 'เทียบ $A[m]$ กับ $A[m+1]$ เพื่อดูว่าอยู่ฝั่งขาขึ้นหรือขาลง',
+            sol: 'ถ้า $A[m] \\lt A[m+1]$ แสดงว่ายังอยู่ขาขึ้น (Peak อยู่ขวา $m+1..r$) · ถ้า $A[m] \\gt A[m+1]$ แสดงว่าอยู่ขาลงหรือที่ Peak แล้ว (ค้นซ้าย $l..m$) → $T(n) = T(n/2)+O(1) = O(\\log n)$'
+          },
+          {
+            id: 'er_9', topic: 'sort', ref: 'Erickson Ch.1 · Rotated Sorted Array', diff: 'กลาง',
+            title: 'หาค่าน้อยที่สุดในอาร์เรย์ที่เรียงแล้วแต่ถูกหมุน (Rotated Sorted Array) ใน $O(\\log n)$',
+            body: 'เช่น <code>[15, 22, 31, 4, 7, 10, 12]</code> (เรียงแล้วแต่ถูกหมุนมา) จงหาตำแหน่งค่าน้อยที่สุด (<code>4</code>) ในเวลา $O(\\log n)$',
+            hint: 'เทียบ $A[mid]$ กับ $A[high]$!',
+            sol: 'ถ้า $A[mid] \\gt A[high]$ แสดงว่าจุดหัก (ค่าน้อยสุด) อยู่ฝั่งขวา `mid+1..high` · มิฉะนั้นอยู่ฝั่งซ้าย `low..mid` → $O(\\log n)$'
+          },
+          {
+            id: 'er_10', topic: 'sort', ref: 'Erickson Ch.1 · Counting Inversions', diff: 'กลาง',
+            title: 'นับจำนวน Inversions ทั้งหมดในอาร์เรย์ในเวลา $O(n\\log n)$',
+            body: 'จงดัดแปลง <strong>Mergesort</strong> เพื่อนับจำนวนคู่ $(i, j)$ ที่ $i \\lt j$ แต่ $A[i] \\gt A[j]$ ทั้งหมดในเวลา $O(n\\log n)$',
+            hint: 'ตอน <code>MERGE</code> เมื่อหยิบ <code>R[j]</code> ซึ่งน้อยกว่า <code>L[i]</code> แสดงว่า <code>R[j]</code> น้อยกว่าสมาชิกที่เหลือทั้งหมดใน <code>L</code>!',
+            sol: 'ทุกครั้งที่ <code>R[j] &lt; L[i]</code> ให้บวกตัวนับเพิ่มอีก <code>(len(L) - i)</code> คู่ทันที รวมเวลาเหมือน Mergesort คือ $\\mathbf{O(n\\log n)}$'
+          }
+        ]
+      },
+
+      kt: {
+        id: 'kt',
+        badge: 'BOOK 3 · ALGORITHM DESIGN BY KLEINBERG & TARDOS (KT)',
+        title: 'เล่มที่ 3: Algorithm Design — Jon Kleinberg & Éva Tardos (KT)',
+        desc: 'แยกครบทุกข้อสำคัญจาก Chapter 2 (Basics of Algorithm Analysis: Exercises 1–8) และ Chapter 5 (Divide and Conquer: Exercises 1–7) ที่ขึ้นชื่อเรื่องโจทย์ประยุกต์ระดับข้อสอบยาก',
+        topics: [
+          { key: 'all', label: 'ทั้งหมดของเล่ม KT (12 ข้อ)' },
+          { key: 'ch2', label: 'Chapter 2: Algorithm Analysis (6)' },
+          { key: 'ch5', label: 'Chapter 5: Divide and Conquer (6)' }
+        ],
+        problems: [
+          {
+            id: 'kt_23', topic: 'ch2', ref: 'KT Ch.2 Ex 3', diff: 'กลาง',
+            title: 'จัดอันดับอัตราการเติบโตของ 6 ฟังก์ชัน ($f_1..f_6$)',
+            body: 'เรียงจากช้าไปเร็ว: $f_1=n^{2.5}$, $f_2=\\sqrt{2n}$, $f_3=n+10$, $f_4=10^n$, $f_5=100^n$, $f_6=n^2\\log n$',
+            hint: 'เทียบเลขชี้กำลังพหุนาม ($0.5, 1, 2+\\log, 2.5$) แล้วตามด้วยเอ็กซ์โพเนนเชียล ($10^n, 100^n$)',
+            sol: '$f_2(\\sqrt{2n}) \\lt f_3(n+10) \\lt f_6(n^2\\log n) \\lt f_1(n^{2.5}) \\lt f_4(10^n) \\lt f_5(100^n)$'
+          },
+          {
+            id: 'kt_24', topic: 'ch2', ref: 'KT Ch.2 Ex 4', diff: 'ยาก',
+            title: 'จัดอันดับ 7 ฟังก์ชันโหด ($g_1..g_7$)',
+            body: 'เรียงจากช้าไปเร็ว: $g_1=2^{\\sqrt{\\log n}}$, $g_2=2^n$, $g_3=n(\\log n)^3$, $g_4=n^{4/3}$, $g_5=n^{\\log n}$, $g_6=2^{2^n}$, $g_7=2^{n^2}$',
+            hint: 'เทค $\\log_2$ ทุกตัว: $\\sqrt{\\log n},\\; n,\\; \\log n+3\\log\\log n,\\; \\frac{4}{3}\\log n,\\; (\\log n)^2,\\; 2^n,\\; n^2$',
+            sol: '$g_1(2^{\\sqrt{\\log n}}) \\lt g_3(n\\log^3 n) \\lt g_4(n^{4/3}) \\lt g_5(n^{\\log n}) \\lt g_2(2^n) \\lt g_7(2^{n^2}) \\lt g_6(2^{2^n})$'
+          },
+          {
+            id: 'kt_25', topic: 'ch2', ref: 'KT Ch.2 Ex 5', diff: 'ยาก',
+            title: 'พิสูจน์จริงหรือเท็จ (True/False) ของสมบัติ Big-O',
+            body: 'จงตัดสินว่าจริงหรือเท็จ (พร้อมตัวอย่างค้านถ้าเท็จ):<br>(a) ถ้า $f = O(g)$ แล้ว $\\log_2 f = O(\\log_2 g)$ (เมื่อ $f, g \\ge 2$)<br>(b) ถ้า $f = O(g)$ แล้ว $2^f = O(2^g)$<br>(c) ถ้า $f = O(g)$ แล้ว $f^2 = O(g^2)$',
+            hint: 'ข้อ (b) ลอง $f(n)=2n, g(n)=n$',
+            sol: '(a) <strong>จริง</strong> ($\\lg f \\le \\lg c + \\lg g \\le (\\lg c + 1)\\lg g$) | (b) <strong>เท็จ</strong> ($2^{2n}=4^n \\neq O(2^n)$) | (c) <strong>จริง</strong> ($f^2 \\le c^2 g^2$)'
+          },
+          {
+            id: 'kt_26', topic: 'ch2', ref: 'KT Ch.2 Ex 6', diff: 'กลาง',
+            title: 'ปรับปรุงโค้ดคำนวณผลรวมช่วง `A[i, j]` จาก $O(n^3)$ ให้เหลือ $O(n^2)$',
+            body: 'กำหนดอาร์เรย์ $B[1..n]$ ต้องการสร้างตาราง $A[i, j] = \\sum_{k=i}^{j} B[k]$ สำหรับทุกคู่ $i \\lt j$ โค้ดเดิมใช้ 3 ลูปซ้อน ($O(n^3)$) จงปรับให้เหลือ $O(n^2)$',
+            hint: 'ใช้ความสัมพันธ์ $A[i, j] = A[i, j-1] + B[j]$ (Prefix Sum / Incremental Sum)',
+            sol: 'วน `i = 1..n` ตั้ง `sum = B[i]` แล้ววน `j = i+1..n`: `sum += B[j]; A[i,j] = sum;` ใช้เวลาเพียง $\\mathbf{O(n^2)}$'
+          },
+          {
+            id: 'kt_27', topic: 'ch2', ref: 'KT Ch.2 Ex 7', diff: 'กลาง',
+            title: 'วิเคราะห์เวลาการยิงโพรบหาชั้นที่โหลแก้วแตก (Egg Dropping — 2 โหล)',
+            body: 'มีตึก $n$ ชั้นและโหลแก้ว 2 ใบ ต้องการหาชั้นสูงสุด $k$ ที่โยนแล้วไม่แตก จงออกแบบวิธีที่ใช้จำนวนการโยนเพียง $O(\\sqrt{n})$ ครั้ง',
+            hint: 'แบ่งตึกเป็นช่วงละ $\\sqrt{n}$ ชั้น! โยนใบแรกทีละ $\\sqrt{n}$ ชั้น พอแตกค่อยเอาใบที่ 2 ไล่ทีละชั้น',
+            sol: 'โยนใบแรกที่ชั้น $\\sqrt{n}, 2\\sqrt{n}, 3\\sqrt{n}, \\dots$ (ไม่เกิน $\\sqrt{n}$ ครั้ง) พอแตกในช่วงใด ใช้ใบที่ 2 ไล่ทีละชั้นในช่วยนั้นอีกไม่เกิน $\\sqrt{n}$ ครั้ง รวมไม่เกิน $2\\sqrt{n} = \\mathbf{O(\\sqrt{n})}$ ครั้ง!'
+          },
+          {
+            id: 'kt_28', topic: 'ch2', ref: 'KT Ch.2 Ex 8', diff: 'ยาก',
+            title: 'ขยายปัญหาโหลแก้ว (Egg Dropping) เป็น $k$ ใบ ในเวลา $O(n^{1/k})$',
+            body: 'ต่อยอดจาก Ex 7: หากมีโหลแก้ว $k$ ใบ จงแสดงว่าสามารถหาชั้นที่แตกได้ในเวลา $f_k(n) = O(n^{1/k})$',
+            hint: 'ใช้ใบแรกกระโดดช่วงละ $n^{(k-1)/k}$ ชั้น (กระโดดได้ $n^{1/k}$ ช่วง) พอแตกเหลือโหล $k-1$ ใบกับตึกย่อยสูง $n^{(k-1)/k}$ ชั้น!',
+            sol: 'โดยอุปนัยบน $k$: ใบแรกโยนไม่เกิน $n^{1/k}$ ครั้ง แล้วแก้ปัญหาย่อยขนาด $m = n^{(k-1)/k}$ ด้วยโหล $k-1$ ใบ ใช้เวลา $O(m^{1/(k-1)}) = O(n^{1/k})$ รวมเป็น $O(k n^{1/k}) = O(n^{1/k})$'
+          },
+          {
+            id: 'kt_51', topic: 'ch5', ref: 'KT Ch.5 Ex 1', diff: 'ยาก',
+            title: 'หามัธยฐานของ 2 ฐานข้อมูลที่เรียงแล้ว (ขนาด $n$ เท่ากัน) ใน $O(\\log n)$ Queries',
+            body: 'มีฐานข้อมูล 2 แห่ง แต่ละแห่งเก็บเลขไม่ซ้ำกัน $n$ ตัวเรียงลำดับแล้ว ถามได้แค่ "ตัวที่เล็กสุดอันดับที่ $k$ ของฐานข้อมูล A (หรือ B) คืออะไร?" จงหามัธยฐานของทั้ง $2n$ ตัวใน $O(\\log n)$ คำถาม',
+            hint: 'ถามค่ามัธยฐาน $m_A$ และ $m_B$ ของทั้งสองฐานข้อมูล แล้วตัดทิ้งครึ่งหนึ่งของทั้ง A และ B พร้อมกัน!',
+            sol: 'ถ้า $m_A \\lt m_B$: มัธยฐานรวมต้องไม่เล็กกว่าครึ่งล่างของ A และไม่ใหญ่กว่าครึ่งบนของ B → ตัดครึ่งล่างของ A และครึ่งบนของ B ทิ้งพร้อมกัน ขนาดลดเหลือ $n/2$ ทุกครั้ง ใช้เวลา $T(n) = T(n/2)+O(1) = \\mathbf{O(\\log n)}$!'
+          },
+          {
+            id: 'kt_52', topic: 'ch5', ref: 'KT Ch.5 Ex 2', diff: 'กลาง',
+            title: 'นับ Significant Inversions ($i \\lt j$ และ $a_i \\gt 2a_j$) ใน $O(n\\log n)$',
+            body: 'ดัดแปลงอัลกอริทึมนับ Inversion เพื่อนับเฉพาะคู่ $(i, j)$ ที่ $i \\lt j$ และ <strong>$a_i \\gt 2 a_j$</strong> ในเวลา $O(n\\log n)$',
+            hint: 'แยกสแกน Two Pointers 1 รอบก่อนทำ <code>MERGE</code> เพื่อเช็กเงื่อนไข <code>L[i] > 2 * R[j]</code>!',
+            sol: 'หลังเรียกซ้ำเรียงซ้าย `L` และขวา `R` เสร็จ ให้ใช้ Two Pointers `i, j` สแกนหาคู่ที่ `L[i] > 2*R[j]` ($O(n)$) แล้วค่อย `MERGE` ตามปกติ ($O(n)$) ได้ $T(n) = 2T(n/2)+O(n) = \\mathbf{O(n\\log n)}$'
+          },
+          {
+            id: 'kt_53', topic: 'ch5', ref: 'KT Ch.5 Ex 3', diff: 'กลาง',
+            title: 'ตรวจบัตรธนาคารที่เหมือนกันเกินครึ่ง (Equivalence Tester) ใน $O(n\\log n)$',
+            body: 'มีบัตรธนาคาร $n$ ใบ ไม่มีหมายเลขให้อ่าน แต่มีเครื่องตรวจว่า "บัตร 2 ใบเป็นบัญชีเดียวกันหรือไม่" จงตรวจว่ามีบัญชีที่มีบัตรมากกว่า $n/2$ ใบหรือไม่ใน $O(n\\log n)$',
+            hint: 'หลักการเดียวกับ DPV 2.23(a): แบ่งครึ่งซ้ายขวา หาตัวแทนที่เกินครึ่งของแต่ละฝั่ง แล้วสแกนนับเทียบทั้ง $n$ ใบ',
+            sol: 'Divide-and-Conquer: แบ่งซ้ายขวา ($2T(n/2)$) ได้ผู้ท้าชิงไม่เกิน 2 ใบ นำมาเทียบกับบัตรทั้ง $n$ ใบ ($O(n)$) รวมเป็น $O(n\\log n)$'
+          },
+          {
+            id: 'kt_55', topic: 'ch5', ref: 'KT Ch.5 Ex 5', diff: 'ยาก',
+            title: 'Hidden Surface Removal — หาเส้นตรงที่มองเห็นได้จากด้านบนใน $O(n\\log n)$',
+            body: 'กำหนดเส้นตรง $n$ เส้น $y = a_i x + b_i$ จงหาเซตของเส้นตรงที่ "มองเห็นได้" จาก $y = +\\infty$ (Upper Envelope) ในเวลา $O(n\\log n)$',
+            hint: 'เรียงเส้นตรงตามความชัน $a_i$ จากน้อยไปมาก แล้วใช้ Divide-and-Conquer ผสาน Upper Envelope 2 ชุดใน $O(n)$!',
+            sol: 'เรียงตามความชัน $a_i$ ($O(n\\log n)$) แบ่งครึ่งซ้าย (ชันน้อย) กับขวา (ชันมาก) หา Upper Envelope ของแต่ละฝั่งแล้วหาจุดตัดเพื่อเชื่อม 2 เส้นหักเข้าด้วยกันใน $O(n)$ → $T(n) = 2T(n/2)+O(n) = \\mathbf{O(n\\log n)}$'
+          },
+          {
+            id: 'kt_56', topic: 'ch5', ref: 'KT Ch.5 Ex 6', diff: 'กลาง',
+            title: 'หา Local Minimum ใน Complete Binary Tree ขนาด $n$ ใน $O(\\log n)$ Probes',
+            body: 'โหนดทุกตัวใน Complete Binary Tree มีค่าไม่ซ้ำกัน โหนด $v$ เป็น <strong>Local Minimum</strong> ถ้าค่าน้อยกว่าเพื่อนบ้าน (พ่อและลูก) ทุกตัว จงหา Local Minimum 1 ตัวใน $O(\\log n)$',
+            hint: 'เริ่มที่ราก! ถ้าไม่ใช่ Local Minimum ให้เดินลงไปหาลูกที่ค่าน้อยกว่า!',
+            sol: 'เริ่มที่ราก $v$: ตรวจค่าของ $v$ และลูกทั้ง 2 ตัว (3 probes) ถ้าน้อยกว่าลูกทั้งคู่ ตอบ $v$ ทันที; มิฉะนั้นเดินลงไปที่ลูกที่ค่าน้อยกว่า (ลดค่าลงเรื่อย ๆ จึงไม่มีทางย้อนขึ้นไปหาพ่อ!) เดินลงได้มากสุดเท่าความสูง $\\lg n$ ชั้น → $\\mathbf{O(\\log n)}$!'
+          },
+          {
+            id: 'kt_57', topic: 'ch5', ref: 'KT Ch.5 Ex 7', diff: 'ยากมาก',
+            title: 'หา Local Minimum ในตาราง $n \\times n$ Grid ในเวลา $O(n)$ Probes!',
+            body: 'ตาราง $n \\times n$ เก็บเลขต่างกันหมด จงหาช่องที่เป็น Local Minimum (น้อยกว่าเพื่อนบ้านบน ล่าง ซ้าย ขวา) โดยเปิดดูค่าเพียง <strong>$O(n)$ ช่อง</strong> (ห้ามใช้ $O(n\\log n)$!)',
+            hint: 'เปิดดู <strong>กรอบบวก (+)</strong> (แถวกลาง + คอลัมน์กลาง + ขอบ 4 ด้าน) เพื่อแบ่งตารางเป็น 4 ช่องย่อยขนาด $(n/2) \\times (n/2)$!',
+            sol: '1) สแกนหาค่าน้อยสุดบนแถวกลาง, คอลัมน์กลาง และกรอบนอก ($\\le 6n$ ช่อง) · 2) ถ้าค่าน้อยสุดนั้นเป็น Local Minimum จบเลย! · 3) มิฉะนั้นจะมีเพื่อนบ้านที่ค่าน้อยกว่าอยู่ใน 1 ใน 4 จตุภาคขนาด $(n/2)\\times(n/2)$ เรียกซ้ำเฉพาะจตุภาคนั้น! ได้สมการ $T(n) = T(n/2) + O(n) = \\mathbf{O(n)}$!'
+          }
+        ]
+      }
+    };
+
+    // =========================================================================
+    // 4-CHOICE OPTIONS FOR ALL 42 PROBLEMS (INDEX 0 = CORRECT BEFORE SHIFT)
+    // =========================================================================
+    const OPTIONS_RAW = {
+      dpv_01: ["ข้อ (j) เป็น $\\Omega$, ข้อ (l) เป็น $O$, ข้อ (p) เป็น $O$, ข้อ (q) เป็น $\\Theta$", "ข้อ (j) เป็น $O$, ข้อ (l) เป็น $\\Omega$, ข้อ (p) เป็น $\\Omega$, ข้อ (q) เป็น $\\Theta$", "ข้อ (j) เป็น $\\Theta$, ข้อ (l) เป็น $O$, ข้อ (p) เป็น $O$, ข้อ (q) เป็น $O$", "ข้อ (j) เป็น $\\Omega$, ข้อ (l) เป็น $\\Omega$, ข้อ (p) เป็น $O$, ข้อ (q) เป็น $\\Omega$"],
+      dpv_02: ["$c\\lt 1: \\Theta(1),\\; c=1: \\Theta(n),\\; c\\gt 1: \\Theta(c^n)$", "$c\\lt 1: \\Theta(c^n),\\; c=1: \\Theta(1),\\; c\\gt 1: \\Theta(n)$", "$c\\lt 1: \\Theta(n),\\; c=1: \\Theta(n),\\; c\\gt 1: \\Theta(c^n)$", "$c\\lt 1: \\Theta(1),\\; c=1: \\Theta(\\log n),\\; c\\gt 1: \\Theta(n^c)$"],
+      dpv_03: ["ค่า $c$ มากที่สุดคือ $\\log_2\\left(\\frac{1+\\sqrt{5}}{2}\\right) \\approx 0.6942$", "ค่า $c$ มากที่สุดคือ $0.5$", "ค่า $c$ มากที่สุดคือ $1.0$", "ค่า $c$ มากที่สุดคือ $\\log_2 3 \\approx 1.585$"],
+      dpv_04: ["คูณเมทริกซ์ $O(\\log n)$ ครั้ง, Bit Complexity รวม $O(M(n))$", "คูณเมทริกซ์ $O(n)$ ครั้ง, Bit Complexity รวม $O(n^3)$", "คูณเมทริกซ์ $O(\\log n)$ ครั้ง, Bit Complexity รวม $O(n)$", "คูณเมทริกซ์ $O(\\sqrt{n})$ ครั้ง, Bit Complexity รวม $O(M(n)\\log n)$"],
+      dpv_13: ["$h \\ge \\lceil \\log_d(n(d-1)+1) \\rceil - 1 = \\Omega(\\log n / \\log d)$", "$h \\ge \\log_2 n = \\Omega(\\log n)$", "$h \\ge n / d = \\Omega(n / d)$", "$h \\ge d \\log n = \\Omega(d \\log n)$"],
+      dpv_14: ["ประกบด้วย $(n/2)^{n/2} \\le n! \\le n^n \\implies \\Theta(n\\log n)$", "ประกบด้วย $2^n \\le n! \\le n^2 \\implies \\Theta(n)$", "ประกบด้วย $n \\le n! \\le 2^n \\implies \\Theta(\\log n)$", "ประกบด้วย $n^n \\le n! \\le 2^{n^2} \\implies \\Theta(n^2)$"],
+      dpv_15: ["จัดกลุ่มตามกำลังของ $2$ ได้ทั้งขอบเขตบนและล่างเป็น $\\Theta(\\log n)$", "ลู่เข้าค่าคงที่ $\\Theta(1)$", "โตแบบเชิงเส้น $\\Theta(n)$", "โตแบบ $\\Theta(\\sqrt{n})$"],
+      dpv_23: ["(a) $O(n^{\\lg 3}) \\approx O(n^{1.59})$, (b) $O(n)$", "(a) $O(n\\log n)$, (b) $O(\\log n)$", "(a) $O(n^2)$, (b) $O(n^2)$", "(a) $O(3^n)$, (b) $O(1)$"],
+      dpv_24: ["เลือก Algorithm C ($O(n^2\\log n)$) เร็วที่สุด (A=$O(n^{2.32})$, B=$O(2^n)$)", "เลือก Algorithm A ($O(n^{\\lg 5})$) เร็วที่สุด", "เลือก Algorithm B ($O(2^n)$) เร็วที่สุด", "ทั้ง A และ C เร็วเท่ากัน"],
+      dpv_25: ["(c) $\\Theta(n\\log n)$, (f) $\\Theta(n^{3/2}\\log n)$, (j) $\\Theta(2^n)$, (k) $\\Theta(\\log\\log n)$", "(c) $\\Theta(n)$, (f) $\\Theta(n^{3/2}\\log^2 n)$, (j) $\\Theta(n^2)$, (k) $\\Theta(\\log n)$", "(c) $\\Theta(n\\log n)$, (f) $\\Theta(n^{\\log_{25}49})$, (j) $\\Theta(2^n)$, (k) $\\Theta(\\sqrt{n})$", "(c) $\\Theta(n^7)$, (f) $\\Theta(n^{3/2}\\log n)$, (j) $\\Theta(n)$, (k) $\\Theta(\\log\\log n)$"],
+      dpv_212: ["$T(n) = 2T(n/2) + 1 \\implies \\Theta(n)$ บรรทัด", "$T(n) = 2T(n/2) + n \\implies \\Theta(n\\log n)$ บรรทัด", "$T(n) = T(n/2) + 1 \\implies \\Theta(\\log n)$ บรรทัด", "$T(n) = 2T(n-1) + 1 \\implies \\Theta(2^n)$ บรรทัด"],
+      dpv_214: ["2.14 เรียงด้วย Mergesort แล้วสแกน 1 รอบ · 2.15 ใช้ 3 pointers (Dutch National Flag)", "2.14 ใช้ 2 ลูปซ้อน · 2.15 สร้างอาร์เรย์ใหม่ 3 ชุด", "2.14 ใช้ Binary Search ตรง ๆ · 2.15 เรียงอาร์เรย์ก่อน", "ทั้งสองข้อต้องใช้เวลาอย่างน้อย $\\Theta(n^2)$"],
+      dpv_216: ["Exponential Search: กระโดดเช็ก $A[1], A[2], A[4], \\dots, A[2^k]$ แล้วค่อย Binary Search", "Linear Search ไล่ทีละช่องจนเจอ $\\infty$", "สุ่มดัชนีเรื่อย ๆ จนกว่าจะไม่เจอ $\\infty$", "ทำไม่ได้ใน $O(\\log n)$ เพราะไม่ทราบค่า $n$"],
+      dpv_217: ["เช็ก $A[m]$: ถ้า $A[m]\\gt m$ ค้นครึ่งซ้าย, ถ้า $A[m]\\lt m$ ค้นครึ่งขวา ($O(\\log n)$)", "เช็ก $A[m]$: ถ้า $A[m]\\gt m$ ค้นครึ่งขวา, ถ้า $A[m]\\lt m$ ค้นครึ่งซ้าย", "ต้องสแกนทุกช่อง $O(n)$ เสมอ", "ใช้เวลา $O(n\\log n)$"],
+      dpv_219: ["(a) $\\Theta(k^2 n)$, (b) Divide-and-Conquer หรือ Min-Heap ได้ $O(kn\\log k)$", "(a) $\\Theta(kn)$, (b) $O(kn\\log n)$", "(a) $\\Theta(k^2 n^2)$, (b) $O(k^2 n)$", "(a) $\\Theta(kn\\log k)$, (b) $O(kn)$"],
+      dpv_220: ["ใช้ Counting Sort เลื่อนดัชนีด้วย `x[i] - min` · ไม่ขัด $\\Omega(n\\log n)$ เพราะไม่ใช่ Comparison Sort", "ใช้ Mergesort · ไม่ขัดเพราะ $M$ เล็ก", "ใช้ Quicksort · ขัดแย้งกับ $\\Omega(n\\log n)$", "ใช้ Binary Heap · ใช้เวลา $O(n + M\\log n)$"],
+      dpv_222: ["เทียบ $A[\\lfloor k/2\\rfloor]$ กับ $B[k-i]$ แล้วตัดครึ่งที่น้อยกว่าทิ้ง ($O(\\log m + \\log n)$)", "ผสานทั้ง 2 อาร์เรย์ก่อนแล้วดึงช่องที่ $k$ ($O(m + n)$)", "Binary Search ทีละตัวในอาร์เรย์ $A$", "ทำไม่ได้เร็วกว่า $O(k)$"],
+      dpv_223: ["(a) แบ่งซ้ายขวาแล้วนับเช็ก ($O(n\\log n)$) · (b) จับคู่ทิ้งตัวต่างเหลือ $\\le n/2$ ($O(n)$)", "(a) เรียงก่อนแล้วดูตัวกลาง ($O(n\\log n)$) · (b) ทำไม่ได้ใน $O(n)$", "(a) $O(n^2)$ · (b) $O(n\\log n)$", "ไม่สามารถหาได้ถ้าไม่มีเครื่องหมาย &lt; หรือ &gt;"],
+      dpv_416: ["$\\sum_{i=1}^{n}\\log(n/i) = n\\log n - \\log(n!) \\approx n\\log e = O(n)$", "$\\sum_{i=1}^{n}\\log(n/i) = \\Theta(n\\log n)$", "$\\sum_{i=1}^{n}\\log(n/i) = \\Theta(\\log^2 n)$", "$\\sum_{i=1}^{n}\\log(n/i) = \\Theta(n^2)$"],
+      dpv_61: ["DP/Kadane: $S(j) = \\max(a_j, S(j-1) + a_j)$ ใช้เวลา $O(n)$", "Divide-and-Conquer ใช้เวลา $O(n\\log n)$ เท่านั้น", "3 ลูปซ้อนได้ $O(n^3)$", "เรียงลำดับแล้วบวกเฉพาะเลขบวก ($O(n\\log n)$)"],
+
+      er_1: ["$T(n) = 3T(n-1) + 2 \\implies 3^n - 1 = \\Theta(3^n)$", "$T(n) = 2T(n-1) + 1 \\implies 2^n - 1 = \\Theta(2^n)$", "$T(n) = 2T(n-1) + 2 \\implies \\Theta(2^n)$", "$T(n) = 3T(n-1) + 1 \\implies \\Theta(n^3)$"],
+      er_2: ["(a) $\\Theta(n\\log\\log n)$, (b) $\\Theta(n)$, (c) $\\Theta(2^n)$, (d) $\\Theta(n^2/\\log n)$", "(a) $\\Theta(n\\log n)$, (b) $\\Theta(n\\log n)$, (c) $\\Theta(n^2 2^n)$, (d) $\\Theta(n\\log n)$", "(a) $\\Theta(n)$, (b) $\\Theta(n)$, (c) $\\Theta(2^n)$, (d) $\\Theta(n^2)$", "(a) $\\Theta(n\\log\\log n)$, (b) $\\Theta(n^2)$, (c) $\\Theta(n^2)$, (d) $\\Theta(n/\\log n)$"],
+      er_3: ["$T(n) = 5T(n/3) + O(n) \\implies \\Theta(n^{\\log_3 5}) \\approx \\Theta(n^{1.465})$ (เร็วกว่า Karatsuba)", "$T(n) = 5T(n/3) + O(n) \\implies \\Theta(n^{1.585})$ (เท่ากับ Karatsuba)", "$T(n) = 6T(n/3) + O(n) \\implies \\Theta(n^{\\log_3 6})$", "$T(n) = 3T(n/5) + O(n) \\implies \\Theta(n)$"],
+      er_4: ["ตัวแรก $\\Theta(\\log n \\cdot \\log\\log n)$, ตัวสอง $\\Theta(n\\log\\log n)$", "ตัวแรก $\\Theta(\\log^2 n)$, ตัวสอง $\\Theta(n\\log n)$", "ตัวแรก $\\Theta(\\log n)$, ตัวสอง $\\Theta(n)$", "ตัวแรก $\\Theta(\\sqrt{n})$, ตัวสอง $\\Theta(n\\sqrt{n})$"],
+      er_5: ["$T(n) = 3T(2n/3) + O(1) \\implies \\Theta(n^{\\log_{3/2} 3}) \\approx \\Theta(n^{2.71})$", "$T(n) = 3T(n/3) + O(1) \\implies \\Theta(n)$", "$T(n) = 2T(2n/3) + O(n) \\implies \\Theta(n\\log n)$", "$T(n) = 3T(2n/3) + O(n) \\implies \\Theta(n^2)$"],
+      er_6: ["สุ่มน็อต 1 ตัวไป Partition กองสกรู แล้วเอาสกรูคู่ของมันไป Partition กองน็อต ($O(n\\log n)$)", "เรียงกองน็อตก่อนแล้วค่อยเรียงกองสกรู", "เทียบทุกคู่แบบ Brute Force ($O(n^2)$) เท่านั้น", "ใช้ Counting Sort ($O(n)$)"],
+      er_7: ["กลุ่มละ 3 ได้ $\\Theta(n\\log n)$ (พัง!) · กลุ่มละ 5 และ 7 ได้ $O(n)$ ทั้งคู่", "กลุ่มละ 3, 5, 7 ได้ $O(n)$ เท่ากันหมด", "เฉพาะกลุ่มละ 5 เท่านั้นที่ได้ $O(n)$", "กลุ่มละ 7 ช้ากว่าเป็น $\\Theta(n\\log n)$"],
+      er_8: ["เทียบ $A[m]$ กับ $A[m+1]$: ถ้า $A[m]\\lt A[m+1]$ ค้นขวา มิฉะนั้นค้นซ้าย ($O(\\log n)$)", "เทียบ $A[m]$ กับ $A[1]$ แล้วตัดครึ่ง", "ต้องสแกนหาค่าสูงสุด $O(n)$ เท่านั้น", "เรียงลำดับใหม่แล้วเอาตัวท้ายสุด"],
+      er_9: ["เทียบ $A[mid]$ กับ $A[high]$: ถ้า $A[mid]\\gt A[high]$ ค้นขวา มิฉะนั้นค้นซ้าย ($O(\\log n)$)", "เทียบ $A[mid]$ กับ $A[mid-1]$ เท่านั้น", "ต้องสแกนทั้งอาร์เรย์ $O(n)$", "ใช้เวลา $O(\\sqrt{n})$"],
+      er_10: ["ตอน `MERGE` เมื่อ `R[j] < L[i]` ให้บวกตัวนับเพิ่ม `(len(L) - i)` ($O(n\\log n)$)", "ตอน `MERGE` เมื่อ `R[j] < L[i]` ให้บวกตัวนับเพิ่ม `1`", "ใช้ 2 ลูปซ้อนเท่านั้น ($O(n^2)$)", "ใช้ Quicksort Partition นับได้ $O(n)$"],
+
+      kt_23: ["$\\sqrt{2n} \\lt n+10 \\lt n^2\\log n \\lt n^{2.5} \\lt 10^n \\lt 100^n$", "$\\sqrt{2n} \\lt n+10 \\lt n^{2.5} \\lt n^2\\log n \\lt 10^n \\lt 100^n$", "$n+10 \\lt \\sqrt{2n} \\lt n^2\\log n \\lt n^{2.5} \\lt 10^n \\lt 100^n$", "$\\sqrt{2n} \\lt n+10 \\lt n^2\\log n \\lt 10^n \\lt n^{2.5} \\lt 100^n$"],
+      kt_24: ["$2^{\\sqrt{\\log n}} \\lt n\\log^3 n \\lt n^{4/3} \\lt n^{\\log n} \\lt 2^n \\lt 2^{n^2} \\lt 2^{2^n}$", "$n\\log^3 n \\lt 2^{\\sqrt{\\log n}} \\lt n^{4/3} \\lt n^{\\log n} \\lt 2^n \\lt 2^{n^2} \\lt 2^{2^n}$", "$2^{\\sqrt{\\log n}} \\lt n\\log^3 n \\lt n^{4/3} \\lt 2^n \\lt n^{\\log n} \\lt 2^{n^2} \\lt 2^{2^n}$", "$2^{\\sqrt{\\log n}} \\lt n\\log^3 n \\lt n^{4/3} \\lt n^{\\log n} \\lt 2^n \\lt 2^{2^n} \\lt 2^{n^2}$"],
+      kt_25: ["(a) จริง, (b) เท็จ, (c) จริง", "(a) จริง, (b) จริง, (c) จริง", "(a) เท็จ, (b) เท็จ, (c) จริง", "(a) จริง, (b) เท็จ, (c) เท็จ"],
+      kt_26: ["ใช้ความสัมพันธ์ $A[i, j] = A[i, j-1] + B[j]$ (Incremental / Prefix Sum) เหลือ $O(n^2)$", "ใช้ Binary Search ในลูปในเหลือ $O(n^2\\log n)$", "เรียงอาร์เรย์ $B$ ก่อนแล้วค่อยบวก", "ไม่สามารถลดต่ำกว่า $O(n^3)$ ได้"],
+      kt_27: ["แบ่งตึกเป็นช่วงละ $\\sqrt{n}$ ชั้น โยนใบแรกกระโดดทีละ $\\sqrt{n}$ พอแตกใช้ใบที่ 2 ไล่ทีละชั้น ($O(\\sqrt{n})$)", "ใช้ Binary Search โยนที่ชั้น $n/2$ ก่อนเสมอ", "โยนใบแรกทีละ 2 ชั้น ($O(n)$)", "โยนใบแรกที่ชั้น $n/4, n/2, 3n/4$"],
+      kt_28: ["ใบแรกกระโดดช่วงละ $n^{(k-1)/k}$ ชั้น พอแตกเหลือโหล $k-1$ ใบแก้ตึกย่อย ($O(n^{1/k})$)", "แบ่งตึกเป็น $k$ ส่วนเท่ากันแล้วไล่ทีละชั้น ($O(n/k)$)", "ใช้ Binary Search $k$ รอบ ($O(k\\log n)$)", "ใช้เวลา $O(\\sqrt{n}/k)$"],
+      kt_51: ["ถามมัธยฐาน $m_A, m_B$ แล้วตัดครึ่งล่างของฝั่งน้อยกับครึ่งบนของฝั่งมากทิ้งพร้อมกัน ($O(\\log n)$)", "ดึงข้อมูลทั้งหมดมา Merge กัน ($O(n)$)", "ถามทีละตัวจากน้อยไปมากจนครบ $n$ ตัว", "ใช้เวลา $O(\\log^2 n)$"],
+      kt_52: ["สแกน Two Pointers เช็ก `L[i] > 2*R[j]` ($O(n)$) ก่อนทำ `MERGE` ($O(n\\log n)$)", "เช็ก `L[i] > 2*R[j]` ภายในเงื่อนไข `if` ของ `MERGE` ตรง ๆ", "ต้องใช้ 2 ลูปซ้อนเท่านั้น ($O(n^2)$)", "ทำได้ใน $O(n)$ ด้วย Counting Sort"],
+      kt_53: ["แบ่งซ้ายขวาหาตัวแทนฝั่งละไม่เกิน 1 ใบ ($2T(n/2)$) แล้วสแกนนับเทียบทั้ง $n$ ใบ ($O(n\\log n)$)", "เทียบทุกคู่บัตรทั้งหมด ($O(n^2)$)", "สุ่มหยิบ 2 ใบมาเทียบกันครั้งเดียว", "ทำไม่ได้ถ้าไม่มีหมายเลขบัญชี"],
+      kt_55: ["เรียงตามความชัน $a_i$ แล้วใช้ Divide-and-Conquer ผสาน Upper Envelope 2 ชุดใน $O(n)$ ($O(n\\log n)$)", "หาจุดตัดของทุกคู่เส้นตรง ($O(n^2)$)", "เลือกเฉพาะเส้นที่มีจุดตัดแกน $y$ สูงสุด", "ใช้เวลา $O(n)$ ด้วย Stack"],
+      kt_56: ["เริ่มที่ราก ถ้าไม่ใช่ Local Minimum ให้เดินลงไปหาลูกที่ค่าน้อยกว่า ($O(\\log n)$)", "ทำ BFS ไล่ตรวจทุกโหนด ($O(n)$)", "สุ่มเลือกโหนดใบ 1 ตัว", "ใช้เวลา $O(\\sqrt{n})$"],
+      kt_57: ["เปิดดูกรอบบวก (+) แบ่งตารางเป็น 4 จตุภาคขนาด $(n/2)\\times(n/2)$ แล้วเรียกซ้ำ 1 จตุภาค ($T(n)=T(n/2)+O(n)=O(n)$)", "ทำ Binary Search ทีละแถว ($O(n\\log n)$)", "เปิดดูทุกช่องในตาราง ($O(n^2)$)", "เริ่มมุมซ้ายบนแล้วเดินลงหาเพื่อนบ้านที่น้อยกว่า ($O(n^2)$)"]
+    };
+
+    // =========================================================================
+    // INTERACTIVE PER-SUB-ITEM QUIZZES (ALL 17 PAIRS FOR DPV 0.1 & ALL 11 FOR DPV 2.5)
+    // =========================================================================
+    const SUB_QUIZZES = {
+      dpv_01: [
+        { q: "(a) $n - 100$ vs $n - 200$", opts: ["$O$", "$\\Omega$", "$\\Theta$"], ans: 2 },
+        { q: "(b) $n^{1/2}$ vs $n^{2/3}$", opts: ["$O$", "$\\Omega$", "$\\Theta$"], ans: 0 },
+        { q: "(c) $100n + \\log n$ vs $n + (\\log n)^2$", opts: ["$O$", "$\\Omega$", "$\\Theta$"], ans: 2 },
+        { q: "(d) $n\\log n$ vs $10n\\log 10n$", opts: ["$O$", "$\\Omega$", "$\\Theta$"], ans: 2 },
+        { q: "(e) $\\log 2n$ vs $\\log 3n$", opts: ["$O$", "$\\Omega$", "$\\Theta$"], ans: 2 },
+        { q: "(f) $10\\log n$ vs $\\log(n^2)$", opts: ["$O$", "$\\Omega$", "$\\Theta$"], ans: 2 },
+        { q: "(g) $n^{1.01}$ vs $n\\log^2 n$", opts: ["$O$", "$\\Omega$", "$\\Theta$"], ans: 1 },
+        { q: "(h) $n^2/\\log n$ vs $n(\\log n)^2$", opts: ["$O$", "$\\Omega$", "$\\Theta$"], ans: 1 },
+        { q: "(i) $n^{0.1}$ vs $(\\log n)^{10}$", opts: ["$O$", "$\\Omega$", "$\\Theta$"], ans: 1 },
+        { q: "(j) $(\\log n)^{\\log n}$ vs $n/\\log n$", opts: ["$O$", "$\\Omega$", "$\\Theta$"], ans: 1 },
+        { q: "(k) $\\sqrt{n}$ vs $(\\log n)^3$", opts: ["$O$", "$\\Omega$", "$\\Theta$"], ans: 1 },
+        { q: "(l) $n^{1/2}$ vs $5^{\\log_2 n}$", opts: ["$O$", "$\\Omega$", "$\\Theta$"], ans: 0 },
+        { q: "(m) $n2^n$ vs $3^n$", opts: ["$O$", "$\\Omega$", "$\\Theta$"], ans: 0 },
+        { q: "(n) $2^n$ vs $2^{n+1}$", opts: ["$O$", "$\\Omega$", "$\\Theta$"], ans: 2 },
+        { q: "(o) $n!$ vs $2^n$", opts: ["$O$", "$\\Omega$", "$\\Theta$"], ans: 1 },
+        { q: "(p) $(\\log n)^{\\log n}$ vs $2^{(\\log_2 n)^2}$", opts: ["$O$", "$\\Omega$", "$\\Theta$"], ans: 0 },
+        { q: "(q) $\\sum_{i=1}^{n} i^k$ vs $n^{k+1}$", opts: ["$O$", "$\\Omega$", "$\\Theta$"], ans: 2 }
+      ],
+      dpv_25: [
+        { q: "(a) $T(n) = 2T(n/3) + 1$", opts: ["$\\Theta(n^{\\log_3 2})$", "$\\Theta(n)$", "$\\Theta(\\log n)$"], ans: 0 },
+        { q: "(b) $T(n) = 5T(n/4) + n$", opts: ["$\\Theta(n)$", "$\\Theta(n^{\\log_4 5})$", "$\\Theta(n\\log n)$"], ans: 1 },
+        { q: "(c) $T(n) = 7T(n/7) + n$", opts: ["$\\Theta(n)$", "$\\Theta(n\\log n)$", "$\\Theta(n^7)$"], ans: 1 },
+        { q: "(d) $T(n) = 9T(n/3) + n^2$", opts: ["$\\Theta(n^2)$", "$\\Theta(n^2\\log n)$", "$\\Theta(n^3)$"], ans: 1 },
+        { q: "(e) $T(n) = 8T(n/2) + n^3$", opts: ["$\\Theta(n^3)$", "$\\Theta(n^3\\log n)$", "$\\Theta(n^4)$"], ans: 1 },
+        { q: "(f) $T(n) = 49T(n/25) + n^{3/2}\\log n$", opts: ["$\\Theta(n^{\\log_{25} 49})$", "$\\Theta(n^{3/2}\\log n)$", "$\\Theta(n^{3/2}\\log^2 n)$"], ans: 1 },
+        { q: "(g) $T(n) = T(n-1) + 2$", opts: ["$\\Theta(1)$", "$\\Theta(n)$", "$\\Theta(n^2)$"], ans: 1 },
+        { q: "(h) $T(n) = T(n-1) + n^c\\; (c\\ge 1)$", opts: ["$\\Theta(n^c)$", "$\\Theta(n^{c+1})$", "$\\Theta(c^n)$"], ans: 1 },
+        { q: "(i) $T(n) = T(n-1) + c^n\\; (c\\gt 1)$", opts: ["$\\Theta(n c^n)$", "$\\Theta(c^n)$", "$\\Theta(n^c)$"], ans: 1 },
+        { q: "(j) $T(n) = 2T(n-1) + 1$", opts: ["$\\Theta(n)$", "$\\Theta(2^n)$", "$\\Theta(n^2)$"], ans: 1 },
+        { q: "(k) $T(n) = T(\\sqrt{n}) + 1$", opts: ["$\\Theta(\\log n)$", "$\\Theta(\\log\\log n)$", "$\\Theta(\\sqrt{n})$"], ans: 1 }
+      ]
+    };
+
+    function getOptionSet(pid) {
+      const raw = OPTIONS_RAW[pid];
+      if (!raw) return null;
+      let hash = 0;
+      for (let i = 0; i < pid.length; i++) hash = (hash * 31 + pid.charCodeAt(i)) % 4;
+      const opts = [0, 1, 2, 3].map(i => raw[(i + 4 - hash) % 4]);
+      return { opts, ans: hash };
+    }
+
+    // =========================================================================
+    // STATE & RENDERING
+    // =========================================================================
+    let activeBookId = 'dpv';
+    let activeTopic = 'all';
+    const doneMap = {};
+    const answerMap = {};
+    const subAnswerMap = {};
+    const openHints = {};
+    const openSols = {};
+    const scratchMap = {};
+
+    function pickSubOption(pid, sIdx, oIdx) {
+      const key = `${pid}_${sIdx}`;
+      if (subAnswerMap[key] !== undefined) return;
+      subAnswerMap[key] = oIdx;
+      const subs = SUB_QUIZZES[pid] || [];
+      if (subs.length && subs.every((_, i) => subAnswerMap[`${pid}_${i}`] !== undefined)) {
+        doneMap[pid] = true;
+      }
+      renderProgress();
+      renderProblems();
+      renderMath();
+    }
+
+    function escapeHtml(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+    function renderMath() {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false },
+            { left: '\\(', right: '\\)', display: false },
+            { left: '\\[', right: '\\]', display: true }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    function selectBook(bid) {
+      activeBookId = bid;
+      activeTopic = 'all';
+      ['dpv', 'erickson', 'kt'].forEach(k => {
+        document.getElementById(`tab-${k}`).setAttribute('aria-selected', String(k === bid));
+      });
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function selectTopic(t) {
+      activeTopic = t;
+      renderAll();
+    }
+
+    function pickOption(pid, idx) {
+      if (answerMap[pid] !== undefined) return;
+      answerMap[pid] = idx;
+      doneMap[pid] = true;
+      openSols[pid] = true;
+      renderProgress();
+      renderProblems();
+      renderMath();
+    }
+
+    function resetActiveBook() {
+      BOOKS[activeBookId].problems.forEach(p => {
+        delete answerMap[p.id];
+        delete doneMap[p.id];
+        delete openHints[p.id];
+        delete openSols[p.id];
+        const subs = SUB_QUIZZES[p.id];
+        if (subs) subs.forEach((_, i) => { delete subAnswerMap[`${p.id}_${i}`]; });
+      });
+      renderAll();
+    }
+
+    function toggleHint(pid) { openHints[pid] = !openHints[pid]; renderProblems(); renderMath(); }
+    function toggleSol(pid) { openSols[pid] = !openSols[pid]; renderProblems(); renderMath(); }
+    function toggleDone(pid) { doneMap[pid] = !doneMap[pid]; renderProgress(); renderProblems(); renderMath(); }
+    function saveScratch(pid, val) { scratchMap[pid] = val; }
+
+    function renderProgress() {
+      const book = BOOKS[activeBookId];
+      const total = book.problems.length;
+      const done = book.problems.filter(p => doneMap[p.id]).length;
+      const correct = book.problems.filter(p => {
+        const os = getOptionSet(p.id);
+        return os && answerMap[p.id] !== undefined && answerMap[p.id] === os.ans;
+      }).length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      document.getElementById('book-progress-bar').style.width = `${pct}%`;
+      document.getElementById('book-progress-text').innerHTML = `ทำแล้ว ${done} / ${total} ข้อ (ถูก ${correct}) <button type="button" onclick="resetActiveBook()" class="ml-2 px-2 py-0.5 rounded-md bg-white border border-slate-300 hover:bg-slate-100 text-[11px] text-slate-700 cursor-pointer">ล้างคำตอบเล่มนี้</button>`;
+    }
+
+    function renderProblems() {
+      const book = BOOKS[activeBookId];
+      const list = activeTopic === 'all' ? book.problems : book.problems.filter(p => p.topic === activeTopic);
+      const LABELS = ['A', 'B', 'C', 'D'];
+      const diffCls = {
+        'ง่าย': 'bg-emerald-50 text-emerald-800 border-emerald-200',
+        'กลาง': 'bg-amber-50 text-amber-900 border-amber-200',
+        'กลาง–ยาก': 'bg-orange-50 text-orange-900 border-orange-200',
+        'ยาก': 'bg-rose-50 text-rose-800 border-rose-200',
+        'ยากมาก': 'bg-rose-100 text-rose-900 border-rose-300 font-bold'
+      };
+
+      document.getElementById('problems-container').innerHTML = list.map((p, idx) => {
+        const isDone = !!doneMap[p.id];
+        const showHint = !!openHints[p.id];
+        const showSol = !!openSols[p.id];
+        const subList = SUB_QUIZZES[p.id];
+        const optData = subList ? null : getOptionSet(p.id);
+        const userAns = answerMap[p.id];
+        const answered = userAns !== undefined;
+
+        const subQuizHtml = subList ? (() => {
+          const subDone = subList.filter((_, sIdx) => subAnswerMap[`${p.id}_${sIdx}`] !== undefined).length;
+          const subCorrect = subList.filter((item, sIdx) => subAnswerMap[`${p.id}_${sIdx}`] === item.ans).length;
+          return `
+            <div class="mt-3.5">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span class="text-xs font-heading font-semibold text-slate-600">เลือกคำตอบครบทุกข้อย่อย (${subList.length} ข้อ — กดเพื่อตรวจทีละข้อ):</span>
+                <span class="text-xs font-mono font-semibold text-emerald-800">ตอบแล้ว ${subDone}/${subList.length} (ถูก ${subCorrect})</span>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                ${subList.map((item, sIdx) => {
+                  const key = `${p.id}_${sIdx}`;
+                  const uVal = subAnswerMap[key];
+                  const isAns = uVal !== undefined;
+                  return `<div class="p-2.5 rounded-xl border ${isAns ? (uVal === item.ans ? 'bg-emerald-50/70 border-emerald-300' : 'bg-rose-50/70 border-rose-300') : 'bg-slate-50/80 border-slate-200'} flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-xs sm:text-sm font-medium text-slate-800">${item.q}</span>
+                    <div class="flex flex-wrap gap-1.5">
+                      ${item.opts.map((oTxt, oIdx) => {
+                        let bCls = 'bg-white border-slate-300 text-slate-700 hover:border-emerald-600 cursor-pointer';
+                        if (isAns) {
+                          if (oIdx === item.ans) bCls = 'bg-emerald-700 border-emerald-700 text-white font-semibold cursor-default';
+                          else if (oIdx === uVal) bCls = 'bg-rose-600 border-rose-600 text-white font-semibold cursor-default';
+                          else bCls = 'bg-white/60 border-slate-200 text-slate-400 opacity-60 cursor-default';
+                        }
+                        return `<button type="button" onclick="pickSubOption('${p.id}', ${sIdx}, ${oIdx})" class="px-2.5 py-1 rounded-lg border text-xs transition ${bCls}" ${isAns ? 'disabled' : ''}>${oTxt}</button>`;
+                      }).join('')}
+                    </div>
+                  </div>`;
+                }).join('')}
+              </div>
+            </div>`;
+        })() : '';
+
+        const optionsHtml = subQuizHtml || (optData ? `
+          <div class="mt-3.5">
+            <div class="text-xs font-heading font-semibold text-slate-500 mb-1.5">เลือกคำตอบ (กดเพื่อตรวจทันที):</div>
+            <div class="space-y-2">
+              ${optData.opts.map((optText, oIdx) => {
+                const sel = userAns === oIdx;
+                const cor = oIdx === optData.ans;
+                let wrap = 'bg-white border-slate-200 cursor-pointer';
+                let badge = 'bg-slate-100 text-slate-700 border-slate-200';
+                let tag = '';
+                if (answered) {
+                  if (cor) {
+                    wrap = 'disabled bg-emerald-50 border-emerald-600 cursor-default';
+                    badge = 'bg-emerald-700 text-white border-emerald-700';
+                    tag = '<span class="ml-auto text-xs font-heading font-semibold text-emerald-800 shrink-0">ถูก ✓</span>';
+                  } else if (sel) {
+                    wrap = 'disabled bg-rose-50 border-rose-500 cursor-default';
+                    badge = 'bg-rose-600 text-white border-rose-600';
+                    tag = '<span class="ml-auto text-xs font-heading font-semibold text-rose-800 shrink-0">ที่เลือก ✕</span>';
+                  } else {
+                    wrap = 'disabled bg-slate-50/70 border-slate-200 opacity-65 cursor-default';
+                  }
+                }
+                return `<button type="button" onclick="pickOption('${p.id}', ${oIdx})" class="option-card w-full text-left p-3 border flex items-center gap-3 ${wrap}" ${answered ? 'disabled' : ''}>
+                  <span class="w-7 h-7 rounded-lg border font-heading font-bold text-xs flex items-center justify-center shrink-0 ${badge}">${LABELS[oIdx]}</span>
+                  <span class="min-w-0 flex-1 break-words text-sm text-slate-800 leading-snug">${optText}</span>${tag}
+                </button>`;
+              }).join('')}
+            </div>
+          </div>` : '');
+
+        return `
+          <article class="prob-card p-5 sm:p-6 ${isDone ? 'border-emerald-400 ring-1 ring-emerald-100' : ''}">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-lg bg-emerald-900 text-white font-mono font-bold text-xs">${p.ref}</span>
+                <span class="px-2.5 py-0.5 rounded-full border text-xs font-heading ${diffCls[p.diff] || 'bg-slate-100 text-slate-700'}">ระดับ: ${p.diff}</span>
+              </div>
+              <button type="button" onclick="toggleDone('${p.id}')" class="px-3 py-1 rounded-lg border text-xs font-heading font-semibold transition cursor-pointer ${isDone ? 'bg-emerald-700 text-white border-emerald-700' : 'bg-white text-slate-600 border-slate-300 hover:bg-slate-50'}">
+                ${isDone ? 'ทำข้อนี้แล้ว ✓' : 'ติ๊กเมื่อทำเสร็จ'}
+              </button>
+            </div>
+
+            <h3 class="text-base sm:text-lg font-bold text-slate-900 font-heading mb-1.5">${idx + 1}. ${p.title}</h3>
+            <div class="text-sm sm:text-[15px] text-slate-700 leading-relaxed">${p.body}</div>
+
+            <div class="mt-3.5">
+              <label for="sc-${p.id}" class="block text-xs font-heading font-semibold text-slate-500 mb-1">ช่องทดวิธีคิด / เขียนสมการ (ลองคิดเองก่อนเลือกคำตอบหรือกดดูเฉลย):</label>
+              <textarea id="sc-${p.id}" rows="2" oninput="saveScratch('${p.id}', this.value)" placeholder="ทดสมการ แนวคิด หรือคำตอบของคุณที่นี่..." class="w-full rounded-xl border border-slate-200 bg-[#fafaf7] px-3 py-2 text-xs sm:text-sm text-slate-800 focus:bg-white resize-y">${escapeHtml(scratchMap[p.id] || '')}</textarea>
+            </div>
+
+            ${optionsHtml}
+
+            <div class="mt-3.5 flex flex-wrap gap-2">
+              <button type="button" onclick="toggleHint('${p.id}')" class="px-3.5 py-1.5 rounded-xl text-xs font-heading font-semibold border transition cursor-pointer ${showHint ? 'bg-amber-200 text-amber-950 border-amber-400' : 'bg-amber-50 hover:bg-amber-100 text-amber-950 border-amber-200'}">
+                ${showHint ? 'ซ่อนคำใบ้' : 'เปิดดูคำใบ้ (Hint)'}
+              </button>
+              <button type="button" onclick="toggleSol('${p.id}')" class="px-3.5 py-1.5 rounded-xl text-xs font-heading font-semibold border transition cursor-pointer ${showSol ? 'bg-emerald-800 text-white border-emerald-800' : 'bg-emerald-50 hover:bg-emerald-100 text-emerald-950 border-emerald-200'}">
+                ${showSol ? 'ซ่อนเฉลยละเอียด' : 'เปิดดูเฉลยละเอียด (Solution)'}
+              </button>
+            </div>
+
+            ${showHint ? `<div class="hint-box mt-3 p-3.5 text-sm text-amber-950 leading-relaxed"><strong class="font-heading text-xs uppercase text-amber-900 block mb-0.5">คำใบ้ / แนวคิด (Hint):</strong>${p.hint}</div>` : ''}
+            ${showSol ? `<div class="sol-box mt-3 p-3.5 text-sm text-slate-800 leading-relaxed"><strong class="font-heading text-xs uppercase text-emerald-950 block mb-0.5">เฉลยละเอียด (Solution):</strong>${p.sol}</div>` : ''}
+          </article>`;
+      }).join('');
+    }
+
+    function renderAll() {
+      const book = BOOKS[activeBookId];
+      document.getElementById('book-hero').innerHTML = `
+        <section class="hero-panel">
+          <p class="font-mono text-xs tracking-widest text-amber-300 uppercase">${book.badge}</p>
+          <h1 class="mt-1.5 text-2xl sm:text-3xl font-bold font-heading leading-snug">${book.title}</h1>
+          <p class="mt-2 text-sm sm:text-base text-emerald-100/90 leading-relaxed max-w-3xl">${book.desc}</p>
+        </section>`;
+
+      document.getElementById('topic-filter-bar').innerHTML = book.topics.map(t =>
+        `<button type="button" role="tab" aria-selected="${activeTopic === t.key}" onclick="selectTopic('${t.key}')" class="topic-tab">${t.label}</button>`
+      ).join('');
+
+      renderProgress();
+      renderProblems();
+      renderMath();
+    }
+
+    window.addEventListener('DOMContentLoaded', renderAll);
+    window.addEventListener('load', renderMath);
+  </script>
+</body>
+</html>

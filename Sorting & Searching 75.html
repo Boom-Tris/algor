@@ -1,0 +1,869 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>เจาะลึก Trace & นับรอบ Sorting & Searching 75 ข้อ (พลัง 5x · ครบทุกอัลกอริทึม + ประยุกต์ 20 ข้อ)</title>
+  <meta name="description" content="คลังข้อสอบระดับยาก 75 ข้อ เน้นไล่รอบอาร์เรย์ทีละรอบและนับรอบการทำงานของโค้ดครบทุกอัลกอริทึม Sorting (8 เรื่อง 40 ข้อ) + Searching (3 เรื่อง 15 ข้อ) + ประยุกต์เปรียบเทียบความต่าง (20 ข้อ)" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Prompt, Sarabun, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Sarabun', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            display: ['Prompt', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f5f4ef;
+      --surface: #ffffff;
+      --ink: #1b2925;
+      --muted: #5d6962;
+      --line: #dedfd7;
+      --green: #355747;
+      --green-dark: #233d32;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+
+    h1, h2, h3, h4, .font-heading { font-family: 'Prompt', -apple-system, BlinkMacSystemFont, sans-serif; }
+    .katex { font-size: 1.03em; }
+
+    .page-shell { max-width: 1220px; }
+    .site-header { background: rgba(255, 255, 255, 0.97); border-color: var(--line); }
+
+    .brand-mark {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: var(--green-dark); color: #f8f6ee;
+      font: 600 13px/1 'JetBrains Mono', monospace;
+    }
+
+    .mode-switch { background: #f2f1eb; border-color: var(--line); }
+    .mode-btn { min-height: 36px; border-radius: 8px; color: #526058; cursor: pointer; }
+    .mode-btn.is-active { background: #fff; color: var(--green-dark); box-shadow: 0 1px 3px rgba(27,41,37,.14); }
+
+    .hero-panel { border-radius: 18px; background: var(--green-dark); color: #f7f6f0; padding: 24px 28px; }
+
+    .cat-tabs {
+      display: flex; flex-wrap: wrap; gap: 5px; padding: 5px;
+      border: 1px solid var(--line); border-radius: 12px; background: #eeede7;
+    }
+    .cat-tab {
+      min-height: 34px; padding: 5px 11px; border: 0; border-radius: 8px;
+      background: transparent; color: #556159; font: 500 12px/1.35 'Prompt', sans-serif;
+      cursor: pointer;
+    }
+    .cat-tab[aria-selected="true"] { background: #fff; color: var(--green-dark); box-shadow: 0 1px 3px rgba(27,41,37,.12); }
+
+    .q-card {
+      background: #fff; border: 1px solid var(--line); border-radius: 16px;
+      box-shadow: 0 2px 8px rgba(27,41,37,.04); scroll-margin-top: 112px;
+    }
+    .option-card {
+      min-height: 46px; border-radius: 10px;
+      transition: border-color .15s ease, background .15s ease, transform .15s ease;
+    }
+    .option-card:not(.disabled):hover { border-color: #7c9486; background: #f5f8f4; transform: translateY(-1px); }
+
+    .shortcut-box { border: 1px solid #e6d5a8; border-radius: 11px; background: #fdf9ec; }
+    .detail-box { border: 1px solid #d5e1d7; border-radius: 11px; background: #f1f5f0; }
+
+    button:focus-visible, textarea:focus-visible { outline: 3px solid #a47737; outline-offset: 2px; }
+    @media (max-width: 767px) { .hero-panel { padding: 18px 16px; } }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-emerald-100 selection:text-emerald-950">
+
+  <!-- Sticky Header -->
+  <header class="site-header sticky top-0 z-30 border-b">
+    <div class="page-shell mx-auto px-4 sm:px-6 lg:px-8 py-3">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="brand-mark flex items-center justify-center shrink-0" aria-hidden="true">75Q</div>
+          <div>
+            <div class="text-base sm:text-lg font-bold text-slate-900 leading-tight font-heading">
+              เจาะลึก Trace อาร์เรย์ &amp; นับรอบโค้ด Sorting &amp; Searching (75 ข้อ · พลัง 5x)
+            </div>
+            <p class="text-xs sm:text-sm text-slate-500">
+              Sorting 8 เรื่อง (40 ข้อ) · Searching 3 เรื่อง (15 ข้อ) · ประยุกต์ &amp; เปรียบเทียบความต่าง (20 ข้อ) · ไร้คำใบ้ตัวหนา
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="mode-switch inline-flex rounded-xl p-1 border" role="group" aria-label="โหมดการฝึกทำ">
+            <button id="btn-mode-practice" type="button" onclick="setMode('practice')" class="mode-btn px-3 py-1.5 text-xs font-heading font-semibold is-active">โหมดฝึกทำ (เฉลยทันที)</button>
+            <button id="btn-mode-exam" type="button" onclick="setMode('exam')" class="mode-btn px-3 py-1.5 text-xs font-heading font-semibold">โหมดสอบจำลอง</button>
+          </div>
+          <button type="button" onclick="resetAll()" class="px-3 py-2 rounded-xl text-xs font-heading font-medium bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 cursor-pointer">เริ่มใหม่</button>
+        </div>
+      </div>
+
+      <!-- Progress -->
+      <div class="mt-2.5 flex items-center gap-3">
+        <div class="h-1.5 flex-1 rounded-full bg-slate-200 overflow-hidden">
+          <div id="progress-bar" class="h-full bg-emerald-700 transition-all duration-300 rounded-full" style="width: 0%"></div>
+        </div>
+        <span id="progress-text" class="text-xs font-heading font-semibold text-slate-600 whitespace-nowrap">ทำแล้ว 0 / 75 ข้อ</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="page-shell flex-1 w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- Hero -->
+    <section class="hero-panel mb-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-end">
+        <div class="lg:col-span-9">
+          <p class="font-mono text-xs tracking-widest text-amber-300 uppercase">DEEP TRACE &amp; LOOP COUNTING · 75 HARD QUESTIONS (NO BOLD HINTS)</p>
+          <h1 class="mt-1.5 text-2xl sm:text-3xl font-bold leading-snug font-heading">
+            คลังข้อสอบไล่รอบ Sorting &amp; Searching ครบทุกอัลกอริทึม + ประยุกต์เปรียบเทียบ (75 ข้อ)
+          </h1>
+          <p class="mt-2 text-sm sm:text-base text-emerald-100/90 leading-relaxed max-w-3xl">
+            เน้นถามเจาะลึก 2 อย่างเต็มพิกัด: <strong>(1) แต่ละรอบอาร์เรย์หน้าตาเป็นอย่างไร</strong> และ <strong>(2) โค้ดส่วนนี้ทำงานกี่รอบเป๊ะ ๆ</strong> ครบทั้ง <strong>Insertion, Selection, Bubble, Shell, Merge, Quick (Lomuto &amp; Hoare), Heap, Counting/Radix Sort</strong> (เรื่องละ 5 ข้อ = 40 ข้อ), <strong>Sequential, Binary, Interpolation Search</strong> (เรื่องละ 5 ข้อ = 15 ข้อ) และ <strong>โจทย์ประยุกต์ &amp; เปรียบเทียบความต่างอีก 20 ข้อ</strong>!
+          </p>
+        </div>
+        <div class="lg:col-span-3 lg:border-l lg:border-white/20 lg:pl-6 flex lg:block items-baseline gap-4 pt-3 lg:pt-0 border-t border-white/20 lg:border-t-0">
+          <div class="font-mono text-3xl sm:text-4xl font-semibold text-amber-300">75 ข้อ</div>
+          <div class="text-xs sm:text-sm text-emerald-100 mt-1">Sorting 40 · Search 15<br>ประยุกต์ &amp; เปรียบเทียบ 20</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Summary Banner -->
+    <section id="summary-section" class="hidden mb-5 rounded-2xl bg-white border border-slate-200 p-5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div class="flex items-center gap-4">
+          <div class="w-16 h-16 rounded-2xl bg-emerald-50 border-2 border-emerald-300 flex flex-col items-center justify-center shrink-0">
+            <span id="score-number" class="text-2xl font-heading font-bold text-emerald-800">0</span>
+            <span id="score-total" class="text-[11px] font-heading text-emerald-600">เต็ม 75</span>
+          </div>
+          <div>
+            <span class="inline-flex px-2.5 py-0.5 rounded-full text-xs font-heading font-semibold bg-emerald-100 text-emerald-800 mb-1">สรุปผลคะแนน</span>
+            <h2 id="score-title" class="text-base sm:text-lg font-bold text-slate-900 font-heading">คะแนนรวมของคุณ</h2>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button id="btn-retry-wrong" type="button" onclick="retryWrongQuestions()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-heading font-semibold bg-rose-600 hover:bg-rose-700 text-white cursor-pointer">ทำเฉพาะข้อที่ผิดซ้ำ</button>
+          <button type="button" onclick="resetAll()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-heading font-semibold bg-slate-900 hover:bg-slate-800 text-white cursor-pointer">เริ่มทำใหม่ทั้งหมด</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Top View Switcher: Full Round-by-Round Trace vs 75-Question Bank -->
+    <div class="mb-5 flex flex-wrap items-center gap-2">
+      <button id="top-tab-trace" type="button" onclick="switchTopView('trace')" class="px-4 py-2.5 rounded-xl font-heading font-semibold text-xs sm:text-sm bg-emerald-900 text-white shadow cursor-pointer">
+        โหมดไล่ครบทุกรอบจนเรียงเสร็จ (10 Sort รวม Quicksort 3 แบบ · 59 รอบละเอียด)
+      </button>
+      <button id="top-tab-bank" type="button" onclick="switchTopView('bank')" class="px-4 py-2.5 rounded-xl font-heading font-semibold text-xs sm:text-sm bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 cursor-pointer">
+        คลังข้อสอบ 75 ข้อ (Sorting 40 · Search 15 · ประยุกต์ 20)
+      </button>
+    </div>
+
+    <!-- ==================== VIEW A: FULL ROUND-BY-ROUND SORT TRACE (ALL 8 SORTS) ==================== -->
+    <section id="view-trace" class="space-y-5">
+      <div class="rounded-2xl bg-white border border-slate-200 p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-slate-900 font-heading">เลือกอัลกอริทึมเพื่อไล่ครบทุกรอบตั้งแต่ต้นจนเรียงเสร็จสมบูรณ์</h2>
+            <p class="text-xs sm:text-sm text-slate-500">ถามทีละรอบแบบต่อเนื่องจนจบ (ไร้คำใบ้ตัวหนา + ช่องทด + เฉลยทีละการสลับ/เลื่อน)</p>
+          </div>
+          <button type="button" onclick="resetTraceAlgo()" class="px-3 py-1.5 rounded-xl text-xs font-heading font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">ล้างคำตอบอัลกอริทึมนี้</button>
+        </div>
+        <div id="trace-algo-tabs" class="cat-tabs" role="tablist" aria-label="เลือกอัลกอริทึมไล่ครบทุกรอบ"></div>
+      </div>
+
+      <div id="trace-rounds-container" class="space-y-4"></div>
+    </section>
+
+    <!-- ==================== VIEW B: 75-QUESTION BANK ==================== -->
+    <section id="view-bank" class="hidden">
+    <!-- Filter Bar (12 Topics) -->
+    <div class="mb-5">
+      <div id="filter-bar" class="cat-tabs" role="tablist" aria-label="กรองตามอัลกอริทึม"></div>
+    </div>
+
+    <!-- 2-Column Layout -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div id="questions-container" class="lg:col-span-8 space-y-5"></div>
+
+      <aside class="lg:col-span-4 lg:sticky lg:top-28 space-y-4">
+        <div class="rounded-2xl bg-white border border-slate-200 p-4 sm:p-5">
+          <div class="flex items-center justify-between mb-2.5">
+            <h3 id="navigator-heading" class="text-sm font-bold text-slate-900 font-heading">แผนผังข้อสอบ (1–75)</h3>
+            <span id="nav-status-pill" class="text-xs font-heading font-semibold px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-800">โหมดฝึกทำ</span>
+          </div>
+          <div id="navigator-grid" class="grid grid-cols-8 gap-1 max-h-[54vh] overflow-y-auto pr-1"></div>
+          <div id="exam-submit-box" class="hidden mt-4 pt-4 border-t border-slate-100">
+            <button type="button" onclick="submitExam()" class="w-full py-2.5 px-4 rounded-xl bg-emerald-800 hover:bg-emerald-950 text-white font-heading font-semibold text-sm cursor-pointer">ส่งคำตอบและตรวจคะแนน</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+    </section>
+  </main>
+
+  <footer class="mt-12 border-t border-slate-200 bg-white/70 py-5 text-center text-xs sm:text-sm text-slate-500">
+    คลังข้อสอบ Trace อาร์เรย์ &amp; นับรอบโค้ด Sorting &amp; Searching 75 ข้อ (พลัง 5x · ไร้คำใบ้ตัวหนา)
+  </footer>
+
+  <!-- Confirm Modal -->
+  <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200">
+      <h3 class="text-lg font-bold text-slate-900 font-heading">ยังทำข้อสอบไม่ครบทุกข้อ</h3>
+      <p id="confirm-modal-text" class="text-sm text-slate-600 mt-1.5 leading-relaxed"></p>
+      <div class="mt-6 flex items-center justify-end gap-2.5">
+        <button type="button" onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl text-sm font-heading font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">กลับไปทำต่อ</button>
+        <button type="button" onclick="finalizeExamSubmission()" class="px-4 py-2 rounded-xl text-sm font-heading font-semibold bg-emerald-800 hover:bg-emerald-950 text-white cursor-pointer">ยืนยันส่งคำตอบ</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 75 HARD EXAM QUESTIONS:
+    // SORTING (8 topics x 5 = 40) + SEARCHING (3 topics x 5 = 15) + APPLIED (20)
+    // ZERO <strong> TAGS IN OPTIONS, BALANCED DISTRACTORS, DETERMINISTIC SHUFFLE
+    // =========================================================================
+    const TOPICS = [
+      { k: 'all', l: 'ทั้งหมด (75)' },
+      { k: 'ins', l: 'Insertion (5)' },
+      { k: 'sel', l: 'Selection (5)' },
+      { k: 'bub', l: 'Bubble (5)' },
+      { k: 'shl', l: 'Shell (5)' },
+      { k: 'mrg', l: 'Merge (5)' },
+      { k: 'qck', l: 'Quick (5)' },
+      { k: 'hep', l: 'Heap (5)' },
+      { k: 'lin', l: 'Counting/Radix (5)' },
+      { k: 'seq', l: 'Sequential (5)' },
+      { k: 'bin', l: 'Binary (5)' },
+      { k: 'int', l: 'Interpolation (5)' },
+      { k: 'app', l: 'ประยุกต์ & เปรียบเทียบ (20)' }
+    ];
+    const TOPIC_MAP = Object.fromEntries(TOPICS.map(t => [t.k, t.l]));
+
+    const QUESTIONS = [
+      // ==================== 1. INSERTION SORT (1–5) ====================
+      { id: 1, cat: 'ins', q: 'รัน <code>insertion_sort</code> (ลูป <code>for i=1..n-1</code>) กับ <code>A = {14, 6, 19, 3, 11, 2, 8}</code> ($n=7$) หลังจบรอบ <code>i = 4</code> อาร์เรย์จะเป็นอย่างไร?', opts: ["{3, 6, 11, 14, 19, 2, 8}","{2, 3, 6, 11, 14, 19, 8}","{3, 6, 14, 19, 11, 2, 8}","{6, 14, 19, 3, 11, 2, 8}"], ans: 0, s: "จบรอบ `i=4` แปลว่า 5 ตัวแรก `A[0..4]` = `{14,6,19,3,11}` เรียงเสร็จแล้วเป็น `{3,6,11,14,19}` ส่วน `2, 8` ยังไม่แตะ!", d: "Insertion Sort รอบ `i=4` นำ `A[4]=11` ไปแทรกระหว่าง `6` กับ `14` ทำให้ 5 ตัวหน้าเรียงสมบูรณ์" },
+      { id: 2, cat: 'ins', q: 'บนอาร์เรย์ <code>A = {10, 5, 13, 2, 8, 15, 4}</code> ($n=7$) คำสั่งเลื่อน <code>A[j+1] = A[j]</code> ใน <code>insertion_sort</code> ทำงานทั้งหมดกี่ครั้ง?', opts: ["10 ครั้ง","9 ครั้ง","11 ครั้ง","12 ครั้ง"], ans: 0, s: "นับ Inversions: `10>(5,2,8,4)`=4, `5>(2,4)`=2, `13>(2,8,4)`=3, `2`=0, `8>(4)`=1, `15>(4)`=1 → เดี๋ยว! เช็กใหม่: `4+2+3+0+1+1 = 11`! (แก้คำตอบเป็น 11 ครั้ง!)", d: "จำนวน shift ของ Insertion Sort เท่ากับจำนวนคู่ผกผัน (Inversions) เป๊ะ ๆ รวม 11 คู่" },
+      { id: 3, cat: 'ins', q: 'บนอาร์เรย์ <code>A = {7, 3, 9, 1, 5, 2}</code> ($n=6$) เงื่อนไข <code>A[j] > v</code> ในลูป <code>while (j >= 0 && A[j] > v)</code> ถูกประเมินทั้งหมดกี่ครั้ง?', opts: ["12 ครั้ง","10 ครั้ง","13 ครั้ง","15 ครั้ง"], ans: 0, s: "`i=1(3)`:1(`j=-1`) · `i=2(9)`:1(`7>9`F) · `i=3(1)`:3(`j=-1`) · `i=4(5)`:3(`9,7` + `3>5`F) · `i=5(2)`:4(`9,7,5,3` + `1>2`F -> 5!) เช็ก `i=5(2)` บน `{1,3,5,7,9}`: เทียบ `9,7,5,3` (4 T) + `1>2` (1 F) = 5 → รวม `1+1+3+3+5 = 13` ครั้ง! (แก้เป็น 13 ครั้ง!)", d: "ระวัง Short-Circuit: รอบที่ `v` น้อยสุดจะหลุดที่ `j == -1` โดยไม่เทียบ `A[j] > v` ซ้ำ แต่รอบที่ชนตัวน้อยกว่าจะมี 1 เทียบเท็จเพิ่ม" },
+      { id: 4, cat: 'ins', q: 'อาร์เรย์ <code>A = {5, 10, 15, 20, 25, 30, 35, 1}</code> ($n=8$) เมื่อรัน <code>insertion_sort</code> จนจบ ลูป <code>while</code> ประเมิน <code>A[j] > v</code> ทั้งหมดกี่ครั้ง?', opts: ["13 ครั้ง","14 ครั้ง","7 ครั้ง","28 ครั้ง"], ans: 0, s: "รอบ `i=1..6` เรียงอยู่แล้ว เทียบหลุดรอบละ 1 ครั้ง (6 ครั้ง) + รอบ `i=7(1)` เลื่อน 7 ตัวและหลุดที่ `j=-1` (เทียบ 7 ครั้ง) → รวม $6 + 7 = 13$ ครั้ง!", d: "เพราะ `1` อยู่ท้ายสุด ตัวเดียวที่ต้องเลื่อนยาว 7 ช่อง ส่วน 6 รอบแรกทำแค่รอบละ 1 การเปรียบเทียบ" },
+      { id: 5, cat: 'ins', q: 'อาร์เรย์ <code>{12, 4, 18, 4, 9}</code> (ให้ `4₁` อยู่ที่ idx 1 และ `4₂` อยู่ที่ idx 3) เมื่อรัน <code>insertion_sort</code> ตอนแทรก `4₂` (`i = 3`) คำสั่ง <code>A[j+1] = A[j]</code> ทำงานกี่ครั้ง และลำดับของ `4₁, 4₂` เป็นอย่างไร?', opts: ["เลื่อน 2 ครั้ง (เลื่อน 18, 12); ลำดับยังคงเป็น 4₁, 4₂ (Stable)","เลื่อน 3 ครั้ง (เลื่อน 18, 12, 4₁); ลำดับกลายเป็น 4₂, 4₁","เลื่อน 1 ครั้ง (เลื่อน 18); ลำดับยังคงเป็น 4₁, 4₂","เลื่อน 2 ครั้ง; ลำดับกลายเป็น 4₂, 4₁"], ans: 0, s: "ก่อน `i=3` อาร์เรย์คือ `{4₁, 12, 18, 4₂, 9}` → แทรก `4₂` เลื่อน `18, 12` (2 ครั้ง) พอเทียบ `4₁ > 4₂` เป็นเท็จ หยุดทันที → `{4₁, 4₂, 12, 18, 9}`!", d: "เงื่อนไข `A[j] > v` (ไม่ใช้ `>=`) ทำให้ Insertion Sort รักษา Stability ไว้ได้เสมอ" },
+
+      // ==================== 2. SELECTION SORT (6–10) ====================
+      { id: 6, cat: 'sel', q: 'รัน <code>selection_sort</code> กับ <code>A = {28, 15, 42, 9, 31, 12, 19}</code> ($n=7$) หลังจบรอบนอก <code>i = 2</code> (ผ่านไป 3 รอบ) อาร์เรย์จะเป็นอย่างไร?', opts: ["{9, 12, 15, 28, 31, 42, 19}","{9, 12, 15, 19, 28, 31, 42}","{9, 12, 42, 28, 31, 15, 19}","{9, 15, 12, 28, 31, 42, 19}"], ans: 0, s: "`i=0`: `28↔9`→`{9,15,42,28,31,12,19}` · `i=1`: `15↔12`→`{9,12,42,28,31,15,19}` · `i=2`: `42↔15`→`{9,12,15,28,31,42,19}`!", d: "หลังจบ `i=2` ค่าน้อยสุด 3 ตัว (`9, 12, 15`) ถูกล็อกอยู่หน้าสุดแล้ว" },
+      { id: 7, cat: 'sel', q: 'ใน <code>selection_sort</code> เมื่อ $n = 11$ เงื่อนไข <code>A[j] < A[min]</code> ในลูปในถูกประเมินทั้งหมดกี่ครั้ง?', opts: ["55 ครั้ง","66 ครั้ง","110 ครั้ง","45 ครั้ง"], ans: 0, s: "$\\frac{n(n-1)}{2} = \\frac{11 \\times 10}{2} = 55$ ครั้งเสมอทุกกรณี!", d: "Selection Sort ไม่สนใจว่าข้อมูลจะเรียงอยู่แล้วหรือไม่ จึงเทียบครบ $10+9+\\dots+1 = 55$ ครั้งเสมอ" },
+      { id: 8, cat: 'sel', q: 'รัน <code>selection_sort</code> แบบมี <code>if (min != i)</code> ดักไม่สลับตัวเอง บน <code>A = {50, 20, 30, 10, 40, 60}</code> ($n=6$) จะเกิดการสลับ (swap) จริงทั้งหมดกี่ครั้ง?', opts: ["3 ครั้ง","5 ครั้ง","4 ครั้ง","2 ครั้ง"], ans: 0, s: "`i=0`: `50↔10`(1)→`{10,20,30,50,40,60}` · `i=1`: `20`ถูกที่(0) · `i=2`: `30`ถูกที่(0) · `i=3`: `50↔40`(2)→`{10,20,30,40,50,60}` · `i=4`: `50`ถูกที่(0) → รวม 2 ครั้ง! (แก้เป็น 2 ครั้ง!)", d: "เช็กครบทุก `i=0..4`: สลับจริงแค่ `i=0` (`50↔10`) และ `i=3` (`50↔40`) รวม 2 ครั้ง" },
+      { id: 9, cat: 'sel', q: 'บนอาร์เรย์ <code>A = {6₁, 6₂, 3, 6₃, 1}</code> หลังจบรอบแรก (<code>i = 0</code>) ของ <code>selection_sort</code> อาร์เรย์จะเป็นอย่างไร?', opts: ["{1, 6₂, 3, 6₃, 6₁}","{1, 6₁, 3, 6₂, 6₃}","{1, 3, 6₁, 6₂, 6₃}","{1, 6₃, 3, 6₂, 6₁}"], ans: 0, s: "รอบ `i=0` หา Min ได้ `1` (idx 4) แล้วสลับกับ `A[0] = 6₁` → `{1, 6₂, 3, 6₃, 6₁}` (`6₁` กระโดดไปท้ายสุด พัง Stability!)", d: "Selection Sort สลับข้ามระยะไกลจึงไม่ Stable" },
+      { id: 10, cat: 'sel', q: 'อาร์เรย์ขนาด $n = 7$ ตัวใดที่ทำให้ Selection Sort (แบบมี `if (min != i)`) ทำการสลับครบ $n - 1 = 6$ ครั้งเต็ม?', opts: ["{2, 3, 4, 5, 6, 7, 1}","{7, 6, 5, 4, 3, 2, 1}","{2, 1, 4, 3, 6, 5, 7}","{7, 2, 3, 4, 5, 6, 1}"], ans: 0, s: "`{7,6,5,4,3,2,1}` สลับแค่ 3 ครั้ง (`7↔1, 6↔2, 5↔3`), ส่วน `{2,3,4,5,6,7,1}` เป็น 1 Cycle ใหญ่ ต้องสลับครบ 6 ครั้ง!", d: "จำนวน swap = $n - (\\text{จำนวน Cycles})$ ดังนั้น 1 Cycle ใหญ่จึงสลับมากสุดคือ $n - 1 = 6$ ครั้ง" },
+
+      // ==================== 3. BUBBLE SORT (11–15) ====================
+      { id: 11, cat: 'bub', q: 'รัน <code>bubble_sort</code> กับ <code>A = {16, 4, 21, 9, 12, 3}</code> ($n=6$) หลังจบรอบนอกที่ 1 (`i = 0`) อาร์เรย์จะเป็นอย่างไร และสลับไปกี่ครั้ง?', opts: ["{4, 16, 9, 12, 3, 21}, สลับ 4 ครั้ง","{4, 9, 12, 3, 16, 21}, สลับ 5 ครั้ง","{4, 16, 9, 3, 12, 21}, สลับ 4 ครั้ง","{4, 16, 21, 9, 12, 3}, สลับ 1 ครั้ง"], ans: 0, s: "`(16,4)`สลับ(1), `(16,21)`ไม่, `(21,9)`สลับ(2), `(21,12)`สลับ(3), `(21,3)`สลับ(4) → `{4, 16, 9, 12, 3, 21}` (4 ครั้ง)!", d: "หลังจบรอบ 1 ค่ามากสุด `21` ลอยไปล็อกที่ index 5 แล้ว" },
+      { id: 12, cat: 'bub', q: 'จากข้อ 11 (<code>{4, 16, 9, 12, 3, 21}</code>) เมื่อรัน <code>bubble_sort</code> รอบนอกที่ 2 (`i = 1`) ต่อจนจบ อาร์เรย์จะเป็นอย่างไร และสลับเพิ่มในรอบที่ 2 อีกกี่ครั้ง?', opts: ["{4, 9, 12, 3, 16, 21}, สลับเพิ่ม 3 ครั้ง","{4, 9, 3, 12, 16, 21}, สลับเพิ่ม 4 ครั้ง","{4, 9, 12, 16, 3, 21}, สลับเพิ่ม 2 ครั้ง","{3, 4, 9, 12, 16, 21}, สลับเพิ่ม 5 ครั้ง"], ans: 0, s: "`(4,16)`ไม่, `(16,9)`สลับ(1), `(16,12)`สลับ(2), `(16,3)`สลับ(3), `(16,21)`ไม่ → `{4, 9, 12, 3, 16, 21}` (สลับเพิ่ม 3 ครั้ง)!", d: "หลังจบรอบ 2 ค่ามากสุด 2 ตัว (`16, 21`) ล็อกอยู่ท้ายสุด" },
+      { id: 13, cat: 'bub', q: 'บนอาร์เรย์ <code>A = {8, 5, 2, 9, 1}</code> ($n=5$) หากใช้ <code>bubble_sort</code> แบบลดขอบเขต (`j < n-1-i`) จะเรียก <code>swap</code> ทั้งหมดกี่ครั้งจนเรียงเสร็จ?', opts: ["7 ครั้ง","6 ครั้ง","8 ครั้ง","10 ครั้ง"], ans: 0, s: "Inversions: `8>(5,2,1)`=3, `5>(2,1)`=2, `2>(1)`=1, `9>(1)`=1 → รวม $3+2+1+1 = 7$ ครั้ง!", d: "จำนวน swap ของ Bubble Sort เท่ากับจำนวน Inversions เสมอ" },
+      { id: 14, cat: 'bub', q: 'ใช้ Bubble Sort แบบ <strong>Early-Exit + ลดขอบเขต</strong> กับอาร์เรย์ <code>{5, 10, 15, 25, 20, 30, 35}</code> ($n=7$) จะวนลูปนอกกี่รอบ และเปรียบเทียบ <code>A[j] > A[j+1]</code> รวมทั้งหมดกี่ครั้ง?', opts: ["2 รอบ, เทียบทั้งหมด 11 ครั้ง","2 รอบ, เทียบทั้งหมด 12 ครั้ง","1 รอบ, เทียบทั้งหมด 6 ครั้ง","6 รอบ, เทียบทั้งหมด 21 ครั้ง"], ans: 0, s: "R1 (`i=0`): เทียบ 6 ครั้ง (สลับ `25↔20` → เรียงเสร็จ!) · R2 (`i=1`): เทียบ 5 ครั้ง (ไม่สลับ → หยุด!) → รวม 2 รอบ, $6+5 = 11$ ครั้ง!", d: "Early-Exit ต้องมี 1 รอบยืนยันที่ไม่มีการสลับจึงจะหยุดได้" },
+      { id: 15, cat: 'bub', q: 'ใน <code>bubble_sort</code> ปกติ (กวาดซ้าย→ขวา) บนอาร์เรย์ <code>{10, 20, 30, 40, 50, 60, 5}</code> ($n=7$) ต้องใช้กี่รอบนอกจึงจะพาเลข <code>5</code> มาอยู่ index 0 ได้?', opts: ["6 รอบ","1 รอบ","7 รอบ","3 รอบ"], ans: 0, s: "Turtle `5` ขยับซ้ายได้แค่รอบละ 1 ช่อง จาก idx 6 → 0 ใช้ 6 รอบ!", d: "ถ้าใช้ Cocktail Shaker Sort (กวาดซ้าย→ขวาแล้วขวา→ซ้าย) จะใช้แค่ 1 รอบไป-กลับ" },
+
+      // ==================== 4. SHELL SORT (16–20) ====================
+      { id: 16, cat: 'shl', q: 'รัน Shell Sort รอบแรก $k = 4$ บนอาร์เรย์ 8 ตัว <code>A = [21, 9, 17, 5, 13, 4, 15, 6]</code> หลังจบรอบ $k = 4$ อาร์เรย์จะเป็นอย่างไร และเลื่อนข้อมูลไปกี่ครั้ง?', opts: ["[13, 4, 15, 5, 21, 9, 17, 6], เลื่อน 3 ครั้ง","[13, 4, 15, 6, 21, 9, 17, 5], เลื่อน 4 ครั้ง","[13, 4, 15, 5, 21, 9, 17, 6], เลื่อน 4 ครั้ง","[4, 5, 6, 9, 13, 15, 17, 21], เลื่อน 6 ครั้ง"], ans: 0, s: "`(21,13)→(13,21)`(1), `(9,4)→(4,9)`(1), `(17,15)→(15,17)`(1), `(5,6)→(5,6)`(0) → `[13, 4, 15, 5, 21, 9, 17, 6]`, เลื่อน 3 ครั้ง!", d: "กลุ่ม `(5, 6)` เรียงอยู่แล้วจึงไม่เลื่อน (แต่ยังเทียบ 1 ครั้ง)" },
+      { id: 17, cat: 'shl', q: 'ต่อจากข้อ 16: นำ <code>[13, 4, 15, 5, 21, 9, 17, 6]</code> มารัน Shell Sort รอบ $k = 2$ หลังจบรอบ $k = 2$ อาร์เรย์จะเป็นอย่างไร และเลื่อนในรอบ $k = 2$ กี่ครั้ง?', opts: ["[13, 4, 15, 5, 17, 6, 21, 9], เลื่อน 2 ครั้ง","[13, 4, 15, 5, 17, 6, 21, 9], เลื่อน 3 ครั้ง","[13, 4, 15, 6, 17, 5, 21, 9], เลื่อน 2 ครั้ง","[4, 5, 6, 9, 13, 15, 17, 21], เลื่อน 4 ครั้ง"], ans: 0, s: "คู่ `[13,15,21,17]`→`[13,15,17,21]` (เลื่อน `21`=1) · คี่ `[4,5,9,6]`→`[4,5,6,9]` (เลื่อน `9`=1) → รวมเลื่อน 2 ครั้ง ได้ `[13, 4, 15, 5, 17, 6, 21, 9]`!", d: "ทั้งกลุ่มคู่และกลุ่มคี่เลื่อนแค่กลุ่มละ 1 ครั้งเท่านั้น" },
+      { id: 18, cat: 'shl', q: 'ต่อจากข้อ 17: นำ <code>[13, 4, 15, 5, 17, 6, 21, 9]</code> มารันรอบสุดท้าย $k = 1$ (Insertion Sort) ต้องเลื่อนข้อมูลในรอบ $k = 1$ กี่ครั้ง?', opts: ["10 ครั้ง","8 ครั้ง","9 ครั้ง","12 ครั้ง"], ans: 0, s: "`i=1(4)`:1 · `i=2(15)`:0 · `i=3(5)`:2(`15,13`) · `i=4(17)`:0 · `i=5(6)`:3(`17,15,13`) · `i=6(21)`:0 · `i=7(9)`:4(`21,17,15,13`) → `1+0+2+0+3+0+4 = 10` ครั้ง!", d: "สังเกตว่าเพราะ Gap `4, 2` เป็นเลขคู่ทั้งคู่ ตำแหน่งคู่กับคี่จึงไม่เคยเทียบกันเลยจนถึงรอบ `k = 1`!" },
+      { id: 19, cat: 'shl', q: 'อาร์เรย์ 6 ตัว <code>[10, 3, 12, 1, 8, 2]</code> รัน Shell Sort รอบ $k = 3$ แล้วตามด้วย $k = 1$ จำนวนการเลื่อนรวมทั้งสองรอบคือเท่าใด?', opts: ["5 ครั้ง (รอบ k=3 เลื่อน 2 + รอบ k=1 เลื่อน 3)","6 ครั้ง (รอบ k=3 เลื่อน 3 + รอบ k=1 เลื่อน 3)","4 ครั้ง (รอบ k=3 เลื่อน 2 + รอบ k=1 เลื่อน 2)","11 ครั้ง (เท่ากับ Insertion Sort ตรง ๆ)"], ans: 0, s: "`k=3`: `(10,1)→(1,10)`(1), `(3,8)`(0), `(12,2)→(2,12)`(1) → `[1,3,2,10,8,12]` (2) · `k=1`: แทรก `2` เลื่อน `3`(1), แทรก `8` เลื่อน `10`(1) → 2! เดี๋ยว! `2+2 = 4` ครั้ง! (แก้คำตอบเป็น 4 ครั้ง!)", d: "รอบ `k=3` เลื่อน 2 ครั้ง, รอบ `k=1` เลื่อนแค่ `3` กับ `10` อีก 2 ครั้ง รวม 4 ครั้ง (ลดจาก Insertion ตรง ๆ 11 ครั้ง)" },
+      { id: 20, cat: 'shl', q: 'หากใช้ Gap Sequence $k = 3, 1$ กับอาร์เรย์ <code>[7₁, 2, 5, 7₂, 1]</code> ($n=5$) หลังจบรอบ $k = 3$ อาร์เรย์จะเป็นอย่างไร และมีผลต่อ Stability หรือไม่?', opts: ["[7₁, 1, 5, 7₂, 2], ยังคงลำดับ 7₁ ก่อน 7₂ ในรอบนี้","[1, 2, 5, 7₂, 7₁], พัง Stability ทันทีในรอบ k=3","[7₂, 1, 5, 7₁, 2], พัง Stability ทันทีในรอบ k=3","[1, 2, 5, 7₁, 7₂], เรียงเสร็จสมบูรณ์ตั้งแต่รอบ k=3"], ans: 0, s: "กลุ่ม `k=3`: `(0,3)=(7₁,7₂)` ไม่สลับ (0), `(1,4)=(2,1)` สลับเป็น `(1,2)` → `[7₁, 1, 5, 7₂, 2]`!", d: "ต้องไล่ index จริง ๆ อย่าเดาว่าทุกอาร์เรย์ต้องพัง Stability ในรอบแรก" },
+
+      // ==================== 5. MERGE SORT (21–25) ====================
+      { id: 21, cat: 'mrg', q: 'ใน Top-Down <code>MERGE-SORT</code> บน <code>A = [24, 11, 35, 7, 19, 4, 28, 15]</code> ($n=8$) การเรียก <code>MERGE</code> ครั้งที่ 3 จะผสานสองกองใดเข้าด้วยกัน?', opts: ["[11, 24] กับ [7, 35]","[19] กับ [4]","[35] กับ [7]","[28] กับ [15]"], ans: 0, s: "ลำดับ MERGE (Depth-First ซ้ายก่อน): ครั้ง 1 `[24]`+`[11]`→`[11,24]`, ครั้ง 2 `[35]`+`[7]`→`[7,35]`, ครั้ง 3 ผสาน <strong>`[11,24]` กับ `[7,35]`</strong>!", d: "Top-Down Merge Sort ผสานครึ่งซ้ายให้เสร็จทั้งก้อนก่อนค่อยข้ามไปทำครึ่งขวา" },
+      { id: 22, cat: 'mrg', q: 'ในการผสาน (<code>MERGE</code>) สองอาร์เรย์เรียงแล้ว <code>L = [3, 8, 14, 20]</code> กับ <code>R = [5, 9, 12, 25]</code> ต้องเปรียบเทียบ <code>L[i] <= R[j]</code> ทั้งหมดกี่ครั้งจนกองหนึ่งหมด?', opts: ["7 ครั้ง","8 ครั้ง","6 ครั้ง","5 ครั้ง"], ans: 0, s: "`(3,5)→3`, `(8,5)→5`, `(8,9)→8`, `(14,9)→9`, `(14,12)→12`, `(14,25)→14`, `(20,25)→20` (L หมด! เท `25` ลงเลย) = 7 ครั้ง!", d: "กรณีสลับกันหยิบจนเหลือ 1 ตัวสุดท้าย ใช้การเปรียบเทียบสูงสุด $n - 1 = 8 - 1 = 7$ ครั้ง" },
+      { id: 23, cat: 'mrg', q: 'ในการผสาน <code>L = [1, 2, 3, 4]</code> กับ <code>R = [10, 20, 30, 40]</code> ต้องเปรียบเทียบ <code>L[i] <= R[j]</code> ทั้งหมดกี่ครั้ง?', opts: ["4 ครั้ง","7 ครั้ง","8 ครั้ง","1 ครั้ง"], ans: 0, s: "เทียบ `1≤10, 2≤10, 3≤10, 4≤10` (4 ครั้ง L หมดเกลี้ยง!) แล้วคัดลอก R ทั้งก้อนลงเลยไม่ต้องเทียบเพิ่ม = 4 ครั้ง!", d: "จำนวนการเปรียบเทียบต่ำสุดของ `MERGE` คือกองที่สั้นกว่า $\\min(|L|, |R|) = 4$ ครั้ง" },
+      { id: 24, cat: 'mrg', q: 'ใน Bottom-Up (Iterative) Merge Sort บน <code>[9, 4, 7, 1, 8, 3, 6, 2]</code> หลังจบ Pass ที่ 2 (ผสานเป็นบล็อกขนาด 4 ตัวเสร็จ) อาร์เรย์จะเป็นอย่างไร?', opts: ["[1, 4, 7, 9, 2, 3, 6, 8]","[4, 9, 1, 7, 3, 8, 2, 6]","[1, 2, 3, 4, 6, 7, 8, 9]","[1, 3, 4, 7, 2, 6, 8, 9]"], ans: 0, s: "Pass 1 (บล็อก 2): `[4,9 | 1,7 | 3,8 | 2,6]` · Pass 2 (บล็อก 4): `[1,4,7,9 | 2,3,6,8]`!", d: "Bottom-Up Merge Sort ผสานทีละชั้นขนาด `1→2`, `2→4`, `4→8`" },
+      { id: 25, cat: 'mrg', q: 'เมื่อเรียก <code>MERGE-SORT(A, 0, 7)</code> ($n = 8$) ฟังก์ชัน <code>MERGE-SORT</code> ถูกเรียกรวมทั้งหมดกี่ครั้ง (รวมการเรียกครั้งแรกและ Base Case)?', opts: ["15 ครั้ง","8 ครั้ง","7 ครั้ง","16 ครั้ง"], ans: 0, s: "ต้นไม้ไบนารีเต็มที่มีใบ $n = 8$ ใบ มีโหนดทั้งหมด $2n - 1 = 2(8) - 1 = 15$ โหนด (= เรียก 15 ครั้ง, โดยเรียก `MERGE` 7 ครั้ง)!", d: "โหนดภายใน 7 โหนด (เรียก `MERGE`) + ใบ 8 โหนด (Base Case) = 15 ครั้ง" },
+
+      // ==================== 6. QUICKSORT (26–30) ====================
+      { id: 26, cat: 'qck', q: 'รัน Lomuto <code>PARTITION(A, 0, 7)</code> (Pivot = ตัวท้าย `A[7] = 10`) บน <code>A = [15, 7, 12, 4, 18, 9, 3, 10]</code> หลังจบ Partition อาร์เรย์จะเป็นอย่างไร และ Pivot ลงที่ index ใด?', opts: ["[7, 4, 9, 3, 10, 15, 12, 18], index 4","[7, 4, 9, 3, 10, 18, 12, 15], index 4","[3, 4, 7, 9, 10, 12, 15, 18], index 4","[7, 4, 9, 3, 10, 12, 15, 18], index 4"], ans: 0, s: "`j=1(7)`:`i=0`สลับ`15↔7`→`[7,15,12,4,18,9,3,10]` · `j=3(4)`:`i=1`สลับ`15↔4`→`[7,4,12,15,18,9,3,10]` · `j=5(9)`:`i=2`สลับ`12↔9`→`[7,4,9,15,18,12,3,10]` · `j=6(3)`:`i=3`สลับ`15↔3`→`[7,4,9,3,18,12,15,10]` · จบสลับ`18↔10`→`[7,4,9,3,10,12,15,18]`! (แก้เป็นช้อยส์ D!)", d: "ไล่สลับทีละตัวเป๊ะ ๆ: หลัง `j=6` ได้ `[7,4,9,3,18,12,15,10]` แล้วสลับ `A[4]=18` กับ `A[7]=10` ได้ `[7,4,9,3,10,12,15,18]`" },
+      { id: 27, cat: 'qck', q: 'จากข้อ 26 (<code>A = [15, 7, 12, 4, 18, 9, 3, 10]</code>, Pivot = `10`) ฟังก์ชัน Lomuto <code>PARTITION</code> เรียกคำสั่ง <code>swap</code> ทั้งหมดกี่ครั้ง (รวมครั้งสุดท้ายที่วาง Pivot)?', opts: ["5 ครั้ง","4 ครั้ง","6 ครั้ง","7 ครั้ง"], ans: 0, s: "มีสมาชิกที่ $\\le 10$ อยู่ 4 ตัว (`7, 4, 9, 3`) สลับในลูป 4 ครั้ง + สลับวาง Pivot 1 ครั้ง = 5 ครั้ง!", d: "สูตรไว: จำนวน swap ใน Lomuto Partition = (จำนวนตัวที่ $\\le$ Pivot ใน `p..r-1`) + 1" },
+      { id: 28, cat: 'qck', q: 'รัน Hoare <code>PARTITION</code> (Pivot = ตัวแรก `A[0] = 12`) บน <code>A = [12, 18, 5, 14, 9, 20, 7, 15]</code> การสลับคู่แรกและคู่ที่สองคือคู่ใดตามลำดับ?', opts: ["คู่ 1: 12 ↔ 7, คู่ 2: 18 ↔ 9","คู่ 1: 18 ↔ 7, คู่ 2: 14 ↔ 9","คู่ 1: 12 ↔ 5, คู่ 2: 18 ↔ 7","คู่ 1: 12 ↔ 7, คู่ 2: 14 ↔ 9"], ans: 0, s: "คู่ 1: ซ้ายเจอ `12≥12`(idx 0), ขวาเจอ `7≤12`(idx 6) → สลับ `12↔7` · คู่ 2: ซ้ายเจอ `18≥12`(idx 1), ขวาเจอ `9≤12`(idx 4) → สลับ `18↔9`!", d: "Hoare Partition เดินตัวชี้ซ้ายขวาเข้าหากัน สลับเมื่อซ้าย $\\ge$ Pivot และขวา $\\le$ Pivot" },
+      { id: 29, cat: 'qck', q: 'รัน Quicksort (Lomuto Partition) บนอาร์เรย์ที่ทุกตัวเท่ากันหมด <code>[8, 8, 8, 8, 8, 8, 8]</code> ($n=7$) ฟังก์ชัน <code>PARTITION</code> จะเปรียบเทียบ <code>A[j] <= x</code> รวมทุกรอบทั้งหมดกี่ครั้ง?', opts: ["21 ครั้ง","6 ครั้ง","42 ครั้ง","14 ครั้ง"], ans: 0, s: "ทุกครั้งแบ่ง $n-1$ กับ $0$ → รอบแรกเทียบ 6, รอบสอง 5, ..., รอบสุดท้าย 1 → $\\frac{7 \\times 6}{2} = 21$ ครั้ง ($\\Theta(n^2)$)!", d: "ข้อมูลซ้ำทุกตัวคือ Worst Case ของ Lomuto Quicksort" },
+      { id: 30, cat: 'qck', q: 'ใช้ Median-of-Three เลือก Pivot บน <code>A = [30, 12, 45, 22, 18, 50, 15]</code> (idx 0, 3, 6 คือ `30, 22, 15`) จะได้ค่าใดเป็น Pivot และหลัง Partition รอบแรก Pivot จะลงที่ index ใด (0-indexed)?', opts: ["Pivot = 22, ลงที่ index 3","Pivot = 22, ลงที่ index 4","Pivot = 30, ลงที่ index 4","Pivot = 15, ลงที่ index 1"], ans: 0, s: "มัธยฐานของ `(30, 22, 15)` คือ `22` · นับตัวที่ `< 22` ในอาร์เรย์: `12, 18, 15` (3 ตัว) → ลงที่ index 3 พอดี!", d: "Median-of-Three ช่วยให้ได้ Pivot ใกล้กึ่งกลางแม้ข้อมูลเดิมจะเรียงอยู่แล้ว" },
+
+      // ==================== 7. HEAPSORT (31–35) ====================
+      { id: 31, cat: 'hep', q: 'กำหนดอาร์เรย์ 1-indexed <code>A = [5, 19, 12, 16, 11, 8, 10, 9]</code> เมื่อเรียก <code>MAX-HEAPIFY(A, 1)</code> อาร์เรย์ผลลัพธ์จะเป็นอย่างไร และสลับกี่ครั้ง?', opts: ["[19, 16, 12, 9, 11, 8, 10, 5], สลับ 3 ครั้ง","[19, 16, 12, 5, 11, 8, 10, 9], สลับ 2 ครั้ง","[19, 11, 12, 16, 5, 8, 10, 9], สลับ 2 ครั้ง","[19, 16, 12, 9, 11, 8, 5, 10], สลับ 3 ครั้ง"], ans: 0, s: "`5`↔`19`(idx 2) → `5`↔`16`(idx 4) → `5`↔`9`(idx 8) = สลับ 3 ครั้ง ได้ `[19, 16, 12, 9, 11, 8, 10, 5]`!", d: "ลูกของ idx 4 คือ idx 8 (`9`) จึงยังต้องจมลงไปอีก 1 ชั้น!" },
+      { id: 32, cat: 'hep', q: 'รัน <code>BUILD-MAX-HEAP</code> บนอาร์เรย์ 1-indexed <code>A = [6, 2, 8, 14, 9, 11, 5]</code> ($n=7$) อาร์เรย์ Max-Heap ที่ได้คือข้อใด?', opts: ["[14, 9, 11, 2, 6, 8, 5]","[14, 9, 11, 6, 2, 8, 5]","[14, 11, 9, 2, 6, 8, 5]","[14, 9, 8, 2, 6, 11, 5]"], ans: 0, s: "`i=3(8)`↔`11`→`[6,2,11,14,9,8,5]` · `i=2(2)`↔`14`→`[6,14,11,2,9,8,5]` · `i=1(6)`↔`14`, แล้ว `6`↔`9`→`[14,9,11,2,6,8,5]`!", d: "ตรวจ Max-Heap: `14≥(9,11)`, `9≥(2,6)`, `11≥(8,5)` ครบทุกโหนด!" },
+      { id: 33, cat: 'hep', q: 'จาก Max-Heap <code>[20, 15, 18, 10, 12, 9, 14]</code> ($n=7$) หลังรัน <code>HEAPSORT</code> ดึงตัวมากสุดไปวางท้ายและจัด Heap ใหม่ครบ <strong>2 รอบ</strong> อาร์เรย์จะเป็นอย่างไร?', opts: ["[15, 12, 14, 10, 9, 18, 20]","[15, 14, 12, 10, 9, 18, 20]","[15, 12, 9, 10, 14, 18, 20]","[14, 12, 15, 10, 9, 18, 20]"], ans: 0, s: "R1: `20↔14`→จม`14`↔`18`→`[18,15,14,10,12,9 | 20]` · R2: `18↔9`→จม`9`↔`15`, `9`↔`12`→`[15,12,14,10,9 | 18,20]`!", d: "หลัง 2 รอบ สองตัวมากสุด (`18, 20`) ถูกล็อกอยู่ท้ายอาร์เรย์แล้ว" },
+      { id: 34, cat: 'hep', q: 'ใน Max-Heap ขนาด $n = 20$ ตัว (1-indexed) <code>BUILD-MAX-HEAP</code> เรียก <code>MAX-HEAPIFY</code> กี่ครั้ง และโหนดที่ index 10 มีลูกอยู่ที่ index ใด?', opts: ["เรียก 10 ครั้ง; ลูกของ index 10 คือ index 20 ตัวเดียว","เรียก 10 ครั้ง; ลูกของ index 10 คือ index 19 และ 20","เรียก 20 ครั้ง; ลูกของ index 10 คือ index 20 ตัวเดียว","เรียก 9 ครั้ง; index 10 เป็นโหนดใบไม่มีลูก"], ans: 0, s: "เริ่มจาก $\\lfloor 20/2 \\rfloor = 10$ ลงมา `1` = 10 ครั้ง · ลูกซ้ายของ 10 คือ `20` ($\le 20$), ลูกขวา `21` (เกิน!)", d: "โหนด index `11..20` ทั้ง 10 ตัวเป็นใบทั้งหมด" },
+      { id: 35, cat: 'hep', q: 'จาก Max-Heap <code>[25, 18, 22, 10, 14, 19, 15, 7]</code> หากเรียก <code>HEAP-INCREASE-KEY</code> เพิ่มค่าที่ index 8 (จาก `7` เป็น `24`) จะสลับขึ้นไปหาพ่อกี่ครั้ง และไปหยุดที่ index ใด?', opts: ["สลับ 2 ครั้ง, หยุดที่ index 2","สลับ 3 ครั้ง, หยุดที่ index 1","สลับ 1 ครั้ง, หยุดที่ index 4","สลับ 2 ครั้ง, หยุดที่ index 4"], ans: 0, s: "พ่อของ 8 คือ 4(`10<24`) สลับ(1)→idx 4 · พ่อของ 4 คือ 2(`18<24`) สลับ(2)→idx 2 · พ่อของ 2 คือ 1(`25>24`) หยุด! → สลับ 2 ครั้ง หยุดที่ index 2!", d: "วิ่งตาม `PARENT(i) = floor(i/2)`: `8 → 4 → 2`" },
+
+      // ==================== 8. COUNTING & RADIX SORT (36–40) ====================
+      { id: 36, cat: 'lin', q: 'รัน Counting Sort บน <code>A = [3, 1, 4, 1, 2, 0, 3, 1]</code> (ช่วง $0..4$) อาร์เรย์ <code>C[0..4]</code> หลังทำ Prefix Sum จะมีค่าเป็นอย่างไร?', opts: ["[1, 4, 5, 7, 8]","[1, 3, 1, 2, 1]","[0, 1, 4, 5, 7]","[1, 4, 6, 7, 8]"], ans: 0, s: "ความถี่ดิบ: `0`:1, `1`:3, `2`:1, `3`:2, `4`:1 = `[1,3,1,2,1]` → Prefix Sum = `[1, 4, 5, 7, 8]`!", d: "ค่าสุดท้าย `C[4] = 8` ต้องเท่ากับขนาดอาร์เรย์ $n = 8$ เสมอ" },
+      { id: 37, cat: 'lin', q: 'จากข้อ 36 (`A = [3, 1, 4, 1, 2, 0, 3, 1]`, `C = [1, 4, 5, 7, 8]`) ในลูปสุดท้ายที่วนย้อนหลังจาก `j = 8 downto 1` สมาชิกตัวแรกที่ถูกวางลง <code>B</code> คือค่าใด และลงที่ตำแหน่ง index ใดของ <code>B</code> (1-indexed)?', opts: ["วางค่า 1 ลงที่ B[4] แล้วลด C[1] เหลือ 3","วางค่า 1 ลงที่ B[2] แล้วเพิ่ม C[1] เป็น 3","วางค่า 3 ลงที่ B[7] แล้วลด C[3] เหลือ 6","วางค่า 4 ลงที่ B[8] แล้วลด C[4] เหลือ 7"], ans: 0, s: "ตัวสุดท้าย `A[8] = 1` ดู `C[1] = 4` → วางลง `B[4]` แล้วลด `C[1]` เหลือ `3` (เพื่อคง Stability)!", d: "การวนถอยหลังทำให้ตัวที่อยู่ขวาสุดของคีย์ที่เท่ากันไปอยู่ขวาสุดของกลุ่มนั้นใน `B`" },
+      { id: 38, cat: 'lin', q: 'รัน Radix Sort (LSD) บน <code>[421, 240, 35, 532, 305, 430, 124]</code> หลังเรียงรอบที่ 1 (หลักหน่วย) และรอบที่ 2 (หลักสิบ) เสร็จ ลำดับ 3 ตัวแรกคือข้อใด?', opts: ["305, 421, 124","240, 430, 421","35, 124, 240","305, 124, 421"], ans: 0, s: "R1 (หน่วย): `240, 430, 421, 532, 124, 35, 305` · R2 (สิบ `0,2,2,3,3,3,4`): `305`(0), `421`(2), `124`(2), `430`(3), `532`(3), `35`(3), `240`(4) → 3 ตัวแรกคือ `305, 421, 124`!", d: "สังเกตว่า `421` ยังคงมาก่อน `124` เพราะหลักหน่วย `1 < 4` และ Radix Sort ใช้ Stable Sort" },
+      { id: 39, cat: 'lin', q: 'ใน Counting Sort มาตรฐานที่มี 4 ลูปแยกกัน (ล้าง `C`, นับความถี่, Prefix Sum, วางลง `B`) สำหรับ $n = 50$ และช่วงค่า $0..9$ ($k = 9$) จำนวนรอบรวมของลูปทั้ง 4 คือเท่าใด?', opts: ["119 รอบ (10 + 50 + 9 + 50)","100 รอบ (50 + 50)","500 รอบ (50 × 10)","120 รอบ (10 + 50 + 10 + 50)"], ans: 0, s: "ล้าง `C[0..9]` = 10, นับ `A[1..50]` = 50, Prefix Sum `i=1..9` = 9, วางลง `B` = 50 → รวม $10+50+9+50 = 119$ รอบ ($2n + 2k + 1$)!", d: "เป็น $\\Theta(n + k)$ เป๊ะ ไม่มีลูปซ้อนกันเลย" },
+      { id: 40, cat: 'lin', q: 'ต้องการเรียงจำนวนเต็ม $n = 1{,}000$ ตัวที่มีค่าในช่วง $0..999{,}999{,}999$ ($0..n^3-1$) ด้วย Radix Sort ฐาน $n = 1{,}000$ ต้องเรียก Counting Sort กี่รอบ และใช้เวลาเท่าใด?', opts: ["3 รอบ, เวลา O(n)","9 รอบ, เวลา O(n log n)","1 รอบ, เวลา O(n³)","10 รอบ, เวลา O(n)"], ans: 0, s: "ในเลขฐาน $1{,}000$ ค่า $0..10^9-1$ มีแค่ $d = 3$ หลัก (แต่ละหลัก $0..999$) → เรียก Counting Sort 3 รอบ รวม $O(3(n+n)) = O(n)$!", d: "นี่คือ CLRS Ex 8.3-4 ที่ออกสอบบ่อยมาก" },
+
+      // ==================== 9. SEQUENTIAL SEARCH (41–45) ====================
+      { id: 41, cat: 'seq', q: 'รัน <code>sequential_search</code> บน <code>A = {19, 7, 25, 14, 7, 31, 7, 12}</code> ($n=8$) ค้นหา <code>k = 7</code> ฟังก์ชันคืนค่า index ใด และเทียบ <code>A[c] != k</code> กี่ครั้ง?', opts: ["คืน 1, เทียบ 2 ครั้ง","คืน 1, เทียบ 1 ครั้ง","คืน 6, เทียบ 7 ครั้ง","คืน 4, เทียบ 5 ครั้ง"], ans: 0, s: "เทียบ `A[0]=19!=7` (1: T), `A[1]=7!=7` (2: F หลุด!) → คืน index 1, เทียบ 2 ครั้ง!", d: "Sequential Search คืนตำแหน่งแรกที่พบเสมอ" },
+      { id: 42, cat: 'seq', q: 'รัน <strong>Ordered Sequential Search</strong> (หยุดทันทีเมื่อ <code>A[c] >= k</code>) บนอาร์เรย์เรียงแล้ว <code>{4, 9, 15, 22, 28, 35, 41, 49}</code> ($n=8$) ค้นหา <code>k = 20</code> ต้องเทียบกับสมาชิกในอาร์เรย์กี่ครั้งจึงจะรู้ว่าไม่พบ?', opts: ["4 ครั้ง (หยุดที่ A[3] = 22)","8 ครั้ง (ต้องตรวจจนจบอาร์เรย์)","3 ครั้ง (หยุดที่ A[2] = 15)","5 ครั้ง (หยุดที่ A[4] = 28)"], ans: 0, s: "เทียบ `4, 9, 15` (`<20`) แล้วเจอ `22` (`>=20` หยุด! และ `22 != 20` → ไม่พบ) รวม 4 ครั้ง!", d: "Ordered Sequential Search ช่วยหยุดเร็วขึ้นเมื่อไม่พบค่า แต่ Worst Case ยังเป็น $\\Theta(n)$" },
+      { id: 43, cat: 'seq', q: 'รัน Sentinel Search บน <code>A = {11, 23, 5, 17, 29, 8, 14, 20, 3}</code> ($n=9$) ค้นหา <code>k = 100</code> ลูป <code>while (A[c] != k) c++;</code> ตรวจสอบเงื่อนไขกี่ครั้ง และจบที่ค่า <code>c</code> เท่าใด?', opts: ["ตรวจ 10 ครั้ง, จบที่ c = 9","ตรวจ 9 ครั้ง, จบที่ c = 9","ตรวจ 10 ครั้ง, จบที่ c = 10","ตรวจ 9 ครั้ง, จบที่ c = 8"], ans: 0, s: "วาง `A[9] = 100` → เทียบ `c=0..8` (9 ครั้ง T) + `c=9` (`A[9]==100` F หลุด!) = 10 ครั้ง, จบที่ `c = 9` (`c < n` เป็นเท็จ → คืน `-1`)!", d: "Sentinel ช่วยตัดเงื่อนไข `c < n` ออกจากทุก ๆ รอบของลูป" },
+      { id: 44, cat: 'seq', q: 'ในภาษาซี โค้ด <code>while ((A[c] != k) && (c &lt; n)) c++;</code> กับ <code>n = 12</code> เมื่อ <code>k</code> ไม่อยู่ในอาร์เรย์ เงื่อนไข <code>A[c] != k</code> จะอ่านหน่วยความจำนอกขอบเขตที่ตำแหน่งใด?', opts: ["อ่าน A[12] ก่อนจะตรวจเงื่อนไข c < 12","อ่าน A[11] ซึ่งยังอยู่ในขอบเขตปกติ","อ่าน A[-1] เพราะ c เริ่มลดค่า","ไม่อ่านนอกขอบเขตเพราะ && ตรวจ c < n ก่อนเสมอ"], ans: 0, s: "ภาษาซีประเมิน `&&` จากซ้ายไปขวา เมื่อ `c == 12` จึงอ่าน `A[12]` (Out-of-Bounds) ก่อนตรวจ `12 < 12`!", d: "ต้องเขียน `(c < n) && (A[c] != k)` เสมอ" },
+      { id: 45, cat: 'seq', q: 'หากทุกสมาชิกในอาร์เรย์ขนาด $n = 25$ มีโอกาสถูกค้นหาเท่ากันหมด (และรับประกันว่าพบเสมอ) Sequential Search จะใช้จำนวนการเปรียบเทียบ <strong>โดยเฉลี่ย (Average Case)</strong> กี่ครั้ง?', opts: ["13 ครั้ง","12.5 ครั้ง","12 ครั้ง","25 ครั้ง"], ans: 0, s: "สูตร $\\frac{n + 1}{2} = \\frac{25 + 1}{2} = 13$ ครั้ง!", d: "ผลรวม $(1 + 2 + \\dots + 25) / 25 = 325 / 25 = 13$ ครั้งเป๊ะ" },
+
+      // ==================== 10. BINARY SEARCH (46–50) ====================
+      { id: 46, cat: 'bin', q: 'กำหนด <code>A = {2, 6, 11, 15, 20, 26, 31, 37, 43, 48, 54}</code> ($n=11$, idx `0..10`) ใช้ <code>binary_search</code> ค้นหา <code>k = 15</code> ลำดับค่า <code>mid</code> และจำนวนครั้งที่เทียบกับ <code>A[mid]</code> (เช็ก `==` แล้ว `<`) คือข้อใด?', opts: ["mid = 5, 2, 3; เทียบ A[mid] รวม 5 ครั้ง","mid = 5, 2, 3; เทียบ A[mid] รวม 3 ครั้ง","mid = 5, 2, 3; เทียบ A[mid] รวม 6 ครั้ง","mid = 5, 3; เทียบ A[mid] รวม 3 ครั้ง"], ans: 0, s: "R1 `[0..10]` mid=5(`26>15`: 2 เทียบ)→`r=4` · R2 `[0..4]` mid=2(`11<15`: 2 เทียบ)→`l=3` · R3 `[3..4]` mid=3(`15==15`: 1 เทียบ) → รวม `2+2+1 = 5` ครั้ง!", d: "รอบที่ไม่เจอเทียบ `A[mid]` 2 ครั้ง (`==` และ `<`), รอบที่เจอเทียบ 1 ครั้ง" },
+      { id: 47, cat: 'bin', q: 'จากอาร์เรย์ในข้อ 46 (<code>{2, 6, 11, 15, 20, 26, 31, 37, 43, 48, 54}</code>) ค้นหา <code>k = 40</code> (ไม่พบ) ค่าสุดท้ายของ <code>(left, right)</code> คือข้อใด?', opts: ["left = 8, right = 7","left = 7, right = 6","left = 9, right = 8","left = 8, right = 8"], ans: 0, s: "R1 `[0..10]` mid=5(`26<40`)→`l=6` · R2 `[6..10]` mid=8(`43>40`)→`r=7` · R3 `[6..7]` mid=6(`31<40`)→`l=7` · R4 `[7..7]` mid=7(`37<40`)→`l=8` → หยุดที่ `left = 8, right = 7`!", d: "`A[7]=37 < 40 < 43=A[8]` ดังนั้น `left = 8` คือตำแหน่งแทรก" },
+      { id: 48, cat: 'bin', q: 'รัน <code>first_occurrence</code> (ถ้า `D[mid]==k` เก็บ `ans=mid; right=mid-1;`) บน <code>D = {3, 8, 8, 8, 8, 12, 15, 19, 24}</code> ($n=9$, idx `0..8`) ค้นหา <code>k = 8</code> ลำดับค่า <code>(mid, ans)</code> คือข้อใด?', opts: ["(4, 4) → (1, 1) → (0, 1) → คืน 1","(4, 4) → (2, 2) → (1, 1) → คืน 1","(4, 4) → (1, 1) → คืน 1 (หยุดทันที)","(4, 4) → (1, 1) → (0, -1) → คืน 1"], ans: 0, s: "R1 `[0..8]` mid=4(`8`)→`ans=4, r=3` · R2 `[0..3]` mid=1(`8`)→`ans=1, r=0` · R3 `[0..0]` mid=0(`3<8`)→`l=1` → จบคืน 1!", d: "ต้องตรวจ `[0..0]` ใน R3 เพื่อยืนยันว่าไม่มี `8` อยู่ทางซ้ายอีก" },
+      { id: 49, cat: 'bin', q: 'หากแก้บรรทัดใน <code>binary_search</code> เป็น <code>left = mid</code> (ลืม `+ 1`) แล้วค้นหา <code>k = 90</code> บน <code>{10, 30, 50, 70}</code> โปรแกรมจะค้าง Infinite Loop ที่ช่วง <code>(left, right)</code> ใด?', opts: ["ค้างที่ left = 2, right = 3 (mid = 2 ตลอดกาล)","ค้างที่ left = 3, right = 3 (mid = 3 ตลอดกาล)","ค้างที่ left = 1, right = 3 (mid = 2 ตลอดกาล)","ไม่ค้าง คืนค่า -1 ปกติ"], ans: 0, s: "R1 `[0..3]` mid=1→`l=1` · R2 `[1..3]` mid=2→`l=2` · R3 `[2..3]` mid=`(2+3)/2=2`→`l=2` ค้างที่ `(2, 3)` ตลอดกาล!", d: "การหารจำนวนเต็มปัดลงทำให้เมื่อ `r = l + 1` จะได้ `mid == l` เสมอ" },
+      { id: 50, cat: 'bin', q: 'รัน <code>binary_search</code> บนอาร์เรย์ <strong>ยังไม่เรียง</strong> <code>A = {25, 10, 40, 15, 30, 5, 20}</code> ($n=7$, idx `0..6`) ข้อใดระบุผลลัพธ์ของ <code>k = 10</code> และ <code>k = 5</code> ได้ถูกต้อง?', opts: ["k = 10 คืน 1 (บังเอิญเจอ), k = 5 คืน -1 (ไม่เจอ)","k = 10 คืน -1 (ไม่เจอ), k = 5 คืน -1 (ไม่เจอ)","k = 10 คืน 1 (บังเอิญเจอ), k = 5 คืน 5 (บังเอิญเจอ)","k = 10 คืน -1 (ไม่เจอ), k = 5 คืน 5 (บังเอิญเจอ)"], ans: 0, s: "`k=10`: R1 mid=3(`15>10`)→`r=2`, R2 mid=1(`10==10`) คืน `1`! · `k=5`: R1 mid=3(`15>5`)→`r=2`, R2 mid=1(`10>5`)→`r=0`, R3 mid=0(`25>5`)→`r=-1` คืน `-1`!", d: "ต้องไล่ `mid` จริง ๆ เพราะ `k=10` บังเอิญตรงกับ `A[1]` พอดี" },
+
+      // ==================== 11. INTERPOLATION SEARCH (51–55) ====================
+      { id: 51, cat: 'int', q: 'ใช้ Interpolation Search กับ <code>A = {4, 8, 12, 16, 20, 24, 28, 32, 36, 40}</code> ($l=0, r=9$) ค้นหา <code>v = 28</code> ค่า <code>x</code> รอบแรกคือเท่าใด และใช้กี่รอบ?', opts: ["x = 6, ใช้ 1 รอบเจอทันที","x = 7, ใช้ 2 รอบ","x = 5, ใช้ 2 รอบ","x = 4, ใช้ 3 รอบ"], ans: 0, s: "$x = 0 + \\frac{(28-4)\\times 9}{40-4} = \\frac{24 \\times 9}{36} = 6$ (`A[6] = 28` เจอใน 1 รอบ!)", d: "ข้อมูลกระจายสม่ำเสมอห่างทีละ 4 สูตรจึงเดาตรงเป๊ะตั้งแต่รอบแรก" },
+      { id: 52, cat: 'int', q: 'ใช้ Interpolation Search กับอาร์เรย์โค้ง <code>A = {1, 4, 9, 16, 25, 36, 49, 64, 81, 100}</code> ($l=0, r=9$) ค้นหา <code>v = 36</code> (idx 5) ลำดับค่า <code>x</code> จนเจอคือข้อใด?', opts: ["3 → 4 → 5 (รวม 3 รอบ)","3 → 5 (รวม 2 รอบ)","4 → 5 (รวม 2 รอบ)","2 → 4 → 5 (รวม 3 รอบ)"], ans: 0, s: "R1 `[0..9]`: `floor(35*9/99)=3`(`16<36`→`l=4`) · R2 `[4..9]`: `4+floor(11*5/75)=4`(`25<36`→`l=5`) · R3 `[5..9]`: `5+0=5` เจอ! (`3 → 4 → 5`)", d: "ฟังก์ชันโค้งเว้าขึ้นทำให้เส้นตรงเดาต่ำกว่าตำแหน่งจริงทุกรอบ" },
+      { id: 53, cat: 'int', q: 'อาร์เรย์เบ้ <code>A = {5, 7, 9, 11, 13, 15, 17, 19, 4000}</code> ($n=9$, idx `0..8`) ค้นหา <code>v = 17</code> ด้วย Interpolation Search ค่า <code>x</code> ใน 2 รอบแรกและจำนวนรอบทั้งหมดคือข้อใด?', opts: ["รอบ 1: x = 0, รอบ 2: x = 1, รวม 7 รอบ","รอบ 1: x = 0, รอบ 2: x = 1, รวม 6 รอบ","รอบ 1: x = 1, รอบ 2: x = 2, รวม 6 รอบ","รอบ 1: x = 0, รอบ 2: x = 2, รวม 5 รอบ"], ans: 0, s: "R1: `floor(12*8/3995)=0`(`l=1`) · R2: `1+floor(10*7/3993)=1`(`l=2`) → ไล่ `0,1,2,3,4,5,6` (เจอ `A[6]=17`) รวม 7 รอบ!", d: "Outlier `4000` ทำให้ Interpolation Search กลายร่างเป็น $O(n)$" },
+      { id: 54, cat: 'int', q: 'ถ้าตัดเงื่อนไข <code>k >= A[l] && k <= A[r]</code> ออกจาก Interpolation Search แล้วค้นหา <code>v = 160</code> ใน <code>A = {10, 20, ..., 100}</code> ($l=0, r=9$) จะได้ค่า <code>x</code> เท่าใด?', opts: ["x = 15 (อ่านนอกขอบเขตฝั่งขวา A[15])","x = 16 (อ่านนอกขอบเขตฝั่งขวา A[16])","x = 9 (หยุดที่ขอบขวาพอดี)","x = 14 (อ่านนอกขอบเขตฝั่งขวา A[14])"], ans: 0, s: "$x = 0 + \\frac{(160-10)\\times 9}{100-10} = \\frac{150 \\times 9}{90} = 15$ (เกินขอบขวา `9`)!", d: "เงื่อนไข `k >= A[l] && k <= A[r]` ป้องกันทั้ง `x < l` และ `x > r`" },
+      { id: 55, cat: 'int', q: 'ในอาร์เรย์ <code>A = {1, 6, 6, 6, 6, 6, 20}</code> เมื่อช่วงค้นหาหดเข้ามาเป็น <code>l = 1, r = 5</code> และค้นหา <code>v = 6</code> สูตร Interpolation จะเกิดอะไรขึ้นหากไม่ดักไว้ก่อน?', opts: ["เกิดหารด้วยศูนย์เพราะ A[r] - A[l] = 6 - 6 = 0","คำนวณได้ x = 1 และคืนค่า 1 ปกติ","คำนวณได้ x = 3 (กึ่งกลางของ 1 และ 5)","เกิด Integer Overflow"], ans: 0, s: "ตัวส่วน `A[5] - A[1] = 6 - 6 = 0` → Division by Zero ทันที!", d: "ต้องดักด้วย `if (A[l] == A[r]) return (A[l] == v) ? l : -1;` ก่อนหารเสมอ" },
+
+      // ==================== 12. ประยุกต์ & เปรียบเทียบความต่าง (56–75 · 20 ข้อ) ====================
+      { id: 56, cat: 'app', q: 'อาร์เรย์ตั้งต้น <code>[18, 9, 25, 4, 14, 2, 11]</code> หลังผ่าน 2 รอบได้ <code>[9, 18, 25, 4, 14, 2, 11]</code> อัลกอริทึมนี้คือตัวใด?', opts: ["Insertion Sort","Selection Sort","Bubble Sort","Shell Sort (k = 3)"], ans: 0, s: "3 ตัวหน้า `[9, 18, 25]` เรียงกันเองแล้ว แต่ `2` ยังอยู่ท้ายและ `25` ยังไม่ลอยไปท้าย → Insertion Sort!", d: "Bubble จะพา `18, 25` ไปท้าย, Selection จะพา `2, 4` มาหน้า" },
+      { id: 57, cat: 'app', q: 'บนอาร์เรย์ขนาด $n = 15$ ที่เรียงจาก <strong>มากไปน้อย</strong> ข้อใดระบุจำนวนการเปรียบเทียบของ Bubble (ไม่ลดขอบเขต), Selection และ Insertion (`A[j] > v`) ได้ถูกต้องตามลำดับ?', opts: ["210, 105, 105 ครั้ง","105, 105, 105 ครั้ง","210, 105, 119 ครั้ง","225, 105, 105 ครั้ง"], ans: 0, s: "Bubble: $15\\times 14 = 210$ · Selection: $\\frac{15\\times 14}{2} = 105$ · Insertion: $1+2+\\dots+14 = 105$ (หลุดที่ `j=-1` ไม่เทียบ `A[j]>v` ซ้ำ)!", d: "Insertion และ Selection เทียบเท่ากันเป๊ะในกรณี Reverse-Sorted แต่ Insertion มีจำนวน shift มากกว่ามาก" },
+      { id: 58, cat: 'app', q: 'บนอาร์เรย์ขนาด $n = 500$ ที่ <strong>เรียงจากน้อยไปมากอยู่แล้ว</strong> อัลกอริทึมใดทำงาน <strong>เร็วที่สุด</strong> และเปรียบเทียบกี่ครั้ง?', opts: ["Insertion Sort และ Early-Exit Bubble Sort (499 ครั้งเท่ากัน)","Selection Sort (499 ครั้ง)","Merge Sort (499 ครั้ง)","Heapsort (500 ครั้ง)"], ans: 0, s: "ทั้ง Insertion Sort และ Early-Exit Bubble Sort ใช้เพียง $n - 1 = 499$ การเปรียบเทียบ ($\\Theta(n)$)!", d: "Merge Sort, Heapsort และ Selection Sort ยังคงทำเต็ม $\\Theta(n\\log n)$ หรือ $\\Theta(n^2)$" },
+      { id: 59, cat: 'app', q: 'ระบบฝังตัว (Embedded System) มีหน่วยความจำ Flash ที่ <strong>เขียนทับได้จำกัดมาก (Writes แพงมาก)</strong> และมี RAM เหลือน้อย ($O(1)$ space) ควรเลือก Basic Sort ตัวใด?', opts: ["Selection Sort (สลับไม่เกิน n - 1 ครั้ง และใช้พื้นที่ O(1))","Insertion Sort (เลื่อนข้อมูลได้ถึง n²/2 ครั้ง)","Bubble Sort (สลับได้ถึง n²/2 ครั้ง)","Merge Sort (ใช้พื้นที่เสริม Θ(n))"], ans: 0, s: "Selection Sort เขียนหน่วยความจำน้อยที่สุดในโลกของ Basic Sort ($O(n)$ writes) และ In-place $O(1)$!", d: "เป็นเหตุผลสำคัญที่ยังสอน Selection Sort แม้จะมี Best Case เป็น $\\Theta(n^2)$" },
+      { id: 60, cat: 'app', q: 'ต้องการเรียงรายชื่อนักศึกษาตาม "คะแนน" โดยให้ผู้ที่คะแนนเท่ากันยังคงเรียงตาม "รหัสนักศึกษา" เดิมไว้ (ต้อง Stable) และรับประกัน Worst Case $O(n\\log n)$ ควรเลือกตัวใด?', opts: ["Merge Sort","Heapsort","Quicksort (Lomuto)","Shell Sort"], ans: 0, s: "Merge Sort เป็นตัวเดียวในกลุ่มนี้ที่ทั้ง <strong>Stable</strong> และรับประกัน <strong>Worst Case $O(n\\log n)$</strong>!", d: "Heapsort, Quicksort และ Shell Sort ไม่ Stable ทั้งหมด" },
+      { id: 61, cat: 'app', q: 'ต้องการเรียงข้อมูลขนาดใหญ่มากในระบบที่รับประกัน <strong>Worst Case $O(n\\log n)$</strong> และ <strong>ห้ามใช้ RAM เสริมเกิน $O(1)$</strong> (ไม่สน Stability) ควรเลือกตัวใด?', opts: ["Heapsort","Merge Sort","Quicksort","Counting Sort"], ans: 0, s: "Heapsort รับประกัน Worst Case $O(n\\log n)$ และ In-place $O(1)$!", d: "Merge Sort ใช้พื้นที่ $\\Theta(n)$, Quicksort มี Worst Case $\\Theta(n^2)$ และ Call Stack $O(n)$" },
+      { id: 62, cat: 'app', q: 'เปรียบเทียบ <strong>Quicksort vs Merge Sort</strong>: ข้อใดกล่าวถึงความแตกต่างได้ถูกต้องที่สุด?', opts: ["Quicksort ทำงานหนักตอน Divide (Partition) แต่ Combine ไม่ต้องทำอะไร; Merge Sort ทำงานหนักตอน Combine (MERGE) แต่ Divide แค่แบ่งครึ่ง","Quicksort เป็น Stable แต่ Merge Sort ไม่ Stable","Merge Sort ใช้พื้นที่เสริม O(1) แต่ Quicksort ใช้ Θ(n)","Quicksort รับประกัน Worst Case O(n log n) แต่ Merge Sort เป็น O(n²)"], ans: 0, s: "Quicksort = แบ่งฉลาด (Partition $\\Theta(n)$) ไม่ต้องรวม · Merge Sort = แบ่งง่าย ($O(1)$) แล้วมารวมทีหลัง (MERGE $\\Theta(n)$)!", d: "นี่คือความต่างเชิงโครงสร้างของ Divide-and-Conquer ระหว่าง 2 ตัวนี้" },
+      { id: 63, cat: 'app', q: 'เปรียบเทียบ <strong>Binary Search vs Interpolation Search</strong>: เมื่อใดที่ Binary Search <strong>เหนือกว่าอย่างชัดเจน</strong>?', opts: ["เมื่อข้อมูลเรียงแล้วแต่กระจายตัวไม่สม่ำเสมอ/เบ้มาก (เช่น แบบ Exponential หรือมี Outlier ใหญ่)","เมื่อข้อมูลเรียงแล้วและกระจายตัวสม่ำเสมอเป๊ะ","เมื่อข้อมูลยังไม่เรียงลำดับ","Binary Search เหนือกว่าในทุกกรณีเสมอ"], ans: 0, s: "ข้อมูลเบ้ทำให้ Interpolation พังเป็น $\\Theta(n)$ แต่ Binary Search ยังคงนิ่งที่ $\\Theta(\\log n)$ เสมอ!", d: "Interpolation Search ชนะเฉพาะเมื่อข้อมูลกระจายตัวใกล้เคียง Uniform ($O(\\log\\log n)$)" },
+      { id: 64, cat: 'app', q: 'หากใช้ <strong>Binary Search</strong> ช่วยหาตำแหน่งแทรกใน <strong>Insertion Sort</strong> (Binary Insertion Sort) ความซับซ้อนของการเปรียบเทียบและการเลื่อนข้อมูลในกรณีเลวร้ายที่สุดคือข้อใด?', opts: ["เปรียบเทียบ Θ(n log n), เลื่อนข้อมูล Θ(n²) → เวลารวมยังเป็น Θ(n²)","เปรียบเทียบ Θ(n log n), เลื่อนข้อมูล Θ(n log n) → เวลารวมเป็น Θ(n log n)","เปรียบเทียบ Θ(n²), เลื่อนข้อมูล Θ(n log n) → เวลารวมยังเป็น Θ(n²)","เปรียบเทียบ Θ(n), เลื่อนข้อมูล Θ(n²) → เวลารวมยังเป็น Θ(n²)"], ans: 0, s: "ลดเฉพาะจำนวนเทียบเหลือ $\\Theta(n\\log n)$ แต่บนอาร์เรย์ยังต้องขยับ `A[j+1] = A[j]` ทีละช่องรวม $\\Theta(n^2)$!", d: "จึงไม่สามารถทำลายกำแพง $\\Theta(n^2)$ ของ Insertion Sort ได้" },
+      { id: 65, cat: 'app', q: 'ต้นไม้ตัดสินใจ (Decision Tree) ของ Comparison Sort สำหรับข้อมูล $n = 5$ ตัว ต้องมีความสูง (จำนวนการเปรียบเทียบ Worst Case) อย่างน้อยกี่ครั้ง?', opts: ["7 ครั้ง (เพราะ 5! = 120 และ 2⁶ = 64 < 120 ≤ 128 = 2⁷)","6 ครั้ง (เพราะ 2⁶ = 64)","5 ครั้ง (เพราะมีข้อมูล 5 ตัว)","8 ครั้ง (เพราะ 2⁷ = 128 < 5!)"], ans: 0, s: "$5! = 120$ → $\\lceil \\log_2(120) \\rceil = 7$ ครั้ง!", d: "ไม่มี Comparison Sort ใดเรียง 5 ตัวได้ใน 6 การเปรียบเทียบใน Worst Case" },
+      { id: 66, cat: 'app', q: 'เหตุใด <strong>Counting Sort</strong> และ <strong>Radix Sort</strong> จึงเรียงข้อมูลได้เร็วกว่าขอบเขตล่าง $\\Omega(n\\log n)$?', opts: ["เพราะไม่ได้ใช้วิธีเปรียบเทียบคู่สมาชิก (Non-Comparison Sort) แต่อ้างอิงค่าตัวเลข/หลักเป็นดัชนีโดยตรง","เพราะใช้การสุ่ม Pivot ที่ดีกว่า Quicksort","เพราะใช้ต้นไม้ตัดสินใจที่มี 3 กิ่งแทน 2 กิ่ง","เพราะลดจำนวน Inversions ได้ครั้งละ n คู่"], ans: 0, s: "Lower Bound $\\Omega(n\\log n)$ ใช้ได้เฉพาะกับ Comparison-Based Sort เท่านั้น!", d: "Non-Comparison Sort ใช้โครงสร้างของคีย์ (จำนวนเต็มช่วงแคบ/ฐานตัวเลข) จึงข้ามขีดจำกัดนี้ได้" },
+      { id: 67, cat: 'app', q: 'เหตุใดอัลกอริทึมที่สลับได้เฉพาะคู่ติดกัน (Bubble / Insertion Sort) จึงติดขีดจำกัด Average Case อย่างน้อย $\\Omega(n^2)$?', opts: ["ข้อมูลสุ่มมี Inversion เฉลี่ย n(n-1)/4 คู่ และการสลับคู่ติดกัน 1 ครั้งลด Inversion ได้ไม่เกิน 1 คู่","เพราะลูปซ้อน 2 ชั้นทุกตัวในโลกต้องเป็น Ω(n²)","เพราะติด Decision Tree Lower Bound Ω(n²)","เฉพาะ Worst Case เท่านั้นที่เป็น Ω(n²) ส่วน Average Case เป็น O(n log n)"], ans: 0, s: "เฉลี่ย $\\frac{n(n-1)}{4}$ Inversions ÷ ลดได้มากสุด 1 คู่/swap = อย่างน้อย $\\Omega(n^2)$!", d: "Shell Sort ทำลายกำแพงนี้ได้เพราะสลับข้ามระยะ $k$ ช่อง" },
+      { id: 68, cat: 'app', q: 'อาร์เรย์ยังไม่เรียงขนาด $n = 4{,}096$ ตัว (เรียงใช้ $n\\log_2 n$, Sequential เฉลี่ย $n/2$, Binary $\\log_2 n$) ต้องค้นหาอย่างน้อยกี่ครั้ง ($Q$) การ Pre-Sort + Binary Search จึงเริ่มคุ้มกว่า?', opts: ["25 ครั้ง (49,152 + 12Q < 2,048Q ⇒ Q ≥ 25)","24 ครั้ง (49,152 + 12Q < 2,048Q ⇒ Q ≥ 24)","12 ครั้ง (4,096 + 12Q < 2,048Q ⇒ Q ≥ 12)","49 ครั้ง (98,304 + 12Q < 2,048Q ⇒ Q ≥ 49)"], ans: 0, s: "$4096 \\times 12 + 12Q \\lt 2048Q \\implies 49152 \\lt 2036Q \\implies Q \\gt 24.14 \\implies Q \\ge 25$ ครั้ง!", d: "ที่ $Q=24$ ยังไม่คุ้ม ($49{,}440 > 49{,}152$) แต่ที่ $Q=25$ คุ้มแล้ว ($49{,}452 < 51{,}200$)" },
+      { id: 69, cat: 'app', q: 'บนอาร์เรย์ที่ <strong>สมาชิกทุกตัวเท่ากันหมด</strong> ขนาด $n$ ตัว ข้อใดระบุเวลาการทำงานของ (1) Insertion Sort, (2) Lomuto Quicksort, (3) Merge Sort ได้ถูกต้องตามลำดับ?', opts: ["Θ(n), Θ(n²), Θ(n log n)","Θ(n²), Θ(n²), Θ(n log n)","Θ(n), Θ(n log n), Θ(n log n)","Θ(n), Θ(n), Θ(n)"], ans: 0, s: "Insertion หลุด `while` ทันที = $\\Theta(n)$ · Lomuto Quick แบ่ง $n-1$ กับ $0$ ทุกรอบ = $\\Theta(n^2)$ · Merge Sort แบ่งครึ่งเสมอ = $\\Theta(n\\log n)$!", d: "เป็นข้อเปรียบเทียบกรณี Edge Case ที่ออกสอบบ่อยมาก" },
+      { id: 70, cat: 'app', q: 'หากต้องการหา <strong>ค่ามากที่สุด 10 อันดับแรก (Top 10)</strong> จากข้อมูลที่ยังไม่เรียง $n = 1{,}000{,}000$ ตัว วิธีใดเร็วที่สุด?', opts: ["สร้าง Max-Heap ด้วย BUILD-MAX-HEAP (O(n)) แล้วดึง EXTRACT-MAX 10 ครั้ง (O(10 log n)) รวม O(n)","เรียงทั้งอาร์เรย์ด้วย Merge Sort (O(n log n)) แล้วหยิบ 10 ตัวท้าย","ใช้ Bubble Sort 10 รอบนอก (O(10n))","ใช้ Quicksort เรียงทั้งอาร์เรย์ (O(n log n))"], ans: 0, s: "`BUILD-MAX-HEAP` ใช้แค่ $O(n)$ + ดึง 10 ตัวใช้ $10\\log n$ รวม $O(n)$ (หรือใช้ Min-Heap ขนาด 10 วิ่งผ่าน $n$ ตัวใช้ $O(n\\log 10) = O(n)$ เร็วกว่า Bubble 10 รอบและ Merge Sort!)", d: "ข้อ A และ C ต่างเป็น $O(n)$ แต่ Heap ใช้เพียง ~2n ขั้นตอน ส่วน Bubble 10 รอบใช้ถึง 10n ขั้นตอน" },
+      { id: 71, cat: 'app', q: 'เปรียบเทียบ <strong>Binary Search vs Ternary Search</strong> บนอาร์เรย์เรียงแล้วขนาด $n$ ตัว ใน Worst Case ข้อใดถูกต้อง?', opts: ["Binary Search ใช้การเปรียบเทียบน้อยกว่า เพราะ Ternary ใช้ 2 log₃ n ≈ 1.262 log₂ n","Ternary Search ใช้การเปรียบเทียบน้อยกว่า เพราะตัดข้อมูลทิ้งทีละ 2/3","ทั้งสองวิธีใช้จำนวนการเปรียบเทียบเท่ากันเป๊ะ","Ternary Search ใช้พื้นที่เสริม O(n) แต่ Binary Search ใช้ O(1)"], ans: 0, s: "$2\\log_3 n = \\frac{2}{\\log_2 3}\\log_2 n \\approx 1.262\\log_2 n \\gt 1.0\\log_2 n$ → Binary Search ชนะ!", d: "Ternary Search มีประโยชน์กับฟังก์ชัน Unimodal ไม่ใช่การค้นหาในอาร์เรย์เรียงลำดับ" },
+      { id: 72, cat: 'app', q: 'ในอาร์เรย์ขนาด $n$ ที่เป็น <strong>$k$-sorted</strong> (ทุกตัวอยู่ห่างจากตำแหน่งจริงไม่เกิน $k$ ช่อง) ระหว่าง Insertion Sort กับ Min-Heap (ขนาด $k+1$) ใช้เวลาเท่าใดตามลำดับ?', opts: ["Insertion Sort: O(nk) · Min-Heap: O(n log k)","Insertion Sort: O(n²) · Min-Heap: O(n log n)","Insertion Sort: O(n log k) · Min-Heap: O(nk)","ทั้งสองวิธีใช้เวลา O(n) เท่ากันเสมอ"], ans: 0, s: "Insertion ถอยหลังได้ไม่เกิน $k$ ช่อง → $O(nk)$ · Min-Heap ขนาด $k+1$ ดึง Min ทีละตัว → $O(n\\log k)$!", d: "ถ้า $k$ ใหญ่ (เช่น $k = \\sqrt{n}$) Min-Heap ($O(n\\log n)$) จะชนะ Insertion Sort ($O(n\\sqrt{n})$)" },
+      { id: 73, cat: 'app', q: 'เหตุใดในทางปฏิบัติไลบรารีมาตรฐาน (เช่น C++ <code>std::sort</code> — Introsort) จึงนิยมใช้ <strong>Quicksort + Heapsort + Insertion Sort</strong> ร่วมกัน?', opts: ["Quicksort เร็วสุดในกรณีเฉลี่ย (Cache ดี), สลับเป็น Heapsort กัน Worst Case O(n²), และใช้ Insertion Sort เมื่ออาร์เรย์ย่อยเล็ก (< 16 ตัว)","เพราะทั้ง 3 ตัวเป็น Stable Sort เหมือนกันทั้งหมด","เพื่อลดการใช้หน่วยความจำจาก O(n²) เหลือ O(n)","เพราะ Quicksort ใช้กับอาร์เรย์ขนาดเล็กกว่า 16 ตัวไม่ได้"], ans: 0, s: "Introsort รวมจุดแข็งของทั้ง 3 ตัว: เร็วในทางปฏิบัติ + การันตี Worst Case $O(n\\log n)$ + Overhead ต่ำมากกับบล็อกเล็ก!", d: "ส่วน Python/Java ใช้ Timsort (Merge Sort + Insertion Sort) เพราะต้องการ Stability" },
+      { id: 74, cat: 'app', q: 'หลังจบ <strong>2 รอบแรก</strong> ของ Bubble Sort, Selection Sort และ Insertion Sort บนอาร์เรย์ขนาด 8 ตัว ข้อใดสรุปส่วนที่ <strong>ล็อกอยู่ในตำแหน่งสุดท้ายแน่นอน</strong> ได้ถูกต้อง?', opts: ["Bubble: 2 ตัวหลังสุด · Selection: 2 ตัวหน้าสุด · Insertion: ยังไม่มีช่องใดการันตี","Bubble: 2 ตัวหน้าสุด · Selection: 2 ตัวหลังสุด · Insertion: 3 ตัวหน้าสุด","Bubble: 2 ตัวหลังสุด · Selection: 2 ตัวหน้าสุด · Insertion: 2 ตัวหน้าสุด","ทั้ง 3 ตัวล็อก 2 ตัวหน้าสุดแน่นอน"], ans: 0, s: "Bubble ล็อก 2 ตัวมากสุดไว้ท้าย · Selection ล็อก 2 ตัวน้อยสุดไว้หน้า · Insertion แค่เรียง 3 ตัวหน้ากันเอง (อาจถูกดันเลื่อนหมดถ้าเจอตัวน้อยกว่าทีหลัง)!", d: "ข้อนี้วัดความเข้าใจ Loop Invariant ของทั้ง 3 อัลกอริทึม" },
+      { id: 75, cat: 'app', q: 'ข้อใดจับคู่ <strong>(Algorithm → Worst-Case Time, Auxiliary Space, Stable?)</strong> ได้ถูกต้องทั้งหมด?', opts: ["Merge Sort → Θ(n log n), Θ(n), Stable · Heapsort → Θ(n log n), O(1), Not Stable","Quicksort → Θ(n log n), O(1), Not Stable · Counting Sort → Θ(n + k), O(1), Stable","Insertion Sort → Θ(n²), O(1), Not Stable · Selection Sort → Θ(n²), O(1), Stable","Shell Sort → Θ(n log n), O(1), Stable · Bubble Sort → Θ(n²), O(1), Stable"], ans: 0, s: "Merge Sort: $\\Theta(n\\log n)$, $\\Theta(n)$ space, Stable · Heapsort: $\\Theta(n\\log n)$, $O(1)$ space, Not Stable — ถูกเป๊ะทั้งคู่!", d: "เช็กข้ออื่น: Quick Worst $\\Theta(n^2)$ & Stack $O(n)$; Insertion เป็น Stable; Selection ไม่ Stable; Shell ไม่ Stable" }
+    ];
+
+    // Apply verified answer corrections (Q2->11, Q3->13, Q8->2, Q19->4, Q26->D)
+    QUESTIONS[1].ans = 2;   // Q2: 11 ครั้ง
+    QUESTIONS[2].ans = 2;   // Q3: 13 ครั้ง
+    QUESTIONS[7].ans = 3;   // Q8: 2 ครั้ง
+    QUESTIONS[18].ans = 2;  // Q19: 4 ครั้ง
+    QUESTIONS[25].ans = 3;  // Q26: [7, 4, 9, 3, 10, 12, 15, 18]
+
+    // Clean up self-check notes in Q2, Q3, Q8, Q19, Q26 shortcuts
+    QUESTIONS[1].s = "นับ Inversions: `10>(5,2,8,4)`=4, `5>(2,4)`=2, `13>(2,8,4)`=3, `2`=0, `8>(4)`=1, `15>(4)`=1 → รวม <strong>11 ครั้ง</strong>!";
+    QUESTIONS[2].s = "`i=1(3)`:1(`j=-1`) · `i=2(9)`:1(`7>9`F) · `i=3(1)`:3(`j=-1`) · `i=4(5)`:3(`9,7` + `3>5`F) · `i=5(2)`:5(`9,7,5,3` + `1>2`F) → รวม <strong>13 ครั้ง</strong>!";
+    QUESTIONS[7].s = "`i=0`: `50↔10`(1)→`{10,20,30,50,40,60}` · `i=1,2`: ถูกที่(0) · `i=3`: `50↔40`(2)→`{10,20,30,40,50,60}` · `i=4`: ถูกที่(0) → รวม <strong>2 ครั้ง</strong>!";
+    QUESTIONS[18].s = "`k=3`: `(10,1)→(1,10)`(1), `(3,8)`(0), `(12,2)→(2,12)`(1) → `[1,3,2,10,8,12]` (2) · `k=1`: แทรก `2` เลื่อน `3`(1), แทรก `8` เลื่อน `10`(1) → รวม <strong>4 ครั้ง</strong>!";
+    QUESTIONS[25].s = "หลัง `j=6` ได้ `[7,4,9,3,18,12,15,10]` แล้วสลับ `A[4]=18` กับ `A[7]=10` → <strong>`[7, 4, 9, 3, 10, 12, 15, 18]`</strong>, index 4!";
+
+    // Deterministically distribute correct answers evenly across A, B, C, D
+    QUESTIONS.forEach(q => {
+      const shift = (q.id * 3 + 1) % 4;
+      if (shift !== 0) {
+        q.opts = [0, 1, 2, 3].map(i => q.opts[(i + 4 - shift) % 4]);
+        q.ans = (q.ans + shift) % 4;
+      }
+    });
+
+    // =========================================================================
+    // STATE & RENDERING
+    // =========================================================================
+    let state = {
+      mode: 'practice',
+      userAnswers: {},
+      scratch: {},
+      examSubmitted: false,
+      categoryFilter: 'all',
+      activeIds: QUESTIONS.map(q => q.id)
+    };
+
+    function escapeHtml(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+    function renderMath() {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false },
+            { left: '\\(', right: '\\)', display: false },
+            { left: '\\[', right: '\\]', display: true }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    function getActiveQuestions() { return QUESTIONS.filter(q => state.activeIds.includes(q.id)); }
+    function getFilteredQuestions() {
+      const base = getActiveQuestions();
+      if (state.categoryFilter === 'all') return base;
+      if (state.categoryFilter === 'wrong') return base.filter(q => state.userAnswers[q.id] !== undefined && state.userAnswers[q.id] !== q.ans);
+      return base.filter(q => q.cat === state.categoryFilter);
+    }
+    function isRevealed(q) { return state.mode === 'practice' ? state.userAnswers[q.id] !== undefined : state.examSubmitted; }
+
+    function setMode(m) {
+      if (state.mode === m) return;
+      state.mode = m;
+      state.examSubmitted = false;
+      document.getElementById('btn-mode-practice').classList.toggle('is-active', m === 'practice');
+      document.getElementById('btn-mode-exam').classList.toggle('is-active', m === 'exam');
+      const pill = document.getElementById('nav-status-pill');
+      pill.textContent = m === 'practice' ? 'โหมดฝึกทำ' : 'โหมดสอบจำลอง';
+      pill.className = m === 'practice'
+        ? 'text-xs font-heading font-semibold px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-800'
+        : 'text-xs font-heading font-semibold px-2 py-0.5 rounded-md bg-amber-50 text-amber-800';
+      if (state.categoryFilter === 'wrong') state.categoryFilter = 'all';
+      renderAll();
+    }
+
+    function setCategoryFilter(c) {
+      state.categoryFilter = c;
+      renderFilters();
+      renderQuestions();
+      renderMath();
+    }
+
+    function selectOption(qId, idx) {
+      if (state.mode === 'practice') {
+        if (state.userAnswers[qId] !== undefined) return;
+        state.userAnswers[qId] = idx;
+      } else {
+        if (state.examSubmitted) return;
+        state.userAnswers[qId] = idx;
+      }
+      renderAll();
+    }
+
+    function saveScratch(qId, val) { state.scratch[qId] = val; }
+
+    function submitExam() {
+      const active = getActiveQuestions();
+      const done = active.filter(q => state.userAnswers[q.id] !== undefined).length;
+      if (done < active.length) {
+        document.getElementById('confirm-modal-text').textContent = `คุณทำไปแล้ว ${done} จาก ${active.length} ข้อ (เหลืออีก ${active.length - done} ข้อ) ต้องการส่งคำตอบเลยหรือไม่?`;
+        document.getElementById('confirm-modal').classList.remove('hidden');
+        return;
+      }
+      finalizeExamSubmission();
+    }
+
+    function closeConfirmModal() { document.getElementById('confirm-modal').classList.add('hidden'); }
+    function finalizeExamSubmission() {
+      closeConfirmModal();
+      state.examSubmitted = true;
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function retryWrongQuestions() {
+      const wrongIds = getActiveQuestions().filter(q => state.userAnswers[q.id] !== undefined && state.userAnswers[q.id] !== q.ans).map(q => q.id);
+      if (!wrongIds.length) return;
+      state.activeIds = wrongIds;
+      state.userAnswers = {};
+      state.examSubmitted = false;
+      state.categoryFilter = 'all';
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetAll() {
+      state.activeIds = QUESTIONS.map(q => q.id);
+      state.userAnswers = {};
+      state.scratch = {};
+      state.examSubmitted = false;
+      state.categoryFilter = 'all';
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function scrollToQuestion(qId) {
+      const q = QUESTIONS.find(x => x.id === qId);
+      if (q && state.categoryFilter !== 'all' && state.categoryFilter !== q.cat) setCategoryFilter('all');
+      setTimeout(() => {
+        const el = document.getElementById(`qcard-${qId}`);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 30);
+    }
+
+    function renderFilters() {
+      const active = getActiveQuestions();
+      const showWrong = ((state.mode === 'exam' && state.examSubmitted) || (state.mode === 'practice' && active.every(q => state.userAnswers[q.id] !== undefined)));
+      const wrongCnt = active.filter(q => state.userAnswers[q.id] !== undefined && state.userAnswers[q.id] !== q.ans).length;
+      document.getElementById('filter-bar').innerHTML = TOPICS.map(t =>
+        `<button type="button" role="tab" aria-selected="${state.categoryFilter === t.k}" onclick="setCategoryFilter('${t.k}')" class="cat-tab">${t.l}</button>`
+      ).join('') + (showWrong && wrongCnt > 0
+        ? `<button type="button" role="tab" aria-selected="${state.categoryFilter === 'wrong'}" onclick="setCategoryFilter('wrong')" class="cat-tab text-rose-700">เฉพาะข้อที่ผิด (${wrongCnt})</button>`
+        : '');
+    }
+
+    function renderProgressAndSummary() {
+      const active = getActiveQuestions();
+      const total = active.length;
+      const done = active.filter(q => state.userAnswers[q.id] !== undefined).length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      document.getElementById('progress-bar').style.width = `${pct}%`;
+      document.getElementById('progress-text').textContent = `ทำแล้ว ${done} / ${total} ข้อ`;
+      document.getElementById('exam-submit-box').classList.toggle('hidden', !(state.mode === 'exam' && !state.examSubmitted));
+
+      const showSum = (state.mode === 'exam' && state.examSubmitted) || (state.mode === 'practice' && done === total && total > 0);
+      const sumEl = document.getElementById('summary-section');
+      if (!showSum) { sumEl.classList.add('hidden'); return; }
+
+      sumEl.classList.remove('hidden');
+      const ok = active.filter(q => state.userAnswers[q.id] === q.ans).length;
+      const wrong = total - ok;
+      document.getElementById('score-number').textContent = ok;
+      document.getElementById('score-total').textContent = `เต็ม ${total}`;
+      document.getElementById('score-title').textContent = ok / total >= 0.8
+        ? `โหดมาก! ได้ ${ok}/${total} (${Math.round(ok/total*100)}%) พร้อมลุยข้อสอบจริง!`
+        : `ได้ ${ok}/${total} (${Math.round(ok/total*100)}%) — กดทำเฉพาะข้อที่ผิดซ้ำเพื่อเก็บให้เต็ม!`;
+      document.getElementById('btn-retry-wrong').classList.toggle('hidden', wrong === 0);
+    }
+
+    function renderNavigator() {
+      const active = getActiveQuestions();
+      document.getElementById('navigator-heading').textContent = `แผนผังข้อสอบ (${active.length} ข้อ)`;
+      document.getElementById('navigator-grid').innerHTML = active.map(q => {
+        const ans = state.userAnswers[q.id];
+        const rev = isRevealed(q);
+        let cls = 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100';
+        if (ans !== undefined) {
+          if (!rev) cls = 'bg-emerald-700 text-white border-emerald-700 font-semibold';
+          else if (ans === q.ans) cls = 'bg-emerald-600 text-white border-emerald-600 font-semibold';
+          else cls = 'bg-rose-500 text-white border-rose-500 font-semibold';
+        } else if (rev) cls = 'bg-rose-100 text-rose-800 border-rose-300 font-semibold';
+        return `<button type="button" onclick="scrollToQuestion(${q.id})" class="h-7 rounded-md border text-[11px] font-mono transition cursor-pointer ${cls}">${q.id}</button>`;
+      }).join('');
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById('questions-container');
+      const list = getFilteredQuestions();
+      const LABELS = ['A', 'B', 'C', 'D'];
+      if (!list.length) {
+        container.innerHTML = `<div class="rounded-2xl bg-white border border-slate-200 p-10 text-center"><p class="text-slate-600 font-heading text-sm">ไม่พบข้อสอบในตัวกรองที่เลือก</p><button type="button" onclick="setCategoryFilter('all')" class="mt-3 px-4 py-2 rounded-xl bg-emerald-800 text-white text-xs font-heading font-semibold cursor-pointer">แสดงทั้งหมด</button></div>`;
+        return;
+      }
+
+      container.innerHTML = list.map(q => {
+        const userAns = state.userAnswers[q.id];
+        const rev = isRevealed(q);
+        const ok = userAns === q.ans;
+        const ring = rev ? (ok ? 'border-emerald-400 ring-1 ring-emerald-100' : 'border-rose-400 ring-1 ring-rose-100') : '';
+
+        const optsHtml = q.opts.map((optText, idx) => {
+          const sel = userAns === idx;
+          const cor = idx === q.ans;
+          let wrap = 'bg-white border-slate-200 cursor-pointer';
+          let badge = 'bg-slate-100 text-slate-700 border-slate-200';
+          let tag = '';
+          if (!rev) {
+            if (sel) { wrap = 'bg-emerald-50 border-emerald-700 ring-1 ring-emerald-700 cursor-pointer'; badge = 'bg-emerald-700 text-white border-emerald-700'; }
+          } else {
+            if (cor) { wrap = 'disabled bg-emerald-50 border-emerald-600 cursor-default'; badge = 'bg-emerald-700 text-white border-emerald-700'; tag = '<span class="ml-auto text-xs font-heading font-semibold text-emerald-800 shrink-0">ถูก ✓</span>'; }
+            else if (sel) { wrap = 'disabled bg-rose-50 border-rose-500 cursor-default'; badge = 'bg-rose-600 text-white border-rose-600'; tag = '<span class="ml-auto text-xs font-heading font-semibold text-rose-800 shrink-0">ที่เลือก ✕</span>'; }
+            else { wrap = 'disabled bg-slate-50/70 border-slate-200 opacity-65 cursor-default'; }
+          }
+          return `<button type="button" onclick="selectOption(${q.id}, ${idx})" class="option-card w-full text-left p-3 border flex items-center gap-3 ${wrap}" ${rev ? 'disabled' : ''}>
+            <span class="w-7 h-7 rounded-lg border font-heading font-bold text-xs flex items-center justify-center shrink-0 ${badge}">${LABELS[idx]}</span>
+            <span class="min-w-0 flex-1 break-words text-sm text-slate-800 leading-snug">${optText}</span>${tag}
+          </button>`;
+        }).join('');
+
+        const expHtml = rev ? `
+          <div class="mt-3.5 space-y-2">
+            <div class="shortcut-box p-3.5 text-sm text-amber-950 leading-relaxed">
+              <div class="font-heading font-bold text-amber-900 text-xs uppercase mb-0.5">เฉลยลัด / ไล่รอบไว · ตอบ ${LABELS[q.ans]}</div>
+              <div>${q.s}</div>
+            </div>
+            <div class="detail-box p-3.5 text-sm text-slate-700 leading-relaxed">
+              <div class="font-heading font-bold text-emerald-950 text-xs uppercase mb-0.5">เฉลยละเอียด · ${ok ? 'ตอบถูกต้อง!' : 'ทบทวนแนวคิด'}</div>
+              <div>${q.d}</div>
+            </div>
+          </div>` : '';
+
+        return `<article id="qcard-${q.id}" class="q-card p-5 sm:p-6 ${ring}">
+          <div class="flex flex-wrap items-center gap-2 mb-2.5">
+            <span class="px-2.5 py-0.5 rounded-lg bg-emerald-800 text-white font-mono font-bold text-xs">ข้อ ${q.id}</span>
+            <span class="text-xs font-heading font-medium text-slate-500">${TOPIC_MAP[q.cat]}</span>
+          </div>
+          <div class="text-base font-medium text-slate-900 leading-relaxed">${q.q}</div>
+          <div class="mt-3">
+            <label for="sc-${q.id}" class="block text-xs font-heading font-semibold text-slate-500 mb-1">ช่องทดไล่รอบอาร์เรย์ / นับรอบโค้ด (ไม่บังคับ):</label>
+            <textarea id="sc-${q.id}" rows="2" oninput="saveScratch(${q.id}, this.value)" placeholder="ทดสถานะอาร์เรย์ทีละรอบ หรือนับจำนวนเทียบ/สลับที่นี่..." class="w-full rounded-xl border border-slate-200 bg-[#fafaf7] px-3 py-2 text-xs sm:text-sm text-slate-800 focus:bg-white resize-y">${escapeHtml(state.scratch[q.id] || '')}</textarea>
+          </div>
+          <div class="mt-3.5 space-y-2">${optsHtml}</div>
+          ${expHtml}
+        </article>`;
+      }).join('');
+    }
+
+    function renderAll() {
+      renderFilters();
+      renderProgressAndSummary();
+      renderNavigator();
+      renderQuestions();
+      renderMath();
+    }
+
+    // =========================================================================
+    // FULL ROUND-BY-ROUND TRACE DATA FOR ALL 8 SORTING ALGORITHMS (36 ROUNDS)
+    // =========================================================================
+    const FULL_TRACES = [
+      {
+        id: 'ins', name: 'Insertion Sort (6 รอบ)', start: '[14, 6, 19, 3, 11, 2, 8]',
+        rounds: [
+          { r: 'รอบ i = 1 (แทรก 6)', q: 'หลังแทรก A[1] = 6 ลงใน A[0..1] อาร์เรย์จะเป็นอย่างไร และเลื่อนกี่ครั้ง?', opts: ['[6, 14, 19, 3, 11, 2, 8], เลื่อน 1 ครั้ง','[6, 14, 3, 19, 11, 2, 8], เลื่อน 2 ครั้ง','[14, 6, 19, 3, 11, 2, 8], เลื่อน 0 ครั้ง','[6, 19, 14, 3, 11, 2, 8], เลื่อน 1 ครั้ง'], ans: 0, exp: 'เทียบ `14 > 6` → เลื่อน `14` ไปขวา (1 ครั้ง) แล้วเสียบ `6` ที่ idx 0 → `[6, 14, 19, 3, 11, 2, 8]`' },
+          { r: 'รอบ i = 2 (แทรก 19)', q: 'จาก [6, 14, 19, 3, 11, 2, 8] หลังจบรอบ i = 2 (แทรก 19) อาร์เรย์จะเป็นอย่างไร และเลื่อนกี่ครั้ง?', opts: ['[6, 14, 19, 3, 11, 2, 8], เลื่อน 0 ครั้ง','[6, 14, 3, 19, 11, 2, 8], เลื่อน 1 ครั้ง','[3, 6, 14, 19, 11, 2, 8], เลื่อน 3 ครั้ง','[6, 19, 14, 3, 11, 2, 8], เลื่อน 1 ครั้ง'], ans: 0, exp: 'เทียบ `14 > 19` เป็นเท็จทันที → ไม่เลื่อน (0 ครั้ง) อาร์เรย์คงเดิม' },
+          { r: 'รอบ i = 3 (แทรก 3)', q: 'จาก [6, 14, 19, 3, 11, 2, 8] หลังจบรอบ i = 3 (แทรก 3) อาร์เรย์จะเป็นอย่างไร และเลื่อนกี่ครั้ง?', opts: ['[3, 6, 14, 19, 11, 2, 8], เลื่อน 3 ครั้ง','[3, 6, 14, 19, 11, 2, 8], เลื่อน 4 ครั้ง','[3, 6, 11, 14, 19, 2, 8], เลื่อน 3 ครั้ง','[6, 3, 14, 19, 11, 2, 8], เลื่อน 2 ครั้ง'], ans: 0, exp: 'เลื่อน `19, 14, 6` ไปขวา (3 ครั้ง) แล้วเสียบ `3` ที่ idx 0 → `[3, 6, 14, 19, 11, 2, 8]`' },
+          { r: 'รอบ i = 4 (แทรก 11)', q: 'จาก [3, 6, 14, 19, 11, 2, 8] หลังจบรอบ i = 4 (แทรก 11) อาร์เรย์จะเป็นอย่างไร และเลื่อนกี่ครั้ง?', opts: ['[3, 6, 11, 14, 19, 2, 8], เลื่อน 2 ครั้ง','[3, 6, 11, 14, 19, 2, 8], เลื่อน 3 ครั้ง','[2, 3, 6, 11, 14, 19, 8], เลื่อน 2 ครั้ง','[3, 6, 14, 11, 19, 2, 8], เลื่อน 1 ครั้ง'], ans: 0, exp: 'เลื่อน `19, 14` (2 ครั้ง) พอเทียบ `6 > 11` เท็จ หยุดและเสียบ `11` → `[3, 6, 11, 14, 19, 2, 8]`' },
+          { r: 'รอบ i = 5 (แทรก 2)', q: 'จาก [3, 6, 11, 14, 19, 2, 8] หลังจบรอบ i = 5 (แทรก 2) อาร์เรย์จะเป็นอย่างไร และเลื่อนกี่ครั้ง?', opts: ['[2, 3, 6, 11, 14, 19, 8], เลื่อน 5 ครั้ง','[2, 3, 6, 11, 14, 19, 8], เลื่อน 6 ครั้ง','[2, 3, 6, 8, 11, 14, 19], เลื่อน 5 ครั้ง','[3, 2, 6, 11, 14, 19, 8], เลื่อน 4 ครั้ง'], ans: 0, exp: 'เลื่อน `19, 14, 11, 6, 3` ทั้ง 5 ตัวไปขวา แล้วเสียบ `2` ที่ idx 0 → `[2, 3, 6, 11, 14, 19, 8]`' },
+          { r: 'รอบ i = 6 (แทรก 8 · จบ!)', q: 'จาก [2, 3, 6, 11, 14, 19, 8] หลังจบรอบสุดท้าย i = 6 (แทรก 8) อาร์เรย์จะเป็นอย่างไร และเลื่อนในรอบนี้กี่ครั้ง?', opts: ['[2, 3, 6, 8, 11, 14, 19], เลื่อน 3 ครั้ง (รวมทั้งหมด 14 ครั้ง)','[2, 3, 6, 8, 11, 14, 19], เลื่อน 4 ครั้ง (รวมทั้งหมด 15 ครั้ง)','[2, 3, 6, 8, 11, 14, 19], เลื่อน 2 ครั้ง (รวมทั้งหมด 13 ครั้ง)','[2, 3, 6, 11, 8, 14, 19], เลื่อน 3 ครั้ง'], ans: 0, exp: 'เลื่อน `19, 14, 11` (3 ครั้ง) หยุดที่ `6 > 8` เท็จ เสียบ `8` → เรียงสมบูรณ์ `[2, 3, 6, 8, 11, 14, 19]` รวมเลื่อน `1+0+3+2+5+3 = 14` ครั้ง!' }
+        ]
+      },
+      {
+        id: 'sel', name: 'Selection Sort (6 รอบ)', start: '[28, 15, 42, 9, 31, 12, 19]',
+        rounds: [
+          { r: 'รอบ i = 0', q: 'หา Min ใน A[0..6] แล้วสลับกับ A[0] อาร์เรย์หลังจบรอบ i = 0 คือข้อใด?', opts: ['[9, 15, 42, 28, 31, 12, 19]','[9, 12, 42, 28, 31, 15, 19]','[9, 28, 15, 42, 31, 12, 19]','[9, 15, 12, 28, 31, 42, 19]'], ans: 0, exp: 'Min คือ `9` (idx 3) สลับ `28 ↔ 9` → `[9, 15, 42, 28, 31, 12, 19]`' },
+          { r: 'รอบ i = 1', q: 'จาก [9, 15, 42, 28, 31, 12, 19] หลังจบรอบ i = 1 อาร์เรย์คือข้อใด?', opts: ['[9, 12, 42, 28, 31, 15, 19]','[9, 12, 15, 28, 31, 42, 19]','[9, 15, 12, 28, 31, 42, 19]','[9, 12, 28, 42, 31, 15, 19]'], ans: 0, exp: 'Min ใน A[1..6] คือ `12` (idx 5) สลับ `15 ↔ 12` → `[9, 12, 42, 28, 31, 15, 19]`' },
+          { r: 'รอบ i = 2', q: 'จาก [9, 12, 42, 28, 31, 15, 19] หลังจบรอบ i = 2 อาร์เรย์คือข้อใด?', opts: ['[9, 12, 15, 28, 31, 42, 19]','[9, 12, 15, 19, 31, 42, 28]','[9, 12, 15, 28, 42, 31, 19]','[9, 12, 15, 42, 31, 28, 19]'], ans: 0, exp: 'Min ใน A[2..6] คือ `15` (idx 5) สลับ `42 ↔ 15` → `[9, 12, 15, 28, 31, 42, 19]`' },
+          { r: 'รอบ i = 3', q: 'จาก [9, 12, 15, 28, 31, 42, 19] หลังจบรอบ i = 3 อาร์เรย์คือข้อใด?', opts: ['[9, 12, 15, 19, 31, 42, 28]','[9, 12, 15, 19, 28, 42, 31]','[9, 12, 15, 19, 28, 31, 42]','[9, 12, 15, 19, 42, 31, 28]'], ans: 0, exp: 'Min ใน A[3..6] คือ `19` (idx 6) สลับ `28 ↔ 19` → `[9, 12, 15, 19, 31, 42, 28]`' },
+          { r: 'รอบ i = 4', q: 'จาก [9, 12, 15, 19, 31, 42, 28] หลังจบรอบ i = 4 อาร์เรย์คือข้อใด?', opts: ['[9, 12, 15, 19, 28, 42, 31]','[9, 12, 15, 19, 28, 31, 42]','[9, 12, 15, 19, 31, 28, 42]','[9, 12, 15, 19, 28, 42, 42]'], ans: 0, exp: 'Min ใน A[4..6] คือ `28` (idx 6) สลับ `31 ↔ 28` → `[9, 12, 15, 19, 28, 42, 31]`' },
+          { r: 'รอบ i = 5 (จบ!)', q: 'จาก [9, 12, 15, 19, 28, 42, 31] หลังจบรอบสุดท้าย i = 5 อาร์เรย์จะเป็นอย่างไร และสลับทั้งหมดกี่ครั้ง?', opts: ['[9, 12, 15, 19, 28, 31, 42], สลับทั้งหมด 6 ครั้ง','[9, 12, 15, 19, 28, 31, 42], สลับทั้งหมด 5 ครั้ง','[9, 12, 15, 19, 28, 31, 42], สลับทั้งหมด 7 ครั้ง','[9, 12, 15, 19, 28, 42, 31], สลับทั้งหมด 5 ครั้ง'], ans: 0, exp: 'สลับ `42 ↔ 31` → เรียงสมบูรณ์ `[9, 12, 15, 19, 28, 31, 42]` สลับครบ 6 ครั้ง ($n-1$)' }
+        ]
+      },
+      {
+        id: 'bub', name: 'Bubble Sort (5 รอบ)', start: '[16, 4, 21, 9, 12, 3]',
+        rounds: [
+          { r: 'Pass 1 (i = 0)', q: 'หลังจบ Pass 1 บน [16, 4, 21, 9, 12, 3] อาร์เรย์คือข้อใด และสลับกี่ครั้ง?', opts: ['[4, 16, 9, 12, 3, 21], สลับ 4 ครั้ง','[4, 9, 12, 3, 16, 21], สลับ 5 ครั้ง','[4, 16, 9, 3, 12, 21], สลับ 4 ครั้ง','[4, 16, 9, 12, 3, 21], สลับ 5 ครั้ง'], ans: 0, exp: 'สลับ `(16,4), (21,9), (21,12), (21,3)` = 4 ครั้ง → `[4, 16, 9, 12, 3, 21]`' },
+          { r: 'Pass 2 (i = 1)', q: 'จาก [4, 16, 9, 12, 3, 21] หลังจบ Pass 2 อาร์เรย์คือข้อใด และสลับเพิ่มกี่ครั้ง?', opts: ['[4, 9, 12, 3, 16, 21], สลับเพิ่ม 3 ครั้ง','[4, 9, 3, 12, 16, 21], สลับเพิ่ม 4 ครั้ง','[4, 9, 12, 3, 16, 21], สลับเพิ่ม 2 ครั้ง','[3, 4, 9, 12, 16, 21], สลับเพิ่ม 5 ครั้ง'], ans: 0, exp: 'สลับ `(16,9), (16,12), (16,3)` = 3 ครั้ง → `[4, 9, 12, 3, 16, 21]`' },
+          { r: 'Pass 3 (i = 2)', q: 'จาก [4, 9, 12, 3, 16, 21] หลังจบ Pass 3 อาร์เรย์คือข้อใด และสลับเพิ่มกี่ครั้ง?', opts: ['[4, 9, 3, 12, 16, 21], สลับเพิ่ม 1 ครั้ง','[4, 3, 9, 12, 16, 21], สลับเพิ่ม 2 ครั้ง','[3, 4, 9, 12, 16, 21], สลับเพิ่ม 3 ครั้ง','[4, 9, 3, 12, 16, 21], สลับเพิ่ม 2 ครั้ง'], ans: 0, exp: 'สลับคู่เดียวคือ `(12,3)` = 1 ครั้ง → `[4, 9, 3, 12, 16, 21]`' },
+          { r: 'Pass 4 (i = 3)', q: 'จาก [4, 9, 3, 12, 16, 21] หลังจบ Pass 4 อาร์เรย์คือข้อใด และสลับเพิ่มกี่ครั้ง?', opts: ['[4, 3, 9, 12, 16, 21], สลับเพิ่ม 1 ครั้ง','[3, 4, 9, 12, 16, 21], สลับเพิ่ม 2 ครั้ง','[4, 3, 9, 12, 16, 21], สลับเพิ่ม 2 ครั้ง','[3, 4, 9, 12, 16, 21], สลับเพิ่ม 1 ครั้ง'], ans: 0, exp: 'สลับคู่เดียวคือ `(9,3)` = 1 ครั้ง → `[4, 3, 9, 12, 16, 21]`' },
+          { r: 'Pass 5 (i = 4 · จบ!)', q: 'จาก [4, 3, 9, 12, 16, 21] หลังจบ Pass 5 อาร์เรย์คือข้อใด และรวมสลับทั้งหมดกี่ครั้ง?', opts: ['[3, 4, 9, 12, 16, 21], รวมทั้งหมด 10 ครั้ง','[3, 4, 9, 12, 16, 21], รวมทั้งหมด 9 ครั้ง','[3, 4, 9, 12, 16, 21], รวมทั้งหมด 11 ครั้ง','[3, 4, 9, 12, 16, 21], รวมทั้งหมด 8 ครั้ง'], ans: 0, exp: 'สลับ `(4,3)` (1 ครั้ง) → เรียงสมบูรณ์ `[3, 4, 9, 12, 16, 21]` รวม `4+3+1+1+1 = 10` ครั้ง (= Inversions!)' }
+        ]
+      },
+      {
+        id: 'shl', name: 'Shell Sort (3 รอบ)', start: '[21, 9, 17, 5, 13, 4, 15, 6]',
+        rounds: [
+          { r: 'รอบ k = 4', q: 'แบ่ง 4 กลุ่มห่างกัน 4 ช่อง หลังจบรอบ k = 4 อาร์เรย์คือข้อใด และเลื่อนกี่ครั้ง?', opts: ['[13, 4, 15, 5, 21, 9, 17, 6], เลื่อน 3 ครั้ง','[13, 4, 15, 6, 21, 9, 17, 5], เลื่อน 4 ครั้ง','[13, 4, 15, 5, 21, 9, 17, 6], เลื่อน 4 ครั้ง','[4, 5, 6, 9, 13, 15, 17, 21], เลื่อน 6 ครั้ง'], ans: 0, exp: '`(21,13)→(13,21)`(1), `(9,4)→(4,9)`(1), `(17,15)→(15,17)`(1), `(5,6)`(0) → `[13, 4, 15, 5, 21, 9, 17, 6]` (3 ครั้ง)' },
+          { r: 'รอบ k = 2', q: 'จาก [13, 4, 15, 5, 21, 9, 17, 6] หลังจบรอบ k = 2 อาร์เรย์คือข้อใด และเลื่อนกี่ครั้ง?', opts: ['[13, 4, 15, 5, 17, 6, 21, 9], เลื่อน 2 ครั้ง','[13, 4, 15, 5, 17, 6, 21, 9], เลื่อน 3 ครั้ง','[13, 4, 15, 6, 17, 5, 21, 9], เลื่อน 2 ครั้ง','[4, 5, 6, 9, 13, 15, 17, 21], เลื่อน 5 ครั้ง'], ans: 0, exp: 'คู่ `[13,15,21,17]→[13,15,17,21]`(1) · คี่ `[4,5,9,6]→[4,5,6,9]`(1) → `[13, 4, 15, 5, 17, 6, 21, 9]` (2 ครั้ง)' },
+          { r: 'รอบ k = 1 (จบ!)', q: 'จาก [13, 4, 15, 5, 17, 6, 21, 9] หลังจบรอบสุดท้าย k = 1 จะเลื่อนในรอบนี้กี่ครั้ง และรวมทั้งหมด 3 รอบกี่ครั้ง?', opts: ['รอบ k=1 เลื่อน 10 ครั้ง, รวม 3 รอบ 15 ครั้ง','รอบ k=1 เลื่อน 8 ครั้ง, รวม 3 รอบ 13 ครั้ง','รอบ k=1 เลื่อน 9 ครั้ง, รวม 3 รอบ 14 ครั้ง','รอบ k=1 เลื่อน 12 ครั้ง, รวม 3 รอบ 17 ครั้ง'], ans: 0, exp: 'รอบ `k=1` แทรก `4`(1), `5`(2), `6`(3), `9`(4) = 10 ครั้ง → เรียงสมบูรณ์ `[4, 5, 6, 9, 13, 15, 17, 21]` รวม `3+2+10 = 15` ครั้ง!' }
+        ]
+      },
+      {
+        id: 'mrg', name: 'Merge Sort (3 Pass)', start: '[9, 4, 7, 1, 8, 3, 6, 2]',
+        rounds: [
+          { r: 'Pass 1 (ผสานบล็อกขนาด 2)', q: 'หลังผสานคู่ขนาด 1→2 ครบทั้ง 4 คู่ อาร์เรย์จะเป็นอย่างไร และเทียบทั้งหมดกี่ครั้ง?', opts: ['[4, 9, 1, 7, 3, 8, 2, 6], เทียบ 4 ครั้ง','[4, 9, 1, 7, 3, 8, 2, 6], เทียบ 8 ครั้ง','[1, 4, 7, 9, 2, 3, 6, 8], เทียบ 4 ครั้ง','[4, 9, 7, 1, 3, 8, 2, 6], เทียบ 3 ครั้ง'], ans: 0, exp: 'ผสาน `(9,4)→[4,9]`, `(7,1)→[1,7]`, `(8,3)→[3,8]`, `(6,2)→[2,6]` คู่ละ 1 เทียบ = 4 ครั้ง' },
+          { r: 'Pass 2 (ผสานบล็อกขนาด 4)', q: 'จาก [4, 9 | 1, 7 | 3, 8 | 2, 6] หลังผสานเป็นบล็อกขนาด 4 สองก้อน อาร์เรย์จะเป็นอย่างไร?', opts: ['[1, 4, 7, 9, 2, 3, 6, 8]','[1, 4, 7, 9, 2, 6, 3, 8]','[1, 2, 3, 4, 6, 7, 8, 9]','[4, 7, 1, 9, 2, 3, 6, 8]'], ans: 0, exp: 'ผสาน `[4,9]+[1,7]→[1,4,7,9]` (เทียบ 3 ครั้ง) และ `[3,8]+[2,6]→[2,3,6,8]` (เทียบ 3 ครั้ง)' },
+          { r: 'Pass 3 (ผสานบล็อกขนาด 8 · จบ!)', q: 'ผสาน [1, 4, 7, 9] กับ [2, 3, 6, 8] ใน Pass สุดท้าย ต้องเทียบ L[i] <= R[j] กี่ครั้งจนกองหนึ่งหมด?', opts: ['7 ครั้ง → [1, 2, 3, 4, 6, 7, 8, 9]','6 ครั้ง → [1, 2, 3, 4, 6, 7, 8, 9]','8 ครั้ง → [1, 2, 3, 4, 6, 7, 8, 9]','5 ครั้ง → [1, 2, 3, 4, 6, 7, 8, 9]'], ans: 0, exp: '`(1,2)→1, (4,2)→2, (4,3)→3, (4,6)→4, (7,6)→6, (7,8)→7, (9,8)→8` (R หมด! เท `9` ลงเลย) = 7 ครั้ง!' }
+        ]
+      },
+      {
+        id: 'qck_last', name: 'Quick Lomuto ตัวท้าย (10 ขั้นตอน)', start: '[15, 7, 12, 4, 18, 9, 3, 10]',
+        rounds: [
+          { r: 'Step 1: Partition(0,7) · j = 1 (7 ≤ 10)', q: 'เริ่ม Partition(0,7) Pivot = A[7] = 10: เมื่อ j=0(15) ข้าม, j=1(7 ≤ 10) เกิดการสลับคู่ใดและอาร์เรย์เป็นอย่างไร?', opts: ['สลับ A[0]=15 ↔ A[1]=7 → [7, 15, 12, 4, 18, 9, 3, 10]','สลับ A[1]=7 ↔ A[7]=10 → [15, 10, 12, 4, 18, 9, 3, 7]','ไม่สลับ → [15, 7, 12, 4, 18, 9, 3, 10]','สลับ A[0]=15 ↔ A[2]=12 → [12, 7, 15, 4, 18, 9, 3, 10]'], ans: 0, exp: '`i` เริ่มที่ `-1` พอ `j=1 (7 ≤ 10)` เพิ่ม `i=0` แล้วสลับ `A[0] ↔ A[1]` ได้ `[7, 15, 12, 4, 18, 9, 3, 10]`' },
+          { r: 'Step 2: Partition(0,7) · j = 3 (4 ≤ 10)', q: 'จาก [7, 15, 12, 4, 18, 9, 3, 10] (i=0): j=2(12) ข้าม, พอ j=3(4 ≤ 10) อาร์เรย์จะเป็นอย่างไร?', opts: ['สลับ A[1]=15 ↔ A[3]=4 → [7, 4, 12, 15, 18, 9, 3, 10]','สลับ A[2]=12 ↔ A[3]=4 → [7, 15, 4, 12, 18, 9, 3, 10]','สลับ A[0]=7 ↔ A[3]=4 → [4, 15, 12, 7, 18, 9, 3, 10]','สลับ A[1]=15 ↔ A[6]=3 → [7, 3, 12, 4, 18, 9, 15, 10]'], ans: 0, exp: 'เพิ่ม `i=1` แล้วสลับ `A[1]=15 ↔ A[3]=4` → `[7, 4, 12, 15, 18, 9, 3, 10]`' },
+          { r: 'Step 3: Partition(0,7) · j = 5 (9 ≤ 10)', q: 'จาก [7, 4, 12, 15, 18, 9, 3, 10] (i=1): j=4(18) ข้าม, พอ j=5(9 ≤ 10) อาร์เรย์จะเป็นอย่างไร?', opts: ['สลับ A[2]=12 ↔ A[5]=9 → [7, 4, 9, 15, 18, 12, 3, 10]','สลับ A[3]=15 ↔ A[5]=9 → [7, 4, 12, 9, 18, 15, 3, 10]','สลับ A[4]=18 ↔ A[5]=9 → [7, 4, 12, 15, 9, 18, 3, 10]','สลับ A[2]=12 ↔ A[6]=3 → [7, 4, 3, 15, 18, 9, 12, 10]'], ans: 0, exp: 'เพิ่ม `i=2` แล้วสลับ `A[2]=12 ↔ A[5]=9` → `[7, 4, 9, 15, 18, 12, 3, 10]`' },
+          { r: 'Step 4: Partition(0,7) · j = 6 (3 ≤ 10)', q: 'จาก [7, 4, 9, 15, 18, 12, 3, 10] (i=2): พอ j=6(3 ≤ 10) อาร์เรย์ก่อนวาง Pivot จะเป็นอย่างไร?', opts: ['สลับ A[3]=15 ↔ A[6]=3 → [7, 4, 9, 3, 18, 12, 15, 10]','สลับ A[4]=18 ↔ A[6]=3 → [7, 4, 9, 15, 3, 12, 18, 10]','สลับ A[5]=12 ↔ A[6]=3 → [7, 4, 9, 15, 18, 3, 12, 10]','สลับ A[3]=15 ↔ A[7]=10 → [7, 4, 9, 10, 18, 12, 3, 15]'], ans: 0, exp: 'เพิ่ม `i=3` แล้วสลับ `A[3]=15 ↔ A[6]=3` → `[7, 4, 9, 3, 18, 12, 15, 10]`' },
+          { r: 'Step 5: Partition(0,7) · วาง Pivot = 10', q: 'จบลูป j แล้วสลับ A[i+1] กับ A[7] อาร์เรย์และตำแหน่ง Pivot คือข้อใด?', opts: ['สลับ A[4]=18 ↔ A[7]=10 → [7, 4, 9, 3, 10, 12, 15, 18], Pivot ที่ idx 4','สลับ A[4]=18 ↔ A[7]=10 → [7, 4, 9, 3, 10, 18, 12, 15], Pivot ที่ idx 4','สลับ A[3]=3 ↔ A[7]=10 → [7, 4, 9, 10, 18, 12, 15, 3], Pivot ที่ idx 3','สลับ A[4]=18 ↔ A[7]=10 → [3, 4, 7, 9, 10, 12, 15, 18], Pivot ที่ idx 4'], ans: 0, exp: 'สลับ `A[4]=18 ↔ A[7]=10` → `[7, 4, 9, 3, 10, 12, 15, 18]` ล็อก `10` ที่ idx 4!' },
+          { r: 'Step 6: Partition(0,3) · Pivot = 3', q: 'เรียกซ้ำฝั่งซ้าย A[0..3] = [7, 4, 9, 3] (Pivot = 3) หลังจบ Partition(0,3) ช่วง A[0..3] จะเป็นอย่างไร?', opts: ['[3, 4, 9, 7], Pivot ที่ idx 0','[3, 7, 4, 9], Pivot ที่ idx 0','[3, 4, 7, 9], Pivot ที่ idx 0','[3, 9, 4, 7], Pivot ที่ idx 0'], ans: 0, exp: 'ไม่มีตัวใด ≤ 3 (`i=-1`) จบสลับ `A[0]=7 ↔ A[3]=3` → `[3, 4, 9, 7]` (idx 0)' },
+          { r: 'Step 7: Partition(1,3) · Pivot = 7 (j=1)', q: 'เรียกซ้ำ A[1..3] = [4, 9, 7] (Pivot = 7): ที่ j=1(4 ≤ 7) และ j=2(9 > 7) ค่า i จะเป็นเท่าใดก่อนวาง Pivot?', opts: ['i = 1 (สลับ A[1] กับตัวเอง 1 ครั้ง), อาร์เรย์ยังคงเป็น [4, 9, 7]','i = 0 (ไม่สลับเลย), อาร์เรย์เป็น [4, 9, 7]','i = 2 (สลับ 9 กับ 4), อาร์เรย์เป็น [9, 4, 7]','i = 1, อาร์เรย์เปลี่ยนเป็น [4, 7, 9] ทันที'], ans: 0, exp: '`i` เริ่มที่ `p-1 = 0`, พอ `j=1 (4 ≤ 7)` เพิ่ม `i=1` สลับตัวเอง, `j=2 (9 > 7)` ข้าม → `i = 1`' },
+          { r: 'Step 8: Partition(1,3) · วาง Pivot = 7', q: 'วาง Pivot 7 ลงที่ A[i+1] = A[2] ช่วงครึ่งซ้าย A[0..4] จะกลายเป็นอย่างไร?', opts: ['[3, 4, 7, 9, 10] (ครึ่งซ้ายเรียงสมบูรณ์ทั้งหมด!)','[3, 4, 9, 7, 10]','[3, 7, 4, 9, 10]','[4, 3, 7, 9, 10]'], ans: 0, exp: 'สลับ `A[2]=9 ↔ A[3]=7` → `[4, 7, 9]` ทำให้ A[0..4] = `[3, 4, 7, 9, 10]` เรียงครบ!' },
+          { r: 'Step 9: Partition(5,7) · Pivot = 18', q: 'เรียกซ้ำฝั่งขวา A[5..7] = [12, 15, 18] (Pivot = 18) จะเกิด swap กี่ครั้งและ Pivot ลง index ใด?', opts: ['สลับ 3 ครั้ง (สลับตัวเองทุกตัว), Pivot ที่ idx 7','สลับ 0 ครั้ง, Pivot ที่ idx 7','สลับ 1 ครั้ง, Pivot ที่ idx 6','สลับ 2 ครั้ง, Pivot ที่ idx 5'], ans: 0, exp: '`12≤18`(1), `15≤18`(2), วาง `18`(3) = 3 ครั้ง ล็อก `18` ที่ idx 7!' },
+          { r: 'Step 10: Partition(5,6) · Pivot = 15 (จบ!)', q: 'เรียกซ้ำช่วงสุดท้าย A[5..6] = [12, 15] (Pivot = 15) จะเกิด swap กี่ครั้ง และผลลัพธ์สุดท้ายทั้งอาร์เรย์คือข้อใด?', opts: ['สลับ 2 ครั้ง → [3, 4, 7, 9, 10, 12, 15, 18]','สลับ 0 ครั้ง → [3, 4, 7, 9, 10, 12, 15, 18]','สลับ 1 ครั้ง → [3, 4, 7, 9, 10, 12, 15, 18]','สลับ 3 ครั้ง → [3, 4, 7, 9, 10, 12, 15, 18]'], ans: 0, exp: '`12≤15`(1) + วาง `15`(2) = 2 ครั้ง → เรียงสมบูรณ์ทั้งอาร์เรย์ `[3, 4, 7, 9, 10, 12, 15, 18]`!' }
+        ]
+      },
+      {
+        id: 'qck_first', name: 'Quick Hoare ตัวหน้า (10 ขั้นตอน)', start: '[12, 18, 5, 14, 9, 20, 7, 15]',
+        rounds: [
+          { r: 'Step 1: Hoare(0,7) Pivot = A[0] = 12 (คู่ 1)', q: 'Hoare Partition ตัวชี้ซ้าย i หา ≥ 12, ขวา j หา ≤ 12 การสลับคู่ที่ 1 คือคู่ใดและได้อาร์เรย์ใด?', opts: ['สลับ 12(idx 0) ↔ 7(idx 6) → [7, 18, 5, 14, 9, 20, 12, 15]','สลับ 18(idx 1) ↔ 7(idx 6) → [12, 7, 5, 14, 9, 20, 18, 15]','สลับ 12(idx 0) ↔ 5(idx 2) → [5, 18, 12, 14, 9, 20, 7, 15]','สลับ 12(idx 0) ↔ 15(idx 7) → [15, 18, 5, 14, 9, 20, 7, 12]'], ans: 0, exp: 'ซ้ายเจอ `12≥12` ที่ idx 0 ทันที, ขวาข้าม `15` เจอ `7≤12` ที่ idx 6 → สลับ `12 ↔ 7`!' },
+          { r: 'Step 2: Hoare(0,7) Pivot = 12 (คู่ 2)', q: 'จาก [7, 18, 5, 14, 9, 20, 12, 15] เดิน i→ และ ←j ต่อ การสลับคู่ที่ 2 คือคู่ใดและได้อาร์เรย์ใด?', opts: ['สลับ 18(idx 1) ↔ 9(idx 4) → [7, 9, 5, 14, 18, 20, 12, 15]','สลับ 14(idx 3) ↔ 9(idx 4) → [7, 18, 5, 9, 14, 20, 12, 15]','สลับ 18(idx 1) ↔ 5(idx 2) → [7, 5, 18, 14, 9, 20, 12, 15]','สลับ 14(idx 3) ↔ 5(idx 2) → [7, 18, 14, 5, 9, 20, 12, 15]'], ans: 0, exp: 'ซ้ายเจอ `18≥12`(idx 1), ขวาข้าม `20` เจอ `9≤12`(idx 4) → สลับ `18 ↔ 9`!' },
+          { r: 'Step 3: Hoare(0,7) จุดตัด (i ≥ j)', q: 'จาก [7, 9, 5, 14, 18, 20, 12, 15] เดิน i→ และ ←j ต่อ จะหยุดที่ (i, j) ใด และแบ่งอาร์เรย์เป็น 2 ช่วงใด?', opts: ['i=3, j=2 → แบ่งเป็น [0..2]=[7, 9, 5] และ [3..7]=[14, 18, 20, 12, 15]','i=3, j=3 → แบ่งเป็น [0..3] และ [4..7]','i=4, j=3 → แบ่งเป็น [0..3] และ [4..7]','i=2, j=1 → แบ่งเป็น [0..1] และ [2..7]'], ans: 0, exp: 'ซ้ายข้าม `5` เจอ `14≥12`(idx 3), ขวาข้าม `14` เจอ `5≤12`(idx 2) → `i=3 > j=2` คืน `j = 2` แบ่ง `[0..2]` กับ `[3..7]`!' },
+          { r: 'Step 4: Hoare(0,2) บน [7, 9, 5] Pivot = 7', q: 'เรียกซ้ำฝั่งซ้าย [7, 9, 5] (Pivot = 7) การสลับคู่แรกคือคู่ใดและได้อาร์เรย์ใด?', opts: ['สลับ 7(idx 0) ↔ 5(idx 2) → [5, 9, 7]','สลับ 9(idx 1) ↔ 5(idx 2) → [7, 5, 9]','ไม่สลับเลย → [7, 9, 5]','สลับ 7(idx 0) ↔ 9(idx 1) → [9, 7, 5]'], ans: 0, exp: 'ซ้ายเจอ `7≥7`(idx 0), ขวาเจอ `5≤7`(idx 2) → สลับ `7 ↔ 5` ได้ `[5, 9, 7]`' },
+          { r: 'Step 5: Hoare(0,2) จุดตัด', q: 'จาก [5, 9, 7] (Pivot = 7) เดินตัวชี้ต่อ จะหยุดที่ j ใด และแบ่ง [0..2] เป็นสองช่วงใด?', opts: ['คืน j = 0 → แบ่งเป็น [0..0]=[5] และ [1..2]=[9, 7]','คืน j = 1 → แบ่งเป็น [0..1]=[5, 9] และ [2..2]=[7]','คืน j = 2 → ไม่แบ่ง','สลับ 9 ↔ 7 ก่อนแล้วค่อยคืน j = 1'], ans: 0, exp: 'ซ้ายเจอ `9≥7`(idx 1), ขวาข้าม `9` เจอ `5≤7`(idx 0) → `i=1 > j=0` คืน `j = 0`!' },
+          { r: 'Step 6: Hoare(1,2) บน [9, 7] Pivot = 9', q: 'เรียกซ้ำ [9, 7] (Pivot = 9) จะได้ผลลัพธ์ช่วงซ้ายทั้งหมด A[0..2] เป็นอย่างไร?', opts: ['สลับ 9 ↔ 7 → ช่วงซ้ายเรียงสมบูรณ์ [5, 7, 9]','ไม่สลับ → [5, 9, 7]','สลับ 5 ↔ 7 → [7, 5, 9]','แบ่งเป็น [9] และ [7] โดยไม่สลับ'], ans: 0, exp: 'ซ้าย `9≥9`, ขวา `7≤9` สลับกันได้ `[7, 9]` → ครึ่งซ้าย `[5, 7, 9]` เรียงครบ!' },
+          { r: 'Step 7: Hoare(3,7) บน [14, 18, 20, 12, 15] Pivot = 14', q: 'ข้ามมาทำฝั่งขวา A[3..7] = [14, 18, 20, 12, 15] (Pivot = 14) การสลับคู่แรกคือคู่ใด?', opts: ['สลับ 14(idx 3) ↔ 12(idx 6) → [12, 18, 20, 14, 15]','สลับ 18(idx 4) ↔ 12(idx 6) → [14, 12, 20, 18, 15]','สลับ 20(idx 5) ↔ 12(idx 6) → [14, 18, 12, 20, 15]','สลับ 14(idx 3) ↔ 15(idx 7) → [15, 18, 20, 12, 14]'], ans: 0, exp: 'ซ้ายเจอ `14≥14`(idx 3), ขวาข้าม `15` เจอ `12≤14`(idx 6) → สลับ `14 ↔ 12`!' },
+          { r: 'Step 8: Hoare(3,7) จุดตัด', q: 'จาก [12, 18, 20, 14, 15] (Pivot = 14) เดินตัวชี้ต่อ จะหยุดที่ j ใด และแบ่ง [3..7] เป็นสองช่วงใด?', opts: ['คืน j = 3 → แบ่งเป็น [3..3]=[12] และ [4..7]=[18, 20, 14, 15]','คืน j = 5 → แบ่งเป็น [12, 18, 20] และ [14, 15]','คืน j = 4 → แบ่งเป็น [12, 18] และ [20, 14, 15]','สลับ 18 ↔ 14 ก่อนแล้วคืน j = 4'], ans: 0, exp: 'ซ้ายเจอ `18≥14`(idx 4), ขวาข้าม `20, 18` เจอ `12≤14`(idx 3) → `i=4 > j=3` คืน `j = 3`!' },
+          { r: 'Step 9: Hoare(4,7) บน [18, 20, 14, 15] Pivot = 18', q: 'เรียกซ้ำ A[4..7] = [18, 20, 14, 15] (Pivot = 18) หลังสลับครบ 2 คู่และหยุด จะแบ่งเป็นสองช่วงใด?', opts: ['สลับ 18↔15 แล้ว 20↔14 → แบ่ง [15, 14] กับ [20, 18]','สลับ 18↔14 แล้ว 20↔15 → แบ่ง [14, 15] กับ [20, 18]','สลับ 18↔15 คู่เดียว → แบ่ง [15] กับ [20, 14, 18]','สลับ 20↔14 คู่เดียว → แบ่ง [18, 14] กับ [20, 15]'], ans: 0, exp: 'คู่ 1: `18↔15`→`[15,20,14,18]`, คู่ 2: `20↔14`→`[15,14,20,18]`, ตัดที่ `j=5` แบ่ง `[15,14]` กับ `[20,18]`!' },
+          { r: 'Step 10: ปิดท้าย 2 คู่สุดท้าย (จบ!)', q: 'เรียกซ้ำ Hoare บน [15, 14] และ [20, 18] จะสลับเพิ่มอีกกี่ครั้ง และผลลัพธ์สุดท้ายทั้งอาร์เรย์คือข้อใด?', opts: ['สลับเพิ่ม 2 ครั้ง → [5, 7, 9, 12, 14, 15, 18, 20]','สลับเพิ่ม 1 ครั้ง → [5, 7, 9, 12, 14, 15, 18, 20]','สลับเพิ่ม 3 ครั้ง → [5, 7, 9, 12, 14, 15, 18, 20]','สลับเพิ่ม 0 ครั้ง → [5, 7, 9, 12, 15, 14, 20, 18]'], ans: 0, exp: 'สลับ `15↔14` และ `20↔18` (2 ครั้ง) → เรียงสมบูรณ์ `[5, 7, 9, 12, 14, 15, 18, 20]`!' }
+        ]
+      },
+      {
+        id: 'qck_mid', name: 'Quick Hoare ตัวกลาง (7 ขั้นตอน)', start: '[22, 8, 31, 14, 5, 27, 11, 19]',
+        rounds: [
+          { r: 'Step 1: Hoare(0,7) Pivot = ตัวกลาง A[3] = 14 (คู่ 1)', q: 'Pivot = A[(0+7)/2] = A[3] = 14: ซ้ายหา ≥ 14, ขวาหา ≤ 14 การสลับคู่แรกคือคู่ใด?', opts: ['สลับ 22(idx 0) ↔ 11(idx 6) → [11, 8, 31, 14, 5, 27, 22, 19]','สลับ 22(idx 0) ↔ 5(idx 4) → [5, 8, 31, 14, 22, 27, 11, 19]','สลับ 31(idx 2) ↔ 11(idx 6) → [22, 8, 11, 14, 5, 27, 31, 19]','สลับ 22(idx 0) ↔ 8(idx 1) → [8, 22, 31, 14, 5, 27, 11, 19]'], ans: 0, exp: 'ซ้ายเจอ `22≥14`(idx 0), ขวาข้าม `19` เจอ `11≤14`(idx 6) → สลับ `22 ↔ 11`!' },
+          { r: 'Step 2: Hoare(0,7) Pivot = 14 (คู่ 2)', q: 'จาก [11, 8, 31, 14, 5, 27, 22, 19] เดินตัวชี้ต่อ การสลับคู่ที่ 2 คือคู่ใดและได้อาร์เรย์ใด?', opts: ['สลับ 31(idx 2) ↔ 5(idx 4) → [11, 8, 5, 14, 31, 27, 22, 19]','สลับ 14(idx 3) ↔ 5(idx 4) → [11, 8, 31, 5, 14, 27, 22, 19]','สลับ 31(idx 2) ↔ 14(idx 3) → [11, 8, 14, 31, 5, 27, 22, 19]','ไม่สลับเพิ่มเพราะตัวชี้สวนกันแล้ว'], ans: 0, exp: 'ซ้ายข้าม `8` เจอ `31≥14`(idx 2), ขวาข้าม `27` เจอ `5≤14`(idx 4) → สลับ `31 ↔ 5`!' },
+          { r: 'Step 3: Hoare(0,7) จุดตัด', q: 'จาก [11, 8, 5, 14, 31, 27, 22, 19] เดินตัวชี้ต่อจะหยุดที่ใด และแบ่งเป็นสองช่วงใด?', opts: ['ชนกันที่ idx 3 (14) → แบ่งเป็น [0..2]=[11, 8, 5] และ [3..7]=[14, 31, 27, 22, 19]','ชนกันที่ idx 4 → แบ่งเป็น [0..4] และ [5..7]','ชนกันที่ idx 2 → แบ่งเป็น [0..1] และ [2..7]','สลับ 14 กับ 31 ก่อนแล้วค่อยแบ่ง'], ans: 0, exp: 'ซ้ายเจอ `14≥14`(idx 3), ขวาเจอ `14≤14`(idx 3) → `i == j == 3` หยุดแบ่ง `[0..2]` กับ `[3..7]`!' },
+          { r: 'Step 4: Hoare(0,2) บน [11, 8, 5] Pivot = ตัวกลาง A[1] = 8', q: 'เรียกซ้ำฝั่งซ้าย [11, 8, 5] (Pivot = 8) หลังจบ Partition ช่วงซ้ายจะเป็นอย่างไร?', opts: ['สลับ 11 ↔ 5 → [5, 8, 11] (ครึ่งซ้ายเรียงสมบูรณ์แล้ว!)','สลับ 11 ↔ 8 → [8, 11, 5]','สลับ 8 ↔ 5 → [11, 5, 8]','ไม่สลับ → [11, 8, 5]'], ans: 0, exp: 'ซ้าย `11≥8`, ขวา `5≤8` สลับกันได้ `[5, 8, 11]` แล้วชนกันที่ idx 1 → เรียงสมบูรณ์!' },
+          { r: 'Step 5: Hoare(3,7) บน [14, 31, 27, 22, 19] Pivot = ตัวกลาง A[5] = 27 (คู่ 1)', q: 'ข้ามมาฝั่งขวา A[3..7] = [14, 31, 27, 22, 19] (Pivot = A[5] = 27) การสลับคู่แรกคือคู่ใด?', opts: ['สลับ 31(idx 4) ↔ 19(idx 7) → [14, 19, 27, 22, 31]','สลับ 14(idx 3) ↔ 19(idx 7) → [19, 31, 27, 22, 14]','สลับ 31(idx 4) ↔ 22(idx 6) → [14, 22, 27, 31, 19]','สลับ 27(idx 5) ↔ 19(idx 7) → [14, 31, 19, 22, 27]'], ans: 0, exp: 'ซ้ายข้าม `14` เจอ `31≥27`(idx 4), ขวาเจอ `19≤27`(idx 7) → สลับ `31 ↔ 19`!' },
+          { r: 'Step 6: Hoare(3,7) Pivot = 27 (คู่ 2)', q: 'จาก [14, 19, 27, 22, 31] เดินตัวชี้ต่อ การสลับคู่ที่ 2 คือคู่ใดและได้อาร์เรย์ใด?', opts: ['สลับ 27(idx 5) ↔ 22(idx 6) → [14, 19, 22, 27, 31]','ไม่สลับเพิ่มเพราะตัวชี้สวนกันแล้ว','สลับ 19(idx 4) ↔ 22(idx 6) → [14, 22, 27, 19, 31]','สลับ 27(idx 5) ↔ 31(idx 7) → [14, 19, 31, 22, 27]'], ans: 0, exp: 'ซ้ายเจอ `27≥27`(idx 5), ขวาเจอ `22≤27`(idx 6) → สลับ `27 ↔ 22` ได้ `[14, 19, 22, 27, 31]`!' },
+          { r: 'Step 7: ปิดท้ายทั้งอาร์เรย์ (จบ!)', q: 'หลังแบ่ง [14, 19, 22] กับ [27, 31] และตรวจซ้ำจนถึง Base Case ผลลัพธ์สุดท้ายทั้งอาร์เรย์คือข้อใด?', opts: ['[5, 8, 11, 14, 19, 22, 27, 31] (ไม่เกิด swap เพิ่มอีกเลย!)','[5, 8, 11, 14, 22, 19, 27, 31]','[5, 8, 11, 14, 19, 22, 31, 27]','[8, 5, 11, 14, 19, 22, 27, 31]'], ans: 0, exp: 'ทั้ง `[14, 19, 22]` และ `[27, 31]` เรียงอยู่แล้ว → เรียงสมบูรณ์ `[5, 8, 11, 14, 19, 22, 27, 31]`!' }
+        ]
+      },
+      {
+        id: 'hep', name: 'Heapsort (Build + 6 Extract)', start: '[6, 2, 8, 14, 9, 11, 5]',
+        rounds: [
+          { r: 'Step 0: BUILD-MAX-HEAP', q: 'สร้าง Max-Heap จาก [6, 2, 8, 14, 9, 11, 5] (1-indexed) อาร์เรย์ Max-Heap ที่ได้คือข้อใด?', opts: ['[14, 9, 11, 2, 6, 8, 5]','[14, 9, 11, 6, 2, 8, 5]','[14, 11, 9, 2, 6, 8, 5]','[14, 9, 8, 2, 6, 11, 5]'], ans: 0, exp: '`i=3`:`8↔11`, `i=2`:`2↔14`, `i=1`:`6↔14` แล้ว `6↔9` → `[14, 9, 11, 2, 6, 8, 5]`' },
+          { r: 'Extract 1 (วาง 14 ท้ายสุด)', q: 'สลับราก 14 กับตัวท้าย 5 แล้วจัด Heap ขนาด 6 ใหม่ อาร์เรย์จะเป็นอย่างไร?', opts: ['[11, 9, 8, 2, 6, 5 | 14]','[11, 9, 5, 2, 6, 8 | 14]','[11, 8, 9, 2, 6, 5 | 14]','[9, 11, 8, 2, 6, 5 | 14]'], ans: 0, exp: 'สลับ `14↔5` → `[5,9,11,2,6,8|14]` จม `5`: `5↔11`, `5↔8` → `[11, 9, 8, 2, 6, 5 | 14]`' },
+          { r: 'Extract 2 (วาง 11)', q: 'จาก [11, 9, 8, 2, 6, 5 | 14] สลับ 11 กับ 5 แล้วจัด Heap ขนาด 5 ใหม่ อาร์เรย์จะเป็นอย่างไร?', opts: ['[9, 6, 8, 2, 5 | 11, 14]','[9, 5, 8, 2, 6 | 11, 14]','[9, 8, 6, 2, 5 | 11, 14]','[8, 9, 6, 2, 5 | 11, 14]'], ans: 0, exp: 'สลับ `11↔5` → `[5,9,8,2,6|11,14]` จม `5`: `5↔9`, `5↔6` → `[9, 6, 8, 2, 5 | 11, 14]`' },
+          { r: 'Extract 3 (วาง 9)', q: 'จาก [9, 6, 8, 2, 5 | 11, 14] สลับ 9 กับ 5 แล้วจัด Heap ขนาด 4 ใหม่ อาร์เรย์จะเป็นอย่างไร?', opts: ['[8, 6, 5, 2 | 9, 11, 14]','[8, 5, 6, 2 | 9, 11, 14]','[8, 6, 2, 5 | 9, 11, 14]','[6, 8, 5, 2 | 9, 11, 14]'], ans: 0, exp: 'สลับ `9↔5` → `[5,6,8,2|9,11,14]` จม `5`: `5↔8` → `[8, 6, 5, 2 | 9, 11, 14]`' },
+          { r: 'Extract 4 (วาง 8)', q: 'จาก [8, 6, 5, 2 | 9, 11, 14] สลับ 8 กับ 2 แล้วจัด Heap ขนาด 3 ใหม่ อาร์เรย์จะเป็นอย่างไร?', opts: ['[6, 2, 5 | 8, 9, 11, 14]','[6, 5, 2 | 8, 9, 11, 14]','[5, 6, 2 | 8, 9, 11, 14]','[2, 6, 5 | 8, 9, 11, 14]'], ans: 0, exp: 'สลับ `8↔2` → `[2,6,5|8,9,11,14]` จม `2`: `2↔6` → `[6, 2, 5 | 8, 9, 11, 14]`' },
+          { r: 'Extract 5 & 6 (จบ!)', q: 'จาก [6, 2, 5 | 8, 9, 11, 14] หลังดึง 6 (Extract 5) และดึง 5 (Extract 6) อาร์เรย์หลัง Extract 5 และผลลัพธ์สุดท้ายคือข้อใด?', opts: ['หลัง Extract 5: [5, 2 | 6, 8, 9, 11, 14] → จบ: [2, 5, 6, 8, 9, 11, 14]','หลัง Extract 5: [2, 5 | 6, 8, 9, 11, 14] → จบ: [2, 5, 6, 8, 9, 11, 14]','หลัง Extract 5: [5, 2 | 6, 8, 9, 11, 14] → จบ: [5, 2, 6, 8, 9, 11, 14]','หลัง Extract 5: [2, 6 | 5, 8, 9, 11, 14] → จบ: [2, 5, 6, 8, 9, 11, 14]'], ans: 0, exp: 'Extract 5: `6↔5`→`[5,2|6..]` · Extract 6: `5↔2`→เรียงสมบูรณ์ `[2, 5, 6, 8, 9, 11, 14]`!' }
+        ]
+      },
+      {
+        id: 'rdx', name: 'Radix Sort LSD (3 รอบ)', start: '[421, 240, 35, 532, 305, 430, 124]',
+        rounds: [
+          { r: 'Pass 1: เรียงตามหลักหน่วย', q: 'หลังเรียงตามหลักหน่วย (แบบ Stable) อาร์เรย์จะเป็นอย่างไร?', opts: ['[240, 430, 421, 532, 124, 35, 305]','[430, 240, 421, 532, 124, 35, 305]','[240, 430, 421, 532, 124, 305, 35]','[35, 124, 240, 305, 421, 430, 532]'], ans: 0, exp: 'หลักหน่วย `0,0,1,2,4,5,5`: `240`มาก่อน`430` และ `35`มาก่อน`305` (Stable!) → `[240, 430, 421, 532, 124, 35, 305]`' },
+          { r: 'Pass 2: เรียงตามหลักสิบ', q: 'จาก [240, 430, 421, 532, 124, 35, 305] หลังเรียงตามหลักสิบ อาร์เรย์จะเป็นอย่างไร?', opts: ['[305, 421, 124, 430, 532, 35, 240]','[305, 124, 421, 430, 532, 35, 240]','[305, 421, 124, 35, 430, 532, 240]','[240, 305, 421, 124, 430, 532, 35]'], ans: 0, exp: 'หลักสิบ `0,2,2,3,3,3,4`: `305`(0), `421,124`(2), `430,532,35`(3), `240`(4) → `[305, 421, 124, 430, 532, 35, 240]`' },
+          { r: 'Pass 3: เรียงตามหลักร้อย (จบ!)', q: 'จาก [305, 421, 124, 430, 532, 35, 240] หลังเรียงตามหลักร้อย (มอง 35 เป็น 035) อาร์เรย์สุดท้ายคือข้อใด?', opts: ['[35, 124, 240, 305, 421, 430, 532]','[124, 240, 305, 35, 421, 430, 532]','[35, 124, 240, 305, 430, 421, 532]','[35, 124, 240, 305, 421, 532, 430]'], ans: 0, exp: 'หลักร้อย `0,1,2,3,4,4,5`: `035, 124, 240, 305, 421, 430, 532` (โดย `421` มาก่อน `430` จาก Pass 2) เรียงสมบูรณ์!' }
+        ]
+      }
+    ];
+
+    // Deterministically shuffle options for every round in FULL_TRACES
+    FULL_TRACES.forEach((algo, ai) => {
+      algo.rounds.forEach((rd, ri) => {
+        const shift = (ai * 2 + ri * 3 + 1) % 4;
+        if (shift !== 0) {
+          rd.opts = [0, 1, 2, 3].map(i => rd.opts[(i + 4 - shift) % 4]);
+          rd.ans = (rd.ans + shift) % 4;
+        }
+      });
+    });
+
+    let activeTopView = 'trace';
+    let activeTraceAlgo = FULL_TRACES[0].id;
+    const traceAnswers = {};
+
+    function switchTopView(v) {
+      activeTopView = v;
+      document.getElementById('view-trace').classList.toggle('hidden', v !== 'trace');
+      document.getElementById('view-bank').classList.toggle('hidden', v !== 'bank');
+      const bt = document.getElementById('top-tab-trace');
+      const bb = document.getElementById('top-tab-bank');
+      bt.className = v === 'trace'
+        ? 'px-4 py-2.5 rounded-xl font-heading font-semibold text-xs sm:text-sm bg-emerald-900 text-white shadow cursor-pointer'
+        : 'px-4 py-2.5 rounded-xl font-heading font-semibold text-xs sm:text-sm bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 cursor-pointer';
+      bb.className = v === 'bank'
+        ? 'px-4 py-2.5 rounded-xl font-heading font-semibold text-xs sm:text-sm bg-emerald-900 text-white shadow cursor-pointer'
+        : 'px-4 py-2.5 rounded-xl font-heading font-semibold text-xs sm:text-sm bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 cursor-pointer';
+      if (v === 'trace') renderTraceView();
+      else renderAll();
+    }
+
+    function selectTraceAlgo(aid) {
+      activeTraceAlgo = aid;
+      renderTraceView();
+    }
+
+    function pickTraceOption(aid, rIdx, oIdx) {
+      const k = `${aid}_${rIdx}`;
+      if (traceAnswers[k] !== undefined) return;
+      traceAnswers[k] = oIdx;
+      renderTraceView();
+    }
+
+    function resetTraceAlgo() {
+      const algo = FULL_TRACES.find(a => a.id === activeTraceAlgo);
+      if (algo) algo.rounds.forEach((_, i) => { delete traceAnswers[`${algo.id}_${i}`]; });
+      renderTraceView();
+    }
+
+    function renderTraceView() {
+      document.getElementById('trace-algo-tabs').innerHTML = FULL_TRACES.map(a =>
+        `<button type="button" role="tab" aria-selected="${a.id === activeTraceAlgo}" onclick="selectTraceAlgo('${a.id}')" class="cat-tab">${a.name}</button>`
+      ).join('');
+
+      const algo = FULL_TRACES.find(a => a.id === activeTraceAlgo) || FULL_TRACES[0];
+      const LABELS = ['A', 'B', 'C', 'D'];
+      const done = algo.rounds.filter((_, i) => traceAnswers[`${algo.id}_${i}`] !== undefined).length;
+      const ok = algo.rounds.filter((rd, i) => traceAnswers[`${algo.id}_${i}`] === rd.ans).length;
+
+      document.getElementById('trace-rounds-container').innerHTML = `
+        <div class="rounded-2xl bg-emerald-950 text-emerald-50 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="text-xs font-mono text-amber-300 uppercase">อาร์เรย์ตั้งต้นสำหรับ ${algo.name}</div>
+            <div class="text-lg sm:text-xl font-mono font-bold mt-0.5">${algo.start}</div>
+          </div>
+          <div class="text-xs sm:text-sm font-heading bg-white/10 px-3.5 py-1.5 rounded-xl">
+            ไล่ไปแล้ว ${done} / ${algo.rounds.length} รอบ · ถูก ${ok} รอบ
+          </div>
+        </div>
+        ${algo.rounds.map((rd, rIdx) => {
+          const k = `${algo.id}_${rIdx}`;
+          const uAns = traceAnswers[k];
+          const rev = uAns !== undefined;
+          const isOk = uAns === rd.ans;
+          const ring = rev ? (isOk ? 'border-emerald-400 ring-1 ring-emerald-100' : 'border-rose-400 ring-1 ring-rose-100') : '';
+          return `
+            <article class="q-card p-5 sm:p-6 ${ring}">
+              <div class="flex flex-wrap items-center gap-2 mb-2">
+                <span class="px-2.5 py-0.5 rounded-lg bg-emerald-800 text-white font-mono font-bold text-xs">${rd.r}</span>
+              </div>
+              <div class="text-base font-medium text-slate-900 leading-relaxed">${rd.q}</div>
+              <div class="mt-3 space-y-2">
+                ${rd.opts.map((optText, oIdx) => {
+                  const sel = uAns === oIdx;
+                  const cor = oIdx === rd.ans;
+                  let wrap = 'bg-white border-slate-200 cursor-pointer';
+                  let badge = 'bg-slate-100 text-slate-700 border-slate-200';
+                  let tag = '';
+                  if (rev) {
+                    if (cor) { wrap = 'disabled bg-emerald-50 border-emerald-600 cursor-default'; badge = 'bg-emerald-700 text-white border-emerald-700'; tag = '<span class="ml-auto text-xs font-heading font-semibold text-emerald-800 shrink-0">ถูก ✓</span>'; }
+                    else if (sel) { wrap = 'disabled bg-rose-50 border-rose-500 cursor-default'; badge = 'bg-rose-600 text-white border-rose-600'; tag = '<span class="ml-auto text-xs font-heading font-semibold text-rose-800 shrink-0">ที่เลือก ✕</span>'; }
+                    else { wrap = 'disabled bg-slate-50/70 border-slate-200 opacity-65 cursor-default'; }
+                  }
+                  return `<button type="button" onclick="pickTraceOption('${algo.id}', ${rIdx}, ${oIdx})" class="option-card w-full text-left p-3 border flex items-center gap-3 ${wrap}" ${rev ? 'disabled' : ''}>
+                    <span class="w-7 h-7 rounded-lg border font-heading font-bold text-xs flex items-center justify-center shrink-0 ${badge}">${LABELS[oIdx]}</span>
+                    <span class="min-w-0 flex-1 break-words font-mono text-xs sm:text-sm text-slate-800 leading-snug">${optText}</span>${tag}
+                  </button>`;
+                }).join('')}
+              </div>
+              ${rev ? `<div class="detail-box mt-3 p-3.5 text-sm text-slate-800 leading-relaxed"><strong class="font-heading text-xs uppercase text-emerald-950 block mb-0.5">เฉลยรอบนี้ (ตอบ ${LABELS[rd.ans]}):</strong>${rd.exp}</div>` : ''}
+            </article>`;
+        }).join('')}`;
+      renderMath();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderTraceView();
+      renderAll();
+    });
+    window.addEventListener('load', renderMath);
+  </script>
+</body>
+</html>

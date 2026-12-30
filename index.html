@@ -294,6 +294,129 @@
       color: #fff;
     }
 
+    .resource-library {
+      margin-top: 42px;
+      padding-top: 30px;
+      border-top: 1px solid var(--line);
+    }
+
+    .resource-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin: 20px 0 14px;
+    }
+
+    .resource-search,
+    .resource-filter {
+      min-height: 44px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #fff;
+      color: var(--ink);
+      font: inherit;
+    }
+
+    .resource-search {
+      width: min(100%, 440px);
+      padding: 9px 13px;
+    }
+
+    .resource-filter {
+      padding: 9px 36px 9px 12px;
+    }
+
+    .resource-search:focus-visible,
+    .resource-filter:focus-visible,
+    .resource-card:focus-visible {
+      outline: 3px solid #a47737;
+      outline-offset: 3px;
+    }
+
+    .resource-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .resource-card {
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr);
+      align-content: start;
+      column-gap: 14px;
+      row-gap: 9px;
+      min-height: 150px;
+      padding: 18px;
+      border: 1px solid #c6e8d9;
+      border-radius: 13px;
+      background: #effaf5;
+      color: var(--ink);
+      text-decoration: none;
+      transition: border-color .16s ease, transform .16s ease, background .16s ease;
+    }
+
+    .resource-card:hover {
+      border-color: #74c9a5;
+      background: #f7fcf9;
+      transform: translateY(-2px);
+    }
+
+    .resource-badge {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      border-radius: 10px;
+      background: #005b46;
+      color: #fff;
+      font: 600 12px/1 'JetBrains Mono', monospace;
+    }
+
+    .resource-copy {
+      min-width: 0;
+    }
+
+    .resource-kind {
+      display: block;
+      margin-bottom: 3px;
+      color: #4b6b5b;
+      font: 500 10px/1.4 'JetBrains Mono', monospace;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    .resource-name {
+      display: block;
+      font: 600 15px/1.45 'Prompt', sans-serif;
+    }
+
+    .resource-description {
+      display: block;
+      margin-top: 5px;
+      color: var(--muted-ink);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .resource-action {
+      grid-column: 2;
+      align-self: end;
+      margin-top: 3px;
+      color: #005b46;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .resource-empty {
+      grid-column: 1 / -1;
+      padding: 24px;
+      border: 1px dashed #c9d2cb;
+      border-radius: 12px;
+      color: var(--muted-ink);
+      text-align: center;
+    }
+
     .topic-tabs {
       display: flex;
       gap: 8px;
@@ -543,6 +666,20 @@
         padding: 18px;
       }
 
+      .resource-toolbar {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .resource-search,
+      .resource-filter {
+        width: 100%;
+      }
+
+      .resource-grid {
+        grid-template-columns: 1fr;
+      }
+
       .quiz-heading {
         flex-direction: column-reverse;
       }
@@ -660,47 +797,29 @@
           onclick="setTrack('applied')">โจทย์ประยุกต์</button>
       </div>
       <div id="topic-grid" class="topic-grid" aria-label="เลือกหัวข้อข้อสอบ"></div>
-      <a href="exam-patterns.html"
-        class="mt-4 grid gap-3 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-slate-900 transition hover:border-emerald-400 hover:bg-white sm:grid-cols-[auto_1fr_auto] sm:items-center sm:gap-4 sm:p-5">
-        <span
-          class="grid h-11 w-11 place-items-center rounded-lg bg-emerald-900 font-mono text-sm font-bold text-white">12</span>
-        <span>
-          <strong class="block font-heading text-base font-semibold">อ่านแนวโจทย์ข้อเขียนและ Lab C++</strong>
-          <span class="mt-1 block text-sm leading-relaxed text-slate-600">รวมโจทย์ตราชั่ง, อาเรย์ 2 มิติ, กราฟ, Sorting
-            และ Knapsack พร้อมแนวคิด สูตร และจุดที่ควรระวัง</span>
-        </span>
-        <span class="font-semibold text-emerald-900">เปิดคู่มือ →</span>
-      </a>
-
-
-      <a href="Summation.html"
-        class="mt-4 grid gap-3 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-slate-900 transition hover:border-emerald-400 hover:bg-white sm:grid-cols-[auto_1fr_auto] sm:items-center sm:gap-4 sm:p-5">
-        <span
-          class="grid h-11 w-11 place-items-center rounded-lg bg-emerald-900 font-mono text-sm font-bold text-white">12</span>
-        <span>
-          <strong class="block font-heading text-base font-semibold">อ่านแนวโจทย์ Summation & Geometric
-            Summation</strong>
-          <span class="mt-1 block text-sm leading-relaxed text-slate-600">รวม 12 รูปแบบลูปซ้อนออกสอบ +
-            โพยจดเข้าสอบเขียนแก้ไวใน 3 บรรทัด
-            และ
-            Knapsack พร้อมแนวคิด สูตร และจุดที่ควรระวัง</span>
-        </span>
-        <span class="font-semibold text-emerald-900">เปิดคู่มือ →</span>
-      </a>
-
-      <a href="homework3.html"
-        class="mt-4 grid gap-3 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-slate-900 transition hover:border-emerald-400 hover:bg-white sm:grid-cols-[auto_1fr_auto] sm:items-center sm:gap-4 sm:p-5">
-        <span
-          class="grid h-11 w-11 place-items-center rounded-lg bg-emerald-900 font-mono text-sm font-bold text-white">Θ(n)</span>
-        <span>
-          <strong class="block font-heading text-base font-semibold">แบบฝึกหัดข้อสอบปรนัย O, Ω, Θ แปลไทยครบ 32 ข้อ (Part
-            A – Part E)</strong>
-          <span class="mt-1 block text-sm leading-relaxed text-slate-600">ครอบคลุมครบทุกส่วนจากเอกสาร
-            homework_3.pdf:</span>
-        </span>
-        <span class="font-semibold text-emerald-900">เปิดทำข้อสอบ →</span>
-      </a>
-
+      <section class="resource-library" aria-labelledby="resource-heading">
+        <div class="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <p class="section-kicker text-slate-500">MORE TO STUDY</p>
+            <h2 id="resource-heading" class="mt-1 font-heading text-xl font-semibold text-slate-900">คู่มือและชุดฝึกเพิ่มเติม</h2>
+            <p class="mt-1 text-sm text-slate-600">ค้นหาชุดโจทย์หรือเลือกดูตามประเภท</p>
+          </div>
+          <span id="resource-count" class="text-sm font-semibold text-slate-600" aria-live="polite"></span>
+        </div>
+        <div class="resource-toolbar">
+          <label class="sr-only" for="resource-search">ค้นหาคู่มือและชุดฝึก</label>
+          <input id="resource-search" class="resource-search" type="search"
+            placeholder="ค้นหาหัวข้อ เช่น Binary Search หรือ Sorting"
+            oninput="renderResourceLinks()" />
+          <label class="sr-only" for="resource-filter">กรองตามประเภท</label>
+          <select id="resource-filter" class="resource-filter" onchange="renderResourceLinks()">
+            <option value="all">ทุกประเภท</option>
+            <option value="guide">คู่มือ</option>
+            <option value="practice">ชุดฝึก</option>
+          </select>
+        </div>
+        <div id="resource-grid" class="resource-grid" aria-label="คู่มือและชุดฝึกเพิ่มเติม"></div>
+      </section>
     </section>
 
     <section id="quiz-heading" class="quiz-heading hidden" aria-live="polite">
@@ -4769,6 +4888,98 @@
       showToast('ล้างความคืบหน้าทุกหัวข้อแล้ว');
     }
 
+    const RESOURCE_LINKS = [
+      {
+        href: 'exam-patterns.html',
+        type: 'guide',
+        kind: 'คู่มือ',
+        badge: '12',
+        title: 'แนวโจทย์ข้อเขียนและ Lab C++',
+        description: 'โจทย์ตราชั่ง อาเรย์ 2 มิติ กราฟ Sorting และ Knapsack พร้อมแนวคิด สูตร และจุดที่ควรระวัง',
+        action: 'เปิดคู่มือ'
+      },
+      {
+        href: 'Summation.html',
+        type: 'guide',
+        kind: 'คู่มือ',
+        badge: '12',
+        title: 'Summation & Geometric Summation',
+        description: 'รวมรูปแบบลูปซ้อน พร้อมแนวทางจดและแก้โจทย์ให้กระชับ',
+        action: 'เปิดคู่มือ'
+      },
+      {
+        href: 'homework3.html',
+        type: 'practice',
+        kind: 'ชุดฝึก',
+        badge: '32',
+        title: 'ข้อสอบปรนัย O, Ω, Θ แปลไทย (Part A–E)',
+        description: 'แบบฝึกหัดครบ 32 ข้อจากเอกสาร homework_3.pdf',
+        action: 'เริ่มทำข้อสอบ'
+      },
+      {
+        href: '80x5.html',
+        type: 'practice',
+        kind: 'ชุดฝึก',
+        badge: '80',
+        title: 'คลังเก็งข้อสอบจริงระดับยาก',
+        description: 'วิเคราะห์ประสิทธิภาพ 40 ข้อ และ Search & Sort อีก 40 ข้อ · พลัง 5x',
+        action: 'เริ่มทำข้อสอบ'
+      },
+      {
+        href: 'Search & Basic Sort35.html',
+        type: 'practice',
+        kind: 'ชุดฝึก',
+        badge: '35',
+        title: 'Search & Basic Sort · 35 ข้อ',
+        description: 'ฝึกโจทย์แนวการบ้านที่ 2 ทั้ง Search และ Basic Sort พร้อมเฉลย',
+        action: 'เริ่มทำข้อสอบ'
+      },
+      {
+        href: 'Search & Basic Sort40x5.html',
+        type: 'practice',
+        kind: 'ชุดฝึก',
+        badge: '40',
+        title: 'Search & Basic Sort · 40 ข้อ พลัง 5x',
+        description: 'ชุดอัปเกรดเพิ่มโจทย์ท้าทาย พร้อมช่องทดและเฉลยละเอียด',
+        action: 'เริ่มทำข้อสอบ'
+      },
+      {
+        href: 'Sorting & Searching 75.html',
+        type: 'practice',
+        kind: 'ชุดฝึก',
+        badge: '75',
+        title: 'Sorting & Searching · 75 ข้อ',
+        description: 'Trace และนับรอบครบทุกอัลกอริทึม พร้อมโจทย์ประยุกต์ 20 ข้อ',
+        action: 'เริ่มทำข้อสอบ'
+      }
+    ];
+
+    function renderResourceLinks() {
+      const query = document.getElementById('resource-search').value.trim().toLocaleLowerCase('th');
+      const selectedType = document.getElementById('resource-filter').value;
+      const resources = RESOURCE_LINKS.filter(resource => {
+        const matchesType = selectedType === 'all' || resource.type === selectedType;
+        const searchableText = `${resource.title} ${resource.description} ${resource.kind}`.toLocaleLowerCase('th');
+        return matchesType && searchableText.includes(query);
+      });
+
+      document.getElementById('resource-count').textContent =
+        `${resources.length} / ${RESOURCE_LINKS.length} รายการ`;
+      document.getElementById('resource-grid').innerHTML = resources.length
+        ? resources.map(resource => `
+            <a class="resource-card" href="${resource.href}">
+              <span class="resource-badge" aria-hidden="true">${resource.badge}</span>
+              <span class="resource-copy">
+                <span class="resource-kind">${resource.kind}</span>
+                <span class="resource-name">${resource.title}</span>
+                <span class="resource-description">${resource.description}</span>
+              </span>
+              <span class="resource-action">${resource.action} →</span>
+            </a>
+          `).join('')
+        : '<p class="resource-empty">ไม่พบรายการที่ตรงกัน ลองเปลี่ยนคำค้นหาหรือประเภท</p>';
+    }
+
     function renderTopicSelector() {
       const grid = document.getElementById('topic-grid');
       const topics = getTopicsForTrack();
@@ -5085,6 +5296,7 @@
 
     function renderAll() {
       renderTopicSelector();
+      renderResourceLinks();
       renderProgressAndSummary();
       renderNavigator();
       renderQuestions();

@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ฝึกทำข้อสอบ Search & Basic Sort (แนวการบ้าน 2 · 35 ข้อปรับตัวเลขใหม่)</title>
+  <meta name="description" content="เว็บฝึกทำข้อสอบวิชาอัลกอริทึมเรื่อง Search & Basic Sort (Sequential, Binary, Interpolation Search, Bubble, Selection, Insertion & Shell Sort) 35 ข้อปรับตัวเลขและอาร์เรย์ใหม่ทั้งหมด ตัดเฉพาะข้อเขียนโค้ดออก พร้อมช่องทดและเฉลยละเอียดทีละรอบ" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Prompt, Sarabun, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Sarabun', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            display: ['Prompt', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f5f4ef;
+      --surface: #ffffff;
+      --ink: #1b2925;
+      --muted: #5d6962;
+      --line: #dedfd7;
+      --green: #355747;
+      --green-dark: #233d32;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+
+    h1, h2, h3, h4, .font-heading { font-family: 'Prompt', -apple-system, BlinkMacSystemFont, sans-serif; }
+    .katex { font-size: 1.03em; }
+
+    .page-shell { max-width: 1200px; }
+    .site-header { background: rgba(255, 255, 255, 0.97); border-color: var(--line); }
+
+    .brand-mark {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: var(--green-dark); color: #f8f6ee;
+      font: 600 13px/1 'JetBrains Mono', monospace;
+    }
+
+    .mode-switch { background: #f2f1eb; border-color: var(--line); }
+    .mode-btn { min-height: 36px; border-radius: 8px; color: #526058; cursor: pointer; }
+    .mode-btn.is-active { background: #fff; color: var(--green-dark); box-shadow: 0 1px 3px rgba(27,41,37,.14); }
+
+    .hero-panel { border-radius: 18px; background: var(--green-dark); color: #f7f6f0; padding: 26px 30px; }
+
+    .cat-tabs {
+      display: flex; flex-wrap: wrap; gap: 5px; padding: 5px;
+      border: 1px solid var(--line); border-radius: 12px; background: #eeede7;
+    }
+    .cat-tab {
+      min-height: 36px; padding: 6px 12px; border: 0; border-radius: 8px;
+      background: transparent; color: #556159; font: 500 12.5px/1.35 'Prompt', sans-serif;
+      cursor: pointer;
+    }
+    .cat-tab[aria-selected="true"] { background: #fff; color: var(--green-dark); box-shadow: 0 1px 3px rgba(27,41,37,.12); }
+
+    .q-card {
+      background: #fff; border: 1px solid var(--line); border-radius: 16px;
+      box-shadow: 0 2px 8px rgba(27,41,37,.04); scroll-margin-top: 112px;
+    }
+    .option-card {
+      min-height: 46px; border-radius: 10px;
+      transition: border-color .15s ease, background .15s ease, transform .15s ease;
+    }
+    .option-card:not(.disabled):hover { border-color: #7c9486; background: #f5f8f4; transform: translateY(-1px); }
+
+    .shortcut-box { border: 1px solid #e6d5a8; border-radius: 11px; background: #fdf9ec; }
+    .detail-box { border: 1px solid #d5e1d7; border-radius: 11px; background: #f1f5f0; }
+
+    button:focus-visible, textarea:focus-visible { outline: 3px solid #a47737; outline-offset: 2px; }
+    @media (max-width: 767px) { .hero-panel { padding: 20px 16px; } }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-emerald-100 selection:text-emerald-950">
+
+  <!-- Sticky Header -->
+  <header class="site-header sticky top-0 z-30 border-b">
+    <div class="page-shell mx-auto px-4 sm:px-6 lg:px-8 py-3">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="brand-mark flex items-center justify-center shrink-0" aria-hidden="true">S&amp;S</div>
+          <div>
+            <div class="text-base sm:text-lg font-bold text-slate-900 leading-tight font-heading">
+              ฝึกทำข้อสอบ Search &amp; Basic Sort (แนวการบ้าน 2 · 35 ข้อปรับตัวเลขใหม่)
+            </div>
+            <p class="text-xs sm:text-sm text-slate-500">
+              ตัดเฉพาะข้อเขียนโค้ดออก · ปรับอาร์เรย์และตัวเลขใหม่ทั้งหมด + เพิ่มโจทย์ฝึกไล่รอบพร้อมช่องทด
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="mode-switch inline-flex rounded-xl p-1 border" role="group" aria-label="โหมดการฝึกทำ">
+            <button id="btn-mode-practice" type="button" onclick="setMode('practice')" class="mode-btn px-3 py-1.5 text-xs font-heading font-semibold is-active">โหมดฝึกทำ (เฉลยทันที)</button>
+            <button id="btn-mode-exam" type="button" onclick="setMode('exam')" class="mode-btn px-3 py-1.5 text-xs font-heading font-semibold">โหมดสอบจำลอง</button>
+          </div>
+          <button type="button" onclick="resetAll()" class="px-3 py-2 rounded-xl text-xs font-heading font-medium bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 cursor-pointer">เริ่มใหม่</button>
+        </div>
+      </div>
+
+      <!-- Progress -->
+      <div class="mt-2.5 flex items-center gap-3">
+        <div class="h-1.5 flex-1 rounded-full bg-slate-200 overflow-hidden">
+          <div id="progress-bar" class="h-full bg-emerald-700 transition-all duration-300 rounded-full" style="width: 0%"></div>
+        </div>
+        <span id="progress-text" class="text-xs font-heading font-semibold text-slate-600 whitespace-nowrap">ทำแล้ว 0 / 35 ข้อ</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="page-shell flex-1 w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- Hero -->
+    <section class="hero-panel mb-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-end">
+        <div class="lg:col-span-9">
+          <p class="font-mono text-xs tracking-widest text-amber-300 uppercase">HOMEWORK 2 PRACTICE · SEARCH &amp; BASIC SORT (NEW NUMBERS)</p>
+          <h1 class="mt-1.5 text-2xl sm:text-3xl font-bold leading-snug font-heading">
+            ชุดฝึกทำแนวการบ้านที่ 2 ครบทุกแนว (35 ข้อ · ปรับตัวเลขและอาร์เรย์ใหม่ทั้งหมด)
+          </h1>
+          <p class="mt-2 text-sm sm:text-base text-emerald-100/90 leading-relaxed max-w-3xl">
+            ดึงครบทุกแนวจาก <strong>homework_4_Search_Sort1.pdf</strong> (ตัดเฉพาะ 3 ข้อย่อยที่ให้เขียนโค้ดภาษาซีออก) แล้ว<strong>เปลี่ยนอาร์เรย์และตัวเลขใหม่หมด</strong> พร้อมเพิ่มโจทย์ฝึกไล่รอบ <strong>Sequential, Binary, Interpolation Search, Bubble, Selection, Insertion และ Shell Sort</strong> — มีทั้งช่องทด ตัวเลือก A–D และเฉลยทีละรอบครับ
+          </p>
+        </div>
+        <div class="lg:col-span-3 lg:border-l lg:border-white/20 lg:pl-6 flex lg:block items-baseline gap-4 pt-3 lg:pt-0 border-t border-white/20 lg:border-t-0">
+          <div class="font-mono text-3xl sm:text-4xl font-semibold text-amber-300">35 ข้อ</div>
+          <div class="text-xs sm:text-sm text-emerald-100 mt-1">Search 14 · Basic Sort 14<br>Shell Sort &amp; ประยุกต์ 7</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Summary Banner -->
+    <section id="summary-section" class="hidden mb-5 rounded-2xl bg-white border border-slate-200 p-5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div class="flex items-center gap-4">
+          <div class="w-16 h-16 rounded-2xl bg-emerald-50 border-2 border-emerald-300 flex flex-col items-center justify-center shrink-0">
+            <span id="score-number" class="text-2xl font-heading font-bold text-emerald-800">0</span>
+            <span id="score-total" class="text-[11px] font-heading text-emerald-600">เต็ม 35</span>
+          </div>
+          <div>
+            <span class="inline-flex px-2.5 py-0.5 rounded-full text-xs font-heading font-semibold bg-emerald-100 text-emerald-800 mb-1">สรุปผลคะแนน</span>
+            <h2 id="score-title" class="text-base sm:text-lg font-bold text-slate-900 font-heading">คะแนนรวมของคุณ</h2>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button id="btn-retry-wrong" type="button" onclick="retryWrongQuestions()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-heading font-semibold bg-rose-600 hover:bg-rose-700 text-white cursor-pointer">ทำเฉพาะข้อที่ผิดซ้ำ</button>
+          <button type="button" onclick="resetAll()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-heading font-semibold bg-slate-900 hover:bg-slate-800 text-white cursor-pointer">เริ่มทำใหม่ทั้งหมด</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filter Bar -->
+    <div class="mb-5">
+      <div class="cat-tabs" role="tablist" aria-label="กรองตามหมวด">
+        <button id="cat-all" type="button" role="tab" aria-selected="true" onclick="setCategoryFilter('all')" class="cat-tab">ทั้งหมด (35)</button>
+        <button id="cat-search" type="button" role="tab" aria-selected="false" onclick="setCategoryFilter('search')" class="cat-tab">ส่วน A: การค้นหาข้อมูล (14)</button>
+        <button id="cat-sort" type="button" role="tab" aria-selected="false" onclick="setCategoryFilter('sort')" class="cat-tab">ส่วน B: Basic Sort (14)</button>
+        <button id="cat-shell" type="button" role="tab" aria-selected="false" onclick="setCategoryFilter('shell')" class="cat-tab">Shell Sort &amp; ประยุกต์ (7)</button>
+        <button id="cat-wrong" type="button" role="tab" aria-selected="false" onclick="setCategoryFilter('wrong')" class="cat-tab hidden text-rose-700">เฉพาะข้อที่ผิด</button>
+      </div>
+    </div>
+
+    <!-- 2-Column Layout -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div id="questions-container" class="lg:col-span-8 space-y-5"></div>
+
+      <aside class="lg:col-span-4 lg:sticky lg:top-28 space-y-4">
+        <div class="rounded-2xl bg-white border border-slate-200 p-4 sm:p-5">
+          <div class="flex items-center justify-between mb-2.5">
+            <h3 id="navigator-heading" class="text-sm font-bold text-slate-900 font-heading">แผนผังข้อสอบ (1–35)</h3>
+            <span id="nav-status-pill" class="text-xs font-heading font-semibold px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-800">โหมดฝึกทำ</span>
+          </div>
+          <div id="navigator-grid" class="grid grid-cols-7 gap-1.5"></div>
+          <div id="exam-submit-box" class="hidden mt-4 pt-4 border-t border-slate-100">
+            <button type="button" onclick="submitExam()" class="w-full py-2.5 px-4 rounded-xl bg-emerald-800 hover:bg-emerald-950 text-white font-heading font-semibold text-sm cursor-pointer">ส่งคำตอบและตรวจคะแนน</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="mt-12 border-t border-slate-200 bg-white/70 py-5 text-center text-xs sm:text-sm text-slate-500">
+    ชุดฝึกทำ Search &amp; Basic Sort (แนว homework_4_Search_Sort1.pdf · 35 ข้อปรับตัวเลขใหม่ทั้งหมด)
+  </footer>
+
+  <!-- Confirm Modal -->
+  <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200">
+      <h3 class="text-lg font-bold text-slate-900 font-heading">ยังทำข้อสอบไม่ครบทุกข้อ</h3>
+      <p id="confirm-modal-text" class="text-sm text-slate-600 mt-1.5 leading-relaxed"></p>
+      <div class="mt-6 flex items-center justify-end gap-2.5">
+        <button type="button" onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl text-sm font-heading font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">กลับไปทำต่อ</button>
+        <button type="button" onclick="finalizeExamSubmission()" class="px-4 py-2 rounded-xl text-sm font-heading font-semibold bg-emerald-800 hover:bg-emerald-950 text-white cursor-pointer">ยืนยันส่งคำตอบ</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 35 PRACTICE QUESTIONS MODELED AFTER homework_4_Search_Sort1.pdf
+    // (CODING QUESTIONS REMOVED, ALL ARRAYS & NUMBERS FRESHLY CHANGED + EXTRAS!)
+    // =========================================================================
+    const CAT_LABELS = {
+      search: 'ส่วน A: การค้นหาข้อมูล',
+      sort: 'ส่วน B: การเรียงลำดับพื้นฐาน',
+      shell: 'Shell Sort & โจทย์ประยุกต์'
+    };
+
+    const QUESTIONS = [
+      // ==================== ส่วน A: การค้นหาข้อมูล (1–14) ====================
+      { id: 1, cat: 'search', ref: 'แนวข้อ 1 (ปรับอาร์เรย์ใหม่)', q: 'ฟังก์ชัน <code>sequential_search</code> ด้านล่าง เมื่อเรียกด้วย <code>A = {8, 4, 2, 4, 9, 1}</code>, <code>k = 4</code> และ <code>n = 6</code> จะคืนค่าใด?', code: 'int sequential_search(int A[], int k, int n) {\n  int c = 0;\n  while ((A[c] != k) && (c < n))\n    c++;\n  if (c < n) return c;\n  else return -1;\n}', opts: ['-1','1','2','3'], ans: 1, s: 'ไล่จาก index 0: `A[0]=8!=4`, `A[1]=4==4` หยุดทันที → คืน <strong>1</strong>!', d: 'Sequential Search หยุดทันทีเมื่อเจอค่าแรกที่ตรงกับ `k` (index 1) ไม่ได้วิ่งต่อถึง index 3' },
+      { id: 2, cat: 'search', ref: 'แนวข้อ 2 (วิเคราะห์บั๊กขอบเขต)', q: 'จากฟังก์ชันในข้อ 1 ถ้าค้นหา <code>k = 99</code> ซึ่งไม่อยู่ในอาร์เรย์ เงื่อนไข <code>while ((A[c] != k) && (c &lt; n))</code> จะเกิดปัญหาใด?', opts: ['ลูปไม่สิ้นสุดเพราะ `c` ไม่เพิ่มค่า','ไม่มีปัญหา เพราะภาษาซีตรวจ `c < n` ก่อนเสมอ','เมื่อ `c = n` จะอ่าน `A[n]` ซึ่งอยู่นอกขอบเขตอาร์เรย์ก่อนตรวจ `c < n`','ฟังก์ชันคืนค่า `n` แทนที่จะคืน `-1`'], ans: 2, s: 'ภาษาซีตรวจ <code>&&</code> จาก <strong>ซ้ายไปขวา</strong> → พอ `c == n` มันจะอ่าน <code>A[n]</code> (Out-of-Bounds!) ก่อนตรวจ `c < n`!', d: 'วิธีแก้ที่ถูกต้องคือสลับเป็น <code>while ((c &lt; n) && (A[c] != k))</code> เพื่อให้ Short-Circuit หยุดก่อนอ่าน `A[n]`' },
+      { id: 3, cat: 'search', ref: 'แนวข้อ 3 (ปรับอาร์เรย์ใหม่)', q: 'กำหนด <code>A = {5, 11, 14, 19, 24, 29, 33, 38, 45}</code> (index 0..8, $n = 9$) ใช้ <code>binary_search</code> ค้นหา <code>k = 33</code> ค่า <code>mid</code> ที่ถูกคำนวณตามลำดับคือข้อใด?', opts: ['4, 5, 6','4, 6','4, 7, 6','4, 7'], ans: 1, s: 'รอบ 1: `(0+8)/2 = 4` (`A[4]=24 < 33` → `l=5`) · รอบ 2: `(5+8)/2 = 6` (`A[6]=33 == 33` เจอ!) → <strong>4, 6</strong>!', d: 'ใช้การหารจำนวนเต็มปัดเศษทิ้ง `(5+8)/2 = 6` พบค่าที่ index 6 ในรอบที่ 2 ทันที' },
+      { id: 4, cat: 'search', ref: 'แนวข้อ 4 (ปรับค่า k ใหม่)', q: 'จากอาร์เรย์ในข้อ 3 (<code>{5, 11, 14, 19, 24, 29, 33, 38, 45}</code>) ถ้าค้นหา <code>k = 13</code> ซึ่งไม่อยู่ในอาร์เรย์ เมื่อฟังก์ชันคืนค่า <code>-1</code> ค่าสุดท้ายของ <code>left</code> และ <code>right</code> คือข้อใด?', opts: ['left = 2, right = 2','left = 1, right = 1','left = 2, right = 1','left = 1, right = 2'], ans: 2, s: 'R1: `[0..8]` mid=4(`24>13`)→`r=3` · R2: `[0..3]` mid=1(`11<13`)→`l=2` · R3: `[2..3]` mid=2(`14>13`)→`r=1` → หลุดลูปที่ <strong>left = 2, right = 1</strong>!', d: 'เมื่อไม่พบค่า Binary Search จะหยุดเสมอเมื่อ `left == right + 1` (ในที่นี้ `2 > 1`)' },
+      { id: 5, cat: 'search', ref: 'แนวข้อ 5 (อาร์เรย์ยังไม่เรียง)', q: 'ถ้านำ <code>binary_search</code> ไปใช้กับอาร์เรย์ที่ <strong>ยังไม่เรียง</strong> <code>A = {9, 2, 12, 4, 8}</code> ($n=5$) เพื่อค้นหา <code>k = 2</code> ผลลัพธ์คือข้อใด?', opts: ['วนลูปไม่สิ้นสุด','คืนค่า 0','คืนค่า -1','คืนค่า 1'], ans: 2, s: 'R1: `[0..4]` mid=2(`12>2`)→`r=1` · R2: `[0..1]` mid=0(`9>2`)→`r=-1` → หลุดลูปคืน <strong>-1</strong> (หาไม่เจอทั้งที่มี `2` อยู่ที่ index 1)!', d: 'Binary Search จะทำงานถูกต้องก็ต่อเมื่ออาร์เรย์เรียงลำดับแล้วเท่านั้น' },
+      { id: 6, cat: 'search', ref: 'แนวข้อ 6 (ปรับขนาด n ใหม่)', q: 'อาร์เรย์ที่เรียงลำดับแล้วมีสมาชิก <strong>$n = 2{,}000$ ตัว</strong> ฟังก์ชัน <code>binary_search</code> จะคำนวณ <code>mid</code> มากที่สุดกี่ครั้ง?', opts: ['10 ครั้ง','11 ครั้ง','12 ครั้ง','1,000 ครั้ง'], ans: 1, s: 'สูตรเป๊ะ: $\\lfloor \\log_2 n \\rfloor + 1$ → $2^{10}=1024 \\lt 2000 \\lt 2048=2^{11}$ จึงได้ $10 + 1 = $ <strong>11 ครั้ง</strong>!', d: 'แต่ละรอบตัดช่วงเหลือไม่เกินครึ่งหนึ่ง ทำ 11 รอบคลุมได้ถึง $2^{11} - 1 = 2{,}047$ ตัว' },
+      { id: 7, cat: 'search', ref: 'แนวข้อ 7 (Interpolation ปรับตัวเลขใหม่)', q: 'Interpolation Search ใช้สูตร $x = l + \\lfloor \\frac{(v - A[l]) \\times (r - l)}{A[r] - A[l]} \\rfloor$ ถ้า <code>A = {5, 10, 15, 20, 25, 30, 35, 40, 45, 50}</code>, $l = 0, r = 9$ และ $v = 35$ จะได้ $x$ เท่าใด?', opts: ['4','5','6','7'], ans: 2, s: '$x = 0 + \\frac{(35 - 5) \\times 9}{50 - 5} = \\frac{30 \\times 9}{45} = \\mathbf{6}$ (เจอ `A[6] = 35` ในรอบเดียว!)', d: 'เพราะข้อมูลกระจายตัวสม่ำเสมอ (ห่างเท่ากันทีละ 5) สูตรจึงประมาณตำแหน่งได้ตรงเป๊ะตั้งแต่รอบแรก' },
+      { id: 8, cat: 'search', ref: 'แนวข้อ 8 (Interpolation ข้อมูลเบ้)', q: 'ใช้สูตรข้อ 7 กับอาร์เรย์ข้อมูลไม่สม่ำเสมอ <code>A = {1, 2, 3, 4, 5, 6, 7, 8, 9, 5000}</code>, $l = 0, r = 9$ และ $v = 9$ ตำแหน่งแรกที่ถูกตรวจ ($x$) คือข้อใด?', opts: ['0','1','4','8'], ans: 0, s: '$x = 0 + \\lfloor\\frac{(9 - 1) \\times 9}{5000 - 1}\\rfloor = \\lfloor\\frac{72}{4999}\\rfloor = \\mathbf{0}$!', d: 'เพราะค่า `5000` ดึงตัวส่วนให้ใหญ่เกินจริง ทำให้สูตรเดาตกไปที่ `0`, แล้ว `1`, `2`, ..., `8` จนต้องตรวจถึง 9 ตำแหน่ง (Worst Case $O(n)$)' },
+      { id: 9, cat: 'search', ref: 'แนวข้อ 9 (สมบัติ Interpolation Search)', q: 'ข้อใดกล่าวถูกต้องเกี่ยวกับ <strong>Interpolation Search</strong>?', opts: ['ตรวจจำนวนตำแหน่งน้อยกว่า Binary Search ในทุกกรณี','ทำงานได้ดีมากเมื่อข้อมูลเรียงแล้วและกระจายตัวสม่ำเสมอ ($O(\\log\\log n)$) แต่กรณีแย่สุดอาจตรวจเกือบทุกตำแหน่ง ($O(n)$)','ใช้กับข้อมูลที่ยังไม่เรียงได้เพราะคำนวณจากค่าคีย์โดยตรง','เลือกตรวจจุดกึ่งกลางเสมอเหมือน Binary Search'], ans: 1, s: 'กระจายสม่ำเสมอ → $O(\\log\\log n)$ เร็วมาก! แต่ถ้าข้อมูลเบ้ (เช่นมี outlier `5000`) → พังเหลือ $O(n)$!', d: 'ต้องเรียงลำดับก่อนเสมอเหมือน Binary Search และประสิทธิภาพขึ้นกับความสม่ำเสมอของการกระจายข้อมูล' },
+      { id: 10, cat: 'search', ref: 'แนวตอนที่ 2 ข้อ 4(ข) (ตัดเงื่อนไขออก)', q: 'ใน Interpolation Search ถ้าตัดเงื่อนไข <code>k &gt;= A[l] && k &lt;= A[r]</code> ออกจาก <code>while</code> แล้วค้นหา <code>v = 120</code> ใน <code>A = {5, 10, ..., 50}</code> ($l=0, r=9$) จะได้ค่า $x$ เท่าใดและเกิดอะไรขึ้น?', opts: ['$x = 9$, คืนค่า `-1` ปกติ','$x = 23$, เกิดการอ่านนอกขอบเขตอาร์เรย์ (Index Out of Bounds)!','$x = 0$, วนลูปไม่สิ้นสุด','หารด้วยศูนย์ทันที'], ans: 1, s: '$x = 0 + \\frac{(120-5)\\times 9}{50-5} = \\frac{115 \\times 9}{45} = \\mathbf{23}$ ซึ่งเกินขอบเขต `0..9`!', d: 'เงื่อนไข `k >= A[l] && k <= A[r]` จำเป็นมากเพื่อรับประกันว่าค่า $x$ ที่คำนวณได้จะอยู่ในช่วง $[l, r]$ เสมอ' },
+      { id: 11, cat: 'search', ref: 'แนวตอนที่ 2 ข้อ 4(ค) (หารด้วยศูนย์)', q: 'สูตร Interpolation Search $x = l + \\frac{(v - A[l])(r - l)}{A[r] - A[l]}$ จะเกิด <strong>หารด้วยศูนย์ (Division by Zero)</strong> เมื่อใด และควรจัดการอย่างไร?', opts: ['เมื่อ $l = 0$','เมื่อ $A[r] == A[l]$ (เช่น ข้อมูลในช่วง $[l..r]$ มีค่าเท่ากันหมด เช่น `{7, 7, 7, 7}`); แก้โดยเช็ก `if (A[l] == A[r])` ก่อนคำนวณสูตร','เมื่อหาค่าไม่พบ','เมื่อ $n$ เป็นเลขคู่'], ans: 1, s: 'ตัวส่วนคือ <code>A[r] - A[l]</code> → เป็น 0 เมื่อ <strong><code>A[l] == A[r]</code></strong>! ให้เช็กก่อนว่า `A[l] == v` หรือไม่แล้วรีบคืนค่าเลย!', d: 'เช่น `A = {5, 5, 5, 5}` ถ้า `A[l] == A[r]` แล้ว `A[l] == v` ให้คืน `l` มิฉะนั้นคืน `-1` ทันทีไม่ต้องหาร' },
+      { id: 12, cat: 'search', ref: 'แนวตอนที่ 2 ข้อ 1 (อาร์เรย์ 15 ตัวใหม่)', q: 'อาร์เรย์เรียงแล้ว 15 ตัว <code>A = {2, 6, 10, 15, 21, 28, 34, 41, 48, 55, 62, 70, 77, 84, 91}</code> (index 0..14) ค้นหา <code>k = 55</code> (index 9) ด้วย <code>binary_search</code> ต้องตรวจกี่รอบ และเทียบกับ <code>sequential_search</code> ที่ต้องเทียบกี่ครั้ง?', opts: ['Binary 4 รอบ vs Sequential 10 ครั้ง','Binary 3 รอบ vs Sequential 10 ครั้ง','Binary 4 รอบ vs Sequential 9 ครั้ง','Binary 2 รอบ vs Sequential 10 ครั้ง'], ans: 1, s: 'R1 `[0..14]` mid=7(`41<55`)→`l=8`; R2 `[8..14]` mid=11(`70>55`)→`r=10`; R3 `[8..10]` mid=9(`55==55`) เจอใน <strong>3 รอบ!</strong> ส่วน Sequential ไล่ index 0..9 = <strong>10 ครั้ง</strong>! → ตอบ <strong>B</strong>!', d: 'Binary Search ตรวจ 3 รอบ (`mid = 7, 11, 9`) ส่วน Sequential Search ตรวจ index `0, 1, 2, 3, 4, 5, 6, 7, 8, 9` รวม 10 ครั้ง' },
+      { id: 13, cat: 'search', ref: 'แนวตอนที่ 2 ข้อ 1(ง) (n = 1,000,000)', q: 'ถ้าอาร์เรย์ที่เรียงแล้วมีข้อมูล <strong>$n = 1{,}000{,}000$ ตัว</strong> <code>binary_search</code> จะเข้าลูปตรวจอย่างมากที่สุดกี่รอบ?', opts: ['19 รอบ','20 รอบ','21 รอบ','500,000 รอบ'], ans: 1, s: '$2^{19} = 524{,}288 \\lt 10^6 \\lt 1{,}048{,}576 = 2^{20}$ → $\\lfloor\\log_2(10^6)\\rfloor + 1 = 19 + 1 = $ <strong>20 รอบ</strong>!', d: 'เพียง 20 การเปรียบเทียบก็ค้นหาข้อมูลได้ถึง 1 ล้านตัว!' },
+      { id: 14, cat: 'search', ref: 'แนวตอนที่ 2 ข้อ 2(ก) (ข้อมูลซ้ำ)', q: 'กำหนดอาร์เรย์เรียงแล้วที่มีค่าซ้ำ <code>D = {3, 6, 6, 6, 9, 11, 11, 15}</code> (index 0..7) เมื่อใช้ <code>binary_search</code> มาตรฐานค้นหา <code>k = 6</code> ฟังก์ชันจะคืนค่า index ใด และเป็นตำแหน่งแรกสุดของ 6 หรือไม่?', opts: ['คืน index 1 (เป็นตำแหน่งแรกสุด)','คืน index 3 (ไม่ใช่ตำแหน่งแรกสุด — ตำแหน่งแรกสุดคือ index 1)','คืน index 2 (ไม่ใช่ตำแหน่งแรกสุด)','คืน -1'], ans: 1, s: 'R1: `(0+7)/2 = 3` → `D[3] = 6 == k` คืน <strong>index 3</strong> ทันที (ไม่ใช่ index 1 ซึ่งเป็นตำแหน่งแรกสุด)!', d: 'หากต้องการหา First Occurrence ต้องจำ `ans = mid` ไว้แล้วขยับ `right = mid - 1` ค้นต่อฝั่งซ้ายจนจบ' },
+
+      // ==================== ส่วน B: การเรียงลำดับพื้นฐาน (15–28) ====================
+      { id: 15, cat: 'sort', ref: 'แนวข้อ 10 (Bubble Sort ปรับอาร์เรย์ใหม่)', q: 'เรียก <code>bubble_sort</code> (ลูปนอก `i=0..n-1`, ลูปใน `j=0..n-2`) กับ <code>A = {6, 2, 7, 1, 4}</code> เมื่อจบลูปนอกรอบ <code>i = 0</code> อาร์เรย์จะเป็นอย่างไร?', opts: ['<code>2 6 1 4 7</code>','<code>2 1 4 6 7</code>','<code>1 2 4 6 7</code>','<code>2 6 7 1 4</code>'], ans: 0, s: 'ไล่ `j`: `(6,2)`สลับ→`2 6 7 1 4`, `(6,7)`ไม่สลับ, `(7,1)`สลับ→`2 6 1 7 4`, `(7,4)`สลับ→<strong>`2 6 1 4 7`</strong>!', d: 'จบ 1 รอบของ Bubble Sort ค่ามากสุด (`7`) จะลอยไปอยู่ท้ายสุดแน่นอน' },
+      { id: 16, cat: 'sort', ref: 'แนวข้อ 11 (นับรอบเทียบ Bubble Sort)', q: 'จากโค้ด <code>bubble_sort</code> แบบไม่ลดขอบเขต (<code>for i=0..n-1</code>, <code>for j=0..n-2</code>) เมื่อ <strong>$n = 7$</strong> เงื่อนไข <code>A[j] &gt; A[j+1]</code> ถูกตรวจทั้งหมดกี่ครั้ง?', opts: ['21 ครั้ง','36 ครั้ง','42 ครั้ง','49 ครั้ง'], ans: 2, s: 'ลูปนอก $n = 7$ รอบ × ลูปใน $n - 1 = 6$ รอบ = <strong>$7 \\times 6 = 42$ ครั้ง</strong> (ไม่ว่าข้อมูลจะเป็นอย่างไร)!', d: 'ระวัง! โค้ดในชีทอาจารย์ไม่ได้ลดขอบเขตเป็น `n - 1 - i` จึงคูณตรง ๆ $n(n-1) = 42$' },
+      { id: 17, cat: 'sort', ref: 'แนวข้อ 12 (นับ swap ของ Bubble Sort)', q: 'จากโค้ด <code>bubble_sort</code> ถ้า <code>A = {3, 5, 1, 2}</code> ฟังก์ชัน <code>swap</code> ถูกเรียกทั้งหมดกี่ครั้ง?', opts: ['3 ครั้ง','4 ครั้ง','5 ครั้ง','6 ครั้ง'], ans: 1, s: 'จำนวน <code>swap</code> ของ Bubble Sort = จำนวน <strong>Inversions</strong>: `(3,1), (3,2), (5,1), (5,2)` = <strong>4 ครั้ง</strong>!', d: 'รอบ 1: สลับ `(5,1), (5,2)` → `{3,1,2,5}` (2 ครั้ง) · รอบ 2: สลับ `(3,1), (3,2)` → `{1,2,3,5}` (2 ครั้ง) รวม 4 ครั้ง' },
+      { id: 18, cat: 'sort', ref: 'แนวตอนที่ 2 ข้อ 6(ข–ค) (Early-Exit Bubble)', q: 'ถ้าข้อมูลเกือบเรียงแล้ว <code>A = {1, 2, 4, 3, 5, 6}</code> หากปรับ Bubble Sort ให้หยุดทันทีเมื่อรอบใดไม่มีการสลับ จะวนลูปนอกทั้งหมดกี่รอบ?', opts: ['1 รอบ','2 รอบ','5 รอบ','6 รอบ'], ans: 1, s: 'รอบ 1: สลับ `(4,3)` → เรียงเสร็จ! · รอบ 2: สแกนเช็กแล้ว <strong>ไม่มีการสลับเลย</strong> → หยุดทันที! รวม <strong>2 รอบ</strong>!', d: 'ต่างจาก Bubble Sort แบบปกติที่ยังต้องวนจนครบ 6 รอบ' },
+      { id: 19, cat: 'sort', ref: 'แนวข้อ 13 (Selection Sort ปรับอาร์เรย์ใหม่)', q: 'ใช้ <code>selection_sort</code> กับ <code>A = {35, 12, 18, 42, 15}</code> ($n=5$) เมื่อจบลูปนอกรอบ <code>i = 1</code> อาร์เรย์จะเป็นอย่างไร?', opts: ['<code>12 15 18 42 35</code>','<code>12 18 15 42 35</code>','<code>12 15 35 42 18</code>','<code>12 35 18 42 15</code>'], ans: 0, s: '`i=0`: สลับ `35↔12`→`{12,35,18,42,15}` · `i=1`: Min ใน `{35,18,42,15}` คือ `15` สลับ `35↔15` → <strong>`12 15 18 42 35`</strong>!', d: 'จบรอบ `i = 1` (ผ่านไป 2 รอบ) ค่าน้อยสุด 2 ตัวแรก (`12, 15`) ล็อกอยู่หน้าสุดแล้ว' },
+      { id: 20, cat: 'sort', ref: 'แนวข้อ 14 (Selection Sort บนข้อมูลเรียงแล้ว)', q: 'จากโค้ด <code>selection_sort</code> ที่สั่งสลับ <code>tmp=A[i]; A[i]=A[min]; A[min]=tmp;</code> ทุกจบรอบ ถ้า <code>A = {1, 2, 3, 4, 5, 6, 7}</code> ($n=7$) คำสั่งสลับนี้ทำงานกี่ครั้ง?', opts: ['0 ครั้ง','6 ครั้ง','7 ครั้ง','21 ครั้ง'], ans: 1, s: 'ลูปนอกวิ่ง `i = 0` ถึง `n - 2` ($0..5$) = <strong>6 ครั้ง</strong> (สลับตัวมันเองทุกครั้งเพราะไม่มี `if (min != i)` ดัก)!', d: 'Selection Sort ในโค้ดนี้ทำงาน $n - 1$ ครั้งเสมอไม่ว่าอาร์เรย์จะเรียงอยู่แล้วหรือไม่' },
+      { id: 21, cat: 'sort', ref: 'แนวข้อ 15 (นับรอบเทียบ Selection Sort)', q: 'จากโค้ด <code>selection_sort</code> เมื่อ <strong>$n = 7$</strong> เงื่อนไข <code>A[j] &lt; A[min]</code> ถูกตรวจทั้งหมดกี่ครั้ง?', opts: ['6 ครั้ง','21 ครั้ง','42 ครั้ง','49 ครั้ง'], ans: 1, s: 'สูตรสามเหลี่ยม $\\frac{n(n-1)}{2} = \\frac{7 \\times 6}{2} = \\mathbf{21}$ ครั้ง!', d: '6 + 5 + 4 + 3 + 2 + 1 = 21 ครั้งเสมอทุกกรณี (Best = Worst = $\\Theta(n^2)$)' },
+      { id: 22, cat: 'sort', ref: 'แนวข้อ 19 (Stability ของ Selection Sort)', q: 'กำหนด <code>A = {4₁, 4₂, 1}</code> โดย `4₁` และ `4₂` มีค่าเท่ากับ 4 แต่เป็นข้อมูลคนละตัว เมื่อเรียงด้วย <code>selection_sort</code> ผลลัพธ์คือข้อใด?', opts: ['<code>1, 4₁, 4₂</code>','<code>1, 4₂, 4₁</code>','<code>4₁, 4₂, 1</code>','<code>4₂, 4₁, 1</code>'], ans: 1, s: 'รอบ `i=0`: Min คือ `1` (idx 2) สลับ <code>4₁</code> กับ <code>1</code> → ได้ <strong>`1, 4₂, 4₁`</strong> (`4₁` ถูกดีดข้าม `4₂` ไปหลัง → <strong>ไม่ Stable!</strong>)', d: 'นี่คือตัวอย่างค้านมาตรฐานที่พิสูจน์ว่า Selection Sort ไม่ใช่ Stable Sort' },
+      { id: 23, cat: 'sort', ref: 'แนวข้อ 16 (Insertion Sort ปรับอาร์เรย์ใหม่)', q: 'ใช้ <code>insertion_sort</code> (`for i = 1 to n-1`) กับ <code>A = {7, 3, 5, 8, 2, 4}</code> ($n=6$) เมื่อจบลูปนอกรอบ <code>i = 4</code> อาร์เรย์จะเป็นอย่างไร?', opts: ['<code>2 3 5 7 8 4</code>','<code>2 3 4 5 7 8</code>','<code>3 5 7 2 8 4</code>','<code>3 5 7 8 2 4</code>'], ans: 0, s: 'จบรอบ `i = 4` แปลว่า 5 ตัวแรก (`A[0..4]` = `{7,3,5,8,2}`) ถูกเรียงเรียบร้อยแล้วเป็น <strong>`2 3 5 7 8`</strong> ส่วนตัวสุดท้าย `4` ยังไม่แตะ!', d: 'ตอบ `2 3 5 7 8 4` (ต้องระวัง index 0-based: `i = 4` คือตัวที่ 5)' },
+      { id: 24, cat: 'sort', ref: 'แนวข้อ 17 (นับ shift ของ Insertion Sort)', q: 'จากโค้ด <code>insertion_sort</code> ถ้า <code>A = {4, 2, 5, 1}</code> คำสั่งเลื่อนข้อมูล <code>A[j+1] = A[j]</code> ทำงานทั้งหมดกี่ครั้ง?', opts: ['3 ครั้ง','4 ครั้ง','5 ครั้ง','6 ครั้ง'], ans: 1, s: 'จำนวนครั้งเลื่อนของ Insertion Sort = จำนวน <strong>Inversions</strong>: `(4,2), (4,1), (2,1), (5,1)` = <strong>4 ครั้ง</strong>!', d: '`i=1(2)` เลื่อน 1 (`4`), `i=2(5)` เลื่อน 0, `i=3(1)` เลื่อน 3 (`5,4,2`) รวม 1+0+3 = 4 ครั้ง' },
+      { id: 25, cat: 'sort', ref: 'แนวข้อ 18 & 20 (Best Case ของ Basic Sort)', q: 'สำหรับข้อมูลที่ <strong>เรียงจากน้อยไปมากอยู่แล้ว</strong> อัลกอริทึมใดใน 3 ตัวนี้ (ตามโค้ดในเอกสาร) ใช้เวลาเพียง <strong>$\\Theta(n)$</strong>?', opts: ['Bubble Sort (แบบไม่มี flag หยุด)','Selection Sort','Insertion Sort','ใช้เวลา $\\Theta(n)$ ทั้ง 3 ตัว'], ans: 2, s: '<strong>Insertion Sort</strong> ตัวเดียว! เพราะลูป `while` เช็กเงื่อนไขแล้วหลุดทันทีทุกรอบ (เทียบแค่ $n - 1$ ครั้ง)!', d: 'Bubble Sort (แบบไม่มี flag) และ Selection Sort ยังคงวน $\\Theta(n^2)$ เหมือนเดิม' },
+      { id: 26, cat: 'sort', ref: 'แนวตอนที่ 2 ข้อ 6(ก) (ระบุอัลกอริทึมจากสถานะ)', q: 'เรียงอาร์เรย์ตั้งต้น <code>[7, 4, 9, 2, 6, 1]</code> พบว่าหลังรอบที่ 2 ได้ <code>[4, 7, 9, 2, 6, 1]</code> และหลังรอบที่ 3 ได้ <code>[2, 4, 7, 9, 6, 1]</code> นักศึกษาใช้อัลกอริทึมใด?', opts: ['Bubble Sort','Selection Sort','Insertion Sort','Shell Sort'], ans: 2, s: 'สังเกต 4 ตัวหน้า <code>[2, 4, 7, 9]</code> เรียงแล้ว แต่ <code>1</code> (ค่าน้อยสุด) ยังอยู่ท้าย และ <code>9</code> (ค่ามากสุด) ยังไม่ลอยไปท้าย → <strong>Insertion Sort</strong>!', d: 'ไม่ใช่ Bubble (ไม่งั้น `9` ต้องอยู่ท้ายแล้ว) และไม่ใช่ Selection (ไม่งั้น `1` ต้องมาอยู่หน้าสุดตั้งแต่รอบ 1 แล้ว)' },
+      { id: 27, cat: 'sort', ref: 'แนวตอนที่ 2 ข้อ 5(ข) (ตำแหน่งที่ล็อกแน่นอน)', q: 'หลังจบ <strong>3 รอบแรก</strong> ของ Bubble Sort, Selection Sort และ Insertion Sort บนอาร์เรย์ขนาด 6 ตัว ส่วนใดที่อยู่ใน <strong>ตำแหน่งสุดท้ายแน่นอนแล้ว</strong>?', opts: ['Bubble: 3 ตัวหลังสุด · Selection: 3 ตัวหน้าสุด · Insertion: ยังไม่มีช่องใดการันตีตำแหน่งสุดท้ายแน่นอน','Bubble: 3 ตัวหน้าสุด · Selection: 3 ตัวหลังสุด · Insertion: 3 ตัวหน้าสุด','ทั้ง 3 ตัวล็อก 3 ตัวหน้าสุดแน่นอน','Insertion ล็อก 4 ตัวหน้าสุดแน่นอน'], ans: 0, s: 'Bubble ล็อก <strong>3 ตัวมากสุดไว้ท้าย</strong> · Selection ล็อก <strong>3 ตัวน้อยสุดไว้หน้า</strong> · Insertion แค่เรียง 4 ตัวหน้ากันเอง (ถ้าตัวท้ายเป็นเลขน้อยสุด มันจะดันทุกตัวเลื่อนไปหมด!)', d: 'ข้อนี้เป็นจุดออกสอบความเข้าใจที่สำคัญมากในตอนที่ 2 ข้อ 5(ข)!' },
+      { id: 28, cat: 'sort', ref: 'เสริมประยุกต์ (ข้อมูลเกือบเรียงแล้ว)', q: 'กับอาร์เรย์เกือบเรียงแล้ว <code>[1, 2, 3, 5, 4, 6]</code> ($n=6$) <strong>Insertion Sort</strong> เปรียบเทียบ <code>A[j] &gt; v</code> ทั้งหมดกี่ครั้ง?', opts: ['5 ครั้ง','6 ครั้ง','15 ครั้ง','30 ครั้ง'], ans: 1, s: 'เทียบสำเร็จ 1 ครั้ง (`5>4`) + เทียบเพื่อหลุดลูป `while` รอบละ 1 ครั้ง (5 รอบ: `i=1..5`) = <strong>6 ครั้ง</strong>!', d: 'น้อยกว่า Selection Sort (15 ครั้ง) และ Bubble Sort ปกติ (30 ครั้ง) หลายเท่า' },
+
+      // ==================== หมวด 3: Shell Sort & โจทย์ประยุกต์ (29–35) ====================
+      { id: 29, cat: 'shell', ref: 'แนวตอนที่ 2 ข้อ 7(ก) (Shell Sort ปรับอาร์เรย์ใหม่)', q: '<strong>Shell Sort:</strong> เรียง <code>A = [8, 4, 9, 2, 7, 1]</code> ด้วย $k = n/2 = 3$ สมาชิกของกลุ่มย่อยทั้ง 3 กลุ่ม (index และค่าก่อนเรียง) คือข้อใด?', opts: ['กลุ่ม 1: (0,3)=[8,2], กลุ่ม 2: (1,4)=[4,7], กลุ่ม 3: (2,5)=[9,1]','กลุ่ม 1: (0,1)=[8,4], กลุ่ม 2: (2,3)=[9,2], กลุ่ม 3: (4,5)=[7,1]','กลุ่ม 1: (0,2,4)=[8,9,7], กลุ่ม 2: (1,3,5)=[4,2,1]','กลุ่ม 1: (0,3)=[8,9], กลุ่ม 2: (1,4)=[4,2], กลุ่ม 3: (2,5)=[7,1]'], ans: 0, s: 'ห่างกัน $k = 3$ ตำแหน่ง → `(0, 3)`, `(1, 4)`, `(2, 5)` ได้ `[8,2]`, `[4,7]`, `[9,1]` → ตอบ <strong>A</strong>!', d: 'ใน Shell Sort กลุ่มย่อยที่ $g$ ประกอบด้วย index `g, g+k, g+2k, ...`' },
+      { id: 30, cat: 'shell', ref: 'แนวตอนที่ 2 ข้อ 7(ก) (ผลหลังจบรอบ k=3)', q: 'จากข้อ 29 <code>A = [8, 4, 9, 2, 7, 1]</code> หลังเรียงแต่ละกลุ่มย่อยของรอบ <strong>$k = 3$</strong> เสร็จสิ้น อาร์เรย์จะเป็นอย่างไร และเลื่อนข้อมูลไปกี่ครั้ง?', opts: ['<code>[2, 4, 1, 8, 7, 9]</code>, เลื่อน 2 ครั้ง','<code>[2, 4, 1, 7, 8, 9]</code>, เลื่อน 3 ครั้ง','<code>[1, 2, 4, 7, 8, 9]</code>, เลื่อน 5 ครั้ง','<code>[2, 7, 1, 8, 4, 9]</code>, เลื่อน 2 ครั้ง'], ans: 0, s: '`[8,2]→[2,8]` (1 ครั้ง), `[4,7]→[4,7]` (0), `[9,1]→[1,9]` (1 ครั้ง) → ได้ <strong>`[2, 4, 1, 8, 7, 9]` (เลื่อน 2 ครั้ง)</strong>!', d: 'สังเกตว่าเลขน้อย (`2, 1`) กระโดดข้ามมาอยู่ครึ่งหน้า และเลขมาก (`8, 9`) กระโดดไปครึ่งหลังทันที' },
+      { id: 31, cat: 'shell', ref: 'แนวตอนที่ 2 ข้อ 7(ข) (ผลหลังรอบ k=1 & รวม shift)', q: 'ต่อจากข้อ 30: นำ <code>[2, 4, 1, 8, 7, 9]</code> มาเรียงรอบ <strong>$k = 1$</strong> (Insertion Sort) ต้องเลื่อนข้อมูลในรอบ $k=1$ กี่ครั้ง และรวมทั้งสองรอบ ($k=3$ และ $k=1$) เลื่อนทั้งหมดกี่ครั้ง?', opts: ['รอบ k=1 เลื่อน 3 ครั้ง, รวมทั้งสองรอบ 5 ครั้ง','รอบ k=1 เลื่อน 2 ครั้ง, รวมทั้งสองรอบ 4 ครั้ง','รอบ k=1 เลื่อน 5 ครั้ง, รวมทั้งสองรอบ 7 ครั้ง','รอบ k=1 เลื่อน 4 ครั้ง, รวมทั้งสองรอบ 6 ครั้ง'], ans: 0, s: 'รอบ `k=1`: แทรก `1` เลื่อน `4,2` (2 ครั้ง), แทรก `7` เลื่อน `8` (1 ครั้ง) = <strong>3 ครั้ง</strong> → รวม 2 + 3 = <strong>5 ครั้ง</strong>!', d: 'หลังจบ `k=1` ได้ `[1, 2, 4, 7, 8, 9]` สมบูรณ์' },
+      { id: 32, cat: 'shell', ref: 'แนวตอนที่ 2 ข้อ 7(ค) (เทียบกับ Insertion Sort ตรง ๆ)', q: 'ถ้าใช้ <strong>Insertion Sort</strong> กับอาร์เรย์ตั้งต้น <code>A = [8, 4, 9, 2, 7, 1]</code> โดยตรง ต้องเลื่อนข้อมูลกี่ครั้ง และทำไม Shell Sort (5 ครั้ง) จึงเลื่อนน้อยกว่ามาก?', opts: ['11 ครั้ง; เพราะ Shell Sort ย้ายข้อมูลข้ามระยะไกลทีละ $k$ ช่อง ลดจำนวน Inversions ลงอย่างรวดเร็ว','9 ครั้ง; เพราะ Shell Sort ไม่ต้องเปรียบเทียบข้อมูล','15 ครั้ง; เพราะ Shell Sort ใช้ Binary Search','6 ครั้ง; ต่างกันแค่ 1 ครั้ง'], ans: 0, s: 'นับ Inversions ของ `[8,4,9,2,7,1]`: `8>(4,2,7,1)`=4, `4>(2,1)`=2, `9>(2,7,1)`=3, `2>(1)`=1, `7>(1)`=1 → รวม <strong>11 ครั้ง</strong>!', d: 'Insertion Sort ขยับได้ทีละ 1 ช่องจึงกำจัดได้แค่ 1 Inversion ต่อ 1 shift แต่ Shell Sort ขยับทีละ $k$ ช่องช่วยกำจัดหลาย Inversions ในครั้งเดียว' },
+      { id: 33, cat: 'shell', ref: 'เสริม Shell Sort (n = 8, k = 4)', q: 'เรียง <code>A = [9, 5, 8, 3, 2, 7, 4, 1]</code> ($n = 8$) ด้วย Shell Sort รอบแรก $k = 4$ หลังจบรอบ $k = 4$ อาร์เรย์จะเป็นอย่างไร?', opts: ['<code>[2, 5, 4, 1, 9, 7, 8, 3]</code>','<code>[1, 2, 3, 4, 5, 7, 8, 9]</code>','<code>[2, 5, 8, 1, 9, 7, 4, 3]</code>','<code>[5, 2, 4, 1, 9, 7, 8, 3]</code>'], ans: 0, s: 'จับคู่ `(0,4)=(9,2)→(2,9)`, `(1,5)=(5,7)→(5,7)`, `(2,6)=(8,4)→(4,8)`, `(3,7)=(3,1)→(1,3)` → ได้ <strong>`[2, 5, 4, 1, 9, 7, 8, 3]`</strong>!', d: 'แต่ละคู่ห่างกัน 4 ช่อง สลับเฉพาะคู่ที่ตัวหน้ามากกว่าตัวหลัง' },
+      { id: 34, cat: 'shell', ref: 'เสริมคุณสมบัติ Shell Sort', q: 'ข้อใดกล่าวถึง <strong>Shell Sort</strong> ได้ถูกต้อง?', opts: ['Shell Sort เป็น Stable Sort เสมอ','Shell Sort เป็น In-place ($O(1)$ space) แต่ <strong>ไม่ Stable</strong> และความเร็วขึ้นอยู่กับลำดับค่า $k$ (Gap Sequence)','Shell Sort ใช้พื้นที่เสริม $\\Theta(n)$','Shell Sort มี Worst Case เป็น $\\Theta(n\\log n)$ ทุก Gap Sequence'], ans: 1, s: 'Shell Sort สลับข้ามระยะไกล $k$ ช่องจึง <strong>ไม่ Stable</strong> แต่เป็น <strong>In-place $O(1)$</strong> และเร็วกว่า Insertion Sort มาก!', d: 'ลำดับ $k = n/2, n/4, \\dots, 1$ (Shell sequence) มี Worst Case $O(n^2)$ แต่ลำดับอย่าง Hibbard/Sedgewick ลดลงเหลือ $O(n^{3/2})$ หรือ $O(n^{4/3})$' },
+      { id: 35, cat: 'shell', ref: 'เสริมสรุปรวม Search & Sort', q: 'หากต้องค้นหาข้อมูลบ่อยมาก ($Q = 10{,}000$ ครั้ง) บนอาร์เรย์ที่ <strong>ยังไม่เรียง</strong> ขนาด $n = 1{,}000$ ตัว (ข้อมูลไม่เปลี่ยนแปลง) วิธีใดคุ้มค่าที่สุด?', opts: ['ใช้ Sequential Search ทุกครั้ง ($10^7$ ครั้ง)','เรียงครั้งเดียวด้วย $O(n\\log n)$ แล้วใช้ Binary Search ทุกครั้ง ($\\approx 10^4 + 10^5$ ครั้ง)','ใช้ Binary Search ตรง ๆ โดยไม่ต้องเรียง','ใช้ Interpolation Search โดยไม่ต้องเรียง'], ans: 1, s: 'เรียงครั้งเดียว $n\\lg n \\approx 10^4$ + ค้นหา $10^4 \\times 10 = 10^5$ รวม $\\approx 1.1 \\times 10^5$ เร็วกว่า Sequential ($10^7$) เกือบ 100 เท่า!', d: 'การ Pre-sort เพื่อเปิดทางให้ใช้ Binary Search คุ้มค่ามากเมื่อจำนวน Query มีมาก' }
+    ];
+
+    // =========================================================================
+    // STATE & RENDERING
+    // =========================================================================
+    let state = {
+      mode: 'practice',
+      userAnswers: {},
+      scratch: {},
+      examSubmitted: false,
+      categoryFilter: 'all',
+      activeIds: QUESTIONS.map(q => q.id)
+    };
+
+    function escapeHtml(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+    function highlightCode(raw) {
+      return escapeHtml(raw)
+        .replace(/\b(\d+)\b/g, '<span class="text-amber-300">$1</span>')
+        .replace(/\b(int|void|for|while|if|else|return)\b/g, '<span class="text-emerald-300 font-semibold">$1</span>');
+    }
+
+    function renderMath() {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false },
+            { left: '\\(', right: '\\)', display: false },
+            { left: '\\[', right: '\\]', display: true }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    function getActiveQuestions() { return QUESTIONS.filter(q => state.activeIds.includes(q.id)); }
+    function getFilteredQuestions() {
+      const base = getActiveQuestions();
+      if (state.categoryFilter === 'all') return base;
+      if (state.categoryFilter === 'wrong') return base.filter(q => state.userAnswers[q.id] !== undefined && state.userAnswers[q.id] !== q.ans);
+      return base.filter(q => q.cat === state.categoryFilter);
+    }
+    function isRevealed(q) { return state.mode === 'practice' ? state.userAnswers[q.id] !== undefined : state.examSubmitted; }
+
+    function setMode(m) {
+      if (state.mode === m) return;
+      state.mode = m;
+      state.examSubmitted = false;
+      document.getElementById('btn-mode-practice').classList.toggle('is-active', m === 'practice');
+      document.getElementById('btn-mode-exam').classList.toggle('is-active', m === 'exam');
+      const pill = document.getElementById('nav-status-pill');
+      pill.textContent = m === 'practice' ? 'โหมดฝึกทำ' : 'โหมดสอบจำลอง';
+      pill.className = m === 'practice'
+        ? 'text-xs font-heading font-semibold px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-800'
+        : 'text-xs font-heading font-semibold px-2 py-0.5 rounded-md bg-amber-50 text-amber-800';
+      if (state.categoryFilter === 'wrong') state.categoryFilter = 'all';
+      renderAll();
+    }
+
+    function setCategoryFilter(c) {
+      state.categoryFilter = c;
+      ['all','search','sort','shell','wrong'].forEach(k => {
+        const el = document.getElementById(`cat-${k}`);
+        if (el) el.setAttribute('aria-selected', String(k === c));
+      });
+      renderQuestions();
+      renderMath();
+    }
+
+    function selectOption(qId, idx) {
+      if (state.mode === 'practice') {
+        if (state.userAnswers[qId] !== undefined) return;
+        state.userAnswers[qId] = idx;
+      } else {
+        if (state.examSubmitted) return;
+        state.userAnswers[qId] = idx;
+      }
+      renderAll();
+    }
+
+    function saveScratch(qId, val) { state.scratch[qId] = val; }
+
+    function submitExam() {
+      const active = getActiveQuestions();
+      const done = active.filter(q => state.userAnswers[q.id] !== undefined).length;
+      if (done < active.length) {
+        document.getElementById('confirm-modal-text').textContent = `คุณทำไปแล้ว ${done} จาก ${active.length} ข้อ (เหลืออีก ${active.length - done} ข้อ) ต้องการส่งคำตอบเลยหรือไม่?`;
+        document.getElementById('confirm-modal').classList.remove('hidden');
+        return;
+      }
+      finalizeExamSubmission();
+    }
+
+    function closeConfirmModal() { document.getElementById('confirm-modal').classList.add('hidden'); }
+    function finalizeExamSubmission() {
+      closeConfirmModal();
+      state.examSubmitted = true;
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function retryWrongQuestions() {
+      const wrongIds = getActiveQuestions().filter(q => state.userAnswers[q.id] !== undefined && state.userAnswers[q.id] !== q.ans).map(q => q.id);
+      if (!wrongIds.length) return;
+      state.activeIds = wrongIds;
+      state.userAnswers = {};
+      state.examSubmitted = false;
+      state.categoryFilter = 'all';
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetAll() {
+      state.activeIds = QUESTIONS.map(q => q.id);
+      state.userAnswers = {};
+      state.scratch = {};
+      state.examSubmitted = false;
+      state.categoryFilter = 'all';
+      ['all','search','sort','shell','wrong'].forEach(k => {
+        const el = document.getElementById(`cat-${k}`);
+        if (el) el.setAttribute('aria-selected', String(k === 'all'));
+      });
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function scrollToQuestion(qId) {
+      const q = QUESTIONS.find(x => x.id === qId);
+      if (q && state.categoryFilter !== 'all' && state.categoryFilter !== q.cat) setCategoryFilter('all');
+      setTimeout(() => {
+        const el = document.getElementById(`qcard-${qId}`);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 30);
+    }
+
+    function renderProgressAndSummary() {
+      const active = getActiveQuestions();
+      const total = active.length;
+      const done = active.filter(q => state.userAnswers[q.id] !== undefined).length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      document.getElementById('progress-bar').style.width = `${pct}%`;
+      document.getElementById('progress-text').textContent = `ทำแล้ว ${done} / ${total} ข้อ`;
+      document.getElementById('exam-submit-box').classList.toggle('hidden', !(state.mode === 'exam' && !state.examSubmitted));
+
+      const showSum = (state.mode === 'exam' && state.examSubmitted) || (state.mode === 'practice' && done === total && total > 0);
+      const sumEl = document.getElementById('summary-section');
+      const wrongTab = document.getElementById('cat-wrong');
+      if (!showSum) { sumEl.classList.add('hidden'); wrongTab.classList.add('hidden'); return; }
+
+      sumEl.classList.remove('hidden');
+      const ok = active.filter(q => state.userAnswers[q.id] === q.ans).length;
+      const wrong = total - ok;
+      document.getElementById('score-number').textContent = ok;
+      document.getElementById('score-total').textContent = `เต็ม ${total}`;
+      document.getElementById('score-title').textContent = ok / total >= 0.8
+        ? `ยอดเยี่ยมมาก! ได้ ${ok}/${total} (${Math.round(ok/total*100)}%) พร้อมส่งการบ้านและสอบจริง!`
+        : `ได้ ${ok}/${total} (${Math.round(ok/total*100)}%) — กดทำเฉพาะข้อที่ผิดซ้ำเพื่อเก็บให้เต็ม!`;
+      document.getElementById('btn-retry-wrong').classList.toggle('hidden', wrong === 0);
+      wrongTab.classList.toggle('hidden', wrong === 0);
+      if (wrong > 0) wrongTab.textContent = `เฉพาะข้อที่ผิด (${wrong})`;
+    }
+
+    function renderNavigator() {
+      const active = getActiveQuestions();
+      document.getElementById('navigator-heading').textContent = `แผนผังข้อสอบ (${active.length} ข้อ)`;
+      document.getElementById('navigator-grid').innerHTML = active.map(q => {
+        const ans = state.userAnswers[q.id];
+        const rev = isRevealed(q);
+        let cls = 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100';
+        if (ans !== undefined) {
+          if (!rev) cls = 'bg-emerald-700 text-white border-emerald-700 font-semibold';
+          else if (ans === q.ans) cls = 'bg-emerald-600 text-white border-emerald-600 font-semibold';
+          else cls = 'bg-rose-500 text-white border-rose-500 font-semibold';
+        } else if (rev) cls = 'bg-rose-100 text-rose-800 border-rose-300 font-semibold';
+        return `<button type="button" onclick="scrollToQuestion(${q.id})" class="h-8 rounded-lg border text-xs font-mono transition cursor-pointer ${cls}">${q.id}</button>`;
+      }).join('');
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById('questions-container');
+      const list = getFilteredQuestions();
+      const LABELS = ['A', 'B', 'C', 'D'];
+      if (!list.length) {
+        container.innerHTML = `<div class="rounded-2xl bg-white border border-slate-200 p-10 text-center"><p class="text-slate-600 font-heading text-sm">ไม่พบข้อสอบในตัวกรองที่เลือก</p><button type="button" onclick="setCategoryFilter('all')" class="mt-3 px-4 py-2 rounded-xl bg-emerald-800 text-white text-xs font-heading font-semibold cursor-pointer">แสดงทั้งหมด</button></div>`;
+        return;
+      }
+
+      container.innerHTML = list.map(q => {
+        const userAns = state.userAnswers[q.id];
+        const rev = isRevealed(q);
+        const ok = userAns === q.ans;
+        const ring = rev ? (ok ? 'border-emerald-400 ring-1 ring-emerald-100' : 'border-rose-400 ring-1 ring-rose-100') : '';
+        const codeHtml = q.code ? `<pre class="my-3 p-3.5 rounded-xl bg-slate-900 text-slate-100 font-mono text-xs sm:text-sm overflow-x-auto leading-relaxed"><code>${highlightCode(q.code)}</code></pre>` : '';
+
+        const optsHtml = q.opts.map((optText, idx) => {
+          const sel = userAns === idx;
+          const cor = idx === q.ans;
+          let wrap = 'bg-white border-slate-200 cursor-pointer';
+          let badge = 'bg-slate-100 text-slate-700 border-slate-200';
+          let tag = '';
+          if (!rev) {
+            if (sel) { wrap = 'bg-emerald-50 border-emerald-700 ring-1 ring-emerald-700 cursor-pointer'; badge = 'bg-emerald-700 text-white border-emerald-700'; }
+          } else {
+            if (cor) { wrap = 'disabled bg-emerald-50 border-emerald-600 cursor-default'; badge = 'bg-emerald-700 text-white border-emerald-700'; tag = '<span class="ml-auto text-xs font-heading font-semibold text-emerald-800 shrink-0">ถูก ✓</span>'; }
+            else if (sel) { wrap = 'disabled bg-rose-50 border-rose-500 cursor-default'; badge = 'bg-rose-600 text-white border-rose-600'; tag = '<span class="ml-auto text-xs font-heading font-semibold text-rose-800 shrink-0">ที่เลือก ✕</span>'; }
+            else { wrap = 'disabled bg-slate-50/70 border-slate-200 opacity-65 cursor-default'; }
+          }
+          return `<button type="button" onclick="selectOption(${q.id}, ${idx})" class="option-card w-full text-left p-3 border flex items-center gap-3 ${wrap}" ${rev ? 'disabled' : ''}>
+            <span class="w-7 h-7 rounded-lg border font-heading font-bold text-xs flex items-center justify-center shrink-0 ${badge}">${LABELS[idx]}</span>
+            <span class="min-w-0 flex-1 break-words text-sm text-slate-800 leading-snug">${optText}</span>${tag}
+          </button>`;
+        }).join('');
+
+        const expHtml = rev ? `
+          <div class="mt-3.5 space-y-2">
+            <div class="shortcut-box p-3.5 text-sm text-amber-950 leading-relaxed">
+              <div class="font-heading font-bold text-amber-900 text-xs uppercase mb-0.5">เฉลยลัด / ไล่รอบไว · ตอบ ${LABELS[q.ans]}</div>
+              <div>${q.s}</div>
+            </div>
+            <div class="detail-box p-3.5 text-sm text-slate-700 leading-relaxed">
+              <div class="font-heading font-bold text-emerald-950 text-xs uppercase mb-0.5">เฉลยละเอียด · ${ok ? 'ตอบถูกต้อง!' : 'ทบทวนแนวคิด'}</div>
+              <div>${q.d}</div>
+            </div>
+          </div>` : '';
+
+        return `<article id="qcard-${q.id}" class="q-card p-5 sm:p-6 ${ring}">
+          <div class="flex flex-wrap items-center gap-2 mb-2.5">
+            <span class="px-2.5 py-0.5 rounded-lg bg-emerald-800 text-white font-mono font-bold text-xs">ข้อ ${q.id}</span>
+            <span class="text-xs font-heading font-medium text-slate-500">${CAT_LABELS[q.cat]} · ${q.ref}</span>
+          </div>
+          <div class="text-base font-medium text-slate-900 leading-relaxed">${q.q}</div>
+          ${codeHtml}
+          <div class="mt-3">
+            <label for="sc-${q.id}" class="block text-xs font-heading font-semibold text-slate-500 mb-1">ช่องทดไล่รอบอาร์เรย์ / แทนสูตร (ไม่บังคับ):</label>
+            <textarea id="sc-${q.id}" rows="2" oninput="saveScratch(${q.id}, this.value)" placeholder="ทดค่า l, r, mid หรือไล่สถานะอาร์เรย์ทีละรอบที่นี่..." class="w-full rounded-xl border border-slate-200 bg-[#fafaf7] px-3 py-2 text-xs sm:text-sm text-slate-800 focus:bg-white resize-y">${escapeHtml(state.scratch[q.id] || '')}</textarea>
+          </div>
+          <div class="mt-3.5 space-y-2">${optsHtml}</div>
+          ${expHtml}
+        </article>`;
+      }).join('');
+    }
+
+    function renderAll() {
+      renderProgressAndSummary();
+      renderNavigator();
+      renderQuestions();
+      renderMath();
+    }
+
+    window.addEventListener('DOMContentLoaded', renderAll);
+    window.addEventListener('load', renderMath);
+  </script>
+</body>
+</html>

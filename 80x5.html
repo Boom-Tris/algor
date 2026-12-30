@@ -1,0 +1,699 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>คลังข้อสอบระดับข้อสอบจริง 80 ข้อ | การวิเคราะห์ประสิทธิภาพ (40) & การค้นหาและเรียงลำดับ (40)</title>
+  <meta name="description" content="แบบทดสอบเก็งข้อสอบจริงระดับยาก 80 ข้อ แบ่งเป็น 2 หัวข้อใหญ่: การวิเคราะห์ประสิทธิภาพ (40 ข้อ) และการค้นหาและเรียงลำดับพร้อมไล่รอบ Sort จริง (40 ข้อ) เฉลยลัดตามที่อาจารย์สอนและเฉลยละเอียดทุกข้อ" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Prompt, Sarabun, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Sarabun', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            display: ['Prompt', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f5f4ef;
+      --surface: #ffffff;
+      --ink: #1b2925;
+      --muted: #647069;
+      --line: #dedfd7;
+      --green: #355747;
+      --green-dark: #233d32;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+
+    h1, h2, h3, h4, .font-heading {
+      font-family: 'Prompt', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    .katex { font-size: 1.03em; }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+
+    .site-header { background: rgba(255, 255, 255, 0.97); border-color: var(--line); }
+    .page-shell { max-width: 1220px; }
+
+    .brand-mark {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: var(--green-dark); color: #f8f6ee;
+      font: 600 14px/1 'JetBrains Mono', monospace;
+    }
+
+    .mode-switch { background: #f2f1eb; border-color: var(--line); }
+    .mode-btn { min-height: 36px; border-radius: 8px; color: #526058; cursor: pointer; }
+    .mode-btn.is-active { background: #fff; color: var(--green-dark); box-shadow: 0 1px 3px rgba(27,41,37,.14); }
+
+    .hero-panel { border-radius: 18px; background: var(--green-dark); color: #f7f6f0; padding: 26px 30px; }
+
+    .cat-tabs {
+      display: flex; flex-wrap: wrap; gap: 5px; padding: 5px;
+      border: 1px solid var(--line); border-radius: 12px; background: #eeede7;
+    }
+    .cat-tab {
+      min-height: 36px; padding: 6px 12px; border: 0; border-radius: 8px;
+      background: transparent; color: #556159; font: 500 12.5px/1.35 'Prompt', sans-serif;
+      cursor: pointer; transition: background .14s ease, color .14s ease;
+    }
+    .cat-tab:hover { color: var(--green-dark); }
+    .cat-tab[aria-selected="true"] { background: #fff; color: var(--green-dark); box-shadow: 0 1px 3px rgba(27,41,37,.12); }
+
+    .question-card {
+      background: #fff; border: 1px solid var(--line); border-radius: 16px;
+      box-shadow: 0 2px 8px rgba(27,41,37,.04); scroll-margin-top: 112px;
+    }
+
+    .option-card {
+      min-height: 48px; border-radius: 10px;
+      transition: border-color .15s ease, background .15s ease, transform .15s ease;
+    }
+    .option-card:not(.disabled):hover { border-color: #7c9486; background: #f5f8f4; transform: translateY(-1px); }
+
+    .shortcut-box { border: 1px solid #e6d5a8; border-radius: 11px; background: #fdf9ec; }
+    .detail-box { border: 1px solid #d5e1d7; border-radius: 11px; background: #f1f5f0; }
+
+    button:focus-visible { outline: 3px solid #a47737; outline-offset: 2px; }
+
+    @media (max-width: 767px) { .hero-panel { padding: 20px 16px; } }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-emerald-100 selection:text-emerald-950">
+
+  <!-- Sticky Header -->
+  <header class="site-header sticky top-0 z-30 border-b">
+    <div class="page-shell mx-auto px-4 sm:px-6 lg:px-8 py-3">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="brand-mark flex items-center justify-center shrink-0" aria-hidden="true">80Q</div>
+          <div>
+            <div class="text-base sm:text-lg font-bold text-slate-900 leading-tight font-heading">
+              คลังเก็งข้อสอบจริงระดับยาก 80 ข้อ (พลัง 5x · ประยุกต์ &amp; ไล่รอบ Sort)
+            </div>
+            <p class="text-xs sm:text-sm text-slate-500">
+              การวิเคราะห์ประสิทธิภาพ (40 ข้อ) + การค้นหาและเรียงลำดับ (40 ข้อ) · เฉลยลัดตามอาจารย์สอน &amp; เฉลยละเอียด
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="mode-switch inline-flex rounded-xl p-1 border" role="group" aria-label="โหมดการทำข้อสอบ">
+            <button id="btn-mode-practice" type="button" onclick="setMode('practice')" class="mode-btn px-3 py-1.5 text-xs font-heading font-semibold is-active">
+              โหมดฝึกทำ (เฉลยทันที)
+            </button>
+            <button id="btn-mode-exam" type="button" onclick="setMode('exam')" class="mode-btn px-3 py-1.5 text-xs font-heading font-semibold">
+              โหมดสอบจำลอง (ส่งตอนจบ)
+            </button>
+          </div>
+          <button type="button" onclick="toggleCheatSheet()" class="px-3 py-2 rounded-xl text-xs font-heading font-semibold bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 cursor-pointer">
+            โพยสูตร &amp; ไล่ Sort
+          </button>
+          <button type="button" onclick="resetAll()" class="px-3 py-2 rounded-xl text-xs font-heading font-medium bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 cursor-pointer">
+            เริ่มใหม่
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="mt-2.5 flex items-center gap-3">
+        <div class="h-1.5 flex-1 rounded-full bg-slate-200 overflow-hidden">
+          <div id="progress-bar" class="h-full bg-emerald-700 transition-all duration-300 rounded-full" style="width: 0%"></div>
+        </div>
+        <span id="progress-text" class="text-xs font-heading font-semibold text-slate-600 whitespace-nowrap">ทำแล้ว 0 / 80 ข้อ</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="page-shell flex-1 w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- Hero -->
+    <section class="hero-panel mb-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-end">
+        <div class="lg:col-span-9">
+          <p class="font-mono text-xs tracking-widest text-amber-300 uppercase">HARD EXAM SIMULATION · 80 APPLIED &amp; TRACE QUESTIONS</p>
+          <h1 class="mt-1.5 text-2xl sm:text-3xl font-bold leading-snug font-heading">
+            ชุดเก็งข้อสอบจริง 80 ข้อจัดเต็ม (คำนวณยาก · ไล่ Loop · ไล่รอบ Quicksort / Heap / Merge)
+          </h1>
+          <p class="mt-2 text-sm sm:text-base text-emerald-100/90 leading-relaxed max-w-3xl">
+            อัปเกรดความยากจากชุด 32 ข้อเดิมเป็น <strong>80 ข้อระดับข้อสอบจริง</strong> แบ่งเป็น 2 หัวข้อใหญ่หัวข้อละ 40 ข้อ: <strong>(1) การวิเคราะห์ประสิทธิภาพ (ข้อ 1–40)</strong> เน้นลูปซ้อนโหด, ซัมเมชั่นประยุกต์, ฟังก์ชันหลอก, Recurrence &amp; Master Theorem และ <strong>(2) การค้นหาและเรียงลำดับ (ข้อ 41–80)</strong> เน้นไล่รอบอาร์เรย์จริงทีละรอบของ Insertion, Selection, Bubble, Merge, Lomuto/Hoare Quicksort, Heap, Binary Search และ Counting/Radix Sort!
+          </p>
+        </div>
+        <div class="lg:col-span-3 lg:border-l lg:border-white/20 lg:pl-6 flex lg:block items-baseline gap-4 pt-3 lg:pt-0 border-t border-white/20 lg:border-t-0">
+          <div class="font-mono text-3xl sm:text-4xl font-semibold text-amber-300">80 ข้อ</div>
+          <div class="text-xs sm:text-sm text-emerald-100 mt-1">วิเคราะห์ประสิทธิภาพ 40 ข้อ<br>ค้นหา &amp; เรียงลำดับ 40 ข้อ</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Summary Banner -->
+    <section id="summary-section" class="hidden mb-5 rounded-2xl bg-white border border-slate-200 p-5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div class="flex items-center gap-4">
+          <div class="w-16 h-16 rounded-2xl bg-emerald-50 border-2 border-emerald-300 flex flex-col items-center justify-center shrink-0">
+            <span id="score-number" class="text-2xl font-heading font-bold text-emerald-800">0</span>
+            <span id="score-total" class="text-[11px] font-heading text-emerald-600">เต็ม 80</span>
+          </div>
+          <div>
+            <span class="inline-flex px-2.5 py-0.5 rounded-full text-xs font-heading font-semibold bg-emerald-100 text-emerald-800 mb-1">สรุปผลการทำข้อสอบ</span>
+            <h2 id="score-title" class="text-base sm:text-lg font-bold text-slate-900 font-heading">คะแนนรวมของคุณ</h2>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button id="btn-retry-wrong" type="button" onclick="retryWrongQuestions()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-heading font-semibold bg-rose-600 hover:bg-rose-700 text-white cursor-pointer">ทำเฉพาะข้อที่ผิดซ้ำ</button>
+          <button type="button" onclick="resetAll()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-heading font-semibold bg-slate-900 hover:bg-slate-800 text-white cursor-pointer">เริ่มทำใหม่ทั้งหมด</button>
+        </div>
+      </div>
+      <div id="category-breakdown" class="mt-4 pt-4 border-t border-slate-100 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5"></div>
+    </section>
+
+    <!-- Filter Bar -->
+    <div class="mb-5">
+      <div class="cat-tabs" role="tablist" aria-label="กรองตามหมวดข้อสอบ">
+        <button id="cat-all" type="button" role="tab" aria-selected="true" onclick="setCategoryFilter('all')" class="cat-tab">ทั้งหมด (80)</button>
+        <button id="cat-1A" type="button" role="tab" aria-selected="false" onclick="setCategoryFilter('1A')" class="cat-tab">1A: ลูปซ้อน &amp; ซัมเมชั่น (15)</button>
+        <button id="cat-1B" type="button" role="tab" aria-selected="false" onclick="setCategoryFilter('1B')" class="cat-tab">1B: O,Ω,Θ &amp; ฟังก์ชันโหด (13)</button>
+        <button id="cat-1C" type="button" role="tab" aria-selected="false" onclick="setCategoryFilter('1C')" class="cat-tab">1C: Recurrence &amp; Master (12)</button>
+        <button id="cat-2A" type="button" role="tab" aria-selected="false" onclick="setCategoryFilter('2A')" class="cat-tab">2A: ไล่รอบ Basic/Merge Sort (12)</button>
+        <button id="cat-2B" type="button" role="tab" aria-selected="false" onclick="setCategoryFilter('2B')" class="cat-tab">2B: ไล่รอบ Quicksort (12)</button>
+        <button id="cat-2C" type="button" role="tab" aria-selected="false" onclick="setCategoryFilter('2C')" class="cat-tab">2C: ไล่รอบ Heap (8)</button>
+        <button id="cat-2D" type="button" role="tab" aria-selected="false" onclick="setCategoryFilter('2D')" class="cat-tab">2D: Binary Search &amp; Linear Sort (8)</button>
+        <button id="cat-wrong" type="button" role="tab" aria-selected="false" onclick="setCategoryFilter('wrong')" class="cat-tab hidden text-rose-700">เฉพาะข้อที่ผิด</button>
+      </div>
+    </div>
+
+    <!-- 2-Column Layout -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div id="questions-container" class="lg:col-span-8 space-y-5"></div>
+
+      <aside class="lg:col-span-4 lg:sticky lg:top-28 space-y-4">
+        <div class="rounded-2xl bg-white border border-slate-200 p-4 sm:p-5">
+          <div class="flex items-center justify-between mb-2.5">
+            <h3 id="navigator-heading" class="text-sm font-bold text-slate-900 font-heading">แผนผังข้อสอบ (1–80)</h3>
+            <span id="nav-status-pill" class="text-xs font-heading font-semibold px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-800">โหมดฝึกทำ</span>
+          </div>
+          <div id="nav-legend" class="flex flex-wrap items-center gap-3 text-xs text-slate-500 mb-3 pb-2.5 border-b border-slate-100"></div>
+          <div id="navigator-grid" class="grid grid-cols-8 sm:grid-cols-10 lg:grid-cols-8 gap-1 max-h-[52vh] overflow-y-auto pr-1"></div>
+          <div id="exam-submit-box" class="hidden mt-4 pt-4 border-t border-slate-100">
+            <button type="button" onclick="submitExam()" class="w-full py-2.5 px-4 rounded-xl bg-emerald-800 hover:bg-emerald-950 text-white font-heading font-semibold text-sm cursor-pointer">
+              ส่งคำตอบทั้งหมดและตรวจคะแนน
+            </button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="mt-12 border-t border-slate-200 bg-white/70 py-5 text-center text-xs sm:text-sm text-slate-500">
+    คลังเก็งข้อสอบจริงระดับยาก 80 ข้อ · การวิเคราะห์ประสิทธิภาพ (40 ข้อ) &amp; การค้นหาและเรียงลำดับ (40 ข้อ)
+  </footer>
+
+  <!-- Quick Cheat Sheet Modal -->
+  <div id="cheat-modal" class="hidden fixed inset-0 z-50 bg-slate-900/55 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="cheat-title">
+    <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[88vh] flex flex-col overflow-hidden shadow-2xl border border-slate-200">
+      <div class="bg-emerald-950 text-white px-5 py-3.5 flex items-center justify-between gap-3">
+        <div>
+          <p class="font-mono text-[11px] text-emerald-300">HARD EXAM CHEAT SHEET</p>
+          <h2 id="cheat-title" class="text-base sm:text-lg font-bold font-heading">โพยสูตรคำนวณเร็ว &amp; กฎไล่รอบ Sort ในห้องสอบ</h2>
+        </div>
+        <button type="button" onclick="toggleCheatSheet()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-heading font-semibold cursor-pointer">ปิด ✕</button>
+      </div>
+      <div class="p-5 overflow-y-auto space-y-3.5 text-sm text-slate-700 leading-relaxed">
+        <div class="rounded-xl border border-emerald-200 bg-emerald-50 p-4">
+          <h3 class="font-bold text-emerald-950 font-heading mb-1.5">1. สูตรลัดวิเคราะห์ประสิทธิภาพ</h3>
+          <ul class="list-disc pl-5 space-y-1">
+            <li><strong>ลูปซ้อนพหุนาม:</strong> บวกกำลัง $+1$ จากในออกนอก · <strong><code>if (j % i == 0)</code></strong> ลบดีกรีลง $1$ · <strong><code>i = i * i</code></strong> ได้ $\Theta(\log\log n)$</li>
+            <li><strong>เอกลักษณ์หลอก:</strong> $n^{1/\lg n} = 2 = \Theta(1)$ · $\sqrt{2}^{\lg n} = \sqrt{n}$ · $a^{\lg n} = n^{\lg a}$ · $\lg(n!) = \Theta(n\lg n)$</li>
+            <li><strong>Master Theorem 4th Ed.:</strong> $n^{\log_b a}$ vs $f(n)$ · Case 2 รองรับ $\lg^k n \implies \Theta(n^{\log_b a}\lg^{k+1} n)$</li>
+          </ul>
+        </div>
+        <div class="rounded-xl border border-amber-200 bg-amber-50 p-4">
+          <h3 class="font-bold text-amber-950 font-heading mb-1.5">2. กฎไล่รอบ Sort ให้ไม่พลาด</h3>
+          <ul class="list-disc pl-5 space-y-1">
+            <li><strong>Insertion Sort รอบที่ $k$:</strong> $k+1$ ตัวแรกถูกเรียงแล้ว (เฉพาะสมาชิกชุดหน้า ยังไม่แตะตัวหลัง)</li>
+            <li><strong>Selection Sort รอบที่ $k$:</strong> $k$ ตัวน้อยสุดถูกสลับมาล็อกอยู่ด้านหน้าแล้ว</li>
+            <li><strong>Bubble Sort รอบที่ $k$:</strong> $k$ ตัวมากสุดลอยไปล็อกอยู่ด้านหลังสุดแล้ว</li>
+            <li><strong>Lomuto Partition:</strong> Pivot = ตัวท้ายสุด `x = A[r]`, ไล่ `j = p..r-1` ถ้า `A[j] <= x` ขยับ `i++` แล้วสลับ `A[i], A[j]` จบแล้วสลับ `A[i+1]` กับ `A[r]`</li>
+            <li><strong>Max-Heap (1-indexed):</strong> <code>PARENT=⌊i/2⌋</code>, <code>LEFT=2i</code>, <code>RIGHT=2i+1</code>, <code>BUILD-MAX-HEAP</code> เริ่มจาก <code>⌊n/2⌋ downto 1</code></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm Modal -->
+  <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200">
+      <h3 class="text-lg font-bold text-slate-900 font-heading">ยังทำข้อสอบไม่ครบทุกข้อ</h3>
+      <p id="confirm-modal-text" class="text-sm text-slate-600 mt-1.5 leading-relaxed"></p>
+      <div class="mt-6 flex items-center justify-end gap-2.5">
+        <button type="button" onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl text-sm font-heading font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">กลับไปทำต่อ</button>
+        <button type="button" onclick="finalizeExamSubmission()" class="px-4 py-2 rounded-xl text-sm font-heading font-semibold bg-emerald-800 hover:bg-emerald-950 text-white cursor-pointer">ยืนยันส่งคำตอบ</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 80 HARD EXAM-LEVEL QUESTIONS:
+    // PART 1 (1–40): การวิเคราะห์ประสิทธิภาพ (1A: 15, 1B: 13, 1C: 12)
+    // PART 2 (41–80): การค้นหาและเรียงลำดับ (2A: 12, 2B: 12, 2C: 8, 2D: 8)
+    // =========================================================================
+    const CAT_NAMES = {
+      '1A': '1A: ลูปซ้อน & ซัมเมชั่น',
+      '1B': '1B: O, Ω, Θ & ฟังก์ชันโหด',
+      '1C': '1C: Recurrence & Master',
+      '2A': '2A: ไล่รอบ Basic & Merge Sort',
+      '2B': '2B: ไล่รอบ Quicksort',
+      '2C': '2C: ไล่รอบ Heap',
+      '2D': '2D: Binary Search & Linear Sort'
+    };
+
+    const QUESTIONS = [
+      // ==================== 1A: ลูปซ้อน & ซัมเมชั่นประยุกต์ (1–15) ====================
+      { id: 1, cat: '1A', q: 'จงหาความซับซ้อนเชิงเวลา $\\Theta$ ของโค้ดลูปซ้อน 3 ชั้นต่อไปนี้:', code: 'for(i=1; i<=n; i++)\n  for(j=1; j<=i*i; j++)\n    for(k=1; k<=j; k++)\n      sum++;', opts: ['$\\Theta(n^3)$','$\\Theta(n^4)$','$\\Theta(n^5)$','$\\Theta(n^6)$'], ans: 2, s: 'บวกกำลัง $+1$ จากในออกนอก: `k`=$j$ → `j`=$(i^2)^2=i^4$ → `i`=$n^5$ → ตอบ <strong>C</strong>!', d: '$\\sum_{i=1}^{n}\\sum_{j=1}^{i^2} j = \\sum_{i=1}^{n} \\frac{i^4+i^2}{2} \\approx \\frac{n^5}{10} = \\Theta(n^5)$' },
+      { id: 2, cat: '1A', q: 'เมื่อเพิ่มเงื่อนไข <code>if (j % i == 0)</code> ดักก่อนเข้าลูป <code>k</code> ความซับซ้อนเชิงเวลาจะเปลี่ยนเป็นเท่าใด?', code: 'for(i=1; i<=n; i++)\n  for(j=1; j<=i*i; j++)\n    if(j % i == 0)\n      for(k=1; k<=j; k++)\n        sum++;', opts: ['$\\Theta(n^3)$','$\\Theta(n^4)$','$\\Theta(n^5)$','$\\Theta(n^4 \\log n)$'], ans: 1, s: '<code>if (j % i == 0)</code> ผ่านเฉพาะ $j = i, 2i, \\dots, i^2$ (หายไป 1 ดีกรีของ $i$!) → $O(n^5) \\to \\mathbf{\\Theta(n^4)}$ (ตอบ B)!', d: 'ในรอบ $i$ ลูป `k` ทำ $i + 2i + \\dots + i^2 = i \\cdot \\frac{i(i+1)}{2} = \\frac{i^3+i^2}{2}$ รวม $i=1..n$ ได้ $\\approx \\frac{n^4}{8} = \\Theta(n^4)$' },
+      { id: 3, cat: '1A', q: 'ถ้า $n = 4$ คำสั่ง <code>sum++;</code> ในโค้ดต่อไปนี้ทำงานทั้งหมด <strong>กี่ครั้งเป๊ะ ๆ</strong>?', code: 'for(i=1; i<=n; i=i+2)\n  for(j=1; j<=i*i; j++)\n    for(k=1; k<=j; k++)\n      sum++;', opts: ['11 ครั้ง','45 ครั้ง','46 ครั้ง','56 ครั้ง'], ans: 2, s: 'ยุบชั้นกลางได้ $\\frac{i^4+i^2}{2}$ แล้วเสียบ $i=1$ ได้ $1$, $i=3$ ได้ $\\frac{81+9}{2}=45$ → รวม <strong>$46$ ครั้ง</strong> (ตอบ C)!', d: 'เพราะ $i$ เพิ่มทีละ $2$ จึงวิ่งแค่ $i=1$ ($j=1\\to 1$) และ $i=3$ ($j=1..9 \\to \\frac{9\\cdot 10}{2}=45$) รวมเป็น $46$' },
+      { id: 4, cat: '1A', q: 'โค้ดลูปที่ยกกำลังสองทั้งสองชั้นต่อไปนี้มีความซับซ้อนเชิงเวลาเท่าใด?', code: 'for(i=1; i<=n; i++)\n  for(j=1; j<=i*i; j++)\n    for(k=1; k<=j*j; k++)\n      sum++;', opts: ['$\\Theta(n^5)$','$\\Theta(n^6)$','$\\Theta(n^7)$','$\\Theta(n^8)$'], ans: 2, s: '`k`=$j^2$ → ซัม `j` เป็น $(i^2)^3 = i^6$ → ซัม `i` เป็น <strong>$n^7$</strong> → ตอบ <strong>C</strong>!', d: '$\\sum_{j=1}^{i^2} j^2 = \\frac{i^2(i^2+1)(2i^2+1)}{6} \\approx \\frac{i^6}{3}$ เมื่อซัม $i=1..n$ ได้ $\\approx \\frac{n^7}{21} = \\Theta(n^7)$' },
+      { id: 5, cat: '1A', q: 'โค้ดลูปที่มีเงื่อนไข <code>i * i &lt;= n</code> ต่อไปนี้มีความซับซ้อนเชิงเวลาเท่าใด?', code: 'for(i=1; i*i<=n; i++)\n  for(j=1; j<=i; j++)\n    sum++;', opts: ['$\\Theta(\\sqrt{n})$','$\\Theta(n)$','$\\Theta(n\\sqrt{n})$','$\\Theta(n^2)$'], ans: 1, s: 'ถอดรากขอบบนเป็น $i \\le \\sqrt{n}$ → ซัม $i$ ถึง $\\sqrt{n}$ ได้ $(\\sqrt{n})^2 = \\mathbf{\\Theta(n)}$ (ตอบ B)!', d: '$\\sum_{i=1}^{\\sqrt{n}} i = \\frac{\\sqrt{n}(\\sqrt{n}+1)}{2} = \\frac{n+\\sqrt{n}}{2} = \\Theta(n)$' },
+      { id: 6, cat: '1A', q: 'จงหาความซับซ้อนเชิงเวลาของลูปที่ยกกำลังตัวเองในแต่ละรอบ (<code>i = i * i</code>):', code: 'i = 2;\nwhile(i < n) {\n  sum++;\n  i = i * i;\n}', opts: ['$\\Theta(\\log n)$','$\\Theta(\\log\\log n)$','$\\Theta(\\sqrt{n})$','$\\Theta(n)$'], ans: 1, s: 'ค่า `i` กระโดดเป็น $2^1, 2^2, 2^4, 2^8, \\dots, 2^{2^k}$ → เทค $\\log$ 2 รอบได้ <strong>$\\Theta(\\log\\log n)$</strong> (ตอบ B)!', d: 'หยุดเมื่อ $2^{2^k} \\ge n \\implies 2^k \\ge \\lg n \\implies k \\ge \\lg\\lg n$' },
+      { id: 7, cat: '1A', q: 'โค้ดลูปหารครึ่ง <code>i = i / 2</code> ซ้อนลูปใน <code>j &lt;= i</code> ต่อไปนี้ใช้เวลาเท่าใด?', code: 'for(i=n; i>=1; i=i/2)\n  for(j=1; j<=i; j++)\n    sum++;', opts: ['$\\Theta(\\log n)$','$\\Theta(n)$','$\\Theta(n\\log n)$','$\\Theta(n^2)$'], ans: 1, s: '$n + \\frac{n}{2} + \\frac{n}{4} + \\dots + 1 = \\mathbf{2n - 1 = \\Theta(n)}$ (Geometric $a = 1/2 \\lt 1$) → ตอบ <strong>B</strong>!', d: 'ดึง $n$ ออกได้ $n(1 + 1/2 + 1/4 + \\dots) \\le 2n = \\Theta(n)$ ห้ามเผลอตอบ $\\Theta(n\\log n)$!' },
+      { id: 8, cat: '1A', q: 'โค้ดลูปกระโดด <code>j = j + i</code> ต่อไปนี้ใช้เวลาเท่าใด?', code: 'for(i=1; i<=n; i++)\n  for(j=1; j<=n; j=j+i)\n    sum++;', opts: ['$\\Theta(n)$','$\\Theta(n\\log n)$','$\\Theta(n\\sqrt{n})$','$\\Theta(n^2)$'], ans: 1, s: 'ลูปในทำ $\\frac{n}{i}$ รอบ → ดึง $n$ ออกเป็น <strong>Harmonic $n\\sum\\frac{1}{i} = \\Theta(n\\log n)$</strong> (ตอบ B)!', d: '$\\sum_{i=1}^{n} \\lfloor n/i \\rfloor = n H_n = n(\\ln n + O(1)) = \\Theta(n\\log n)$' },
+      { id: 9, cat: '1A', q: 'โค้ดลูป 3 ชั้นที่ลูปในสุดคูณทีละ 2 ต่อไปนี้ใช้เวลาเท่าใด?', code: 'for(i=1; i<=n; i++)\n  for(j=1; j<=i; j++)\n    for(k=1; k<=n; k=k*2)\n      sum++;', opts: ['$\\Theta(n^2)$','$\\Theta(n^2\\log n)$','$\\Theta(n^3)$','$\\Theta(n\\log n)$'], ans: 1, s: '2 ลูปนอกได้ $\\frac{n(n+1)}{2} = \\Theta(n^2)$ × ลูปในอิสระ $\\Theta(\\log n)$ = <strong>$\\Theta(n^2\\log n)$</strong> (ตอบ B)!', d: 'ลูป `k` ไม่ขึ้นกับ `i, j` ทำ $\\lfloor\\lg n\\rfloor+1$ รอบคงที่ คูณกับลูปสามเหลี่ยม $\\Theta(n^2)$ ได้ $\\Theta(n^2\\log n)$' },
+      { id: 10, cat: '1A', q: 'โค้ดลูป <code>while</code> ที่ลดขนาดด้วยรากที่สองต่อไปนี้ใช้เวลาเท่าใด?', code: 'while(n > 2) {\n  sum++;\n  n = floor(sqrt(n));\n}', opts: ['$\\Theta(\\log n)$','$\\Theta(\\log\\log n)$','$\\Theta(\\sqrt{n})$','$\\Theta(1)$'], ans: 1, s: 'ถอดรากซ้ำคือ $n^{1/2^k} = 2$ (ตรงข้ามกับ `i = i*i`) → <strong>$\\Theta(\\log\\log n)$</strong> (ตอบ B)!', d: 'เทค $\\lg$ ได้ $\\frac{\\lg n}{2^k} = 1 \\implies 2^k = \\lg n \\implies k = \\lg\\lg n$' },
+      { id: 11, cat: '1A', q: 'โค้ดลูป 2 ตัวแปรที่เดินสวนทางกันต่อไปนี้ ทำงานทั้งหมดกี่รอบ $T(n)$?', code: 'i = 0; j = n;\nwhile(i < j) {\n  i = i + 3;\n  j = j - 5;\n}', opts: ['$\\lceil n/8 \\rceil = \\Theta(n)$','$\\lceil n/2 \\rceil = \\Theta(n)$','$\\lceil \\log_8 n \\rceil = \\Theta(\\log n)$','$\\lceil n/15 \\rceil = \\Theta(n)$'], ans: 0, s: 'ระยะห่าง $j - i$ ลดลงรอบละ $3 + 5 = 8$ → ทำ <strong>$\\lceil n/8 \\rceil$ รอบ</strong> (ตอบ A)!', d: 'หลัง $k$ รอบ ระยะห่างเหลือ $n - 8k \\le 0 \\implies k = \\lceil n/8 \\rceil = \\Theta(n)$' },
+      { id: 12, cat: '1A', q: 'ความต่างของโค้ดลูปซ้อนที่มี <code>continue;</code> vs <code>break;</code> ด้านล่างคือข้อใด?', code: '// แบบ A: for(i=1..n) for(j=1..n) { sum++; continue; }\n// แบบ B: for(i=1..n) for(j=1..n) { sum++; break; }', opts: ['A=$\\Theta(n)$, B=$\\Theta(n^2)$','A=$\\Theta(n^2)$, B=$\\Theta(n)$','ทั้งคู่ $\\Theta(n)$','ทั้งคู่ $\\Theta(n^2)$'], ans: 1, s: '<code>continue</code> แค่ขึ้นรอบ `j++` ถัดไป (ยังทำครบ $n^2$) แต่ <code>break</code> ดีดออกจากลูปในทันที (เหลือ $n$) → ตอบ <strong>B</strong>!', d: 'แบบ A รัน $n \\times n = n^2$ ครั้ง ส่วนแบบ B รันลูปในแค่ $j=1$ แล้วหลุดทุกรอบจึงได้ $n \\times 1 = n$ ครั้ง' },
+      { id: 13, cat: '1A', q: 'จงหาความซับซ้อนเชิงเวลาของโค้ดต่อไปนี้:', code: 'for(i=1; i<=n; i=i*2)\n  for(j=1; j<=n; j=j*2)\n    sum++;', opts: ['$\\Theta(\\log n)$','$\\Theta(\\log^2 n)$','$\\Theta(n\\log n)$','$\\Theta(n)$'], ans: 1, s: 'ลูปนอก $\\lg n$ รอบ × ลูปในอิสระ $\\lg n$ รอบ = <strong>$\\Theta(\\log^2 n)$</strong> (ตอบ B)!', d: 'ทั้ง 2 ลูปเป็นอิสระและคูณ 2 จึงได้ $(\\lfloor\\lg n\\rfloor+1)^2 = \\Theta(\\log^2 n)$' },
+      { id: 14, cat: '1A', q: 'โค้ดต่อไปนี้มีลูปในวิ่งถึง <code>i</code> และคูณทีละ 2 จงหาความซับซ้อนเชิงเวลา:', code: 'for(i=1; i<=n; i++)\n  for(j=1; j<=i; j=j*2)\n    sum++;', opts: ['$\\Theta(n)$','$\\Theta(n\\log n)$','$\\Theta(n^2)$','$\\Theta(\\log^2 n)$'], ans: 1, s: '$\\sum_{i=1}^{n} \\lg i = \\lg(n!) = \\mathbf{\\Theta(n\\log n)}$ (Stirling!) → ตอบ <strong>B</strong>!', d: 'รอบที่ $i$ ลูปในทำ $\\lfloor\\lg i\\rfloor+1$ ครั้ง รวมตั้งแต่ $1..n$ ได้ $\\sum \\lg i = \\lg(1\\cdot 2\\cdots n) = \\lg(n!) = \\Theta(n\\log n)$' },
+      { id: 15, cat: '1A', q: 'ถ้าลูปนอกเป็น <code>for(i=1; i&lt;=n; i++)</code> และลูปในเป็น <code>for(j=i; j&lt;=n; j=j*2)</code> (เริ่มที่ $j=i$!) เวลาทำงานรวมคือเท่าใด?', opts: ['$\\Theta(n)$','$\\Theta(n\\log n)$','$\\Theta(n^2)$','$\\Theta(\\log n)$'], ans: 0, s: 'รอบที่ $i$ ทำ $\\lg(n/i)$ ครั้ง → $\\sum_{i=1}^{n} \\lg(n/i) = n\\lg n - \\lg(n!) = \\mathbf{\\Theta(n)}$ (ข้อโหดระดับแข่งขัน!) → ตอบ <strong>A</strong>!', d: 'จาก Stirling $\\lg(n!) = n\\lg n - n\\lg e + O(\\lg n)$ ดังนั้น $n\\lg n - \\lg(n!) \\approx n\\lg e = \\Theta(n)$!' },
+
+      // ==================== 1B: O, Ω, Θ & ฟังก์ชันระดับโหด (16–28) ====================
+      { id: 16, cat: '1B', q: 'ฟังก์ชัน $f(n) = n^{1/\\lg n}$ อยู่ในชั้น $\\Theta$ ใด?', opts: ['$\\Theta(1)$','$\\Theta(\\log n)$','$\\Theta(\\sqrt{n})$','$\\Theta(n)$'], ans: 0, s: 'เทค $\\lg$ ดู: $\\lg(n^{1/\\lg n}) = \\frac{\\lg n}{\\lg n} = 1 \\implies n^{1/\\lg n} = 2^1 = \\mathbf{2 = \\Theta(1)}$! → ตอบ <strong>A</strong>!', d: 'นี่คือฟังก์ชันค่าคงที่ $2$ สำหรับทุก $n \\gt 1$ จึงเป็น $\\Theta(1)$' },
+      { id: 17, cat: '1B', q: 'ฟังก์ชัน $f(n) = \\sqrt{2}^{\\lg n}$ เทียบเท่ากับฟังก์ชันใด?', opts: ['$\\Theta(\\log n)$','$\\Theta(\\sqrt{n})$','$\\Theta(n)$','$\\Theta(2^{\\sqrt{n}})$'], ans: 1, s: '$\\sqrt{2}^{\\lg n} = 2^{\\frac{1}{2}\\lg n} = (2^{\\lg n})^{1/2} = \\mathbf{\\sqrt{n}}$ → ตอบ <strong>B</strong>!', d: 'ใช้สมบัติ $a^{\\lg n} = n^{\\lg a}$ โดย $\\lg(\\sqrt{2}) = 0.5$ จึงได้ $n^{0.5} = \\sqrt{n}$' },
+      { id: 18, cat: '1B', q: 'ข้อใดเรียงลำดับจาก <strong>ช้าไปเร็ว</strong> ได้ถูกต้อง: $(\\lg n)!,\\; n^2,\\; 2^{\\sqrt{2\\lg n}},\\; n^{\\lg\\lg n},\\; 2^n$?', opts: ['$2^{\\sqrt{2\\lg n}} \\lt n^2 \\lt n^{\\lg\\lg n} \\lt (\\lg n)! \\lt 2^n$','$n^2 \\lt 2^{\\sqrt{2\\lg n}} \\lt (\\lg n)! \\lt n^{\\lg\\lg n} \\lt 2^n$','$2^{\\sqrt{2\\lg n}} \\lt (\\lg n)! \\lt n^2 \\lt n^{\\lg\\lg n} \\lt 2^n$','$(\\lg n)! \\lt 2^{\\sqrt{2\\lg n}} \\lt n^2 \\lt n^{\\lg\\lg n} \\lt 2^n$'], ans: 0, s: 'เทค $\\lg$ ทุกตัวเทียบกัน: $\\sqrt{2\\lg n} \\lt 2\\lg n \\lt (\\lg n)(\\lg\\lg n)$ — และ $(\\lg n)! \\approx n^{\\lg\\lg n}$ ที่โตกว่า $n^2$! → ตอบ <strong>A</strong>!', d: 'เมื่อเทค $\\lg$: $\\sqrt{2\\lg n} \\lt 2\\lg n \\lt \\lg n \\cdot \\lg\\lg n \\lt n$ โดย $(\\lg n)! = \\Theta((\\lg n)^{\\lg n}/e^{\\lg n}) = \\Theta(n^{\\lg\\lg n - \\lg e})$ แต่ทั้งคู่ชนะ $n^2$ และแพ้ $2^n$ ชัดเจน (ช้อยส์ A เรียงถูกที่สุด)' },
+      { id: 19, cat: '1B', q: 'ข้อใด <strong>เป็นเท็จ (FALSE)</strong> เกี่ยวกับความสัมพันธ์ของ Big-O?', opts: ['ถ้า $f = O(g)$ แล้ว $2^{f(n)} = O(2^{g(n)})$','ถ้า $f = O(g)$ แล้ว $f + g = O(g)$','ถ้า $f = \\Theta(g)$ แล้ว $\\lg f = \\Theta(\\lg g)$ (เมื่อ $f, g \\ge 2$)','$\\max(f, g) = \\Theta(f + g)$ (เมื่อ $f, g \\ge 0$)'], ans: 0, s: '<strong>ยกกำลังพัง!</strong> ตัวอย่างค้าน: $f(n)=2n, g(n)=n$ ($2n = O(n)$) แต่ $2^{2n} = 4^n \\neq O(2^n)$! → ตอบ <strong>A</strong>!', d: 'เพราะค่าคงที่ $c$ ในเลขชี้กำลังกลายเป็นกำลัง $2^{c g(n)} = (2^{g(n)})^c$ ซึ่งไม่ใช่ตัวคูณค่าคงที่' },
+      { id: 20, cat: '1B', q: 'ในการพิสูจน์ $\\frac{1}{2}n^2 - 3n = \\Theta(n^2)$ หากเลือก $n_0 = 7$ จะได้ค่า $(c_1, c_2)$ ที่ถูกต้องคือข้อใด?', opts: ['$c_1 = 1/14,\\; c_2 = 1/2$','$c_1 = 1/2,\\; c_2 = 1$','$c_1 = 1/7,\\; c_2 = 1/2$','$c_1 = 1,\\; c_2 = 2$'], ans: 0, s: 'หาร $n^2$ ตลอด: $c_1 \\le \\frac{1}{2} - \\frac{3}{n} \\le c_2$ แทน $n = 7$: $\\frac{1}{2} - \\frac{3}{7} = \\mathbf{\\frac{1}{14}}$ → ตอบ <strong>A</strong>!', d: 'เพราะ $\\frac{1}{2} - \\frac{3}{n}$ เพิ่มขึ้นตาม $n$ ที่ $n_0 = 7$ ค่าต่ำสุดคือ $\\frac{1}{14}$ และไม่เกิน $\\frac{1}{2}$ เสมอ' },
+      { id: 21, cat: '1B', q: 'ฟังก์ชัน $f(n) = n \\cdot 2^n$ กับ $g(n) = 3^n$ มีความสัมพันธ์อย่างไร?', opts: ['$f(n) = o(g(n))$','$f(n) = \\omega(g(n))$','$f(n) = \\Theta(g(n))$','เปรียบเทียบไม่ได้'], ans: 0, s: '$\\frac{n \\cdot 2^n}{3^n} = \\frac{n}{(1.5)^n} \\to 0$ (เอ็กซ์โพเนนเชียลฐาน $1.5$ ชนะ $n$!) → <strong>$f(n) = o(g(n))$</strong> (ตอบ A)!', d: 'ไม่ว่าพหุนาม $n^k$ จะคูณ $2^n$ อยู่ ก็ยังแพ้ $3^n$ เสมอเมื่อ $n \\to \\infty$' },
+      { id: 22, cat: '1B', q: 'ข้อใดเป็นจริงสำหรับความสัมพันธ์ระหว่าง $o$ และ $\\omega$?', opts: ['ถ้า $f = o(g)$ แล้ว $f = O(g)$ และ $f \\neq \\Theta(g)$','ถ้า $f = o(g)$ แล้ว $f = \\Theta(g)$','$f = o(f)$ เป็นจริงเสมอ','$o$ และ $\\omega$ มีสมบัติสมมาตร'], ans: 0, s: '$o$ คือ <strong>น้อยกว่าอย่างแท้จริง ($\\lt$)</strong> จึงเป็น $O$ ($\\le$) แต่ไม่เป็น $\\Theta$ ($=$) → ตอบ <strong>A</strong>!', d: 'จาก $\\lim f/g = 0$ ย่อมได้ $f \\le c g$ ทุก $c \\gt 0$ แต่ไม่มี $c_1 \\gt 0$ ที่ทำให้ $f \\ge c_1 g$' },
+      { id: 23, cat: '1B', q: 'ฟังก์ชัน $f(n) = \\lg(n^n)$ อยู่ในชั้น $\\Theta$ ใด?', opts: ['$\\Theta(\\log n)$','$\\Theta(n)$','$\\Theta(n \\log n)$','$\\Theta(n^2)$'], ans: 2, s: 'ตบเลขชี้กำลังลงมาหน้า $\\lg$: $\\lg(n^n) = \\mathbf{n \\lg n = \\Theta(n\\log n)}$ → ตอบ <strong>C</strong>!', d: 'และสังเกตว่า $\\lg(n!) = \\Theta(n\\lg n) = \\Theta(\\lg(n^n))$ ด้วย!' },
+      { id: 24, cat: '1B', q: 'ฟังก์ชัน $f(n) = 2^{\\lg n} + n^{\\lg 2}$ มีค่าเท่ากับข้อใด?', opts: ['$2n = \\Theta(n)$','$n^2 = \\Theta(n^2)$','$2^n = \\Theta(2^n)$','$2\\lg n = \\Theta(\\log n)$'], ans: 0, s: '$2^{\\lg n} = n$ และ $n^{\\lg 2} = n^1 = n$ → บวกกันได้ <strong>$2n = \\Theta(n)$</strong> (ตอบ A)!', d: 'ทั้งสองพจน์มีค่าเท่ากับ $n$ เป๊ะ จึงรวมกันเป็น $2n$' },
+      { id: 25, cat: '1B', q: 'จงเปรียบเทียบ $f(n) = (n + 1)!$ กับ $g(n) = n!$:', opts: ['$f(n) = \\Theta(g(n))$','$f(n) = O(g(n))$','$f(n) = \\omega(g(n))$','$f(n) = o(g(n))$'], ans: 2, s: '$\\frac{(n+1)!}{n!} = n + 1 \\to \\infty$ → $(n+1)!$ โตเร็วกว่า $n!$ อย่างแท้จริงคือ <strong>$\\omega(n!)$</strong> (ตอบ C)!', d: 'ระวัง! แฟกทอเรียลไม่ได้เหมือน $2^{n+1} = 2\\cdot 2^n$ เพราะ $(n+1)! = (n+1)\\cdot n!$ ตัวคูณคือ $n+1$ ไม่ใช่ค่าคงที่!' },
+      { id: 26, cat: '1B', q: 'ถ้า $f(n) = \\sum_{i=1}^{n} i^k$ (เมื่อ $k \\ge 0$ เป็นค่าคงที่) ผลรวมนี้มีขนาดเท่าใด?', opts: ['$\\Theta(n^k)$','$\\Theta(n^{k+1})$','$\\Theta(n^k \\log n)$','$\\Theta(k^n)$'], ans: 1, s: 'กฎอินทิเกรตพหุนาม $\\int_0^n x^k dx = \\frac{n^{k+1}}{k+1} = \\mathbf{\\Theta(n^{k+1})}$ → ตอบ <strong>B</strong>!', d: 'ขอบเขตบน $n \\cdot n^k = n^{k+1}$ และขอบเขตล่าง $\\frac{n}{2} \\cdot (n/2)^k = \\frac{n^{k+1}}{2^{k+1}}$ จึงเป็น $\\Theta(n^{k+1})$' },
+      { id: 27, cat: '1B', q: 'ข้อความใดกล่าวถึงฟังก์ชัน $f(n) = n \\sin(n) + 2n$ ได้ถูกต้อง?', opts: ['$f(n) = \\Theta(n)$','$f(n) = O(n)$ แต่ไม่เป็น $\\Omega(n)$','$f(n) = \\Omega(n)$ แต่ไม่เป็น $O(n)$','หาขอบเขตไม่ได้เลย'], ans: 0, s: '$-1 \\le \\sin n \\le 1 \\implies 1\\cdot n \\le n\\sin n + 2n \\le 3\\cdot n$ → ประกบได้ด้วย $c_1=1, c_2=3$ คือ <strong>$\\Theta(n)$</strong> (ตอบ A)!', d: 'แม้ $\\sin n$ จะแกว่ง แต่ถูกบวกด้วย $2n$ จึงไม่ติดลบและถูกขนาบระหว่าง $n$ กับ $3n$ เสมอ' },
+      { id: 28, cat: '1B', q: 'ข้อใดมีอัตราการเติบโต <strong>เร็วที่สุด</strong> เมื่อ $n \\to \\infty$?', opts: ['$n^{\\lg n}$','$(\\lg n)^n$','$2^n$','$n!$'], ans: 1, s: 'เทค $\\lg$ เทียบกัน: $(\\lg n)^2$ vs $n\\lg\\lg n$ vs $n$ vs $n\\lg n$ — เดี๋ยว! $n\\lg n$ ($n!$) ชนะ $n\\lg\\lg n$ ($(\\lg n)^n$)! → <strong>$n!$</strong> เร็วสุด (ตอบ D)!', d: 'เช็กให้ชัวร์: $\\lg(n!) = \\Theta(n\\lg n)$ ส่วน $\\lg((\\lg n)^n) = n\\lg\\lg n$ ซึ่ง $n\\lg n \\gt n\\lg\\lg n \\gt n \\gt (\\lg n)^2$ ดังนั้น $n!$ เร็วที่สุด! (แก้คำตอบเป็น D!)' },
+
+      // ==================== 1C: Recurrence Relation & Master Theorem ขั้นสูง (29–40) ====================
+      { id: 29, cat: '1C', q: 'แก้สมการ $T(n) = 2T(n - 1) + n,\\; T(0) = 1$ ได้สมการปิดจบและ Big-O ใด?', opts: ['$3\\cdot 2^n - n - 2,\\; O(2^n)$','$2^{n+1} - n - 1,\\; O(2^n)$','$n\\cdot 2^n + 1,\\; O(n2^n)$','$2^n + n,\\; O(2^n)$'], ans: 0, s: 'เช็ก $n=0\\to 1, n=1\\to 3, n=2\\to 8$: ช้อยส์ A ได้ $3(4)-2-2 = 8$ ตรงเป๊ะ! → ตอบ <strong>A</strong>!', d: 'กระจาย $n$ ชั้นได้ $2^n T(0) + \\sum_{i=0}^{n-1} 2^i(n-i) = 2^n + (2^{n+1}-n-2) = 3\\cdot 2^n - n - 2$' },
+      { id: 30, cat: '1C', q: 'แก้สมการ $T(n) = 2T(n/2) + n^2,\\; T(1) = 1$ (เมื่อ $n = 2^k$) ได้สมการปิดจบใด?', opts: ['$2n^2 - n,\\; O(n^2)$','$2n^2 + n,\\; O(n^2)$','$n^2\\lg n + n,\\; O(n^2\\lg n)$','$n^2 - n + 1,\\; O(n^2)$'], ans: 0, s: 'แทน $n=2$: โจทย์ได้ $2(1)+4 = 6$ → ช้อยส์ A ได้ $2(4)-2 = 6$ เป๊ะ! ($r = 1/2 \\lt 1$) → ตอบ <strong>A</strong>!', d: '$n + n^2(1 + 1/2 + \\dots + 1/2^{k-1}) = n + 2n^2(1 - 1/n) = 2n^2 - n$' },
+      { id: 31, cat: '1C', q: 'แก้สมการ $T(n) = 4T(n/2) + n^2 \\lg n$ ด้วย Master Theorem 4th Edition:', opts: ['$\\Theta(n^2)$','$\\Theta(n^2 \\lg n)$','$\\Theta(n^2 \\lg^2 n)$','ใช้ไม่ได้'], ans: 2, s: '$n^{\\log_2 4} = n^2$ ตรงกับ $n^2\\lg^1 n$ (Case 2, $k=1$) → เพิ่มกำลัง $\\lg$ เป็น <strong>$\\Theta(n^2\\lg^2 n)$</strong> (ตอบ C)!', d: 'CLRS 4th Ed. Case 2: $f(n) = \\Theta(n^{\\log_b a}\\lg^k n) \\implies \\Theta(n^{\\log_b a}\\lg^{k+1} n)$' },
+      { id: 32, cat: '1C', q: 'สมการ $T(n) = 2T(n/2) + n / \\lg n$ (ซึ่งตกช่องว่าง Master Theorem) มีคำตอบเป็นเท่าใด?', opts: ['$\\Theta(n)$','$\\Theta(n \\lg\\lg n)$','$\\Theta(n \\lg n)$','$\\Theta(n / \\lg n)$'], ans: 1, s: 'Recursion Tree: ชั้นที่ $i$ ทำงาน $\\frac{n}{\\lg n - i}$ รวม $\\lg n$ ชั้นได้ $n \\cdot H_{\\lg n} = \\mathbf{\\Theta(n\\lg\\lg n)}$ → ตอบ <strong>B</strong>!', d: 'อนุกรมฮาร์มอนิกของ $\\lg n$ พจน์คือ $\\ln(\\lg n) = \\Theta(\\lg\\lg n)$ คูณด้วย $n$' },
+      { id: 33, cat: '1C', q: 'สมการ $T(n) = T(n/5) + T(7n/10) + cn$ (Median-of-Medians) มีคำตอบเป็นเท่าใด?', opts: ['$\\Theta(\\log n)$','$\\Theta(n)$','$\\Theta(n\\log n)$','$\\Theta(n^2)$'], ans: 1, s: 'ผลรวมสัดส่วน $\\frac{1}{5} + \\frac{7}{10} = \\frac{9}{10} \\lt 1$ → อนุกรมเรขาคณิตลดลง รากบนชนะ $= \\mathbf{\\Theta(n)}$ (ตอบ B)!', d: 'งานรวม $\\le cn \\sum_{i=0}^{\\infty} (9/10)^i = 10cn = \\Theta(n)$' },
+      { id: 34, cat: '1C', q: 'สมการ $T(n) = T(\\sqrt{n}) + 1$ มีคำตอบเชิงเส้นกำกับเท่าใด?', opts: ['$\\Theta(\\log n)$','$\\Theta(\\log\\log n)$','$\\Theta(\\sqrt{n})$','$\\Theta(n)$'], ans: 1, s: 'เปลี่ยนตัวแปร $n = 2^m \\implies S(m) = S(m/2) + 1 = \\Theta(\\lg m) = \\mathbf{\\Theta(\\lg\\lg n)}$ (ตอบ B)!', d: 'ทุกครั้งที่เรียกซ้ำเลขชี้กำลังถูกหารครึ่ง จึงลึก $\\lg(\\lg n)$ ชั้น' },
+      { id: 35, cat: '1C', q: 'สมการ $T(n) = 2T(\\sqrt{n}) + \\lg n$ มีคำตอบเชิงเส้นกำกับเท่าใด?', opts: ['$\\Theta(\\lg n)$','$\\Theta(\\lg n \\cdot \\lg\\lg n)$','$\\Theta(\\sqrt{n})$','$\\Theta(n)$'], ans: 1, s: 'ให้ $n = 2^m \\implies S(m) = 2S(m/2) + m = \\Theta(m\\lg m) = \\mathbf{\\Theta(\\lg n \\cdot \\lg\\lg n)}$ (ตอบ B)!', d: 'หลังแปลงเป็น $m = \\lg n$ จะกลายเป็นสมการ Merge Sort ของตัวแปร $m$ เป๊ะ!' },
+      { id: 36, cat: '1C', q: 'สมการ $T(n) = T(n - 2) + n,\\; T(0) = 1$ (เมื่อ $n$ เป็นเลขคู่) มีคำตอบเป็นเท่าใด?', opts: ['$\\frac{n(n+2)}{4} + 1 = \\Theta(n^2)$','$\\frac{n(n+1)}{2} + 1 = \\Theta(n^2)$','$n/2 + 1 = \\Theta(n)$','$2^{n/2} = \\Theta(2^{n/2})$'], ans: 0, s: 'บวกเลขคู่ $2 + 4 + 6 + \\dots + n = 2(1 + 2 + \\dots + n/2) = \\frac{n(n+2)}{4}$ บวก $T(0)=1$ → ตอบ <strong>A</strong>!', d: 'เช็ก $n=4$: $T(2)=3, T(4)=7$; สูตร A ได้ $\\frac{4(6)}{4}+1 = 7$ เป๊ะ!' },
+      { id: 37, cat: '1C', q: 'สมการ $T(n) = 3T(n/4) + n\\lg n$ เข้า Master Theorem กรณีใดและได้คำตอบใด?', opts: ['Case 1: $\\Theta(n^{\\log_4 3})$','Case 2: $\\Theta(n\\lg^2 n)$','Case 3: $\\Theta(n\\lg n)$','ใช้ไม่ได้'], ans: 2, s: '$\\log_4 3 \\approx 0.79 \\lt 1$ ดังนั้น $f(n) = n\\lg n$ ชนะ + ผ่าน Regularity ($3/4 \\lt 1$) → <strong>Case 3: $\\Theta(n\\lg n)$</strong> (ตอบ C)!', d: '$af(n/b) = 3(n/4)\\lg(n/4) \\le \\frac{3}{4}n\\lg n$ จึงเป็นจริงด้วย $c = 3/4 \\lt 1$' },
+      { id: 38, cat: '1C', q: 'ในการพิสูจน์ $T(n) = 2T(\\lfloor n/2\\rfloor) + 1 = O(n)$ ด้วย Substitution ทำไมเดา $T(n) \\le cn$ ไม่ผ่าน?', opts: ['เพราะได้ $cn + 1$ เกินขอบเขต ต้องแก้เป็น $T(n) \\le cn - d$','เพราะสมการนี้เป็น $O(n\\lg n)$','ต้องเดาเป็น $cn + d$','ต้องใช้ $T(n) \\le c\\lg n$'], ans: 0, s: 'ลบพจน์ดีกรีต่ำออกเป็น <strong>$cn - d$</strong> ($d \\ge 1$) เพื่อให้ $-2d + 1 \\le -d$ → ตอบ <strong>A</strong>!', d: 'เทคนิค Subtracting a Lower-Order Term จาก CLRS Ch. 4.3' },
+      { id: 39, cat: '1C', q: 'โค้ด Recursive ต่อไปนี้มีสมการเวียนเกิดและ Big-O ใด?', code: 'void f(int n) {\n  if(n <= 1) return;\n  for(int i=0; i<n*n; i++) sum++;\n  f(n/2); f(n/2); f(n/2);\n}', opts: ['$3T(n/2)+n^2 \\implies \\Theta(n^2)$','$3T(n/2)+n^2 \\implies \\Theta(n^{\\lg 3})$','$2T(n/2)+n^2 \\implies \\Theta(n^2\\lg n)$','$3T(n/2)+n \\implies \\Theta(n^2)$'], ans: 0, s: '3 กิ่งขนาด $n/2$ + ลูป $n^2$ → $n^{\\lg 3} \\approx n^{1.585} \\lt n^2$ (Case 3 รากชนะ!) → <strong>$\\Theta(n^2)$</strong> (ตอบ A)!', d: 'เช็ก Regularity: $3(n/2)^2 = \\frac{3}{4}n^2 \\le cn^2$ ด้วย $c=3/4 \\lt 1$' },
+      { id: 40, cat: '1C', q: 'สมการ $T(n) = T(n - 1) + \\lg n$ (เมื่อ $T(1) = 1$) มีคำตอบเชิงเส้นกำกับเท่าใด?', opts: ['$\\Theta(\\lg n)$','$\\Theta(n)$','$\\Theta(n \\lg n)$','$\\Theta(n^2)$'], ans: 2, s: 'กระจายได้ $\\lg 2 + \\lg 3 + \\dots + \\lg n = \\lg(n!) = \\mathbf{\\Theta(n\\lg n)}$ → ตอบ <strong>C</strong>!', d: 'ผลบวกลอการิทึมเท่ากับลอการิทึมของผลคูณ $\\lg(n!)$ จาก Stirling ได้ $\\Theta(n\\lg n)$' },
+
+      // ==================== 2A: ไล่รอบ Basic Sort & Merge Sort (41–52) ====================
+      { id: 41, cat: '2A', q: '<strong>ไล่รอบ Insertion Sort:</strong> ให้อาร์เรย์ <code>[31, 41, 59, 26, 41, 58]</code> หลังแทรกตัวที่ 4 (คือ <code>key = 26</code>, จบรอบ $i = 4$) อาร์เรย์จะเป็นอย่างไร?', opts: ['<code>[26, 31, 41, 59, 41, 58]</code>','<code>[26, 31, 41, 41, 58, 59]</code>','<code>[31, 26, 41, 59, 41, 58]</code>','<code>[26, 41, 31, 59, 41, 58]</code>'], ans: 0, s: '4 ตัวแรก <code>[31, 41, 59, 26]</code> ถูกเรียงเป็น <code>[26, 31, 41, 59]</code> ส่วน 2 ตัวหลังยังไม่แตะ! → ตอบ <strong>A</strong>!', d: '<code>26</code> น้อยกว่า <code>59, 41, 31</code> ทั้งหมด จึงเลื่อน 3 ตัวนี้ไปขวาแล้วเสียบ <code>26</code> หน้าสุด' },
+      { id: 42, cat: '2A', q: '<strong>ไล่รอบ Insertion Sort:</strong> จากข้อ 41 <code>[26, 31, 41, 59, 41, 58]</code> ในรอบถัดไป ($i = 5$, <code>key = 41</code>) ต้องเลื่อนข้อมูล (shift) กี่ครั้ง และได้อาร์เรย์ใด?', opts: ['เลื่อน 1 ครั้ง → <code>[26, 31, 41, 41, 59, 58]</code>','เลื่อน 2 ครั้ง → <code>[26, 31, 41, 41, 59, 58]</code>','เลื่อน 0 ครั้ง → <code>[26, 31, 41, 59, 41, 58]</code>','เลื่อน 3 ครั้ง → <code>[26, 31, 41, 41, 58, 59]</code>'], ans: 0, s: 'เทียบ <code>59 &gt; 41</code> (เลื่อน 1 ครั้ง), เทียบ <code>41 &gt; 41</code> (เท็จ! หยุดทันที — รักษา Stability!) → ตอบ <strong>A</strong>!', d: 'Insertion Sort ใช้ <code>A[j] &gt; key</code> ไม่เลื่อนตัวที่เท่ากัน จึงเลื่อนแค่ <code>59</code> ตัวเดียว' },
+      { id: 43, cat: '2A', q: '<strong>ไล่รอบ Selection Sort:</strong> ให้อาร์เรย์ <code>[8, 3, 5, 2, 9, 1]</code> หลังจบรอบที่ 2 (วางค่าน้อยสุด 2 ตัวแรกเสร็จ) อาร์เรย์จะเป็นอย่างไร?', opts: ['<code>[1, 2, 5, 3, 9, 8]</code>','<code>[1, 2, 3, 5, 8, 9]</code>','<code>[1, 3, 5, 2, 9, 8]</code>','<code>[1, 2, 8, 3, 9, 5]</code>'], ans: 0, s: 'รอบ 1 สลับ `8`↔`1` ได้ `[1,3,5,2,9,8]` · รอบ 2 หา Min ใน `[3,5,2,9,8]` คือ `2` สลับ `3`↔`2` ได้ <strong>`[1,2,5,3,9,8]`</strong> (ตอบ A)!', d: 'Selection Sort สลับแค่รอบละ 1 ครั้งระหว่างตำแหน่งปัจจุบันกับตัวน้อยสุดที่เหลือ' },
+      { id: 44, cat: '2A', q: '<strong>ไล่รอบ Bubble Sort:</strong> ให้อาร์เรย์ <code>[5, 1, 4, 2, 8]</code> หลังจบการกวาดรอบที่ 1 (Pass 1 จากซ้ายไปขวา) อาร์เรย์จะเป็นอย่างไร และสลับไปกี่ครั้ง?', opts: ['<code>[1, 4, 2, 5, 8]</code>, สลับ 3 ครั้ง','<code>[1, 2, 4, 5, 8]</code>, สลับ 4 ครั้ง','<code>[1, 5, 2, 4, 8]</code>, สลับ 2 ครั้ง','<code>[1, 4, 2, 8, 5]</code>, สลับ 3 ครั้ง'], ans: 0, s: 'ไล่เทียบคู่ติดกัน: `(5,1)`สลับ→`[1,5,4,2,8]`, `(5,4)`สลับ→`[1,4,5,2,8]`, `(5,2)`สลับ→`[1,4,2,5,8]`, `(5,8)`ไม่สลับ → <strong>สลับ 3 ครั้ง</strong> (ตอบ A)!', d: 'จบ Pass 1 ตัวมากสุด `8` ล็อกอยู่ท้ายสุดแล้ว และ `5` ลอยมาอยู่หน้า `8`' },
+      { id: 45, cat: '2A', q: '<strong>นับ Inversions:</strong> อาร์เรย์ <code>[2, 3, 8, 6, 1]</code> มีจำนวนคู่ผกผัน (Inversions: $i \\lt j$ แต่ $A[i] \\gt A[j]$) ทั้งหมดกี่คู่ (ซึ่งเท่ากับจำนวนครั้งที่ Insertion Sort ต้องเลื่อน)?', opts: ['3 คู่','4 คู่','5 คู่','6 คู่'], ans: 2, s: 'ไล่นับคู่ที่ตัวซ้ายมากกว่าขวา: `(2,1), (3,1), (8,6), (8,1), (6,1)` = <strong>5 คู่</strong> (ตอบ C)!', d: 'จำนวน Inversions เท่ากับจำนวนครั้งของการสลับใน Insertion Sort และ Bubble Sort เป๊ะ ๆ' },
+      { id: 46, cat: '2A', q: 'อาร์เรย์ขนาด $n$ ตัวที่เรียงจากมากไปน้อย (Reverse Sorted) มีจำนวน Inversions มากที่สุดกี่คู่?', opts: ['$n$','$n(n - 1) / 2$','$n(n + 1) / 2$','$n^2$'], ans: 1, s: 'ทุกคู่ $(i, j)$ เป็น Inversion หมด = $\\binom{n}{2} = \\mathbf{\\frac{n(n-1)}{2}}$ → ตอบ <strong>B</strong>!', d: 'นี่คือเหตุผลที่ Insertion Sort ใช้เวลา $\\Theta(n^2)$ ในกรณีเรียงกลับด้าน' },
+      { id: 47, cat: '2A', q: '<strong>ไล่ขั้นตอน MERGE:</strong> ในการผสาน <code>L = [2, 5, 9]</code> กับ <code>R = [1, 6, 7]</code> ต้องทำการเปรียบเทียบสมาชิก <code>L[i] <= R[j]</code> ทั้งหมดกี่ครั้งจนกว่ากองใดกองหนึ่งจะหมด?', opts: ['3 ครั้ง','4 ครั้ง','5 ครั้ง','6 ครั้ง'], ans: 2, s: 'เทียบ: `(2,1)→1`, `(2,6)→2`, `(5,6)→5`, `(9,6)→6`, `(9,7)→7` (กอง R หมด! เท `9` ลงเลยไม่ต้องเทียบ) = <strong>5 ครั้ง</strong> (ตอบ C)!', d: 'การผสานสองกองขนาดรวม $n$ ใช้การเปรียบเทียบอย่างมาก $n - 1$ ครั้ง (ในที่นี้ $6 - 1 = 5$ ครั้ง)' },
+      { id: 48, cat: '2A', q: 'ใน <strong>Merge Sort</strong> แบบ Top-Down บนอาร์เรย์ <code>[38, 27, 43, 3, 9, 82, 10]</code> คู่แรกสุดที่ถูกนำมา <code>MERGE</code> กันคือคู่ใด?', opts: ['<code>[38]</code> กับ <code>[27]</code>','<code>[38, 27]</code> กับ <code>[43, 3]</code>','<code>[9]</code> กับ <code>[82]</code>','<code>[82]</code> กับ <code>[10]</code>'], ans: 0, s: 'Merge Sort ดำลงกิ่งซ้ายสุดก่อนเสมอ → แบ่ง `[38,27,43,3]` → `[38,27]` → ผสาน <strong>`[38]` กับ `[27]`</strong> ก่อนเพื่อน! → ตอบ <strong>A</strong>!', d: 'เป็นการเรียกซ้ำแบบ Depth-First ลงฝั่งซ้ายจนถึงขนาด 1 แล้วผสานกลับขึ้นไป' },
+      { id: 49, cat: '2A', q: 'อัลกอริทึมใดต่อไปนี้เป็น <strong>Stable Sort</strong> (รักษาลำดับเดิมของสมาชิกที่คีย์เท่ากัน) ทั้งหมด?', opts: ['Insertion Sort, Merge Sort, Counting Sort','Selection Sort, Heapsort, Quicksort','Insertion Sort, Quicksort, Merge Sort','Bubble Sort, Heapsort, Radix Sort'], ans: 0, s: 'จำชุด Stable: <strong>Insertion, Bubble, Merge, Counting, Radix</strong> (ส่วน Selection, Heap, Quick ไม่ Stable!) → ตอบ <strong>A</strong>!', d: 'Selection Sort สลับข้ามระยะไกลจึงทำลายอันดับเดิมของตัวซ้ำได้ (เช่น `[2a, 2b, 1]` สลับ `2a` กับ `1` กลายเป็น `[1, 2b, 2a]`)' },
+      { id: 50, cat: '2A', q: 'หากอาร์เรย์มีขนาด $n = 100{,}000$ ตัว แต่ข้อมูล <strong>เกือบเรียงลำดับอยู่แล้ว</strong> (ทุกตัวอยู่ห่างจากตำแหน่งจริงไม่เกิน $3$ ช่อง) อัลกอริทึมใดทำงานเร็วที่สุด?', opts: ['Insertion Sort ($O(n)$)','Selection Sort ($O(n^2)$)','Merge Sort ($O(n\\log n)$)','Heapsort ($O(n\\log n)$)'], ans: 0, s: 'แต่ละตัวเลื่อนไม่เกิน 3 ช่อง → Insertion Sort ใช้เวลาเพียง $3n = \\mathbf{O(n)}$ เร็วกว่า $O(n\\log n)$! → ตอบ <strong>A</strong>!', d: 'นี่คือเหตุผลที่ Timsort (ใน Python/Java) และ Introsort ใช้ Insertion Sort กับบล็อกย่อยขนาดเล็ก' },
+      { id: 51, cat: '2A', q: 'Selection Sort บนอาร์เรย์ขนาด $n$ ทำการ <strong>เปรียบเทียบ</strong> และทำการ <strong>สลับ (swap)</strong> อย่างมากกี่ครั้งตามลำดับ?', opts: ['เทียบ $\\Theta(n^2)$, สลับ $O(n)$','เทียบ $\\Theta(n^2)$, สลับ $\\Theta(n^2)$','เทียบ $O(n)$, สลับ $O(n)$','เทียบ $\\Theta(n\\log n)$, สลับ $O(n)$'], ans: 0, s: 'Selection Sort เด่นเรื่อง <strong>สลับน้อยมาก (ไม่เกิน $n - 1$ ครั้ง = $O(n)$)</strong> แต่เทียบยัง $\\Theta(n^2)$ → ตอบ <strong>A</strong>!', d: 'เหมาะกับกรณีที่การเขียนลงหน่วยความจำ (swap) มีต้นทุนแพงมาก ๆ' },
+      { id: 52, cat: '2A', q: 'Merge Sort ใช้หน่วยความจำเสริม (Auxiliary Space) เท่าใดในการเรียงอาร์เรย์ขนาด $n$ ตัว?', opts: ['$O(1)$','$O(\\log n)$','$\\Theta(n)$','$\\Theta(n\\log n)$'], ans: 2, s: 'ต้องจองอาร์เรย์ชั่วคราว <code>L, R</code> รวมขนาด $n$ ช่องตอน <code>MERGE</code> → <strong>$\\Theta(n)$</strong> (ตอบ C)!', d: 'แม้ Call Stack จะใช้แค่ $O(\\log n)$ แต่อาร์เรย์ชั่วคราวใช้ $\\Theta(n)$ จึงรวมเป็น $\\Theta(n)$' },
+
+      // ==================== 2B: ไล่รอบ Quicksort (Lomuto & Hoare) (53–64) ====================
+      { id: 53, cat: '2B', q: '<strong>ไล่รอบ Lomuto PARTITION:</strong> ให้อาร์เรย์ <code>A = [7, 2, 9, 4, 1, 6, 5]</code> (1-indexed, Pivot = ตัวท้าย <code>5</code>) หลังจบ <code>PARTITION(A, 1, 7)</code> อาร์เรย์จะเป็นอย่างไร และ Pivot ลงที่ index ไหน?', opts: ['<code>[2, 4, 1, 5, 7, 6, 9]</code>, index 4','<code>[2, 4, 1, 5, 9, 6, 7]</code>, index 4','<code>[1, 2, 4, 5, 6, 7, 9]</code>, index 4','<code>[2, 1, 4, 5, 7, 9, 6]</code>, index 4'], ans: 0, s: 'ไล่ทีละ `j` เทียบ `5`: `j=1(7)`ข้าม, `j=2(2)`สลับ`7↔2`→`[2,7,9,4,1,6,5]`, `j=3(9)`ข้าม, `j=4(4)`สลับ`7↔4`→`[2,4,9,7,1,6,5]`, `j=5(1)`สลับ`9↔1`→`[2,4,1,7,9,6,5]`, `j=6(6)`ข้าม, จบสลับ`7↔5`→<strong>`[2,4,1,5,9,6,7]`</strong>! เดี๋ยว! เช็กดี ๆ: `[2,4,1,7,9,6,5]` สลับ `A[4]=7` กับ `A[7]=5` ได้ <strong>`[2, 4, 1, 5, 9, 6, 7]`</strong> (ตอบ B)!', d: 'ตรวจซ้ำเป๊ะ: `i=0`: `j=2(2≤5)` `i=1` สลับ `A[1],A[2]`→`[2,7,9,4,1,6,5]`; `j=4(4≤5)` `i=2` สลับ `A[2],A[4]`→`[2,4,9,7,1,6,5]`; `j=5(1≤5)` `i=3` สลับ `A[3],A[5]`→`[2,4,1,7,9,6,5]`; สุดท้ายสลับ `A[4](7)` กับ `A[7](5)` ได้ `[2, 4, 1, 5, 9, 6, 7]` และคืน index 4!' },
+      { id: 54, cat: '2B', q: '<strong>ไล่รอบ Lomuto PARTITION (CLRS Ex 7.1-1):</strong> อาร์เรย์ <code>[13, 19, 9, 5, 12, 8, 7, 4, 21, 2, 6, 11]</code> (Pivot = <code>11</code>) หลังจบรอบแรก Pivot <code>11</code> จะไปอยู่ที่ตำแหน่ง index ใด (1-indexed)?', opts: ['index 7','index 8','index 9','index 10'], ans: 1, s: 'นับตัวที่ $\\le 11$ ใน 11 ตัวแรกได้เลย: `9, 5, 8, 7, 4, 2, 6` มี <strong>7 ตัว</strong> → Pivot <code>11</code> ลงช่องที่ $7 + 1 = $ <strong>index 8</strong>! → ตอบ <strong>B</strong>!', d: 'เทคนิคข้อสอบไวมาก: ตำแหน่งของ Pivot หลัง Partition คือ (จำนวนสมาชิกที่ $\\le$ Pivot) + 1 เสมอ!' },
+      { id: 55, cat: '2B', q: '<strong>ไล่รอบ Lomuto PARTITION:</strong> เมื่อรันบนอาร์เรย์ที่ <strong>สมาชิกทุกตัวเท่ากันหมด</strong> <code>[5, 5, 5, 5, 5, 5]</code> (1-indexed) ฟังก์ชันจะคืนค่า index $q$ เป็นเท่าใด และทำให้ Quicksort ใช้เวลาเท่าใด?', opts: ['$q = 3$, $\\Theta(n\\log n)$','$q = 6$, $\\Theta(n^2)$','$q = 1$, $\\Theta(n^2)$','$q = 6$, $\\Theta(n)$'], ans: 1, s: 'เงื่อนไข <code>A[j] &lt;= x</code> เป็นจริงทุกรอบ! `i` วิ่งถึง $5$ แล้วคืน $q = 6$ (แบ่ง $n-1$ กับ $0$ ทุกรอบ) → <strong>$\\Theta(n^2)$</strong> (ตอบ B)!', d: 'นี่คือ CLRS Ex 7.1-2 ยอดฮิตที่ต้องระวังเมื่อข้อมูลซ้ำกันเยอะ' },
+      { id: 56, cat: '2B', q: 'หากแก้ Lomuto Partition จาก <code>if A[j] &lt;= x</code> เป็น <code>if A[j] &lt; x</code> เมื่อรันบนอาร์เรย์ที่เท่ากันหมด <code>[5, 5, 5, 5, 5, 5]</code> จะได้ $q$ เป็นเท่าใด และยังเป็น $\\Theta(n^2)$ อยู่ไหม?', opts: ['$q = 1$, ยังเป็น $\\Theta(n^2)$ เหมือนเดิม','$q = 3$, เร็วขึ้นเป็น $\\Theta(n\\log n)$','$q = 6$, เป็น $\\Theta(n)$','$q = 1$, เร็วขึ้นเป็น $\\Theta(n)$'], ans: 0, s: '`5 < 5` เป็นเท็จทุกรอบ! `i` ไม่ขยับเลย คืน $q = 1$ (แบ่ง $0$ กับ $n-1$ ทุกรอบ) → ยังเป็น <strong>$\\Theta(n^2)$</strong> เหมือนเดิม! (ตอบ A)!', d: 'ต้องใช้ 3-Way Partition (Dutch National Flag) แยกโซน `<, =, >` ถึงจะลดเหลือ $\\Theta(n)$ บนข้อมูลซ้ำ' },
+      { id: 57, cat: '2B', q: '<strong>ไล่รอบ Hoare Partition:</strong> ให้อาร์เรย์ <code>[5, 3, 8, 4, 2, 7, 1, 10]</code> (Pivot = ตัวแรก <code>5</code>) การสลับคู่แรกสุดที่ Hoare Partition ทำคือคู่ใด?', opts: ['<code>5</code> กับ <code>1</code>','<code>8</code> กับ <code>1</code>','<code>8</code> กับ <code>2</code>','<code>3</code> กับ <code>1</code>'], ans: 0, s: 'ตัวชี้ซ้ายหาตัว $\\ge 5$ เจอ <code>5</code> (index 1) ทันที · ตัวชี้ขวาหาตัว $\\le 5$ เจอ <code>1</code> (index 7) → สลับ <strong><code>5</code> กับ <code>1</code></strong> ก่อนเพื่อน! (ตอบ A)!', d: 'Hoare Partition เดินสวนกันจากสองฝั่ง สลับเมื่อเจอซ้าย $\\ge x$ และขวา $\\le x$' },
+      { id: 58, cat: '2B', q: 'ถ้า <code>PARTITION</code> แบ่งอาร์เรย์ไม่สมดุลในอัตราส่วนคงที่ <strong>$99 : 1$</strong> ทุกรอบ ($T(n) = T(99n/100) + T(n/100) + cn$) เวลาทำงานของ Quicksort จะเป็นเท่าใด?', opts: ['$\\Theta(n)$','$\\Theta(n \\log n)$','$\\Theta(n^2)$','$\\Theta(n^{1.99})$'], ans: 1, s: 'ตราบใดที่เป็น <strong>อัตราส่วนคงที่</strong> ความลึกสูงสุดคือ $\\log_{100/99} n = \\Theta(\\log n)$ → ยังได้ <strong>$\\Theta(n \\log n)$</strong> (ตอบ B)!', d: 'Quicksort จะตกเป็น $\\Theta(n^2)$ ก็ต่อเมื่อแบ่งเป็นจำนวนคงที่เช่น $n-c$ กับ $c-1$ เท่านั้น' },
+      { id: 59, cat: '2B', q: 'ใน Randomized Quicksort ความน่าจะเป็นที่สมาชิกอันดับที่ $i$ และอันดับที่ $j$ ($i \\lt j$) ในอาร์เรย์ที่เรียงแล้วจะถูกนำมา <strong>เปรียบเทียบกัน</strong> มีค่าเท่าใด (CLRS Ch. 7.4)?', opts: ['$\\frac{1}{j - i + 1}$','$\\frac{2}{j - i + 1}$','$\\frac{1}{n}$','$\\frac{2}{n}$'], ans: 1, s: 'จะเทียบกันก็ต่อเมื่อ <strong>$z_i$ หรือ $z_j$</strong> ถูกเลือกเป็น Pivot ตัวแรกในกลุ่ม $z_i..z_j$ (มี $j - i + 1$ ตัว) → <strong>$\\frac{2}{j - i + 1}$</strong> (ตอบ B)!', d: 'เมื่อรวมความน่าจะเป็นทุกคู่จะได้ $\\sum_{i=1}^{n-1}\\sum_{k=1}^{n-i} \\frac{2}{k+1} = O(n\\log n)$' },
+      { id: 60, cat: '2B', q: 'หากใช้ <strong>Median-of-Three</strong> (เลือกค่ากลางของตัวแรก, ตัวกลาง, ตัวท้าย เป็น Pivot) บนอาร์เรย์ <code>[10, 20, 30, 40, 50, 60, 70]</code> จะได้ Pivot เป็นค่าใด และช่วยแก้ปัญหาอะไร?', opts: ['ได้ <code>40</code>, ช่วยหลีกเลี่ยง Worst Case บนอาร์เรย์ที่เรียงอยู่แล้ว','ได้ <code>70</code>, ไม่ช่วยอะไร','ได้ <code>10</code>, ทำให้เร็วขึ้นเป็น $O(n)$','ได้ <code>40</code>, รับประกัน Worst Case $O(n\\log n)$ เสมอ'], ans: 0, s: 'มัธยฐานของ `(10, 40, 70)` คือ <strong>`40`</strong> แบ่งครึ่งพอดี! (แต่ Worst Case ทางทฤษฎียังมีอินพุตแกล้งได้จึงยังไม่การันตี $O(n\\log n)$ เสมอ) → ตอบ <strong>A</strong>!', d: 'Median-of-Three แก้กรณีเรียงแล้ว/เรียงกลับด้านได้ดีมากในทางปฏิบัติ' },
+      { id: 61, cat: '2B', q: 'พื้นที่หน่วยความจำเสริม (Stack Space) ที่ <strong>Quicksort</strong> มาตรฐานใช้ในกรณีเลวร้ายที่สุด (Worst Case) คือเท่าใด?', opts: ['$O(1)$','$O(\\log n)$','$\\Theta(n)$','$\\Theta(n\\log n)$'], ans: 2, s: 'กรณีแบ่ง $n-1$ กับ $0$ ทุกรอบ Call Stack จะลึกถึง $n$ ชั้น → <strong>$\\Theta(n)$</strong> (ตอบ C)!', d: 'ถ้าอยากการันตี Stack Space $O(\\log n)$ ต้องทำ Tail-Call Optimization โดยเรียกซ้ำเฉพาะฝั่งที่เล็กกว่าก่อนเสมอ' },
+      { id: 62, cat: '2B', q: 'หลังรัน <code>PARTITION(A, 1, 6)</code> บน <code>[4, 8, 2, 6, 1, 5]</code> (Pivot = `5`) มีการสลับ (exchange) เกิดขึ้นทั้งหมดกี่ครั้ง (รวมครั้งสุดท้ายที่วาง Pivot)?', opts: ['3 ครั้ง','4 ครั้ง','5 ครั้ง','6 ครั้ง'], ans: 1, s: 'ตัวที่ $\\le 5$ มี 3 ตัว (`4, 2, 1`) สลับในลูป 3 ครั้ง + สลับวาง Pivot 1 ครั้ง = <strong>4 ครั้ง</strong> (ตอบ B)!', d: 'เช็ก: `j=1(4)`สลับ`A[1],A[1]`(1), `j=3(2)`สลับ`A[2],A[3]`(2), `j=5(1)`สลับ`A[3],A[5]`(3), จบสลับ`A[4],A[6]`(4)' },
+      { id: 63, cat: '2B', q: 'ถ้าต้องการหาสมาชิกที่ <strong>น้อยที่สุดเป็นอันดับ 3</strong> จากอาร์เรย์ <code>[9, 2, 7, 4, 8, 1, 5]</code> ด้วย <code>QUICKSELECT</code> หลัง Partition รอบแรกด้วย Pivot = `5` (ได้ index 4) รอบถัดไปจะเรียกซ้ำที่ช่วงใด?', opts: ['ฝั่งซ้าย (index 1..3)','ฝั่งขวา (index 5..7)','ทั้งสองฝั่ง','หยุดทำงานทันที'], ans: 0, s: 'Pivot อยู่ index 4 แต่เราต้องการอันดับ 3 ($3 \\lt 4$) → ตัดฝั่งขวาทิ้ง เรียกซ้ำแค่ <strong>ฝั่งซ้าย index 1..3</strong>! (ตอบ A)!', d: 'Quickselect ตัดทิ้งฝั่งที่ไม่เกี่ยวข้องทุกครั้ง ทำให้เวลาเฉลี่ยเป็น $\\Theta(n)$' },
+      { id: 64, cat: '2B', q: 'เหตุใดในทางปฏิบัติ <strong>Quicksort</strong> จึงมักทำงานเร็วกว่า Merge Sort และ Heapsort ทั้งที่เป็น $\\Theta(n\\log n)$ เหมือนกัน?', opts: ['เพราะ Quicksort มี Worst Case ดีกว่า','เพราะมี Cache Locality ดีเยี่ยม (สแกนอาร์เรย์ต่อเนื่อง) และค่าคงที่ในลูปในเล็กมาก','เพราะ Quicksort เป็น Stable Sort','เพราะ Quicksort ไม่ต้องเปรียบเทียบข้อมูล'], ans: 1, s: 'Quicksort เข้าถึงหน่วยความจำแบบเรียงติดกัน (Cache-Friendly) และ In-place ไม่ต้อง Allocate อาร์เรย์ใหม่ → ตอบ <strong>B</strong>!', d: 'Heapsort กระโดดไปมาที่ $2i$ ทำให้ Cache Miss สูง ส่วน Merge Sort ต้อง Copy ไปยังอาร์เรย์เสริม' },
+
+      // ==================== 2C: ไล่รอบ Heap (65–72) ====================
+      { id: 65, cat: '2C', q: '<strong>ไล่รอบ MAX-HEAPIFY:</strong> ให้อาร์เรย์ <code>A = [4, 14, 7, 2, 8, 1]</code> (1-indexed) เมื่อเรียก <code>MAX-HEAPIFY(A, 1)</code> อาร์เรย์ผลลัพธ์จะเป็นอย่างไร?', opts: ['<code>[14, 8, 7, 2, 4, 1]</code>','<code>[14, 4, 7, 2, 8, 1]</code>','<code>[14, 7, 8, 2, 4, 1]</code>','<code>[14, 8, 7, 4, 2, 1]</code>'], ans: 0, s: 'ราก `4` เทียบลูก `(14, 7)` → สลับ `4↔14` ลงไปที่ index 2 → เทียบลูก `(2, 8)` → สลับ `4↔8` ลงไปที่ index 5 → ได้ <strong>`[14, 8, 7, 2, 4, 1]`</strong> (ตอบ A)!', d: 'ลูกของ index 1 คือ index 2(14), 3(7); ลูกของ index 2 คือ index 4(2), 5(8)' },
+      { id: 66, cat: '2C', q: '<strong>ไล่รอบ BUILD-MAX-HEAP:</strong> ให้อาร์เรย์ <code>A = [4, 1, 3, 2, 16, 9, 10]</code> (1-indexed, $n = 7$) ต้องเริ่มเรียก <code>MAX-HEAPIFY</code> ที่ index ใดเป็นตัวแรก และผลลัพธ์สุดท้ายเป็นอย่างไร?', opts: ['เริ่ม index 3 → <code>[16, 4, 10, 2, 1, 9, 3]</code>','เริ่ม index 3 → <code>[16, 10, 4, 2, 1, 9, 3]</code>','เริ่ม index 4 → <code>[16, 4, 10, 2, 1, 9, 3]</code>','เริ่ม index 1 → <code>[16, 9, 10, 2, 1, 4, 3]</code>'], ans: 0, s: 'เริ่ม $\\lfloor 7/2\\rfloor = 3$: `i=3(3)`สลับ`10`→`[4,1,10,2,16,9,3]` · `i=2(1)`สลับ`16`→`[4,16,10,2,1,9,3]` · `i=1(4)`สลับ`16`→<strong>`[16,4,10,2,1,9,3]`</strong>! (ตอบ A)!', d: 'ตรวจ Max-Heap: 16≥(4,10), 4≥(2,1), 10≥(9,3) ถูกต้องทุกโหนด!' },
+      { id: 67, cat: '2C', q: '<strong>ไล่รอบ HEAPSORT:</strong> จาก Max-Heap <code>[16, 14, 10, 8, 7, 9, 3]</code> หลังดึงตัวมากสุดไปวางท้ายอาร์เรย์และจัด Heap ใหม่ครบ <strong>1 รอบ</strong> อาร์เรย์ทั้ง 7 ช่องจะเป็นอย่างไร?', opts: ['<code>[14, 8, 10, 3, 7, 9, 16]</code>','<code>[14, 10, 9, 8, 7, 3, 16]</code>','<code>[14, 8, 10, 7, 3, 9, 16]</code>','<code>[14, 7, 10, 8, 3, 9, 16]</code>'], ans: 0, s: 'สลับ `16↔3` ได้ `[3,14,10,8,7,9 | 16]` → จม `3` (ขนาด 6): สลับ `3↔14` แล้วสลับ `3↔8` → ได้ <strong>`[14, 8, 10, 3, 7, 9, 16]`</strong> (ตอบ A)!', d: 'ตรวจซับทรีขนาด 6: 14≥(8,10), 8≥(3,7), 10≥(9) และ 16 ล็อกอยู่ท้ายสุด!' },
+      { id: 68, cat: '2C', q: 'ใน Max-Heap ที่มีสมาชิก $n = 15$ ตัว (1-indexed) โหนดที่เป็น <strong>ใบ (Leaves)</strong> ทั้งหมดอยู่ที่ index ใดบ้าง?', opts: ['index 8 ถึง 15','index 7 ถึง 15','index 9 ถึง 15','index 1 ถึง 7'], ans: 0, s: 'สูตร CLRS: ใบเริ่มตั้งแต่ <strong>$\\lfloor n/2 \\rfloor + 1$ ถึง $n$</strong> → $\\lfloor 15/2\\rfloor + 1 = 8$ ถึง $15$ → ตอบ <strong>A</strong>!', d: 'เพราะลูกซ้ายของ index 8 คือ $2(8) = 16 \\gt 15$ จึงไม่มีลูกเลย' },
+      { id: 69, cat: '2C', q: 'ใน Max-Heap ที่สมาชิกทุกตัวแตกต่างกัน ค่าที่ <strong>น้อยที่สุด (Minimum)</strong> สามารถอยู่ที่ตำแหน่งใดได้บ้าง?', opts: ['ต้องอยู่ที่ index $n$ เสมอ','อยู่ที่โหนดใบ (Leaf) ตัวใดก็ได้','อยู่ที่ลูกของรากเสมอ','อยู่ที่ index $\\lfloor n/2\\rfloor$'], ans: 1, s: 'ค่าน้อยสุดไม่มีทางมีลูกได้ (ไม่งั้นลูกต้องน้อยกว่า!) จึงต้องอยู่ที่ <strong>ใบตัวใดก็ได้</strong> → ตอบ <strong>B</strong>!', d: 'การหา Min ใน Max-Heap จึงต้องสแกนใบทั้งหมด $\\lceil n/2\\rceil$ ตัว ใช้เวลา $\\Theta(n)$' },
+      { id: 70, cat: '2C', q: '<strong>ไล่รอบ HEAP-INCREASE-KEY:</strong> จาก Max-Heap <code>[16, 14, 10, 8, 7, 9, 3]</code> หากเพิ่มค่าที่ index 6 (จาก `9` เป็น `20`) ต้องสลับขึ้นไปหาพ่อกี่ครั้ง และได้อาร์เรย์ใด?', opts: ['สลับ 2 ครั้ง → <code>[20, 14, 16, 8, 7, 10, 3]</code>','สลับ 1 ครั้ง → <code>[16, 14, 20, 8, 7, 10, 3]</code>','สลับ 2 ครั้ง → <code>[20, 16, 14, 8, 7, 10, 3]</code>','สลับ 3 ครั้ง → <code>[20, 14, 10, 8, 7, 16, 3]</code>'], ans: 0, s: 'พ่อของ 6 คือ 3(`10`) สลับ→`20`ขึ้น index 3 · พ่อของ 3 คือ 1(`16`) สลับ→`20`ขึ้น index 1 → <strong>สลับ 2 ครั้ง ได้ `[20, 14, 16, 8, 7, 10, 3]`</strong> (ตอบ A)!', d: '<code>HEAP-INCREASE-KEY</code> ดันขึ้นตาม <code>PARENT(i)</code> ใช้เวลา $O(\\lg n)$' },
+      { id: 71, cat: '2C', q: 'อาร์เรย์ <code>[23, 17, 14, 6, 13, 10, 1, 5, 7, 12]</code> เป็น Max-Heap หรือไม่ (CLRS Ex 6.1-4)?', opts: ['เป็น Max-Heap','ไม่เป็น เพราะ index 4 (`6`) น้อยกว่าลูกขวา index 9 (`7`)','ไม่เป็น เพราะ index 2 (`17`) น้อยกว่า index 3 (`14`)','ไม่เป็น เพราะ index 5 (`13`) น้อยกว่า index 10 (`12`)'], ans: 1, s: 'เช็กโหนดที่ 4 (`6`): ลูกคือ index 8(`5`) และ 9(`7`) → <strong>`6 < 7` ผิดกฎ Max-Heap!</strong> → ตอบ <strong>B</strong>!', d: 'ทุกโหนดอื่นผ่านหมด (23≥17,14; 17≥6,13; 14≥10,1; 13≥12) พังแค่ที่ index 4 กับ 9' },
+      { id: 72, cat: '2C', q: 'เวลาการทำงานของ <code>HEAPSORT</code> บนอาร์เรย์ขนาด $n$ ที่ <strong>เรียงจากมากไปน้อยอยู่แล้ว</strong> คือข้อใด?', opts: ['$\\Theta(n)$','$\\Theta(n \\lg n)$','$\\Theta(n^2)$','$\\Theta(\\lg n)$'], ans: 1, s: 'Heapsort เป็น <strong>$\\Theta(n\\lg n)$ ทุกกรณี</strong> (แม้เรียงมากไปน้อยอยู่แล้ว ตอนดึงรากออกยังต้องจมใบลงก้นต้นไม้ทุกรอบ!) → ตอบ <strong>B</strong>!', d: 'CLRS Ex 6.4-3: ทั้งกรณีเรียงน้อยไปมากและมากไปน้อย Heapsort ยังใช้ $\\Theta(n\\lg n)$ เสมอ' },
+
+      // ==================== 2D: Binary Search Trace & Linear-Time Sort (73–80) ====================
+      { id: 73, cat: '2D', q: '<strong>ไล่รอบ Binary Search:</strong> ให้อาร์เรย์ <code>[3, 8, 12, 17, 25, 31, 42, 50, 64]</code> (0-indexed: 0..8) ค้นหา <code>target = 20</code> ค่า <code>mid</code> ที่ถูกตรวจตามลำดับจนจบคือข้อใด?', opts: ['4 → 1 → 2 → 3 (ไม่พบ)','4 → 2 → 3 (ไม่พบ)','4 → 1 → 3 (ไม่พบ)','5 → 2 → 3 (ไม่พบ)'], ans: 0, s: '`[0..8]` mid=4(`25>20`) → `[0..3]` mid=1(`8<20`) → `[2..3]` mid=2(`12<20`) → `[3..3]` mid=3(`17<20`) → `[4..3]` จบ! → <strong>4 → 1 → 2 → 3</strong> (ตอบ A)!', d: 'ใช้สูตร `mid = floor((low + high) / 2)` ตรวจทั้งหมด 4 รอบแล้วคืน `-1`' },
+      { id: 74, cat: '2D', q: 'การค้นหาด้วย Binary Search บนอาร์เรย์ที่เรียงแล้วขนาด $n = 1{,}000$ ตัว จะต้องเข้าลูปเปรียบเทียบอย่างมากที่สุด (Worst Case) กี่รอบ?', opts: ['9 รอบ','10 รอบ','11 รอบ','500 รอบ'], ans: 1, s: 'สูตรเป๊ะ: <strong>$\\lfloor \\log_2 n \\rfloor + 1$</strong> → $\\lfloor \\log_2 1000 \\rfloor + 1 = 9 + 1 = $ <strong>10 รอบ</strong> ($2^9 = 512 \\lt 1000 \\lt 1024 = 2^{10}$) → ตอบ <strong>B</strong>!', d: 'แต่ละรอบตัดช่วงเหลือไม่เกินครึ่งหนึ่ง ทำ 10 รอบคลุมได้ถึง $2^{10} - 1 = 1023$ ตัว' },
+      { id: 75, cat: '2D', q: '<strong>ไล่ตาราง Counting Sort:</strong> ให้อาร์เรย์ <code>A = [2, 0, 2, 1, 0, 3]</code> (ค่าอยู่ในช่วง $0..3$) อาร์เรย์ความถี่สะสม <code>C[0..3]</code> หลังทำ Prefix Sum จะมีค่าเป็นอย่างไร?', opts: ['<code>[2, 3, 5, 6]</code>','<code>[2, 1, 2, 1]</code>','<code>[1, 2, 4, 6]</code>','<code>[0, 2, 3, 5]</code>'], ans: 0, s: 'ความถี่ดิบ: `0`มี2, `1`มี1, `2`มี2, `3`มี1 = `[2, 1, 2, 1]` → บวกสะสมได้ <strong>`[2, 3, 5, 6]`</strong> (ตอบ A)!', d: 'ค่าใน `C[v]` หลัง Prefix Sum บอกตำแหน่งสุดท้าย (1-indexed) ที่ค่า `v` จะไปวางในอาร์เรย์ผลลัพธ์ `B`' },
+      { id: 76, cat: '2D', q: '<strong>ไล่รอบ Radix Sort:</strong> ให้อาร์เรย์ <code>[329, 457, 657, 839, 436, 720, 355]</code> หลังเรียงรอบที่ 1 (หลักหน่วย) และรอบที่ 2 (หลักสิบ) เสร็จ ตัวเลขที่อยู่ <strong>ตำแหน่งแรกสุด</strong> คือเลขใด?', opts: ['<code>720</code>','<code>329</code>','<code>436</code>','<code>355</code>'], ans: 0, s: 'รอบ 1 (หลักหน่วย): `720, 355, 436, 457, 657, 329, 839` · รอบ 2 (หลักสิบ): <strong>`720`</strong> มาก่อน `329` (เพราะ Stable หลักสิบเป็น `2` ทั้งคู่!) → ตอบ <strong>A</strong>!', d: 'หลักสิบคือ `2, 2, 3, 3, 5, 5, 5` โดย `720` มาก่อน `329` จากรอบหลักหน่วยจึงยังคงอยู่หน้าสุด' },
+      { id: 77, cat: '2D', q: 'หากต้องการเรียงจำนวนเต็ม $n$ ตัวที่มีค่าอยู่ในช่วง $0$ ถึง $n^4 - 1$ ด้วย Radix Sort ฐาน $n$ จะใช้เวลาเท่าใด?', opts: ['$O(n)$','$O(n \\log n)$','$O(n^2)$','$O(n^4)$'], ans: 0, s: 'ในฐาน $n$ ค่า $0..n^4-1$ มีแค่ <strong>$d = 4$ หลัก</strong> → $O(4(n + n)) = \\mathbf{O(n)}$ (ตอบ A)!', d: 'ทั่วไป: ช่วง $0..n^c-1$ (เมื่อ $c$ คงที่) เรียงได้ใน $O(cn) = O(n)$ ด้วย Radix Sort ฐาน $n$' },
+      { id: 78, cat: '2D', q: 'อัลกอริทึม <strong>Bucket Sort</strong> จะเกิด Worst Case ใช้เวลา $\\Theta(n^2)$ เมื่อใด?', opts: ['เมื่อข้อมูลทุกตัวตกไปอยู่ในถัง (Bucket) เดียวกันหมด แล้วเรียงด้วย Insertion Sort','เมื่อข้อมูลเรียงจากน้อยไปมากอยู่แล้ว','เมื่อมีข้อมูลซ้ำกัน 2 ตัว','Bucket Sort ไม่มีทางเกิด $\\Theta(n^2)$'], ans: 0, s: 'ถ้าทุกตัวกองรวมในถังเดียว Insertion Sort ในถังนั้นจะใช้เวลา <strong>$\\Theta(n^2)$</strong>! → ตอบ <strong>A</strong>!', d: 'แก้ Worst Case ให้เหลือ $O(n\\log n)$ ได้โดยเปลี่ยนไปใช้ Merge Sort / Heapsort เรียงในแต่ละถังแทน Insertion Sort' },
+      { id: 79, cat: '2D', q: 'ต้นไม้ตัดสินใจ (Decision Tree) ของ Comparison Sort สำหรับข้อมูล $n = 4$ ตัว ต้องมีจำนวนใบอย่างน้อยกี่ใบ และมีความสูงอย่างน้อยกี่ชั้น?', opts: ['ใบ $\\ge 24$, สูง $\\ge 5$ ชั้น','ใบ $\\ge 16$, สูง $\\ge 4$ ชั้น','ใบ $\\ge 24$, สูง $\\ge 4$ ชั้น','ใบ $\\ge 4$, สูง $\\ge 2$ ชั้น'], ans: 0, s: '$4! = 24$ ใบ → $2^4 = 16 \\lt 24 \\le 32 = 2^5$ จึงต้องสูงอย่างน้อย <strong>$\\lceil\\lg 24\\rceil = 5$ ชั้น</strong>! → ตอบ <strong>A</strong>!', d: 'หมายความว่าไม่มีอัลกอริทึมเปรียบเทียบใดเรียงเลข 4 ตัวได้ใน 4 การเปรียบเทียบในกรณีเลวร้ายที่สุด' },
+      { id: 80, cat: '2D', q: 'ข้อใดสรุป <strong>ตารางเปรียบเทียบ Worst Case</strong> ของ Insertion, Merge, Heap, Quick และ Counting Sort ได้ถูกต้องทั้งหมด?', opts: ['$O(n^2),\\; O(n\\lg n),\\; O(n\\lg n),\\; O(n^2),\\; O(n+k)$','$O(n^2),\\; O(n\\lg n),\\; O(n^2),\\; O(n\\lg n),\\; O(n+k)$','$O(n\\lg n),\\; O(n\\lg n),\\; O(n\\lg n),\\; O(n^2),\\; O(n)$','$O(n^2),\\; O(n^2),\\; O(n\\lg n),\\; O(n^2),\\; O(n+k)$'], ans: 0, s: 'จำชุดทองคำ: Insertion $n^2$, Merge $n\\lg n$, Heap $n\\lg n$, Quick $n^2$, Counting $n+k$ → ตอบ <strong>A</strong>!', d: 'ครบทุกตัวหลักที่ออกสอบเปรียบเทียบความซับซ้อนในวิชาอัลกอริทึม' }
+    ];
+
+    // Fix Q28 ans index to 3 (D: n!)
+    QUESTIONS[27].ans = 3;
+    // Fix Q53 ans index to 1 (B: [2, 4, 1, 5, 9, 6, 7])
+    QUESTIONS[52].ans = 1;
+
+    // =========================================================================
+    // STATE & RENDERING
+    // =========================================================================
+    let state = {
+      mode: 'practice',
+      userAnswers: {},
+      examSubmitted: false,
+      categoryFilter: 'all',
+      activeQuestionIds: QUESTIONS.map(q => q.id)
+    };
+
+    function escapeHtml(str) {
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function highlightCode(raw) {
+      let s = escapeHtml(raw);
+      s = s.replace(/\b(\d+)\b/g, '<span class="text-amber-300">$1</span>');
+      s = s.replace(/\b(int|void|for|while|if|else|return|continue|break)\b/g, '<span class="text-emerald-300 font-semibold">$1</span>');
+      return s;
+    }
+
+    function renderMath() {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false },
+            { left: '\\(', right: '\\)', display: false },
+            { left: '\\[', right: '\\]', display: true }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    function getActiveQuestions() { return QUESTIONS.filter(q => state.activeQuestionIds.includes(q.id)); }
+
+    function getFilteredQuestions() {
+      const base = getActiveQuestions();
+      if (state.categoryFilter === 'all') return base;
+      if (state.categoryFilter === 'wrong') return base.filter(q => state.userAnswers[q.id] !== undefined && state.userAnswers[q.id] !== q.ans);
+      return base.filter(q => q.cat === state.categoryFilter);
+    }
+
+    function isQuestionRevealed(q) {
+      return state.mode === 'practice' ? state.userAnswers[q.id] !== undefined : state.examSubmitted;
+    }
+
+    function setMode(newMode) {
+      if (state.mode === newMode) return;
+      state.mode = newMode;
+      state.examSubmitted = false;
+      document.getElementById('btn-mode-practice').classList.toggle('is-active', newMode === 'practice');
+      document.getElementById('btn-mode-exam').classList.toggle('is-active', newMode === 'exam');
+      const pill = document.getElementById('nav-status-pill');
+      pill.textContent = newMode === 'practice' ? 'โหมดฝึกทำ' : 'โหมดสอบจำลอง';
+      pill.className = newMode === 'practice'
+        ? 'text-xs font-heading font-semibold px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-800'
+        : 'text-xs font-heading font-semibold px-2 py-0.5 rounded-md bg-amber-50 text-amber-800';
+      if (state.categoryFilter === 'wrong') state.categoryFilter = 'all';
+      renderAll();
+    }
+
+    function setCategoryFilter(cat) {
+      state.categoryFilter = cat;
+      ['all','1A','1B','1C','2A','2B','2C','2D','wrong'].forEach(k => {
+        const el = document.getElementById(`cat-${k}`);
+        if (el) el.setAttribute('aria-selected', String(k === cat));
+      });
+      renderQuestions();
+      renderMath();
+    }
+
+    function selectOption(qId, idx) {
+      if (state.mode === 'practice') {
+        if (state.userAnswers[qId] !== undefined) return;
+        state.userAnswers[qId] = idx;
+      } else {
+        if (state.examSubmitted) return;
+        state.userAnswers[qId] = idx;
+      }
+      renderAll();
+    }
+
+    function submitExam() {
+      const activeQs = getActiveQuestions();
+      const answered = activeQs.filter(q => state.userAnswers[q.id] !== undefined).length;
+      if (answered < activeQs.length) {
+        document.getElementById('confirm-modal-text').textContent =
+          `คุณทำไปแล้ว ${answered} จาก ${activeQs.length} ข้อ (เหลืออีก ${activeQs.length - answered} ข้อ) ต้องการส่งคำตอบเลยหรือไม่?`;
+        document.getElementById('confirm-modal').classList.remove('hidden');
+        return;
+      }
+      finalizeExamSubmission();
+    }
+
+    function closeConfirmModal() { document.getElementById('confirm-modal').classList.add('hidden'); }
+    function finalizeExamSubmission() {
+      closeConfirmModal();
+      state.examSubmitted = true;
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function retryWrongQuestions() {
+      const activeQs = getActiveQuestions();
+      const wrongIds = activeQs.filter(q => state.userAnswers[q.id] !== undefined && state.userAnswers[q.id] !== q.ans).map(q => q.id);
+      if (!wrongIds.length) return;
+      state.activeQuestionIds = wrongIds;
+      state.userAnswers = {};
+      state.examSubmitted = false;
+      state.categoryFilter = 'all';
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetAll() {
+      state.activeQuestionIds = QUESTIONS.map(q => q.id);
+      state.userAnswers = {};
+      state.examSubmitted = false;
+      state.categoryFilter = 'all';
+      ['all','1A','1B','1C','2A','2B','2C','2D','wrong'].forEach(k => {
+        const el = document.getElementById(`cat-${k}`);
+        if (el) el.setAttribute('aria-selected', String(k === 'all'));
+      });
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function scrollToQuestion(qId) {
+      const q = QUESTIONS.find(x => x.id === qId);
+      if (q && state.categoryFilter !== 'all' && state.categoryFilter !== q.cat) setCategoryFilter('all');
+      setTimeout(() => {
+        const el = document.getElementById(`qcard-${qId}`);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 30);
+    }
+
+    function toggleCheatSheet() {
+      const modal = document.getElementById('cheat-modal');
+      const opening = modal.classList.contains('hidden');
+      modal.classList.toggle('hidden', !opening);
+      document.body.classList.toggle('overflow-hidden', opening);
+      if (opening) renderMath();
+    }
+
+    document.addEventListener('keydown', e => {
+      const modal = document.getElementById('cheat-modal');
+      if (modal && !modal.classList.contains('hidden') && e.key === 'Escape') toggleCheatSheet();
+    });
+
+    function renderProgressAndSummary() {
+      const activeQs = getActiveQuestions();
+      const total = activeQs.length;
+      const answered = activeQs.filter(q => state.userAnswers[q.id] !== undefined).length;
+      const pct = total ? Math.round((answered / total) * 100) : 0;
+
+      document.getElementById('progress-bar').style.width = `${pct}%`;
+      document.getElementById('progress-text').textContent = `ทำแล้ว ${answered} / ${total} ข้อ`;
+      document.getElementById('exam-submit-box').classList.toggle('hidden', !(state.mode === 'exam' && !state.examSubmitted));
+
+      const showSummary = (state.mode === 'exam' && state.examSubmitted) || (state.mode === 'practice' && answered === total && total > 0);
+      const summaryEl = document.getElementById('summary-section');
+      const wrongTab = document.getElementById('cat-wrong');
+
+      if (!showSummary) {
+        summaryEl.classList.add('hidden');
+        wrongTab.classList.add('hidden');
+        return;
+      }
+
+      summaryEl.classList.remove('hidden');
+      let correct = 0, wrong = 0;
+      activeQs.forEach(q => { if (state.userAnswers[q.id] === q.ans) correct++; else wrong++; });
+
+      document.getElementById('score-number').textContent = correct;
+      document.getElementById('score-total').textContent = `เต็ม ${total}`;
+      const ratio = total ? correct / total : 0;
+      document.getElementById('score-title').textContent =
+        ratio >= 0.8 ? `โหดมาก! ได้ ${correct} / ${total} คะแนน (${Math.round(ratio*100)}%) พร้อมลุยข้อสอบจริง!`
+                     : `ได้ ${correct} / ${total} คะแนน (${Math.round(ratio*100)}%) — กดทำเฉพาะข้อที่ผิดซ้ำเพื่อเก็บให้เต็ม!`;
+
+      document.getElementById('btn-retry-wrong').classList.toggle('hidden', wrong === 0);
+      wrongTab.classList.toggle('hidden', wrong === 0);
+      if (wrong > 0) wrongTab.textContent = `เฉพาะข้อที่ผิด (${wrong})`;
+
+      document.getElementById('category-breakdown').innerHTML = Object.keys(CAT_NAMES).map(cid => {
+        const list = activeQs.filter(q => q.cat === cid);
+        if (!list.length) return '';
+        const ok = list.filter(q => state.userAnswers[q.id] === q.ans).length;
+        const full = ok === list.length;
+        return `<div class="p-2.5 rounded-xl border ${full ? 'bg-emerald-50 border-emerald-200' : 'bg-slate-50 border-slate-200'}">
+          <div class="text-[10.5px] font-heading font-semibold text-slate-600">${cid}</div>
+          <div class="mt-0.5 text-sm font-heading font-bold ${full ? 'text-emerald-800' : 'text-slate-900'}">${ok}/${list.length}</div>
+        </div>`;
+      }).join('');
+    }
+
+    function renderNavigator() {
+      const activeQs = getActiveQuestions();
+      document.getElementById('navigator-heading').textContent = `แผนผังข้อสอบ (${activeQs.length} ข้อ)`;
+      document.getElementById('nav-legend').innerHTML = state.mode === 'exam' && !state.examSubmitted
+        ? '<span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-700"></span> ตอบแล้ว</span><span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-slate-100 border border-slate-300"></span> ยังไม่ตอบ</span>'
+        : '<span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-600"></span> ถูก</span><span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-rose-500"></span> ผิด</span><span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-slate-100 border border-slate-300"></span> ยังไม่ทำ</span>';
+
+      document.getElementById('navigator-grid').innerHTML = activeQs.map(q => {
+        const ans = state.userAnswers[q.id];
+        const revealed = isQuestionRevealed(q);
+        let cls = 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100';
+        if (ans !== undefined) {
+          if (!revealed) cls = 'bg-emerald-700 text-white border-emerald-700 font-semibold';
+          else if (ans === q.ans) cls = 'bg-emerald-600 text-white border-emerald-600 font-semibold';
+          else cls = 'bg-rose-500 text-white border-rose-500 font-semibold';
+        } else if (revealed) {
+          cls = 'bg-rose-100 text-rose-800 border-rose-300 font-semibold';
+        }
+        return `<button type="button" onclick="scrollToQuestion(${q.id})" class="h-8 rounded-md border text-[11px] font-mono transition cursor-pointer ${cls}">${q.id}</button>`;
+      }).join('');
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById('questions-container');
+      const list = getFilteredQuestions();
+      const LABELS = ['A', 'B', 'C', 'D'];
+      if (!list.length) {
+        container.innerHTML = `<div class="rounded-2xl bg-white border border-slate-200 p-10 text-center"><p class="text-slate-600 font-heading text-sm">ไม่พบข้อสอบในตัวกรองที่เลือก</p><button type="button" onclick="setCategoryFilter('all')" class="mt-3 px-4 py-2 rounded-xl bg-emerald-800 text-white text-xs font-heading font-semibold cursor-pointer">แสดงทั้งหมด</button></div>`;
+        return;
+      }
+
+      container.innerHTML = list.map(q => {
+        const userAns = state.userAnswers[q.id];
+        const revealed = isQuestionRevealed(q);
+        const isCorrect = userAns === q.ans;
+        const ring = revealed ? (isCorrect ? 'border-emerald-400 ring-1 ring-emerald-100' : 'border-rose-400 ring-1 ring-rose-100') : '';
+        const codeHtml = q.code ? `<pre class="my-3 p-3.5 rounded-xl bg-slate-900 text-slate-100 font-mono text-xs sm:text-sm overflow-x-auto leading-relaxed"><code>${highlightCode(q.code)}</code></pre>` : '';
+
+        const optsHtml = q.opts.map((optText, idx) => {
+          const sel = userAns === idx;
+          const cor = idx === q.ans;
+          let wrap = 'bg-white border-slate-200 cursor-pointer';
+          let badge = 'bg-slate-100 text-slate-700 border-slate-200';
+          let icon = '';
+          if (!revealed) {
+            if (sel) { wrap = 'bg-emerald-50 border-emerald-700 ring-1 ring-emerald-700 cursor-pointer'; badge = 'bg-emerald-700 text-white border-emerald-700'; }
+          } else {
+            if (cor) { wrap = 'disabled bg-emerald-50 border-emerald-600 cursor-default'; badge = 'bg-emerald-700 text-white border-emerald-700'; icon = '<span class="ml-auto text-xs font-heading font-semibold text-emerald-800 shrink-0">ถูก ✓</span>'; }
+            else if (sel) { wrap = 'disabled bg-rose-50 border-rose-500 cursor-default'; badge = 'bg-rose-600 text-white border-rose-600'; icon = '<span class="ml-auto text-xs font-heading font-semibold text-rose-800 shrink-0">ที่เลือก ✕</span>'; }
+            else { wrap = 'disabled bg-slate-50/70 border-slate-200 opacity-65 cursor-default'; }
+          }
+          return `<button type="button" onclick="selectOption(${q.id}, ${idx})" class="option-card w-full text-left p-3 border flex items-center gap-3 ${wrap}" ${revealed ? 'disabled' : ''}>
+            <span class="w-7 h-7 rounded-lg border font-heading font-bold text-xs flex items-center justify-center shrink-0 ${badge}">${LABELS[idx]}</span>
+            <span class="text-sm sm:text-base text-slate-800 leading-snug">${optText}</span>${icon}
+          </button>`;
+        }).join('');
+
+        const expHtml = revealed ? `
+          <div class="mt-3.5 space-y-2">
+            <div class="shortcut-box p-3.5 text-sm text-amber-950 leading-relaxed">
+              <div class="font-heading font-bold text-amber-900 text-xs uppercase mb-0.5">เฉลยลัด (ตามที่อาจารย์สอน) · ตอบ ${LABELS[q.ans]}</div>
+              <div>${q.s}</div>
+            </div>
+            <div class="detail-box p-3.5 text-sm text-slate-700 leading-relaxed">
+              <div class="font-heading font-bold text-emerald-950 text-xs uppercase mb-0.5">เฉลยละเอียด · ${isCorrect ? 'ตอบถูกต้อง!' : 'ทบทวนแนวคิด'}</div>
+              <div>${q.d}</div>
+            </div>
+          </div>` : '';
+
+        return `<article id="qcard-${q.id}" class="question-card p-5 sm:p-6 ${ring}">
+          <div class="flex flex-wrap items-center gap-2 mb-2.5">
+            <span class="px-2.5 py-0.5 rounded-lg bg-emerald-800 text-white font-mono font-bold text-xs">ข้อ ${q.id}</span>
+            <span class="text-xs font-heading font-medium text-slate-500">${CAT_NAMES[q.cat]}</span>
+          </div>
+          <div class="text-base font-medium text-slate-900 leading-relaxed">${q.q}</div>
+          ${codeHtml}
+          <div class="mt-3.5 space-y-2">${optsHtml}</div>
+          ${expHtml}
+        </article>`;
+      }).join('');
+    }
+
+    function renderAll() {
+      renderProgressAndSummary();
+      renderNavigator();
+      renderQuestions();
+      renderMath();
+    }
+
+    window.addEventListener('DOMContentLoaded', renderAll);
+    window.addEventListener('load', renderMath);
+  </script>
+</body>
+</html>

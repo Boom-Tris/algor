@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ฝึกทำข้อสอบ Search & Basic Sort (แนวการบ้าน 2 · 40 ข้ออัปเกรดพลัง 5x)</title>
+  <meta name="description" content="เว็บฝึกทำข้อสอบวิชาอัลกอริทึมเรื่อง Search & Basic Sort (Sequential, Binary, Interpolation Search, Bubble, Selection, Insertion & Shell Sort) 40 ข้อปรับตัวเลขใหม่ทั้งหมด + เพิ่ม 5 ข้อระดับพลัง 5x พร้อมช่องทดและเฉลยละเอียดทีละรอบ" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Prompt, Sarabun, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Sarabun', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            display: ['Prompt', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f5f4ef;
+      --surface: #ffffff;
+      --ink: #1b2925;
+      --muted: #5d6962;
+      --line: #dedfd7;
+      --green: #355747;
+      --green-dark: #233d32;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+
+    h1, h2, h3, h4, .font-heading { font-family: 'Prompt', -apple-system, BlinkMacSystemFont, sans-serif; }
+    .katex { font-size: 1.03em; }
+
+    .page-shell { max-width: 1200px; }
+    .site-header { background: rgba(255, 255, 255, 0.97); border-color: var(--line); }
+
+    .brand-mark {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: var(--green-dark); color: #f8f6ee;
+      font: 600 13px/1 'JetBrains Mono', monospace;
+    }
+
+    .mode-switch { background: #f2f1eb; border-color: var(--line); }
+    .mode-btn { min-height: 36px; border-radius: 8px; color: #526058; cursor: pointer; }
+    .mode-btn.is-active { background: #fff; color: var(--green-dark); box-shadow: 0 1px 3px rgba(27,41,37,.14); }
+
+    .hero-panel { border-radius: 18px; background: var(--green-dark); color: #f7f6f0; padding: 26px 30px; }
+
+    .cat-tabs {
+      display: flex; flex-wrap: wrap; gap: 5px; padding: 5px;
+      border: 1px solid var(--line); border-radius: 12px; background: #eeede7;
+    }
+    .cat-tab {
+      min-height: 36px; padding: 6px 12px; border: 0; border-radius: 8px;
+      background: transparent; color: #556159; font: 500 12.5px/1.35 'Prompt', sans-serif;
+      cursor: pointer;
+    }
+    .cat-tab[aria-selected="true"] { background: #fff; color: var(--green-dark); box-shadow: 0 1px 3px rgba(27,41,37,.12); }
+
+    .q-card {
+      background: #fff; border: 1px solid var(--line); border-radius: 16px;
+      box-shadow: 0 2px 8px rgba(27,41,37,.04); scroll-margin-top: 112px;
+    }
+    .option-card {
+      min-height: 46px; border-radius: 10px;
+      transition: border-color .15s ease, background .15s ease, transform .15s ease;
+    }
+    .option-card:not(.disabled):hover { border-color: #7c9486; background: #f5f8f4; transform: translateY(-1px); }
+
+    .shortcut-box { border: 1px solid #e6d5a8; border-radius: 11px; background: #fdf9ec; }
+    .detail-box { border: 1px solid #d5e1d7; border-radius: 11px; background: #f1f5f0; }
+
+    button:focus-visible, textarea:focus-visible { outline: 3px solid #a47737; outline-offset: 2px; }
+    @media (max-width: 767px) { .hero-panel { padding: 20px 16px; } }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-emerald-100 selection:text-emerald-950">
+
+  <!-- Sticky Header -->
+  <header class="site-header sticky top-0 z-30 border-b">
+    <div class="page-shell mx-auto px-4 sm:px-6 lg:px-8 py-3">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="brand-mark flex items-center justify-center shrink-0" aria-hidden="true">S&amp;S</div>
+          <div>
+            <div class="text-base sm:text-lg font-bold text-slate-900 leading-tight font-heading">
+              ฝึกทำข้อสอบ Search &amp; Basic Sort (แนวการบ้าน 2 · 40 ข้ออัปเกรดพลัง 5x)
+            </div>
+            <p class="text-xs sm:text-sm text-slate-500">
+              ตัดเฉพาะข้อเขียนโค้ดออก · ปรับอาร์เรย์ใหม่ + เพิ่ม 5 ข้อบอสระดับพลัง 5x พร้อมช่องทดและเฉลยทีละรอบ
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="mode-switch inline-flex rounded-xl p-1 border" role="group" aria-label="โหมดการฝึกทำ">
+            <button id="btn-mode-practice" type="button" onclick="setMode('practice')" class="mode-btn px-3 py-1.5 text-xs font-heading font-semibold is-active">โหมดฝึกทำ (เฉลยทันที)</button>
+            <button id="btn-mode-exam" type="button" onclick="setMode('exam')" class="mode-btn px-3 py-1.5 text-xs font-heading font-semibold">โหมดสอบจำลอง</button>
+          </div>
+          <button type="button" onclick="resetAll()" class="px-3 py-2 rounded-xl text-xs font-heading font-medium bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 cursor-pointer">เริ่มใหม่</button>
+        </div>
+      </div>
+
+      <!-- Progress -->
+      <div class="mt-2.5 flex items-center gap-3">
+        <div class="h-1.5 flex-1 rounded-full bg-slate-200 overflow-hidden">
+          <div id="progress-bar" class="h-full bg-emerald-700 transition-all duration-300 rounded-full" style="width: 0%"></div>
+        </div>
+        <span id="progress-text" class="text-xs font-heading font-semibold text-slate-600 whitespace-nowrap">ทำแล้ว 0 / 40 ข้อ</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="page-shell flex-1 w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- Hero -->
+    <section class="hero-panel mb-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-end">
+        <div class="lg:col-span-9">
+          <p class="font-mono text-xs tracking-widest text-amber-300 uppercase">HOMEWORK 2 PRACTICE · LEVEL 5 HARD MODE (40 QUESTIONS)</p>
+          <h1 class="mt-1.5 text-2xl sm:text-3xl font-bold leading-snug font-heading">
+            ชุดฝึกทำแนวการบ้านที่ 2 อัปเกรดพลัง 5x (ครบ 40 ข้อ · เพิ่ม 5 ข้อบอสระดับยากสุด!)
+          </h1>
+          <p class="mt-2 text-sm sm:text-base text-emerald-100/90 leading-relaxed max-w-3xl">
+            ดึงครบทุกแนวจาก <strong>homework_4_Search_Sort1.pdf</strong> (ตัดเฉพาะ 3 ข้อย่อยที่ให้เขียนโค้ดภาษาซีออก) ปรับอาร์เรย์ใหม่ทั้งหมด และ<strong>เพิ่ม 5 ข้อบอสระดับพลัง 5x (ข้อ 36–40)</strong> ทั้งบั๊ก Infinite Loop ของ Binary Search, ไล่ Interpolation ข้อมูลเบ้หลายรอบ, นับเทียบเป๊ะกรณี Reverse-Sorted, ไล่ Shell Sort รอบ $k = 2$ และบทพิสูจน์ Adjacent-Swap Lower Bound $\Omega(n^2)$!
+          </p>
+        </div>
+        <div class="lg:col-span-3 lg:border-l lg:border-white/20 lg:pl-6 flex lg:block items-baseline gap-4 pt-3 lg:pt-0 border-t border-white/20 lg:border-t-0">
+          <div class="font-mono text-3xl sm:text-4xl font-semibold text-amber-300">40 ข้อ</div>
+          <div class="text-xs sm:text-sm text-emerald-100 mt-1">Search 14 · Basic Sort 14<br>Shell Sort &amp; พลัง 5x 12</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Summary Banner -->
+    <section id="summary-section" class="hidden mb-5 rounded-2xl bg-white border border-slate-200 p-5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div class="flex items-center gap-4">
+          <div class="w-16 h-16 rounded-2xl bg-emerald-50 border-2 border-emerald-300 flex flex-col items-center justify-center shrink-0">
+            <span id="score-number" class="text-2xl font-heading font-bold text-emerald-800">0</span>
+            <span id="score-total" class="text-[11px] font-heading text-emerald-600">เต็ม 40</span>
+          </div>
+          <div>
+            <span class="inline-flex px-2.5 py-0.5 rounded-full text-xs font-heading font-semibold bg-emerald-100 text-emerald-800 mb-1">สรุปผลคะแนน</span>
+            <h2 id="score-title" class="text-base sm:text-lg font-bold text-slate-900 font-heading">คะแนนรวมของคุณ</h2>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button id="btn-retry-wrong" type="button" onclick="retryWrongQuestions()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-heading font-semibold bg-rose-600 hover:bg-rose-700 text-white cursor-pointer">ทำเฉพาะข้อที่ผิดซ้ำ</button>
+          <button type="button" onclick="resetAll()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-heading font-semibold bg-slate-900 hover:bg-slate-800 text-white cursor-pointer">เริ่มทำใหม่ทั้งหมด</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filter Bar -->
+    <div class="mb-5">
+      <div class="cat-tabs" role="tablist" aria-label="กรองตามหมวด">
+        <button id="cat-all" type="button" role="tab" aria-selected="true" onclick="setCategoryFilter('all')" class="cat-tab">ทั้งหมด (40)</button>
+        <button id="cat-search" type="button" role="tab" aria-selected="false" onclick="setCategoryFilter('search')" class="cat-tab">ส่วน A: การค้นหาข้อมูล (14)</button>
+        <button id="cat-sort" type="button" role="tab" aria-selected="false" onclick="setCategoryFilter('sort')" class="cat-tab">ส่วน B: Basic Sort (14)</button>
+        <button id="cat-shell" type="button" role="tab" aria-selected="false" onclick="setCategoryFilter('shell')" class="cat-tab">Shell Sort &amp; บอสพลัง 5x (12)</button>
+        <button id="cat-wrong" type="button" role="tab" aria-selected="false" onclick="setCategoryFilter('wrong')" class="cat-tab hidden text-rose-700">เฉพาะข้อที่ผิด</button>
+      </div>
+    </div>
+
+    <!-- 2-Column Layout -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div id="questions-container" class="lg:col-span-8 space-y-5"></div>
+
+      <aside class="lg:col-span-4 lg:sticky lg:top-28 space-y-4">
+        <div class="rounded-2xl bg-white border border-slate-200 p-4 sm:p-5">
+          <div class="flex items-center justify-between mb-2.5">
+            <h3 id="navigator-heading" class="text-sm font-bold text-slate-900 font-heading">แผนผังข้อสอบ (1–40)</h3>
+            <span id="nav-status-pill" class="text-xs font-heading font-semibold px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-800">โหมดฝึกทำ</span>
+          </div>
+          <div id="navigator-grid" class="grid grid-cols-8 gap-1.5"></div>
+          <div id="exam-submit-box" class="hidden mt-4 pt-4 border-t border-slate-100">
+            <button type="button" onclick="submitExam()" class="w-full py-2.5 px-4 rounded-xl bg-emerald-800 hover:bg-emerald-950 text-white font-heading font-semibold text-sm cursor-pointer">ส่งคำตอบและตรวจคะแนน</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="mt-12 border-t border-slate-200 bg-white/70 py-5 text-center text-xs sm:text-sm text-slate-500">
+    ชุดฝึกทำ Search &amp; Basic Sort อัปเกรดพลัง 5x (แนว homework_4_Search_Sort1.pdf · 40 ข้อ)
+  </footer>
+
+  <!-- Confirm Modal -->
+  <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200">
+      <h3 class="text-lg font-bold text-slate-900 font-heading">ยังทำข้อสอบไม่ครบทุกข้อ</h3>
+      <p id="confirm-modal-text" class="text-sm text-slate-600 mt-1.5 leading-relaxed"></p>
+      <div class="mt-6 flex items-center justify-end gap-2.5">
+        <button type="button" onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl text-sm font-heading font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">กลับไปทำต่อ</button>
+        <button type="button" onclick="finalizeExamSubmission()" class="px-4 py-2 rounded-xl text-sm font-heading font-semibold bg-emerald-800 hover:bg-emerald-950 text-white cursor-pointer">ยืนยันส่งคำตอบ</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 35 PRACTICE QUESTIONS MODELED AFTER homework_4_Search_Sort1.pdf
+    // (CODING QUESTIONS REMOVED, ALL ARRAYS & NUMBERS FRESHLY CHANGED + EXTRAS!)
+    // =========================================================================
+    const CAT_LABELS = {
+      search: 'ส่วน A: การค้นหาข้อมูล',
+      sort: 'ส่วน B: การเรียงลำดับพื้นฐาน',
+      shell: 'Shell Sort & โจทย์ประยุกต์'
+    };
+
+    const QUESTIONS = [
+      // ==================== ส่วน A: การค้นหาข้อมูล · พลัง 5x (ชุดอาร์เรย์ใหม่ 7–11 ตัว · ไร้คำใบ้ตัวหนา · 1–14) ====================
+      { id: 1, cat: 'search', ref: 'พลัง 5x · Sequential Search + Sentinel', q: '<strong>[พลัง 5x]</strong> หากปรับ <code>sequential_search</code> เป็นแบบ Sentinel Search (วาง <code>k</code> ไว้ที่ช่องเสริม <code>A[n] = k</code> แล้วใช้ลูป <code>while (A[c] != k) c++;</code>) บนอาร์เรย์ <code>A = {18, 6, 27, 12, 6, 31, 9, 24, 15}</code> ($n=9$) เมื่อค้นหา <code>k = 50</code> (ไม่พบ) จะเปรียบเทียบ <code>A[c] != k</code> กี่ครั้ง และตัดการตรวจ <code>c &lt; n</code> ในลูปออกได้กี่ครั้ง?', opts: ["เทียบ 10 ครั้ง; ตัดการตรวจ c < n ออก 10 ครั้ง แต่ Big-O ยังเป็น $\\Theta(n)$","เทียบ 9 ครั้ง; ตัดการตรวจ c < n ออก 9 ครั้ง และ Big-O ลดเหลือ $O(\\log n)$","เทียบ 10 ครั้ง; ตัดการตรวจ c < n ออก 9 ครั้ง และคืนค่า 9 แทน -1","เทียบ 9 ครั้ง; ตัดการตรวจ c < n ออก 10 ครั้ง แต่ Big-O ยังเป็น $\\Theta(n)$"], ans: 0, s: "วาง `A[9]=50` → เทียบ index `0..8` (9 ครั้งไม่เท่า) + `A[9]==50` (ครั้งที่ 10 หลุด!) = <strong>10 ครั้ง</strong> โดยไม่ต้องตรวจ `c < n` ตลอดทั้ง 10 รอบ แต่ยังเป็น $\\Theta(n)$!", d: "Sentinel Search กำจัดเงื่อนไข `c < n` ออกจากทุก ๆ รอบของ `while` จึงลดจำนวนการเปรียบเทียบลงเกือบครึ่งในทางปฏิบัติ แต่ความซับซ้อนเชิงเส้นกำกับยังเป็น $\\Theta(n)$ และเมื่อหลุดลูปต้องเช็ก `if (c < n) return c; else return -1;`" },
+      { id: 2, cat: 'search', ref: 'พลัง 5x · Short-Circuit & Undefined Behavior', q: '<strong>[พลัง 5x]</strong> ในภาษาซี โค้ด <code>while ((A[c] != k) && (c &lt; n)) c++;</code> กับอาร์เรย์ขนาด $n=10$ หาก <code>k</code> ไม่อยู่ในอาร์เรย์ แต่บังเอิญหน่วยความจำถัดไป <code>A[10]</code> มีค่าเท่ากับ <code>k</code> พอดี จะเกิดอะไรขึ้น?', opts: ["หลุดลูปเมื่อ c == 10 และคืน -1 แต่ยังคงเป็น Undefined Behavior เพราะอ่าน A[10] ก่อนตรวจ c < n","หลุดลูปเมื่อ c == 10 และคืนค่า 10 แทนที่จะคืน -1 เพราะเงื่อนไข A[c] != k เป็นเท็จ","เกิด Infinite Loop ทันทีเพราะ c ไม่สามารถเพิ่มขึ้นเกินค่า n - 1 ได้","ทำงานถูกต้องสมบูรณ์และปลอดภัยเพราะเงื่อนไข A[10] == k ช่วยหยุดลูปแทน c < n"], ans: 0, s: "ภาษาซีตรวจซ้าย→ขวา จึงอ่าน <code>A[10]</code> (Out-of-Bounds = <strong>Undefined Behavior!</strong>) ก่อนตรวจ `c < n` และถึงแม้ `A[10]==k` จะทำให้หลุดลูปที่ `c=10` แล้ว `if(c<n)` คืน `-1` ก็ยังถือว่าโปรแกรมมีบั๊กร้ายแรง!", d: "ต้องสลับเป็น `while ((c < n) && (A[c] != k))` เสมอเพื่อให้ Short-Circuit ป้องกันการอ่าน `A[n]`" },
+      { id: 3, cat: 'search', ref: 'พลัง 5x · Binary Search Trace + จำนวนเทียบ', q: '<strong>[พลัง 5x]</strong> กำหนด <code>A = {3, 7, 12, 16, 21, 27, 34, 39, 44, 51, 58}</code> ($n=11$, idx `0..10`) ใช้ <code>binary_search</code> มาตรฐาน (เช็ก `==` ก่อน แล้ว `else if (k < A[mid])`) ค้นหา <code>k = 44</code> ลำดับค่า <code>mid</code> และจำนวนครั้งที่เทียบกับสมาชิก <code>A[mid]</code> ทั้งหมดคือข้อใด?', opts: ["mid = 5, 8; เทียบสมาชิก A[mid] รวม 3 ครั้ง","mid = 5, 8; เทียบสมาชิก A[mid] รวม 2 ครั้ง","mid = 5, 8; เทียบสมาชิก A[mid] รวม 4 ครั้ง","mid = 5, 7, 8; เทียบสมาชิก A[mid] รวม 5 ครั้ง"], ans: 0, s: "R1 `[0..10]`: `mid=5` เช็ก `A[5]==44` (1: F) + `44 < A[5]` (2: F) → `l=6` · R2 `[6..10]`: `mid=8` เช็ก `A[8]==44` (3: T! คืน 8) → รวม <strong>3 ครั้ง</strong>!", d: "ในแต่ละรอบที่ไม่เจอ ค่า `A[mid]` ถูกเทียบถึง 2 ครั้ง (`==` และ `<`) ส่วนรอบที่เจอถูกเทียบ 1 ครั้ง รวม 2 + 1 = 3 ครั้ง" },
+      { id: 4, cat: 'search', ref: 'พลัง 5x · Binary Search Not-Found Invariant', q: '<strong>[พลัง 5x]</strong> จากอาร์เรย์ในข้อ 3 (<code>{3, 7, 12, 16, 21, 27, 34, 39, 44, 51, 58}</code>) เมื่อค้นหา <code>k = 30</code> (ไม่พบ) ค่าสุดท้ายของ <code>(left, right)</code> คือข้อใด และตำแหน่งแทรกที่คงการเรียงลำดับคือ index ใด?', opts: ["left = 6, right = 5; ตำแหน่งแทรกคือ index 6 (ค่า left)","left = 6, right = 5; ตำแหน่งแทรกคือ index 5 (ค่า right)","left = 7, right = 6; ตำแหน่งแทรกคือ index 6 (ค่า right)","left = 5, right = 6; ตำแหน่งแทรกคือ index 5 (ค่า left)"], ans: 0, s: "R1 `[0..10]` mid=5(`27<30`)→`l=6` · R2 `[6..10]` mid=8(`44>30`)→`r=7` · R3 `[6..7]` mid=6(`34>30`)→`r=5` → หยุดที่ `l=6, r=5` โดย `A[5]=27 < 30 < 34=A[6]` ดังนั้น `left = 6` คือจุดแทรก!", d: "คุณสมบัติ Loop Invariant ของ Binary Search: เมื่อไม่พบค่า `left` จะชี้ไปที่สมาชิกตัวแรกที่มากกว่า `k` เสมอ (ตรงกับ `std::lower_bound` ใน C++)" },
+      { id: 5, cat: 'search', ref: 'พลัง 5x · Unsorted Array Binary Search Trap', q: '<strong>[พลัง 5x]</strong> นำ <code>binary_search</code> ไปรันบนอาร์เรย์ที่ยังไม่เรียง <code>A = {19, 5, 28, 33, 8, 14, 22}</code> ($n=7$, idx `0..6`) ข้อใดระบุผลลัพธ์ของการค้นหา <code>k = 5</code> และ <code>k = 14</code> ได้ถูกต้องตามลำดับ?', opts: ["k = 5 คืน 1 (บังเอิญเจอ!), k = 14 คืน -1 (หาไม่เจอ)","k = 5 คืน -1 (หาไม่เจอ), k = 14 คืน -1 (หาไม่เจอ)","k = 5 คืน 1 (บังเอิญเจอ!), k = 14 คืน 5 (บังเอิญเจอ!)","k = 5 คืน -1 (หาไม่เจอ), k = 14 คืน 5 (บังเอิญเจอ!)"], ans: 0, s: "สำหรับ `k=5`: R1 mid=3(`33>5`)→`r=2`, R2 mid=1(`5==5`) คืน <strong>`1`</strong> (บังเอิญเจอ!) · สำหรับ `k=14`: R1 mid=3(`33>14`)→`r=2`, R2 mid=1(`5<14`)→`l=2`, R3 mid=2(`28>14`)→`r=1` คืน <strong>`-1`</strong>!", d: "ข้อนี้เป็นกับดักระดับ 5x! อย่าเดาว่าอาร์เรย์ไม่เรียงต้องคืน -1 เสมอ ต้องไล่ `mid` จริง ๆ เพราะบางค่าอาจบังเอิญตรงกับ `mid` ได้" },
+      { id: 6, cat: 'search', ref: 'พลัง 5x · Binary Search Decision Tree Depth', q: '<strong>[พลัง 5x]</strong> อาร์เรย์เรียงแล้วขนาด $n = 8{,}192$ ตัว เทียบกับ $n = 8{,}191$ ตัว ฟังก์ชัน <code>binary_search</code> จะคำนวณ <code>mid</code> มากที่สุดกี่ครั้งตามลำดับ?', opts: ["n = 8,192: 14 ครั้ง · n = 8,191: 13 ครั้ง","n = 8,192: 13 ครั้ง · n = 8,191: 13 ครั้ง","n = 8,192: 13 ครั้ง · n = 8,191: 12 ครั้ง","n = 8,192: 14 ครั้ง · n = 8,191: 14 ครั้ง"], ans: 0, s: "สูตรเป๊ะ $\\lfloor \\log_2 n \\rfloor + 1$: ที่ $n = 8191 = 2^{13}-1$ ได้ $12 + 1 = \\mathbf{13}$ แต่พอเพิ่มอีกแค่ 1 ตัวเป็น $n = 8192 = 2^{13}$ จะได้ $13 + 1 = \\mathbf{14}$ ทันที!", d: "ต้นไม้ไบนารีเต็มสูง 13 ชั้นเก็บได้มากสุด $2^{13} - 1 = 8{,}191$ โหนด พอมีตัวที่ 8,192 จึงต้องงอกชั้นที่ 14 เพิ่มอีก 1 ชั้น!" },
+      { id: 7, cat: 'search', ref: 'พลัง 5x · Interpolation Non-Linear Trace', q: '<strong>[พลัง 5x]</strong> ในสูตร Interpolation Search $x = l + \\lfloor \\frac{(v - A[l])(r - l)}{A[r] - A[l]} \\rfloor$ หากใช้กับอาร์เรย์โค้ง <code>A = {3, 12, 27, 48, 75, 108, 147, 192, 243, 300}</code> ($l=0, r=9$) ค้นหา <code>v = 147</code> (idx 6) ค่า <code>x</code> ในแต่ละรอบจนเจอคือข้อใด?', opts: ["รอบ 1: x = 4 (A[4]=75), รอบ 2: x = 5 (A[5]=108), รอบ 3: x = 6 เจอ","รอบ 1: x = 4 (A[4]=75), รอบ 2: x = 6 (A[6]=147 เจอ)","รอบ 1: x = 5 (A[5]=108), รอบ 2: x = 6 (A[6]=147 เจอ)","รอบ 1: x = 3 (A[3]=48), รอบ 2: x = 5 (A[5]=108), รอบ 3: x = 6 เจอ"], ans: 0, s: "R1 `[0..9]`: `floor(144*9/297) = floor(1296/297) = 4` (`A[4]=75 < 147` → `l=5`) · R2 `[5..9]`: `5 + floor(39*4/192) = 5` (`A[5]=108 < 147` → `l=6`) · R3 `[6..9]`: `6 + 0 = 6` เจอ! รวม 3 รอบ (`4 → 5 → 6`)!", d: "เพราะฟังก์ชัน $y = 3x^2$ โค้งเว้าขึ้น (Convex) เส้นตรงประมาณค่าจึงเดาต่ำกว่าตำแหน่งจริงเสมอ" },
+      { id: 8, cat: 'search', ref: 'พลัง 5x · Exponential Outlier vs Binary Search', q: '<strong>[พลัง 5x]</strong> กำหนดอาร์เรย์เรียงแล้วขนาด $n$ ที่สมาชิกคือ <code>A[i] = 4^i</code> ($1, 4, 16, 64, \\dots, 4^{n-1}$) เมื่อค้นหาค่าเล็กเช่น <code>v = 16</code> ด้วย Interpolation Search vs Binary Search ข้อใดระบุความซับซ้อนได้ถูกต้อง?', opts: ["Interpolation ใช้ $\\Theta(n)$ เพราะค่า $4^{n-1}$ กดให้ x = l ทุกรอบ; ส่วน Binary Search ใช้ $\\Theta(\\log n)$","Interpolation ใช้ $\\Theta(\\log\\log n)$ เพราะมีรูปแบบแน่นอน; ส่วน Binary Search ใช้ $\\Theta(\\log n)$","Interpolation ใช้ $\\Theta(\\log n)$ เท่ากับ Binary Search เพราะข้อมูลเป็นอนุกรมเรขาคณิต","ทั้ง Interpolation Search และ Binary Search ใช้ $\\Theta(n)$ เพราะข้อมูลไม่สม่ำเสมอ"], ans: 0, s: "สัดส่วน $\\frac{16}{4^{n-1}} \\approx 0$ ทำให้ Interpolation ตกลงที่ `0, 1, 2` ทีละช่องเป็น $\\Theta(n)$! ส่วน Binary Search ไม่สนการกระจายจึงได้ $\\Theta(\\log n)$ เสมอ!", d: "Interpolation Search ไวต่อการกระจายแบบ Exponential มาก เพราะค่าสุดท้ายใหญ่กว่าผลรวมของทุกตัวก่อนหน้ารวมกัน" },
+      { id: 9, cat: 'search', ref: 'พลัง 5x · Integer Overflow ใน Interpolation', q: '<strong>[พลัง 5x]</strong> ในภาษาซี หาก <code>A[r] = 2{,}000{,}000{,}000</code>, <code>A[l] = 0</code>, <code>v = 1{,}000{,}000{,}000</code> และ <code>r - l = 50{,}000</code> การเขียน <code>int x = l + (v - A[l]) * (r - l) / (A[r] - A[l]);</code> จะเกิดปัญหาใด?', opts: ["เกิด 32-bit Integer Overflow ที่ผลคูณ (v - A[l]) * (r - l) = 5 × 10^{13} ก่อนหาร","เกิด 32-bit Integer Overflow ที่ตัวส่วน A[r] - A[l] ทำให้ตัวหารกลายเป็นค่าติดลบ","ทำงานถูกต้องได้ x = 25,000 เพราะผลลัพธ์สุดท้ายหลังหารมีค่าน้อยกว่า 2^{31} - 1","เกิดการหารด้วยศูนย์เพราะค่า 10^9 ถูกปัดเศษทิ้งเป็น 0 ในชนิดข้อมูล int"], ans: 0, s: "<code>10^9 × 5×10^4 = 5×10^{13}</code> เกินค่าสูงสุดของ 32-bit `int` ($2.14 \\times 10^9$) ก่อนจะถูกหาร! ต้อง cast เป็น <code>(long long)</code> หรือ <code>(double)</code> ก่อนคูณเสมอ!", d: "นี่คือบั๊กคลาสสิกในการเขียน Interpolation Search และ Binary Search (`(l+r)/2` Overflow → แก้เป็น `l + (r-l)/2`)" },
+      { id: 10, cat: 'search', ref: 'พลัง 5x · ตัดเงื่อนไขขอบเขต Interpolation', q: '<strong>[พลัง 5x]</strong> ใน Interpolation Search ถ้าตัดเงื่อนไข <code>k &gt;= A[l] && k &lt;= A[r]</code> ออกจาก <code>while</code> แล้วค้นหา <code>v = -50</code> ใน <code>A = {10, 20, 30, ..., 100}</code> ($l=0, r=9$) จะได้ค่า $x$ เท่าใด?', opts: ["x = -6 (อ่าน A[-6] นอกขอบเขตฝั่งซ้าย)","x = -5 (อ่าน A[-5] นอกขอบเขตฝั่งซ้าย)","x = 0 (ปัดเศษเข้าสู่ขอบเขตฝั่งซ้ายอัตโนมัติ)","x = -4 (อ่าน A[-4] นอกขอบเขตฝั่งซ้าย)"], ans: 0, s: "$x = 0 + \\frac{(-50 - 10) \\times 9}{100 - 10} = \\frac{-60 \\times 9}{90} = \\mathbf{-6}$ → อ่านหน่วยความจำติดลบ <code>A[-6]</code> ทันที!", d: "เงื่อนไข `k >= A[l] && k <= A[r]` ป้องกันทั้งการล้นขอบขวา ($x > r$) และล้นขอบซ้าย ($x < l$)" },
+      { id: 11, cat: 'search', ref: 'พลัง 5x · Division by Zero ใน Interpolation', q: '<strong>[พลัง 5x]</strong> หากอาร์เรย์มีช่วงค่าซ้ำ <code>A = {2, 7, 7, 7, 7, 7, 7, 15}</code> ($n=8$) แล้วค้นหา <code>v = 7</code> ด้วย Interpolation Search มีโอกาสเกิดหารด้วยศูนย์เมื่อใด และเงื่อนไขดักที่ถูกต้องคือข้อใด?', opts: ["เมื่อช่วง [l..r] หดเข้าไปในโซน {7..7} จน A[l] == A[r]; ดักด้วย if (A[l] == A[r]) return (A[l] == v) ? l : -1;","ไม่มีโอกาสเกิดเพราะ A[0] = 2 และ A[7] = 15 ซึ่งต่างกันตั้งแต่เริ่มต้น","เกิดเฉพาะเมื่อ l == r เท่านั้น; ดักด้วยการเปลี่ยนเงื่อนไขลูปเป็น while (l < r)","เมื่อช่วง [l..r] หดเข้ามาจน A[l] == A[r]; ดักโดยเปลี่ยนตัวหารเป็น A[r] - A[l] + 1"], ans: 0, s: "แม้รอบแรก `A[0]=2 != A[7]=15` แต่รอบถัด ๆ ไปช่วง `[l..r]` อาจหดเข้าไปอยู่ในโซน `{7,7,7,7,7,7}` ทำให้ `A[l] == A[r]` และหารด้วย 0 พังได้!", d: "ห้ามแก้แบบสุ่มด้วยการบวก 1 ที่ตัวส่วน เพราะถ้า `A[l]==A[r]` แล้ว `v != A[l]` อาจคำนวณหลุดขอบหรือวนลูปได้" },
+      { id: 12, cat: 'search', ref: 'พลัง 5x · Binary Search vs Ternary Search', q: '<strong>[พลัง 5x]</strong> หากแบ่งอาร์เรย์เรียงแล้วเป็น 3 ส่วนเท่า ๆ กัน (Ternary Search) โดยเทียบจุดแบ่ง 2 จุดต่อรอบ (2 การเปรียบเทียบ/รอบ) เทียบกับ Binary Search (1 การเปรียบเทียบ/รอบ) ในกรณีเลวร้ายที่สุด ตัวใดใช้การเปรียบเทียบ <strong>น้อยกว่า</strong>?', opts: ["Binary Search น้อยกว่า เพราะ Ternary ใช้ 2 log_3 n ≈ 1.262 log_2 n ซึ่งมากกว่า log_2 n","Ternary Search น้อยกว่า เพราะตัดข้อมูลทิ้งได้ทีละ 2/3 เหลือเพียง 0.631 log_2 n","เท่ากันในเชิงจำนวนครั้งเป๊ะ เพราะต่างก็เป็น Θ(log n) เหมือนกัน","Ternary Search น้อยกว่าเมื่อ n > 1,000 แต่ Binary Search น้อยกว่าเมื่อ n ≤ 1,000"], ans: 0, s: "แปลงฐาน: $2\\log_3 n = \\frac{2}{\\log_2 3}\\log_2 n \\approx \\frac{2}{1.585}\\log_2 n \\approx \\mathbf{1.262\\log_2 n} \\gt 1.0\\log_2 n$ → <strong>Binary Search ชนะ!</strong>", d: "นี่คือเหตุผลที่ในทางปฏิบัติเราใช้ Binary Search (แบ่ง 2) ไม่ใช่ Ternary Search (แบ่ง 3) สำหรับการค้นหาในอาร์เรย์เรียงลำดับ" },
+      { id: 13, cat: 'search', ref: 'พลัง 5x · Count Occurrences ใน O(log n)', q: '<strong>[พลัง 5x]</strong> กำหนดอาร์เรย์เรียงแล้วขนาด $n = 5{,}000{,}000$ ตัวที่มีค่าซ้ำจำนวนมาก หากต้องการนับจำนวนครั้งที่ค่า <code>k</code> ปรากฏทั้งหมดโดยรับประกันเวลา Worst Case เป็น $O(\\log n)$ ต้องใช้วิธีใด?', opts: ["ใช้ Binary Search 2 ครั้งหา first_occurrence และ last_occurrence แล้วตอบ last - first + 1","ใช้ Binary Search 1 ครั้งหาตำแหน่งที่เจอ แล้ววนลูปนับขยายออกไปทางซ้ายและขวา","ใช้ Interpolation Search 1 ครั้งหาจุดกึ่งกลางแล้วนับขยายออกทั้งสองฝั่ง","ไม่สามารถรับประกัน O(log n) ได้ เพราะหากทุกตัวเท่ากับ k ต้องใช้เวลาอย่างน้อย Θ(n)"], ans: 0, s: "ถ้าวนลูปนับออกซ้าย–ขวาตอนเจอ `k` ซ้ำทั้งอาร์เรย์จะพังเป็น $\\Theta(n)$! ต้องยิง Binary Search หาขอบซ้ายและขอบขวาแล้วจับลบกัน $O(\\log n) + O(\\log n) = \\mathbf{O(\\log n)}$!", d: "ตรงกับ `upper_bound - lower_bound` ใน C++ STL" },
+      { id: 14, cat: 'search', ref: 'พลัง 5x · ไล่รอบ First Occurrence Binary Search', q: '<strong>[พลัง 5x]</strong> อาร์เรย์ <code>D = {4, 7, 11, 11, 11, 11, 16, 20, 20, 25}</code> ($n=10$, idx `0..9`) เมื่อรัน <code>first_occurrence</code> (ถ้า `D[mid]==k` เก็บ `ans=mid; right=mid-1;`) ค้นหา <code>k = 11</code> ลำดับค่า <code>(mid, ans)</code> ในแต่ละรอบจนจบคือข้อใด?', opts: ["R1: (4, 4) → R2: (1, 4) → R3: (2, 2) → จบคืน 2","R1: (4, 4) → R2: (2, 2) → R3: (1, 2) → จบคืน 2","R1: (5, 5) → R2: (2, 2) → R3: (0, 2) → จบคืน 2","R1: (4, 4) → R2: (1, -1) → R3: (2, 2) → จบคืน 2"], ans: 0, s: "R1 `[0..9]` mid=4(`11==11`)→`ans=4, r=3` · R2 `[0..3]` mid=1(`7<11`)→`l=2` (`ans` ยังเป็น 4!) · R3 `[2..3]` mid=2(`11==11`)→`ans=2, r=1` → หลุดลูปคืน <strong>2</strong>!", d: "ข้อนี้ยาว 10 ตัวและต้องระวังว่าใน R2 ที่ไม่เจอ `ans` ยังคงเก็บค่า `4` เดิมไว้ ไม่ได้รีเซ็ตเป็น `-1`" },
+
+      // ==================== ส่วน B: การเรียงลำดับพื้นฐาน · พลัง 5x (ชุดอาร์เรย์ใหม่ 7–12 ตัว · 15–28) ====================
+      { id: 15, cat: 'sort', ref: 'พลัง 5x · Bubble Sort Trace 2 รอบ + นับ Swap', q: '<strong>[พลัง 5x]</strong> รัน <code>bubble_sort</code> กับอาร์เรย์ 7 ตัว <code>A = {13, 5, 18, 4, 11, 2, 9}</code> หลังจบ 2 รอบนอก (<code>i = 0</code> และ <code>i = 1</code>) อาร์เรย์จะเป็นอย่างไร และเรียก <code>swap</code> ไปแล้วกี่ครั้ง?', opts: ["{5, 4, 11, 2, 9, 13, 18}, สลับไปแล้ว 9 ครั้ง","{4, 5, 2, 9, 11, 13, 18}, สลับไปแล้ว 10 ครั้ง","{5, 4, 2, 9, 11, 13, 18}, สลับไปแล้ว 8 ครั้ง","{5, 13, 4, 11, 2, 9, 18}, สลับไปแล้ว 5 ครั้ง"], ans: 0, s: "i=0: `(13,5),(18,4),(18,11),(18,2),(18,9)` = 5 ครั้ง → `{5,13,4,11,2,9,18}` · i=1: `(13,4),(13,11),(13,2),(13,9)` = 4 ครั้ง → <strong>`{5,4,11,2,9,13,18}`</strong> รวม 5+4 = <strong>9 ครั้ง</strong>!", d: "หลังจบรอบ 2 ค่ามากสุด 2 ตัว (`13, 18`) ล็อกอยู่ท้ายสุดแล้ว" },
+      { id: 16, cat: 'sort', ref: 'พลัง 5x · Bubble Sort แบบลดขอบเขต vs ไม่ลดขอบเขต', q: '<strong>[พลัง 5x]</strong> เมื่อ $n = 15$ <code>bubble_sort</code> แบบไม่ลดขอบเขต (`j < n-1`, `i < n`) เทียบกับแบบลดขอบเขต (`j < n-1-i`, `i < n-1`) จำนวนครั้งการตรวจ <code>A[j] > A[j+1]</code> ต่างกันกี่ครั้ง?', opts: ["ต่างกัน 105 ครั้ง (210 ครั้ง vs 105 ครั้ง)","ต่างกัน 120 ครั้ง (225 ครั้ง vs 105 ครั้ง)","ต่างกัน 15 ครั้ง (210 ครั้ง vs 195 ครั้ง)","ต่างกัน 91 ครั้ง (196 ครั้ง vs 105 ครั้ง)"], ans: 0, s: "ไม่ลดขอบเขต: $15 \\times 14 = 210$ · ลดขอบเขต: $\\frac{15 \\times 14}{2} = 105$ → ต่างกัน <strong>$210 - 105 = 105$ ครั้ง</strong> (ลดงานลงเป๊ะ 50%!)", d: "แต่ทั้งสองแบบยังคงมีความซับซ้อนเชิงเส้นกำกับเป็น $\\Theta(n^2)$ เท่ากัน" },
+      { id: 17, cat: 'sort', ref: 'พลัง 5x · Cocktail Shaker Sort (Bidirectional Bubble)', q: '<strong>[พลัง 5x]</strong> ใน <code>bubble_sort</code> ปกติ (กวาดซ้าย→ขวา) บนอาร์เรย์ 8 ตัว <code>A = {6, 9, 12, 15, 18, 21, 24, 3}</code> ต้องใช้กี่รอบนอกจึงจะพาเลข <code>3</code> (Turtle) มาอยู่หน้าสุดได้?', opts: ["7 รอบ เพราะแต่ละรอบเลข 3 ขยับไปทางซ้ายได้เพียง 1 ช่องเท่านั้น","1 รอบ เพราะเลข 3 จะถูกสลับวิ่งมาอยู่หน้าสุดทันทีในรอบแรก","8 รอบ เพราะต้องวนให้ครบตามขนาดอาร์เรย์ n = 8","4 รอบ เพราะเลข 3 ขยับเข้าหาจุดกึ่งกลางได้รอบละ 2 ช่อง"], ans: 0, s: "ค่าเล็กที่อยู่ท้ายสุด (Turtle) ใน Bubble Sort จะถูกสลับถอยหลังได้แค่ <strong>รอบละ 1 ช่อง</strong>! จาก index 7 → 0 จึงต้องใช้ถึง <strong>7 รอบ</strong>!", d: "ตรงข้ามกับค่ามากสุด (Rabbit) ที่ลอยไปท้ายสุดได้ภายใน 1 รอบเดียว" },
+      { id: 18, cat: 'sort', ref: 'พลัง 5x · Early-Exit Bubble Sort Best vs Worst', q: '<strong>[พลัง 5x]</strong> บนอาร์เรย์ขนาด $n = 9$ หากใช้ Bubble Sort แบบ Early-Exit + ลดขอบเขต (`j < n-1-i`) กับอาร์เรย์ <code>{10, 20, 30, 40, 50, 70, 60, 80, 90}</code> จะเปรียบเทียบ <code>A[j] > A[j+1]</code> ทั้งหมดกี่ครั้งจนหยุด?', opts: ["15 ครั้ง (รอบ 1 เทียบ 8 ครั้ง + รอบ 2 เทียบ 7 ครั้งแล้วหยุด)","16 ครั้ง (รอบ 1 เทียบ 8 ครั้ง + รอบ 2 เทียบ 8 ครั้งแล้วหยุด)","8 ครั้ง (สลับ 70↔60 แล้วหยุดตั้งแต่จบรอบ 1)","36 ครั้ง (ทำครบทุกรอบตามสูตร n(n-1)/2)"], ans: 0, s: "รอบ 1 (`i=0`): เทียบ 8 ครั้ง (สลับ `70↔60` → เรียงเสร็จ!) · รอบ 2 (`i=1`): เทียบ 7 ครั้ง (`j=0..6`) ไม่มีการสลับ → หยุดทันที! รวม $8 + 7 = \\mathbf{15}$ ครั้ง!", d: "สังเกตว่าถ้าไม่ลดขอบเขตรอบ 2 จะเทียบ 8 ครั้งรวมเป็น 16 ครั้ง แต่ข้อนี้ลดขอบเขตจึงได้ 8 + 7 = 15 ครั้ง" },
+      { id: 19, cat: 'sort', ref: 'พลัง 5x · Selection Sort Trace + นับจำนวนเขียนหน่วยความจำ', q: '<strong>[พลัง 5x]</strong> ใช้ <code>selection_sort</code> (แบบมี `if (min != i)` ดักไม่สลับตัวมันเอง) กับอาร์เรย์ 7 ตัว <code>A = {47, 16, 29, 61, 23, 11, 38}</code> จนเรียงเสร็จสมบูรณ์ จะเกิดการสลับ (swap) จริงทั้งหมดกี่ครั้ง?', opts: ["4 ครั้ง (ข้ามรอบ i=1 ที่ 16 อยู่ถูกที่ และรอบ i=5 ที่ 47 อยู่ถูกที่)","6 ครั้ง (สลับทุกรอบตั้งแต่ i = 0 ถึง i = 5)","5 ครั้ง (ข้ามเฉพาะรอบ i = 1 ที่ 16 อยู่ถูกที่แล้ว)","3 ครั้ง (สลับเฉพาะรอบ i = 0, i = 2 และ i = 4)"], ans: 0, s: "`i=0`: `47↔11`(1)→`{11,16,29,61,23,47,38}` · `i=1`: `16`ถูกที่(0) · `i=2`: `29↔23`(2)→`{11,16,23,61,29,47,38}` · `i=3`: `61↔29`(3)→`{11,16,23,29,61,47,38}` · `i=4`: `61↔38`(4)→`{11,16,23,29,38,47,61}` · `i=5`: `47`ถูกที่(0) → รวม <strong>4 ครั้ง</strong>!", d: "Selection Sort มีจำนวนการสลับ (Writes) น้อยที่สุดในกลุ่ม Basic Sort ($\\le n-1$ ครั้ง)" },
+      { id: 20, cat: 'sort', ref: 'พลัง 5x · Selection Sort Max Swaps vs Min Swaps', q: '<strong>[พลัง 5x]</strong> อาร์เรย์ขนาด $n=6$ ตัวใดที่ทำให้ Selection Sort (แบบมี `if (min != i)`) ทำการสลับครบ $n - 1 = 5$ ครั้งเต็ม?', opts: ["{20, 30, 40, 50, 60, 10} (ทุกตัวผิดตำแหน่งเป็น 1 วงรอบใหญ่)","{60, 50, 40, 30, 20, 10} (เรียงกลับด้านจากมากไปน้อย)","{20, 10, 40, 30, 60, 50} (สลับผิดตำแหน่งเป็นคู่ ๆ 3 คู่)","{60, 20, 30, 40, 50, 10} (สลับเฉพาะหัวกับท้าย)"], ans: 0, s: "เช็ก `{60,50,40,30,20,10}`: สลับแค่ 3 ครั้ง (`60↔10, 50↔20, 40↔30`)! ส่วน `{20,30,40,50,60,10}` เป็น 1 Cycle ใหญ่ต้องสลับครบ <strong>5 ครั้งเต็ม ($n-1$)!</strong>", d: "ในทฤษฎีการเรียงสับเปลี่ยน จำนวน swap ขั้นต่ำของ Selection Sort คือ $n - (\\text{จำนวน Cycles})$ ดังนั้น 1 Cycle ใหญ่จึงสลับมากสุดคือ $n - 1$ ครั้ง" },
+      { id: 21, cat: 'sort', ref: 'พลัง 5x · Double-Ended Selection Sort', q: '<strong>[พลัง 5x]</strong> หากปรับ Selection Sort ให้หาทั้ง Min และ Max พร้อมกันในแต่ละรอบ (วาง Min หน้าสุดและ Max ท้ายสุด) ความซับซ้อนเชิงเวลาของจำนวนการเปรียบเทียบจะเป็นเท่าใด?', opts: ["ยังคงเป็น Θ(n²) โดยลดค่าคงที่ลงประมาณ 25% จาก n²/2 เหลือ ≈ 3n²/8","ลดลงเหลือ Θ(n log n) เพราะขอบเขตหดลงจากทั้งสองฝั่งพร้อมกัน","ยังคงเป็น Θ(n²) แต่จำนวนการเปรียบเทียบเพิ่มขึ้นเป็น 3n²/4","ลดลงเหลือ Θ(n) ในกรณีข้อมูลเรียงกลับด้าน"], ans: 0, s: "หา Min+Max พร้อมกันขนาด $m$ ใช้ $\\frac{3m}{2}$ ครั้ง รวม $m = n, n-2, n-4, \\dots$ ได้ $\\approx \\frac{3n^2}{8} = \\mathbf{\\Theta(n^2)}$ (เร็วขึ้นแค่ค่าคงที่ ไม่เปลี่ยน Big-O!)", d: "การปรับปรุงระดับค่าคงที่ในลูปในไม่สามารถทำลายกำแพง $\\Theta(n^2)$ ของ Selection Sort ได้" },
+      { id: 22, cat: 'sort', ref: 'พลัง 5x · ทำให้ Selection Sort เป็น Stable ทำได้ไหม?', q: '<strong>[พลัง 5x]</strong> Selection Sort มาตรฐานไม่ Stable (เช่น <code>{7₁, 7₂, 2}</code> $\\to$ <code>{2, 7₂, 7₁}</code>) หากต้องการแก้ให้เป็น Stable โดยยังใช้พื้นที่ $O(1)$ ต้องเปลี่ยนขั้นตอนวาง <code>A[min]</code> อย่างไร และส่งผลต่อเวลาอย่างไร?', opts: ["เปลี่ยนจาก swap เป็นเลื่อน A[i..min-1] ไปขวา 1 ช่องแล้วเสียบ A[min]; ได้ Stable แต่ writes เพิ่มเป็น Θ(n²)","เปลี่ยนเงื่อนไขเทียบจาก A[j] < A[min] เป็น A[j] <= A[min]; ได้ Stable และ writes ยังเป็น O(n)","เปลี่ยนทิศทางลูปใน j เป็นวนถอยหลังจาก n-1 ลงมา i+1; ได้ Stable และ writes ยังเป็น O(n)","เป็นไปไม่ได้ที่จะทำให้ Selection Sort เป็น Stable โดยใช้พื้นที่เสริมเพียง O(1)"], ans: 0, s: "แค่เปลี่ยน `<` เป็น `<=` ยังพังบน `{7₁, 7₂, 2}` เพราะตัวที่สลับคือ `7₁` กับ `2`! ต้องเปลี่ยนจาก `swap` เป็น <strong>Shift-Right</strong> (เหมือน Insertion) จึงจะ Stable แต่เสียจุดเด่นเรื่อง $O(n)$ writes ไป!", d: "เป็นข้อสอบทฤษฎีระดับลึกที่วัดความเข้าใจ Stability จริง ๆ" },
+      { id: 23, cat: 'sort', ref: 'พลัง 5x · Insertion Sort + Binary Search Trap', q: '<strong>[พลัง 5x]</strong> หากใช้ Binary Search มาช่วยหาตำแหน่งแทรกใน <code>insertion_sort</code> (Binary Insertion Sort) บนอาร์เรย์เรียงกลับด้านขนาด $n$ ตัว จำนวนการเปรียบเทียบและการเลื่อนข้อมูล (shifts) จะเป็นเท่าใดตามลำดับ?', opts: ["เปรียบเทียบ Θ(n log n) · เลื่อนข้อมูล Θ(n²) (เวลารวมยังเป็น Θ(n²))","เปรียบเทียบ Θ(n log n) · เลื่อนข้อมูล Θ(n log n) (เวลารวมลดเหลือ Θ(n log n))","เปรียบเทียบ Θ(n²) · เลื่อนข้อมูล Θ(n log n) (เวลารวมยังเป็น Θ(n²))","เปรียบเทียบ Θ(n) · เลื่อนข้อมูล Θ(n²) (เวลารวมยังเป็น Θ(n²))"], ans: 0, s: "Binary Search ลดเฉพาะการเปรียบเทียบเหลือ $\\sum \\lg i = \\Theta(n\\log n)$ แต่บนอาร์เรย์ยังต้องขยับ `A[j+1] = A[j]` ทีละช่องรวม $\\frac{n(n-1)}{2} = \\mathbf{\\Theta(n^2)}$ เหมือนเดิม!", d: "และถ้าย้ายไปใช้ Linked List เพื่อลด shift ก็จะทำ Binary Search ไม่ได้เพราะไม่มี Random Access $O(1)$!" },
+      { id: 24, cat: 'sort', ref: 'พลัง 5x · นับเทียบ + เลื่อนของ Insertion Sort เป๊ะ ๆ', q: '<strong>[พลัง 5x]</strong> บนอาร์เรย์ 7 ตัว <code>A = {9, 4, 12, 2, 7, 15, 5}</code> เมื่อรัน <code>insertion_sort</code> จำนวนครั้งที่เลื่อน <code>A[j+1] = A[j]</code> และจำนวนครั้งที่ประเมิน <code>A[j] > v</code> ทั้งหมดคือเท่าใดตามลำดับ?', opts: ["เลื่อน 10 ครั้ง, เทียบ A[j] > v ทั้งหมด 14 ครั้ง","เลื่อน 10 ครั้ง, เทียบ A[j] > v ทั้งหมด 16 ครั้ง","เลื่อน 9 ครั้ง, เทียบ A[j] > v ทั้งหมด 14 ครั้ง","เลื่อน 10 ครั้ง, เทียบ A[j] > v ทั้งหมด 10 ครั้ง"], ans: 0, s: "`i=1(4)`:1/1(`j=-1`) · `i=2(12)`:0/1 · `i=3(2)`:3/3(`j=-1`) · `i=4(7)`:2/3 · `i=5(15)`:0/1 · `i=6(5)`:4/5 (`15,12,9,7` + `4>5`F) → เลื่อน `1+0+3+2+0+4 = 10`, เทียบ `1+1+3+3+1+5 = 14` ครั้ง!", d: "ระวัง Short-Circuit! ตอนที่ `v` น้อยสุดและวิ่งชน `j == -1` จะไม่ประเมิน `A[j] > v` ซ้ำ แต่ตอนที่ชนตัวที่น้อยกว่า (`j >= 0`) จะมี 1 การเปรียบเทียบที่เป็นเท็จเพิ่มมา" },
+      { id: 25, cat: 'sort', ref: 'พลัง 5x · เปรียบเทียบ Best Case ทั้ง 3 ตัวอย่างละเอียด', q: '<strong>[พลัง 5x]</strong> กำหนดอาร์เรย์ขนาด $n = 2{,}000$ ที่เรียงจากน้อยไปมากอยู่แล้ว ข้อใดเรียงลำดับจำนวนการเปรียบเทียบจากน้อยไปมากของ (1) Insertion Sort, (2) Selection Sort, (3) Bubble Sort (ไม่ลดขอบเขต) ได้ถูกต้อง?', opts: ["Insertion (1,999) < Selection (1,999,000) < Bubble (3,998,000)","Insertion (1,999) < Bubble (1,999) < Selection (1,999,000)","Insertion (1,999) < Selection (2,000,000) < Bubble (4,000,000)","Selection (1,999,000) = Bubble (1,999,000) > Insertion (1,999)"], ans: 0, s: "Insertion: $n - 1 = 1{,}999$ · Selection: $\\frac{2000\\times 1999}{2} = 1{,}999{,}000$ · Bubble (ไม่ลดขอบเขต): $2000 \\times 1999 = 3{,}998{,}000$!", d: "เห็นชัดเจนว่า Insertion Sort เร็วกว่าอีก 2 ตัวถึง 1,000–2,000 เท่าบนข้อมูลที่เรียงแล้ว!" },
+      { id: 26, cat: 'sort', ref: 'พลัง 5x · แยกแยะอัลกอริทึมจากสถานะกลางทาง', q: '<strong>[พลัง 5x]</strong> อาร์เรย์ตั้งต้น 7 ตัว <code>[15, 7, 19, 4, 12, 3, 10]</code> หลังผ่านไป 2 รอบของอัลกอริทึม X ได้ <code>[7, 4, 12, 3, 10, 15, 19]</code> และของอัลกอริทึม Y ได้ <code>[3, 4, 19, 7, 12, 15, 10]</code> อัลกอริทึม X และ Y คืออะไรตามลำดับ?', opts: ["X = Bubble Sort · Y = Selection Sort","X = Selection Sort · Y = Bubble Sort","X = Bubble Sort · Y = Insertion Sort","X = Insertion Sort · Y = Selection Sort"], ans: 0, s: "ดู X: ตัวมากสุด 2 ตัว (`15, 19`) ลอยไปท้ายสุดแล้ว = <strong>Bubble Sort</strong> · ดู Y: ตัวน้อยสุด 2 ตัว (`3, 4`) ถูกสลับมาอยู่หน้าสุด (`15↔3`, `7↔4`) = <strong>Selection Sort</strong>!", d: "ถ้าเป็น Insertion Sort หลัง 2 รอบ (`i=2`) จะได้ `[7, 15, 19, 4, 12, 3, 10]`" },
+      { id: 27, cat: 'sort', ref: 'พลัง 5x · ลักษณะเฉพาะของ Insertion Sort หลังรอบ k', q: '<strong>[พลัง 5x]</strong> บนอาร์เรย์ขนาด $n$ ที่ทุกตัวแตกต่างกัน หลังจบรอบที่ $k$ ของ Insertion Sort ($1 \\le k \\lt n - 1$) ข้อใดเป็นจริงเสมอ?', opts: ["สมาชิก k + 1 ตัวแรกเรียงกันเองแล้ว แต่อาจยังไม่มีตัวใดเลยที่อยู่ในตำแหน่งสุดท้ายจริง","สมาชิก k ตัวแรกอยู่ในตำแหน่งสุดท้ายจริงแล้ว และจะไม่ถูกเลื่อนอีกในรอบถัดไป","สมาชิก k ตัวหลังสุดอยู่ในตำแหน่งสุดท้ายจริงแล้ว เช่นเดียวกับ Bubble Sort","ค่าน้อยที่สุดของทั้งอาร์เรย์ต้องถูกย้ายมาอยู่ที่ index 0 เรียบร้อยแล้ว"], ans: 0, s: "เช่น `[10, 20, 30, 1]` หลังจบ 2 รอบได้ `[10, 20, 30, 1]` ซึ่ง 3 ตัวหน้าเรียงกันเองแล้ว แต่พอเจอ `1` ในรอบสุดท้าย ทุกตัวใน 3 ตัวหน้าต้องเลื่อนขวาหมด ไม่มีตัวไหนอยู่ตำแหน่งสุดท้ายจริงเลย!", d: "นี่คือความต่างสำคัญระหว่าง Insertion Sort กับ Selection/Bubble Sort" },
+      { id: 28, cat: 'sort', ref: 'พลัง 5x · k-Sorted Array กับ Insertion Sort', q: '<strong>[พลัง 5x]</strong> หากอาร์เรย์ขนาด $n$ เป็น $k$-sorted (ทุกสมาชิกอยู่ห่างจากตำแหน่งที่ถูกต้องไม่เกิน $k$ ช่อง) เวลาทำงาน Worst Case ของ Insertion Sort บนอาร์เรย์นี้คือเท่าใด?', opts: ["O(nk) ซึ่งหาก k เป็นค่าคงที่จะทำงานในเวลาเชิงเส้น O(n)","O(n log k) เพราะแต่ละตัวต้องค้นหาตำแหน่งในระยะ k ช่อง","O(n²) เสมอไม่ว่า k จะมีค่าเล็กแค่ไหนก็ตาม","O(n + k²) เพราะมีคู่ผกผันเกิดขึ้นได้ไม่เกิน k² คู่"], ans: 0, s: "แต่ละตัว `A[i]` ถอยหลังไปแทรกได้ไม่เกิน $k$ ช่อง (เพราะทุกตัวที่อยู่ซ้ายกว่า $i - k$ ย่อมน้อยกว่ามันหมดแล้ว!) ทำ $n$ ตัวจึงใช้เวลาเพียง <strong>$O(nk)$</strong>!", d: "นี่คือสมบัติ Adaptive ของ Insertion Sort และเป็นเหตุผลที่ Shell Sort รอบสุดท้าย (`k=1`) ทำงานเร็วมาก!" },
+
+      // ==================== หมวด 3: Shell Sort & บอสพลัง 5x (ชุดอาร์เรย์ใหม่ 8 ตัว · 29–40) ====================
+      { id: 29, cat: 'shell', ref: 'พลัง 5x · Shell Sort & ความสัมพันธ์กับ k-Sorted', q: '<strong>[พลัง 5x]</strong> สมบัติสำคัญของ Shell Sort คือ: หากอาร์เรย์ถูกเรียงแบบ $h$-sorted แล้ว จากนั้นนำมาเรียงแบบ $k$-sorted ต่อ ผลลัพธ์จะเป็นอย่างไร?', opts: ["อาร์เรย์จะยังคงเป็น h-sorted อยู่ด้วยเสมอ ไม่ถูกทำลายโดยรอบ k-sort","ความเป็น h-sorted จะถูกทำลายหมด เหลือเพียงความเป็น k-sorted เท่านั้น","อาร์เรย์จะกลายเป็น (h + k)-sorted โดยอัตโนมัติ","ยังคงเป็น h-sorted เฉพาะกรณีที่ k หาร h ลงตัวเท่านั้น"], ans: 0, s: "ทฤษฎีบทคลาสสิกของ Knuth: การทำ $k$-sort บนอาร์เรย์ที่เป็น $h$-sorted <strong>จะคงความเป็น $h$-sorted ไว้เสมอ</strong>! นี่คือเหตุผลที่ Shell Sort เรียงได้เร็วขึ้นเรื่อย ๆ ทุกครั้งที่ลด Gap!", d: "สมบัติข้อนี้ทำให้เมื่อใช้ Gap Sequence ที่ดี (เช่น Pratt หรือ Sedgewick) จำนวนการเลื่อนในทุกรอบจะถูกจำกัดไว้ต่ำมาก" },
+      { id: 30, cat: 'shell', ref: 'พลัง 5x · Shell Sort รอบ k=4 (อาร์เรย์ 8 ตัวใหม่ + นับเทียบ)', q: '<strong>[พลัง 5x]</strong> เรียงอาร์เรย์ 8 ตัว <code>A = [16, 7, 19, 4, 11, 2, 14, 5]</code> ด้วย Shell Sort รอบแรก $k = 4$ หลังจบรอบ $k = 4$ อาร์เรย์จะเป็นอย่างไร, เลื่อนกี่ครั้ง และเปรียบเทียบ `A[j] > v` กี่ครั้ง?', opts: ["[11, 2, 14, 4, 16, 7, 19, 5], เลื่อน 3 ครั้ง, เทียบ 4 ครั้ง","[11, 2, 14, 4, 16, 7, 19, 5], เลื่อน 3 ครั้ง, เทียบ 3 ครั้ง","[11, 2, 14, 5, 16, 7, 19, 4], เลื่อน 4 ครั้ง, เทียบ 4 ครั้ง","[2, 4, 5, 7, 11, 14, 16, 19], เลื่อน 6 ครั้ง, เทียบ 7 ครั้ง"], ans: 0, s: "4 กลุ่มขนาด 2 ตัว: `(16,11)`1/1, `(7,2)`1/1, `(19,14)`1/1, `(4,5)`0/1 → รวม <strong>เลื่อน 3 ครั้ง, เทียบ 4 ครั้ง</strong> ได้ <strong>`[11, 2, 14, 4, 16, 7, 19, 5]`</strong>!", d: "อย่าลืมว่ากลุ่ม `(4, 5)` แม้ไม่เลื่อนก็ยังต้องเปรียบเทียบ 1 ครั้ง!" },
+      { id: 31, cat: 'shell', ref: 'พลัง 5x · Shell Sort รอบ k=2 ต่อจากข้อ 30 + นับเทียบ', q: '<strong>[พลัง 5x]</strong> ต่อจากข้อ 30: นำ <code>[11, 2, 14, 4, 16, 7, 19, 5]</code> มาเรียงรอบ $k = 2$ หลังจบรอบ $k = 2$ อาร์เรย์จะเป็นอย่างไร, เลื่อนกี่ครั้ง และเทียบ `A[j] > v` กี่ครั้ง?', opts: ["[11, 2, 14, 4, 16, 5, 19, 7], เลื่อน 1 ครั้ง, เทียบ 7 ครั้ง","[11, 2, 14, 4, 16, 5, 19, 7], เลื่อน 1 ครั้ง, เทียบ 6 ครั้ง","[11, 2, 14, 4, 16, 5, 19, 7], เลื่อน 2 ครั้ง, เทียบ 7 ครั้ง","[2, 4, 5, 7, 11, 14, 16, 19], เลื่อน 4 ครั้ง, เทียบ 8 ครั้ง"], ans: 0, s: "กลุ่มคู่ `[11,14,16,19]` เรียงอยู่แล้ว (เลื่อน 0, เทียบ 3) · กลุ่มคี่ `[2,4,7,5]` → `[2,4,5,7]` (แทรก `5` เลื่อน `7`=1, เทียบ `2>4`(1),`4>7`(1),`7>5,4>5`(2) = 4) → รวม <strong>เลื่อน 1 ครั้ง, เทียบ 7 ครั้ง</strong>!", d: "ได้ `[11, 2, 14, 4, 16, 5, 19, 7]` และทั้งกลุ่มคู่กับกลุ่มคี่เรียงสมบูรณ์แล้ว" },
+      { id: 32, cat: 'shell', ref: 'พลัง 5x · นับ Inversions ของอาร์เรย์ 8 ตัวข้อ 30', q: '<strong>[พลัง 5x]</strong> หากใช้ Insertion Sort ตรง ๆ กับอาร์เรย์ตั้งต้นในข้อ 30 (<code>[16, 7, 19, 4, 11, 2, 14, 5]</code>) จะต้องเลื่อนข้อมูล (shifts) ทั้งหมดกี่ครั้ง?', opts: ["18 ครั้ง","16 ครั้ง","20 ครั้ง","15 ครั้ง"], ans: 0, s: "นับ Inversions: `16>(7,4,11,2,14,5)`=6, `7>(4,2,5)`=3, `19>(4,11,2,14,5)`=5, `4>(2)`=1, `11>(2,5)`=2, `2`=0, `14>(5)`=1 → รวม $6+3+5+1+2+0+1 = \\mathbf{18}$ ครั้ง!", d: "จำนวน shift ของ Insertion Sort ตรง ๆ เท่ากับจำนวน Inversions ทั้งหมดในอาร์เรย์เสมอ" },
+      { id: 33, cat: 'shell', ref: 'พลัง 5x · Shell Sort กับ Shell Gap Worst Case!', q: '<strong>[พลัง 5x]</strong> เหตุใดลำดับ Gap แบบดั้งเดิมของ Shell ($k = n/2, n/4, \\dots, 1$) จึงยังมี Worst Case เป็น $\\Theta(n^2)$ บนอาร์เรย์ขนาด $n = 2^m$ ที่วางเลขคี่ไว้ตำแหน่งคี่และเลขคู่ไว้ตำแหน่งคู่ (เช่น <code>[10, 50, 20, 60, 30, 70, 40, 80]</code>)?', opts: ["เพราะค่า Gap ทุกตัวก่อน k = 1 เป็นเลขคู่ ทำให้ตำแหน่งคู่กับคี่ไม่เคยเทียบกันเลยจนถึงรอบสุดท้าย k = 1","เพราะขนาดอาร์เรย์ n = 2^m ทำให้จำนวนกลุ่มย่อยในแต่ละรอบไม่เท่ากัน","เพราะ Insertion Sort ทำงานเป็น Θ(n²) เสมอเมื่อค่า Gap เป็นเลขคู่","เพราะข้อมูลชุดนี้มีจำนวน Inversions สูงสุดเท่ากับ n(n-1)/2 คู่"], ans: 0, s: "ตราบใดที่ $k$ เป็นเลขคู่ (`4, 2`) ตำแหน่งคู่จะเทียบแค่ตำแหน่งคู่ และตำแหน่งคี่จะเทียบแค่ตำแหน่งคี่! พอมาถึงรอบ `k=1` ทุกตัวที่สลับฝั่งกันเลยกองมารอให้ Insertion Sort ล้างทั้งหมดเป็น <strong>$\\Theta(n^2)$</strong>!", d: "วิธีแก้คือใช้ Gap Sequence ที่เป็นเลขคี่/จำนวนเฉพาะสัมพัทธ์กัน เช่น Hibbard ($2^k - 1 = 1, 3, 7, 15, \\dots$) ซึ่งลด Worst Case เหลือ $O(n^{3/2})$!" },
+      { id: 34, cat: 'shell', ref: 'พลัง 5x · Shell Sort Stability Counterexample', q: '<strong>[พลัง 5x]</strong> ข้อใดคือตัวอย่างค้านที่พิสูจน์ว่า Shell Sort ไม่ Stable (เมื่อใช้ $k = 2$ แล้วตามด้วย $k = 1$)?', opts: ["[5₁, 5₂, 2]: รอบ k=2 จับคู่ (5₁, 2) สลับกันได้ [2, 5₂, 5₁] (5₁ ไปอยู่หลัง 5₂)","[2, 5₁, 5₂]: รอบ k=2 จับคู่ (2, 5₂) สลับกันได้ [5₂, 5₁, 2]","[9, 5₁, 5₂]: รอบ k=2 จับคู่ (9, 5₂) สลับกันได้ [5₂, 5₁, 9]","[5₁, 2, 5₂]: รอบ k=2 จับคู่ (5₁, 5₂) สลับกันได้ [5₂, 2, 5₁]"], ans: 0, s: "รอบ `k=2` บน `[5₁, 5₂, 2]` เทียบ index 0 (`5₁`) กับ index 2 (`2`) แล้วสลับกันทันที กลายเป็น <strong>`[2, 5₂, 5₁]`</strong> (`5₁` ไปอยู่หลัง `5₂` → พัง Stability!)", d: "แม้ซับรูทีนข้างในจะเป็น Insertion Sort ที่ Stable แต่การสลับข้ามระยะ $k > 1$ ทำให้ Shell Sort ไม่ Stable" },
+      { id: 35, cat: 'shell', ref: 'พลัง 5x · Break-Even Point ของ Pre-Sort + Binary Search', q: '<strong>[พลัง 5x]</strong> อาร์เรย์ยังไม่เรียงขนาด $n = 2{,}048$ ตัว หากการเรียงใช้เวลา $n\\log_2 n$ ขั้นตอน, Sequential Search เฉลี่ยใช้ $n/2$ ขั้นตอน/ครั้ง และ Binary Search ใช้ $\\log_2 n$ ขั้นตอน/ครั้ง ต้องค้นหาอย่างน้อยกี่ครั้ง ($Q$) การ Pre-Sort + Binary Search จึงเริ่มคุ้มกว่า Sequential Search?', opts: ["23 ครั้ง (22,528 + 11Q < 1,024Q ⇒ Q ≥ 23)","22 ครั้ง (22,528 + 11Q < 1,024Q ⇒ Q ≥ 22)","11 ครั้ง (2,048 + 11Q < 1,024Q ⇒ Q ≥ 11)","45 ครั้ง (45,056 + 11Q < 1,024Q ⇒ Q ≥ 45)"], ans: 0, s: "$2048 \\times 11 + 11Q \\lt 1024Q \\implies 22528 \\lt 1013Q \\implies Q \\gt 22.23 \\implies$ ตั้งแต่ <strong>23 ครั้ง</strong>ขึ้นไป!", d: "เช็กที่ Q=22: Pre-sort=22,770 > Seq=22,528 (ยังไม่คุ้ม!) แต่ที่ Q=23: Pre-sort=22,781 < Seq=23,552 (คุ้มแล้ว!)" },
+
+      // ==================== 5 ข้อบอสระดับพลัง 5x (ชุดอาร์เรย์ใหม่ · 36–40) ====================
+      { id: 36, cat: 'shell', ref: 'บอสพลัง 5x · Binary Search Infinite Loop', q: '<strong>[พลัง 5x]</strong> หากแก้บรรทัดใน <code>binary_search</code> จาก <code>left = mid + 1</code> เป็น <code>left = mid</code> แล้วค้นหา <code>k = 60</code> บน <code>A = {15, 25, 35, 45}</code> ($n=4$) เมื่อโปรแกรมวิ่งมาถึง <code>left = 2, right = 3</code> จะเกิดอะไรขึ้น?', opts: ["คืนค่า -1 ปกติในรอบถัดไปเพราะ left จะขยับเกิน right","เกิด Infinite Loop เพราะ mid = (2+3)/2 = 2 ทำให้ left = 2 ค้างอยู่ที่ [2..3] ตลอดกาล","อ่านนอกขอบเขตอาร์เรย์ A[4] เพราะ mid คำนวณได้เป็น 4","คืนค่า 3 ทันทีเพราะเงื่อนไข A[3] < 60 ทำให้หลุดลูป"], ans: 1, s: "R1 `[0..3]` mid=1(`25<60`)→`l=1` · R2 `[1..3]` mid=2(`35<60`)→`l=2` · R3 `[2..3]` mid=2(`35<60`)→`l=2` ค้าง <strong>Infinite Loop!</strong>", d: "เพราะการหารจำนวนเต็มปัดเศษลง `(l + r) / 2` เมื่อ `r = l + 1` จะได้ `mid == l` เสมอ หากไม่บวก 1 (`left = mid + 1`) ช่วงจะไม่หดลงเลย" },
+      { id: 37, cat: 'shell', ref: 'บอสพลัง 5x · Interpolation เบ้หลายรอบ', q: '<strong>[พลัง 5x]</strong> ใช้อาร์เรย์เบ้ 9 ตัว <code>A = {20, 22, 24, 26, 28, 30, 32, 34, 3000}</code> (idx `0..8`) ค้นหา <code>v = 32</code> ด้วย Interpolation Search รอบที่ 1 และรอบที่ 2 จะคำนวณได้ค่า <code>x</code> เป็นเท่าใด และต้องตรวจรวมทั้งหมดกี่รอบจึงจะเจอ?', opts: ["รอบ 1: x = 0, รอบ 2: x = 1, รวม 7 รอบ","รอบ 1: x = 0, รอบ 2: x = 1, รวม 6 รอบ","รอบ 1: x = 1, รอบ 2: x = 2, รวม 6 รอบ","รอบ 1: x = 0, รอบ 2: x = 2, รวม 4 รอบ"], ans: 0, s: "R1: `0 + floor(12*8/2980) = 0` (`l=1`) · R2: `1 + floor(10*7/2978) = 1` (`l=2`) → ไล่ทีละช่อง `0, 1, 2, 3, 4, 5, 6` (เจอ `A[6]=32`) รวม <strong>7 รอบ</strong>!", d: "Outlier `3000` กดให้เศษส่วนน้อยกว่า 1 ในทุกรอบ จน Interpolation Search กลายร่างเป็น Sequential Search ($O(n)$)" },
+      { id: 38, cat: 'shell', ref: 'บอสพลัง 5x · นับเทียบเป๊ะกรณี Reverse-Sorted', q: '<strong>[พลัง 5x]</strong> บนอาร์เรย์ขนาด $n = 14$ ที่เรียงจากมากไปน้อย (`14, 13, ..., 1`) จำนวนครั้งการเปรียบเทียบค่าในอาร์เรย์ของ <code>bubble_sort</code> (แบบไม่ลดขอบเขต), <code>selection_sort</code> และ <code>insertion_sort</code> (เงื่อนไข `A[j] > v`) คือข้อใดตามลำดับ?', opts: ["182, 91, 91 ครั้ง","91, 91, 91 ครั้ง","182, 91, 104 ครั้ง","196, 91, 91 ครั้ง"], ans: 0, s: "Bubble: $14 \\times 13 = \\mathbf{182}$ · Selection: $\\frac{14 \\times 13}{2} = \\mathbf{91}$ · Insertion: รอบ `i=1..13` เทียบ `A[j] > v` ได้ $1+2+\\dots+13 = \\mathbf{91}$ ครั้ง (ตอน `j = -1` หลุดตั้งแต่ `j >= 0` ไม่เทียบ `A[j] > v`!)", d: "ระวังกับดัก Short-Circuit ใน Insertion Sort! ในกรณี Reverse-Sorted ลูป `while (j >= 0 && A[j] > v)` จะหยุดที่ `j == -1` จึงไม่ประเมิน `A[j] > v` เกินมา" },
+      { id: 39, cat: 'shell', ref: 'บอสพลัง 5x · Shell Sort รอบ k = 2 (อาร์เรย์ 8 ตัว)', q: '<strong>[พลัง 5x]</strong> กำหนดอาร์เรย์หลังจบรอบ $k = 4$ คือ <code>[3, 8, 6, 2, 14, 11, 12, 5]</code> ($n = 8$) เมื่อรัน Shell Sort รอบถัดไป $k = 2$ หลังจบรอบ $k = 2$ อาร์เรย์จะเป็นอย่างไร และเลื่อนข้อมูลในรอบ $k = 2$ ไปกี่ครั้ง?', opts: ["[3, 2, 6, 5, 12, 8, 14, 11], เลื่อน 4 ครั้ง","[3, 2, 6, 5, 12, 11, 14, 8], เลื่อน 3 ครั้ง","[3, 2, 6, 5, 12, 8, 14, 11], เลื่อน 5 ครั้ง","[3, 2, 6, 8, 12, 5, 14, 11], เลื่อน 3 ครั้ง"], ans: 0, s: "กลุ่มคู่ idx `(0,2,4,6)` = `[3,6,14,12]` → `[3,6,12,14]` (เลื่อน `14` = 1) · กลุ่มคี่ idx `(1,3,5,7)` = `[8,2,11,5]` → `[2,5,8,11]` (แทรก `2` เลื่อน 1, แทรก `5` เลื่อน 2 = 3) → รวมเลื่อน <strong>4 ครั้ง</strong> ได้ <strong>`[3, 2, 6, 5, 12, 8, 14, 11]`</strong>!", d: "สังเกตว่าหลังจบ `k = 2` อาร์เรย์เกือบเรียงสมบูรณ์แล้ว (เหลือแค่สลับคู่ติดกันไม่กี่คู่ในรอบ `k = 1`)" },
+      { id: 40, cat: 'shell', ref: 'บอสพลัง 5x · Lower Bound ของ Adjacent-Swap', q: '<strong>[พลัง 5x]</strong> อัลกอริทึมเรียงลำดับใด ๆ ที่อนุญาตให้สลับได้เฉพาะคู่ที่อยู่ติดกัน (Adjacent Swaps) เช่น Bubble Sort และ Insertion Sort ต้องใช้เวลา Average Case อย่างน้อยเท่าใด และทำไม Shell Sort จึงทำลายขีดจำกัดนี้ได้?', opts: ["อย่างน้อย Ω(n²) เพราะสลับคู่ติดกัน 1 ครั้งลด Inversion ได้ไม่เกิน 1 คู่; Shell Sort สลับข้ามระยะ k ช่องจึงลดได้หลายคู่ต่อครั้ง","อย่างน้อย Ω(n log n) เพราะติด Decision Tree; Shell Sort ไม่ใช่ Comparison Sort จึงข้ามขีดจำกัดได้","อย่างน้อย Ω(n²) เฉพาะ Worst Case เท่านั้น ส่วน Average Case เป็น O(n log n) อยู่แล้ว","อย่างน้อย Ω(n) เพราะมี n ตัว; Shell Sort ใช้พื้นที่เสริม O(n) จึงทำงานเร็วกว่า"], ans: 0, s: "ข้อมูลสุ่มมี Inversion เฉลี่ย $\\frac{1}{2}\\binom{n}{2} = \\frac{n(n-1)}{4} = \\Theta(n^2)$ → สลับติดกันลดได้ทีละ 1 คู่ จึงติด <strong>$\\Omega(n^2)$</strong> ทั้ง Average &amp; Worst! แต่ Shell Sort ข้ามระยะ $k$ ช่องทำลายกำแพงนี้ได้!", d: "นี่คือบทพิสูจน์เชิงทฤษฎีที่อธิบายว่าทำไม Insertion/Bubble Sort ถึงไม่สามารถเร็วกว่า $\\Theta(n^2)$ ได้ในกรณีเฉลี่ย และทำไม Shell Sort ถึงเร็วขึ้นอย่างก้าวกระโดด" }
+    ];
+
+    // Deterministically distribute correct answers evenly across A, B, C, D
+    QUESTIONS.forEach(q => {
+      const shift = (q.id * 3) % 4;
+      if (shift !== 0) {
+        q.opts = [0, 1, 2, 3].map(i => q.opts[(i + 4 - shift) % 4]);
+        q.ans = (q.ans + shift) % 4;
+      }
+    });
+
+    // =========================================================================
+    // STATE & RENDERING
+    // =========================================================================
+    let state = {
+      mode: 'practice',
+      userAnswers: {},
+      scratch: {},
+      examSubmitted: false,
+      categoryFilter: 'all',
+      activeIds: QUESTIONS.map(q => q.id)
+    };
+
+    function escapeHtml(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+    function highlightCode(raw) {
+      return escapeHtml(raw)
+        .replace(/\b(\d+)\b/g, '<span class="text-amber-300">$1</span>')
+        .replace(/\b(int|void|for|while|if|else|return)\b/g, '<span class="text-emerald-300 font-semibold">$1</span>');
+    }
+
+    function renderMath() {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false },
+            { left: '\\(', right: '\\)', display: false },
+            { left: '\\[', right: '\\]', display: true }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    function getActiveQuestions() { return QUESTIONS.filter(q => state.activeIds.includes(q.id)); }
+    function getFilteredQuestions() {
+      const base = getActiveQuestions();
+      if (state.categoryFilter === 'all') return base;
+      if (state.categoryFilter === 'wrong') return base.filter(q => state.userAnswers[q.id] !== undefined && state.userAnswers[q.id] !== q.ans);
+      return base.filter(q => q.cat === state.categoryFilter);
+    }
+    function isRevealed(q) { return state.mode === 'practice' ? state.userAnswers[q.id] !== undefined : state.examSubmitted; }
+
+    function setMode(m) {
+      if (state.mode === m) return;
+      state.mode = m;
+      state.examSubmitted = false;
+      document.getElementById('btn-mode-practice').classList.toggle('is-active', m === 'practice');
+      document.getElementById('btn-mode-exam').classList.toggle('is-active', m === 'exam');
+      const pill = document.getElementById('nav-status-pill');
+      pill.textContent = m === 'practice' ? 'โหมดฝึกทำ' : 'โหมดสอบจำลอง';
+      pill.className = m === 'practice'
+        ? 'text-xs font-heading font-semibold px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-800'
+        : 'text-xs font-heading font-semibold px-2 py-0.5 rounded-md bg-amber-50 text-amber-800';
+      if (state.categoryFilter === 'wrong') state.categoryFilter = 'all';
+      renderAll();
+    }
+
+    function setCategoryFilter(c) {
+      state.categoryFilter = c;
+      ['all','search','sort','shell','wrong'].forEach(k => {
+        const el = document.getElementById(`cat-${k}`);
+        if (el) el.setAttribute('aria-selected', String(k === c));
+      });
+      renderQuestions();
+      renderMath();
+    }
+
+    function selectOption(qId, idx) {
+      if (state.mode === 'practice') {
+        if (state.userAnswers[qId] !== undefined) return;
+        state.userAnswers[qId] = idx;
+      } else {
+        if (state.examSubmitted) return;
+        state.userAnswers[qId] = idx;
+      }
+      renderAll();
+    }
+
+    function saveScratch(qId, val) { state.scratch[qId] = val; }
+
+    function submitExam() {
+      const active = getActiveQuestions();
+      const done = active.filter(q => state.userAnswers[q.id] !== undefined).length;
+      if (done < active.length) {
+        document.getElementById('confirm-modal-text').textContent = `คุณทำไปแล้ว ${done} จาก ${active.length} ข้อ (เหลืออีก ${active.length - done} ข้อ) ต้องการส่งคำตอบเลยหรือไม่?`;
+        document.getElementById('confirm-modal').classList.remove('hidden');
+        return;
+      }
+      finalizeExamSubmission();
+    }
+
+    function closeConfirmModal() { document.getElementById('confirm-modal').classList.add('hidden'); }
+    function finalizeExamSubmission() {
+      closeConfirmModal();
+      state.examSubmitted = true;
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function retryWrongQuestions() {
+      const wrongIds = getActiveQuestions().filter(q => state.userAnswers[q.id] !== undefined && state.userAnswers[q.id] !== q.ans).map(q => q.id);
+      if (!wrongIds.length) return;
+      state.activeIds = wrongIds;
+      state.userAnswers = {};
+      state.examSubmitted = false;
+      state.categoryFilter = 'all';
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetAll() {
+      state.activeIds = QUESTIONS.map(q => q.id);
+      state.userAnswers = {};
+      state.scratch = {};
+      state.examSubmitted = false;
+      state.categoryFilter = 'all';
+      ['all','search','sort','shell','wrong'].forEach(k => {
+        const el = document.getElementById(`cat-${k}`);
+        if (el) el.setAttribute('aria-selected', String(k === 'all'));
+      });
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function scrollToQuestion(qId) {
+      const q = QUESTIONS.find(x => x.id === qId);
+      if (q && state.categoryFilter !== 'all' && state.categoryFilter !== q.cat) setCategoryFilter('all');
+      setTimeout(() => {
+        const el = document.getElementById(`qcard-${qId}`);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 30);
+    }
+
+    function renderProgressAndSummary() {
+      const active = getActiveQuestions();
+      const total = active.length;
+      const done = active.filter(q => state.userAnswers[q.id] !== undefined).length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      document.getElementById('progress-bar').style.width = `${pct}%`;
+      document.getElementById('progress-text').textContent = `ทำแล้ว ${done} / ${total} ข้อ`;
+      document.getElementById('exam-submit-box').classList.toggle('hidden', !(state.mode === 'exam' && !state.examSubmitted));
+
+      const showSum = (state.mode === 'exam' && state.examSubmitted) || (state.mode === 'practice' && done === total && total > 0);
+      const sumEl = document.getElementById('summary-section');
+      const wrongTab = document.getElementById('cat-wrong');
+      if (!showSum) { sumEl.classList.add('hidden'); wrongTab.classList.add('hidden'); return; }
+
+      sumEl.classList.remove('hidden');
+      const ok = active.filter(q => state.userAnswers[q.id] === q.ans).length;
+      const wrong = total - ok;
+      document.getElementById('score-number').textContent = ok;
+      document.getElementById('score-total').textContent = `เต็ม ${total}`;
+      document.getElementById('score-title').textContent = ok / total >= 0.8
+        ? `ยอดเยี่ยมมาก! ได้ ${ok}/${total} (${Math.round(ok/total*100)}%) พร้อมส่งการบ้านและสอบจริง!`
+        : `ได้ ${ok}/${total} (${Math.round(ok/total*100)}%) — กดทำเฉพาะข้อที่ผิดซ้ำเพื่อเก็บให้เต็ม!`;
+      document.getElementById('btn-retry-wrong').classList.toggle('hidden', wrong === 0);
+      wrongTab.classList.toggle('hidden', wrong === 0);
+      if (wrong > 0) wrongTab.textContent = `เฉพาะข้อที่ผิด (${wrong})`;
+    }
+
+    function renderNavigator() {
+      const active = getActiveQuestions();
+      document.getElementById('navigator-heading').textContent = `แผนผังข้อสอบ (${active.length} ข้อ)`;
+      document.getElementById('navigator-grid').innerHTML = active.map(q => {
+        const ans = state.userAnswers[q.id];
+        const rev = isRevealed(q);
+        let cls = 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100';
+        if (ans !== undefined) {
+          if (!rev) cls = 'bg-emerald-700 text-white border-emerald-700 font-semibold';
+          else if (ans === q.ans) cls = 'bg-emerald-600 text-white border-emerald-600 font-semibold';
+          else cls = 'bg-rose-500 text-white border-rose-500 font-semibold';
+        } else if (rev) cls = 'bg-rose-100 text-rose-800 border-rose-300 font-semibold';
+        return `<button type="button" onclick="scrollToQuestion(${q.id})" class="h-8 rounded-lg border text-xs font-mono transition cursor-pointer ${cls}">${q.id}</button>`;
+      }).join('');
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById('questions-container');
+      const list = getFilteredQuestions();
+      const LABELS = ['A', 'B', 'C', 'D'];
+      if (!list.length) {
+        container.innerHTML = `<div class="rounded-2xl bg-white border border-slate-200 p-10 text-center"><p class="text-slate-600 font-heading text-sm">ไม่พบข้อสอบในตัวกรองที่เลือก</p><button type="button" onclick="setCategoryFilter('all')" class="mt-3 px-4 py-2 rounded-xl bg-emerald-800 text-white text-xs font-heading font-semibold cursor-pointer">แสดงทั้งหมด</button></div>`;
+        return;
+      }
+
+      container.innerHTML = list.map(q => {
+        const userAns = state.userAnswers[q.id];
+        const rev = isRevealed(q);
+        const ok = userAns === q.ans;
+        const ring = rev ? (ok ? 'border-emerald-400 ring-1 ring-emerald-100' : 'border-rose-400 ring-1 ring-rose-100') : '';
+        const codeHtml = q.code ? `<pre class="my-3 p-3.5 rounded-xl bg-slate-900 text-slate-100 font-mono text-xs sm:text-sm overflow-x-auto leading-relaxed"><code>${highlightCode(q.code)}</code></pre>` : '';
+
+        const optsHtml = q.opts.map((optText, idx) => {
+          const sel = userAns === idx;
+          const cor = idx === q.ans;
+          let wrap = 'bg-white border-slate-200 cursor-pointer';
+          let badge = 'bg-slate-100 text-slate-700 border-slate-200';
+          let tag = '';
+          if (!rev) {
+            if (sel) { wrap = 'bg-emerald-50 border-emerald-700 ring-1 ring-emerald-700 cursor-pointer'; badge = 'bg-emerald-700 text-white border-emerald-700'; }
+          } else {
+            if (cor) { wrap = 'disabled bg-emerald-50 border-emerald-600 cursor-default'; badge = 'bg-emerald-700 text-white border-emerald-700'; tag = '<span class="ml-auto text-xs font-heading font-semibold text-emerald-800 shrink-0">ถูก ✓</span>'; }
+            else if (sel) { wrap = 'disabled bg-rose-50 border-rose-500 cursor-default'; badge = 'bg-rose-600 text-white border-rose-600'; tag = '<span class="ml-auto text-xs font-heading font-semibold text-rose-800 shrink-0">ที่เลือก ✕</span>'; }
+            else { wrap = 'disabled bg-slate-50/70 border-slate-200 opacity-65 cursor-default'; }
+          }
+          return `<button type="button" onclick="selectOption(${q.id}, ${idx})" class="option-card w-full text-left p-3 border flex items-center gap-3 ${wrap}" ${rev ? 'disabled' : ''}>
+            <span class="w-7 h-7 rounded-lg border font-heading font-bold text-xs flex items-center justify-center shrink-0 ${badge}">${LABELS[idx]}</span>
+            <span class="min-w-0 flex-1 break-words text-sm text-slate-800 leading-snug">${optText}</span>${tag}
+          </button>`;
+        }).join('');
+
+        const expHtml = rev ? `
+          <div class="mt-3.5 space-y-2">
+            <div class="shortcut-box p-3.5 text-sm text-amber-950 leading-relaxed">
+              <div class="font-heading font-bold text-amber-900 text-xs uppercase mb-0.5">เฉลยลัด / ไล่รอบไว · ตอบ ${LABELS[q.ans]}</div>
+              <div>${q.s}</div>
+            </div>
+            <div class="detail-box p-3.5 text-sm text-slate-700 leading-relaxed">
+              <div class="font-heading font-bold text-emerald-950 text-xs uppercase mb-0.5">เฉลยละเอียด · ${ok ? 'ตอบถูกต้อง!' : 'ทบทวนแนวคิด'}</div>
+              <div>${q.d}</div>
+            </div>
+          </div>` : '';
+
+        return `<article id="qcard-${q.id}" class="q-card p-5 sm:p-6 ${ring}">
+          <div class="flex flex-wrap items-center gap-2 mb-2.5">
+            <span class="px-2.5 py-0.5 rounded-lg bg-emerald-800 text-white font-mono font-bold text-xs">ข้อ ${q.id}</span>
+            <span class="text-xs font-heading font-medium text-slate-500">${CAT_LABELS[q.cat]} · ${q.ref}</span>
+          </div>
+          <div class="text-base font-medium text-slate-900 leading-relaxed">${q.q}</div>
+          ${codeHtml}
+          <div class="mt-3">
+            <label for="sc-${q.id}" class="block text-xs font-heading font-semibold text-slate-500 mb-1">ช่องทดไล่รอบอาร์เรย์ / แทนสูตร (ไม่บังคับ):</label>
+            <textarea id="sc-${q.id}" rows="2" oninput="saveScratch(${q.id}, this.value)" placeholder="ทดค่า l, r, mid หรือไล่สถานะอาร์เรย์ทีละรอบที่นี่..." class="w-full rounded-xl border border-slate-200 bg-[#fafaf7] px-3 py-2 text-xs sm:text-sm text-slate-800 focus:bg-white resize-y">${escapeHtml(state.scratch[q.id] || '')}</textarea>
+          </div>
+          <div class="mt-3.5 space-y-2">${optsHtml}</div>
+          ${expHtml}
+        </article>`;
+      }).join('');
+    }
+
+    function renderAll() {
+      renderProgressAndSummary();
+      renderNavigator();
+      renderQuestions();
+      renderMath();
+    }
+
+    window.addEventListener('DOMContentLoaded', renderAll);
+    window.addEventListener('load', renderMath);
+  </script>
+</body>
+</html>
