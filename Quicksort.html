@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ฝึกไล่รอบ Quicksort แบบสลับฝั่งซ้าย–ขวา (Alternating / Hole-Filling Partition)</title>
+  <meta name="description" content="เว็บฝึกไล่รอบ Quicksort แบบสลับฝั่งซ้าย-ขวา (Alternating / Hole-Filling Partition) แยกต่างหาก ครบทั้งแบบ Pivot ตัวหน้า (10 ขั้นตอน) และ Pivot ตัวกลาง (8 ขั้นตอน) พร้อมช่องทดและเฉลยทีละการสลับ" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Prompt, Sarabun, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Sarabun', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            display: ['Prompt', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f5f4ef;
+      --surface: #ffffff;
+      --ink: #1b2925;
+      --muted: #5d6962;
+      --line: #dedfd7;
+      --green: #355747;
+      --green-dark: #233d32;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+
+    h1, h2, h3, h4, .font-heading { font-family: 'Prompt', -apple-system, BlinkMacSystemFont, sans-serif; }
+    .page-shell { max-width: 1040px; }
+    .site-header { background: rgba(255, 255, 255, 0.97); border-color: var(--line); }
+
+    .brand-mark {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: var(--green-dark); color: #f8f6ee;
+      font: 600 13px/1 'JetBrains Mono', monospace;
+    }
+
+    .hero-panel { border-radius: 18px; background: var(--green-dark); color: #f7f6f0; padding: 24px 28px; }
+
+    .cat-tabs {
+      display: flex; flex-wrap: wrap; gap: 6px; padding: 5px;
+      border: 1px solid var(--line); border-radius: 12px; background: #eeede7;
+    }
+    .cat-tab {
+      min-height: 38px; padding: 7px 14px; border: 0; border-radius: 9px;
+      background: transparent; color: #556159; font: 600 13px/1.35 'Prompt', sans-serif;
+      cursor: pointer;
+    }
+    .cat-tab[aria-selected="true"] { background: #fff; color: var(--green-dark); box-shadow: 0 1px 3px rgba(27,41,37,.12); }
+
+    .q-card {
+      background: #fff; border: 1px solid var(--line); border-radius: 16px;
+      box-shadow: 0 2px 8px rgba(27,41,37,.04);
+    }
+    .option-card {
+      min-height: 46px; border-radius: 10px;
+      transition: border-color .15s ease, background .15s ease, transform .15s ease;
+    }
+    .option-card:not(.disabled):hover { border-color: #7c9486; background: #f5f8f4; transform: translateY(-1px); }
+
+    .detail-box { border: 1px solid #d5e1d7; border-radius: 11px; background: #f1f5f0; }
+
+    button:focus-visible, textarea:focus-visible { outline: 3px solid #a47737; outline-offset: 2px; }
+    @media (max-width: 767px) { .hero-panel { padding: 18px 16px; } }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-emerald-100 selection:text-emerald-950">
+
+  <!-- Sticky Header -->
+  <header class="site-header sticky top-0 z-30 border-b">
+    <div class="page-shell mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="brand-mark flex items-center justify-center shrink-0" aria-hidden="true">QS</div>
+        <div>
+          <div class="text-base sm:text-lg font-bold text-slate-900 leading-tight font-heading">
+            Quicksort แบบสลับฝั่งซ้าย–ขวา (Alternating / Hole-Filling Partition)
+          </div>
+          <p class="text-xs sm:text-sm text-slate-500">
+            แยกเฉพาะวิธี ขวาหา &lt; Pivot สลับ → ซ้ายหา &gt; Pivot สลับ จนชนกัน (18 ขั้นตอนละเอียด)
+          </p>
+        </div>
+      </div>
+
+      <button type="button" onclick="resetCurrentSet()" class="px-3.5 py-2 rounded-xl text-xs font-heading font-semibold bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 cursor-pointer self-start sm:self-auto">
+        ล้างคำตอบชุดนี้
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="page-shell flex-1 w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-5">
+
+    <!-- Hero -->
+    <section class="hero-panel">
+      <p class="font-mono text-xs tracking-widest text-amber-300 uppercase">ALTERNATING / HOLE-FILLING QUICKSORT TRACE</p>
+      <h1 class="mt-1.5 text-2xl sm:text-3xl font-bold leading-snug font-heading">
+        ฝึกไล่รอบ Quicksort แบบสลับฝั่ง (ขวา → ซ้าย → ขวา → ซ้าย) จนเรียงเสร็จสมบูรณ์
+      </h1>
+      <p class="mt-2 text-sm sm:text-base text-emerald-100/90 leading-relaxed">
+        ยึดหลัก: <strong>เริ่มจากฝั่งขวา</strong> หาตัวที่ <code>&lt; Pivot</code> แล้วจับสลับกับ Pivot → <strong>สลับมาฝั่งซ้าย</strong> หาตัวที่ <code>&gt; Pivot</code> แล้วจับสลับกับ Pivot → ทำสลับไปเรื่อย ๆ จน <code>left == right</code> ชนกันที่ตำแหน่งจริงของ Pivot!
+      </p>
+    </section>
+
+    <!-- Set Switcher -->
+    <div id="set-tabs" class="cat-tabs" role="tablist" aria-label="เลือกชุดฝึก Quicksort"></div>
+
+    <!-- Active Set Status Banner -->
+    <div id="set-banner"></div>
+
+    <!-- Steps List -->
+    <div id="steps-container" class="space-y-4"></div>
+
+  </main>
+
+  <footer class="mt-12 border-t border-slate-200 bg-white/70 py-5 text-center text-xs sm:text-sm text-slate-500">
+    เว็บฝึกไล่รอบ Quicksort แบบสลับฝั่งซ้าย–ขวา (Alternating / Hole-Filling) แยกต่างหาก · ไร้คำใบ้ตัวหนา
+  </footer>
+
+  <script>
+    const SETS = [
+      {
+        id: 'front',
+        name: 'ชุดที่ 1: Pivot ตัวหน้า A[low] (10 ขั้นตอนละเอียด)',
+        start: '[16, 23, 8, 19, 11, 27, 5, 14]',
+        note: 'เลือก Pivot = ตัวหน้าสุดของแต่ละช่วง แล้วเริ่มสแกนจากขวาก่อนเสมอ',
+        steps: [
+          { tag: 'Step 1 · Partition(0,7) เริ่มจากขวาหา < 16', q: 'อาร์เรย์ [16, 23, 8, 19, 11, 27, 5, 14] (Pivot = 16 ที่ idx 0): เดินจากขวาสุดหาตัวแรกที่ < 16 จะเจอตัวใด และหลังสลับกับ 16 ได้อาร์เรย์ใด?', opts: ['เจอ 14 (idx 7) → [14, 23, 8, 19, 11, 27, 5, 16]','เจอ 5 (idx 6) → [5, 23, 8, 19, 11, 27, 16, 14]','เจอ 11 (idx 4) → [11, 23, 8, 19, 16, 27, 5, 14]','เจอ 8 (idx 2) → [8, 23, 16, 19, 11, 27, 5, 14]'], ans: 0, exp: 'ตัวขวาสุด A[7] = 14 < 16 ทันที → สลับ 16(idx 0) ↔ 14(idx 7) ได้ [14, 23, 8, 19, 11, 27, 5, 16] (ตอนนี้ Pivot อยู่ที่ idx 7)' },
+          { tag: 'Step 2 · สลับมาฝั่งซ้ายหา > 16', q: 'จาก [14, 23, 8, 19, 11, 27, 5, 16] (Pivot อยู่ที่ idx 7): เดินจากซ้ายหาตัวแรกที่ > 16 จะเจอตัวใด และหลังสลับกับ 16 ได้อาร์เรย์ใด?', opts: ['เจอ 23 (idx 1) → [14, 16, 8, 19, 11, 27, 5, 23]','เจอ 19 (idx 3) → [14, 23, 8, 16, 11, 27, 5, 19]','เจอ 27 (idx 5) → [14, 23, 8, 19, 11, 16, 5, 27]','ไม่เจอตัวที่ > 16 จึงหยุดทันที'], ans: 0, exp: 'ข้าม 14 เจอ 23 > 16 ที่ idx 1 → สลับ 23(idx 1) ↔ 16(idx 7) ได้ [14, 16, 8, 19, 11, 27, 5, 23] (Pivot กลับมาที่ idx 1)' },
+          { tag: 'Step 3 · สลับไปฝั่งขวาหา < 16', q: 'จาก [14, 16, 8, 19, 11, 27, 5, 23] (Pivot อยู่ที่ idx 1): เดินจากขวาหาตัวแรกที่ < 16 จะเจอตัวใด และหลังสลับกับ 16 ได้อาร์เรย์ใด?', opts: ['เจอ 5 (idx 6) → [14, 5, 8, 19, 11, 27, 16, 23]','เจอ 11 (idx 4) → [14, 11, 8, 19, 16, 27, 5, 23]','เจอ 8 (idx 2) → [14, 8, 16, 19, 11, 27, 5, 23]','เจอ 27 (idx 5) → [14, 27, 8, 19, 11, 16, 5, 23]'], ans: 0, exp: 'ข้าม 23 เจอ 5 < 16 ที่ idx 6 → สลับ 16(idx 1) ↔ 5(idx 6) ได้ [14, 5, 8, 19, 11, 27, 16, 23]' },
+          { tag: 'Step 4 · สลับมาฝั่งซ้ายหา > 16', q: 'จาก [14, 5, 8, 19, 11, 27, 16, 23] (Pivot อยู่ที่ idx 6): เดินจากซ้ายหาตัวแรกที่ > 16 จะเจอตัวใด และหลังสลับกับ 16 ได้อาร์เรย์ใด?', opts: ['เจอ 19 (idx 3) → [14, 5, 8, 16, 11, 27, 19, 23]','เจอ 27 (idx 5) → [14, 5, 8, 19, 11, 16, 27, 23]','เจอ 11 (idx 4) → [14, 5, 8, 19, 16, 27, 11, 23]','ตัวชี้ชนกันที่ idx 6 แล้วจึงไม่สลับ'], ans: 0, exp: 'ข้าม 5, 8 เจอ 19 > 16 ที่ idx 3 → สลับ 19(idx 3) ↔ 16(idx 6) ได้ [14, 5, 8, 16, 11, 27, 19, 23]' },
+          { tag: 'Step 5 · สลับไปฝั่งขวาหา < 16 และชนกัน!', q: 'จาก [14, 5, 8, 16, 11, 27, 19, 23] (Pivot อยู่ที่ idx 3): เดินจากขวาหา < 16 จะเจอตัวใด และ Pivot 16 จะล็อกตำแหน่งจริงที่ index ใด?', opts: ['เจอ 11 (idx 4) → [14, 5, 8, 11, 16, 27, 19, 23], ล็อก 16 ที่ idx 4','เจอ 11 (idx 4) → [14, 5, 8, 11, 16, 19, 23, 27], ล็อก 16 ที่ idx 4','ไม่เจอตัว < 16 → ล็อก 16 ที่ idx 3','เจอ 8 (idx 2) → ล็อก 16 ที่ idx 2'], ans: 0, exp: 'ข้าม 27 เจอ 11 < 16 ที่ idx 4 → สลับ 16(idx 3) ↔ 11(idx 4) ได้ [14, 5, 8, 11, 16, 27, 19, 23] แล้ว left == right == 4 ชนกัน! ล็อก 16 ที่ idx 4 ทันที' },
+          { tag: 'Step 6 · เรียกซ้ำฝั่งซ้าย A[0..3] = [14, 5, 8, 11]', q: 'Partition ฝั่งซ้าย [14, 5, 8, 11] (Pivot = 14): เริ่มจากขวาหา < 14 จะได้ผลลัพธ์และตำแหน่งล็อกของ 14 คือข้อใด?', opts: ['สลับ 14 ↔ 11 → [11, 5, 8, 14], ล็อก 14 ที่ idx 3','สลับ 14 ↔ 5 → [5, 14, 8, 11], ล็อก 14 ที่ idx 1','สลับ 14 ↔ 8 → [8, 5, 14, 11], ล็อก 14 ที่ idx 2','ไม่สลับเลย → [14, 5, 8, 11], ล็อก 14 ที่ idx 0'], ans: 0, exp: 'ขวาสุดเจอ 11 < 14 → สลับได้ [11, 5, 8, 14], ฝั่งซ้ายไม่มีตัว > 14 จึงชนกันที่ idx 3 ล็อก 14!' },
+          { tag: 'Step 7 · เรียกซ้ำ A[0..2] = [11, 5, 8]', q: 'Partition ช่วง [11, 5, 8] (Pivot = 11): เริ่มจากขวาหา < 11 จะได้ผลลัพธ์และตำแหน่งล็อกของ 11 คือข้อใด?', opts: ['สลับ 11 ↔ 8 → [8, 5, 11], ล็อก 11 ที่ idx 2','สลับ 11 ↔ 5 → [5, 11, 8], ล็อก 11 ที่ idx 1','สลับ 11 ↔ 8 แล้ว 8 ↔ 5 → [5, 8, 11]','ไม่สลับ → [11, 5, 8]'], ans: 0, exp: 'ขวาสุดเจอ 8 < 11 → สลับได้ [8, 5, 11] แล้วฝั่งซ้ายไม่มีตัว > 11 ชนกันที่ idx 2 ล็อก 11!' },
+          { tag: 'Step 8 · เรียกซ้ำ A[0..1] = [8, 5]', q: 'Partition ช่วง [8, 5] (Pivot = 8): ครึ่งซ้ายทั้งหมด A[0..4] จะกลายเป็นอย่างไร?', opts: ['สลับ 8 ↔ 5 → ครึ่งซ้ายเรียงสมบูรณ์ [5, 8, 11, 14, 16]','ไม่สลับ → [8, 5, 11, 14, 16]','สลับ 5 ↔ 11 → [8, 11, 5, 14, 16]','ล็อก 8 ที่ idx 0'], ans: 0, exp: 'ขวาเจอ 5 < 8 สลับกันได้ [5, 8] → ครึ่งซ้าย [5, 8, 11, 14, 16] เรียงครบ!' },
+          { tag: 'Step 9 · เรียกซ้ำฝั่งขวา A[5..7] = [27, 19, 23]', q: 'ข้ามมาฝั่งขวา [27, 19, 23] (Pivot = 27): เริ่มจากขวาหา < 27 จะได้ผลลัพธ์และตำแหน่งล็อกของ 27 คือข้อใด?', opts: ['สลับ 27 ↔ 23 → [23, 19, 27], ล็อก 27 ที่ idx 7','สลับ 27 ↔ 19 → [19, 27, 23], ล็อก 27 ที่ idx 6','สลับ 27 ↔ 23 แล้ว 23 ↔ 19 → [19, 23, 27]','ไม่สลับ → [27, 19, 23]'], ans: 0, exp: 'ขวาสุดเจอ 23 < 27 → สลับได้ [23, 19, 27] แล้วฝั่งซ้ายไม่มีตัว > 27 ชนกันที่ idx 7 ล็อก 27!' },
+          { tag: 'Step 10 · ปิดท้าย A[5..6] = [23, 19] (จบ!)', q: 'Partition ช่วงสุดท้าย [23, 19] (Pivot = 23): ผลลัพธ์สุดท้ายทั้งอาร์เรย์คือข้อใด?', opts: ['สลับ 23 ↔ 19 → [5, 8, 11, 14, 16, 19, 23, 27]','ไม่สลับ → [5, 8, 11, 14, 16, 23, 19, 27]','สลับ 19 ↔ 27 → [5, 8, 11, 14, 16, 23, 27, 19]','สลับ 16 ↔ 19 → [5, 8, 11, 14, 19, 16, 23, 27]'], ans: 0, exp: 'สลับ 23 ↔ 19 ได้ [19, 23] → เรียงสมบูรณ์ทั้งอาร์เรย์ [5, 8, 11, 14, 16, 19, 23, 27]!' }
+        ]
+      },
+      {
+        id: 'mid',
+        name: 'ชุดที่ 2: Pivot ตัวกลาง A[mid] → สลับมาหน้า (8 ขั้นตอนละเอียด)',
+        start: '[25, 9, 34, 15, 6, 29, 12, 20]',
+        note: 'เลือก Pivot ตรงกลาง A[(l+r)/2] สลับมาไว้หน้าสุด A[l] ก่อน แล้วเริ่มสแกน ขวา → ซ้าย เหมือนชุดที่ 1',
+        steps: [
+          { tag: 'Step 1 · เลือก Pivot กลาง A[3] = 15 สลับมาหน้า', q: 'อาร์เรย์ [25, 9, 34, 15, 6, 29, 12, 20]: นำ Pivot ตัวกลาง A[3] = 15 สลับกับ A[0] = 25 จะได้อาร์เรย์เริ่มต้นใด?', opts: ['[15, 9, 34, 25, 6, 29, 12, 20]','[15, 25, 9, 34, 6, 29, 12, 20]','[15, 9, 34, 20, 6, 29, 12, 25]','[20, 9, 34, 15, 6, 29, 12, 25]'], ans: 0, exp: 'สลับ A[0]=25 ↔ A[3]=15 → [15, 9, 34, 25, 6, 29, 12, 20] พร้อมเริ่มสแกนจากฝั่งขวา!' },
+          { tag: 'Step 2 · เริ่มจากฝั่งขวาหา < 15', q: 'จาก [15, 9, 34, 25, 6, 29, 12, 20] (Pivot = 15 ที่ idx 0): เดินจากขวาหา < 15 เจอตัวใด และหลังสลับได้อาร์เรย์ใด?', opts: ['เจอ 12 (idx 6) → [12, 9, 34, 25, 6, 29, 15, 20]','เจอ 6 (idx 4) → [6, 9, 34, 25, 15, 29, 12, 20]','เจอ 9 (idx 1) → [9, 15, 34, 25, 6, 29, 12, 20]','เจอ 20 (idx 7) → [20, 9, 34, 25, 6, 29, 12, 15]'], ans: 0, exp: 'ข้าม 20 เจอ 12 < 15 ที่ idx 6 → สลับ 15(idx 0) ↔ 12(idx 6) ได้ [12, 9, 34, 25, 6, 29, 15, 20]' },
+          { tag: 'Step 3 · สลับมาฝั่งซ้ายหา > 15', q: 'จาก [12, 9, 34, 25, 6, 29, 15, 20] (Pivot ที่ idx 6): เดินจากซ้ายหา > 15 เจอตัวใด และหลังสลับได้อาร์เรย์ใด?', opts: ['เจอ 34 (idx 2) → [12, 9, 15, 25, 6, 29, 34, 20]','เจอ 25 (idx 3) → [12, 9, 34, 15, 6, 29, 25, 20]','เจอ 29 (idx 5) → [12, 9, 34, 25, 6, 15, 29, 20]','ไม่เจอตัว > 15'], ans: 0, exp: 'ข้าม 12, 9 เจอ 34 > 15 ที่ idx 2 → สลับ 34(idx 2) ↔ 15(idx 6) ได้ [12, 9, 15, 25, 6, 29, 34, 20]' },
+          { tag: 'Step 4 · สลับไปฝั่งขวาหา < 15', q: 'จาก [12, 9, 15, 25, 6, 29, 34, 20] (Pivot ที่ idx 2): เดินจากขวาหา < 15 เจอตัวใด และหลังสลับได้อาร์เรย์ใด?', opts: ['เจอ 6 (idx 4) → [12, 9, 6, 25, 15, 29, 34, 20]','เจอ 25 (idx 3) → [12, 9, 25, 15, 6, 29, 34, 20]','เจอ 29 (idx 5) → [12, 9, 29, 25, 6, 15, 34, 20]','ไม่เจอตัว < 15 จึงหยุดที่ idx 2'], ans: 0, exp: 'ข้าม 29 เจอ 6 < 15 ที่ idx 4 → สลับ 15(idx 2) ↔ 6(idx 4) ได้ [12, 9, 6, 25, 15, 29, 34, 20]' },
+          { tag: 'Step 5 · สลับมาฝั่งซ้ายหา > 15 และชนกัน!', q: 'จาก [12, 9, 6, 25, 15, 29, 34, 20] (Pivot ที่ idx 4): เดินจากซ้ายหา > 15 จะเจอตัวใด และล็อก 15 ที่ index ใด?', opts: ['เจอ 25 (idx 3) → [12, 9, 6, 15, 25, 29, 34, 20], ล็อก 15 ที่ idx 3','ไม่เจอตัว > 15 → ล็อก 15 ที่ idx 4','เจอ 29 (idx 5) → ล็อก 15 ที่ idx 5','เจอ 12 (idx 0) → ล็อก 15 ที่ idx 0'], ans: 0, exp: 'ข้าม 6 เจอ 25 > 15 ที่ idx 3 → สลับ 25(idx 3) ↔ 15(idx 4) ได้ [12, 9, 6, 15, 25, 29, 34, 20] แล้วชนกันที่ idx 3 ล็อก 15!' },
+          { tag: 'Step 6 · เรียกซ้ำฝั่งซ้าย [12, 9, 6] (Pivot กลาง = 9)', q: 'ฝั่งซ้าย [12, 9, 6] สลับ Pivot กลาง 9 มาหน้าได้ [9, 12, 6] แล้วทำสลับ ขวา→ซ้าย จะได้ผลลัพธ์ใด?', opts: ['ขวาเจอ 6 → [6, 12, 9], ซ้ายเจอ 12 → [6, 9, 12] (ฝั่งซ้ายเรียงสมบูรณ์!)','ขวาเจอ 6 → [6, 9, 12] ในครั้งเดียว','ซ้ายเจอ 12 → [12, 9, 6]','ล็อก 9 ที่ idx 0'], ans: 0, exp: '1) ขวาเจอ 6 < 9 สลับได้ [6, 12, 9] · 2) ซ้ายเจอ 12 > 9 สลับได้ [6, 9, 12] ชนกันที่ idx 1 เรียงครบ!' },
+          { tag: 'Step 7 · เรียกซ้ำฝั่งขวา A[4..7] = [25, 29, 34, 20] (Pivot กลาง = 29)', q: 'ฝั่งขวา [25, 29, 34, 20] สลับ Pivot กลาง 29 มาหน้าได้ [29, 25, 34, 20] แล้วทำสลับ ขวา→ซ้าย จะได้ผลลัพธ์และตำแหน่งล็อก 29 ใด?', opts: ['ขวาเจอ 20 → [20, 25, 34, 29], ซ้ายเจอ 34 → [20, 25, 29, 34], ล็อก 29 ที่ idx 6','ขวาเจอ 20 → [20, 25, 29, 34] ในครั้งเดียว','ซ้ายเจอ 34 → [29, 25, 20, 34], ล็อก 29 ที่ idx 4','ไม่สลับเลย → [29, 25, 34, 20]'], ans: 0, exp: '1) ขวาเจอ 20 < 29 สลับได้ [20, 25, 34, 29] · 2) ซ้ายเจอ 34 > 29 สลับได้ [20, 25, 29, 34] ชนกันที่ idx 6!' },
+          { tag: 'Step 8 · ปิดท้าย A[4..5] = [20, 25] (จบ!)', q: 'ตรวจช่วงสุดท้าย [20, 25] (Pivot = 20) เกิดการสลับกี่ครั้ง และผลลัพธ์สุดท้ายทั้งอาร์เรย์คือข้อใด?', opts: ['0 ครั้ง → [6, 9, 12, 15, 20, 25, 29, 34]','1 ครั้ง → [6, 9, 12, 15, 20, 25, 29, 34]','2 ครั้ง → [6, 9, 12, 15, 20, 25, 29, 34]','0 ครั้ง → [6, 9, 12, 15, 25, 20, 29, 34]'], ans: 0, exp: 'ขวา 25 > 20 จึงชนกันที่ idx 4 ทันที (0 ครั้ง) → เรียงสมบูรณ์ [6, 9, 12, 15, 20, 25, 29, 34]!' }
+        ]
+      }
+    ];
+
+    // Deterministically shuffle A, B, C, D
+    SETS.forEach((s, si) => {
+      s.steps.forEach((st, ti) => {
+        const shift = (si * 2 + ti * 3 + 1) % 4;
+        if (shift !== 0) {
+          st.opts = [0, 1, 2, 3].map(i => st.opts[(i + 4 - shift) % 4]);
+          st.ans = (st.ans + shift) % 4;
+        }
+      });
+    });
+
+    let activeSetId = SETS[0].id;
+    const answers = {};
+    const scratch = {};
+
+    function escapeHtml(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+    function selectSet(id) { activeSetId = id; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    function pick(sid, idx, oIdx) { const k = `${sid}_${idx}`; if (answers[k] !== undefined) return; answers[k] = oIdx; render(); }
+    function saveSc(sid, idx, v) { scratch[`${sid}_${idx}`] = v; }
+    function resetCurrentSet() {
+      const s = SETS.find(x => x.id === activeSetId);
+      if (s) s.steps.forEach((_, i) => { delete answers[`${s.id}_${i}`]; delete scratch[`${s.id}_${i}`]; });
+      render();
+    }
+
+    function render() {
+      document.getElementById('set-tabs').innerHTML = SETS.map(s =>
+        `<button type="button" role="tab" aria-selected="${s.id === activeSetId}" onclick="selectSet('${s.id}')" class="cat-tab">${s.name}</button>`
+      ).join('');
+
+      const s = SETS.find(x => x.id === activeSetId) || SETS[0];
+      const LABELS = ['A', 'B', 'C', 'D'];
+      const done = s.steps.filter((_, i) => answers[`${s.id}_${i}`] !== undefined).length;
+      const ok = s.steps.filter((st, i) => answers[`${s.id}_${i}`] === st.ans).length;
+
+      document.getElementById('set-banner').innerHTML = `
+        <div class="rounded-2xl bg-emerald-950 text-emerald-50 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="text-xs font-mono text-amber-300 uppercase">อาร์เรย์ตั้งต้น · ${s.note}</div>
+            <div class="text-lg sm:text-xl font-mono font-bold mt-0.5">${s.start}</div>
+          </div>
+          <div class="text-xs sm:text-sm font-heading bg-white/10 px-3.5 py-1.5 rounded-xl">
+            ไล่ไปแล้ว ${done} / ${s.steps.length} ขั้นตอน · ถูก ${ok} ขั้นตอน
+          </div>
+        </div>`;
+
+      document.getElementById('steps-container').innerHTML = s.steps.map((st, idx) => {
+        const k = `${s.id}_${idx}`;
+        const uAns = answers[k];
+        const rev = uAns !== undefined;
+        const isOk = uAns === st.ans;
+        const ring = rev ? (isOk ? 'border-emerald-400 ring-1 ring-emerald-100' : 'border-rose-400 ring-1 ring-rose-100') : '';
+        return `
+          <article class="q-card p-5 sm:p-6 ${ring}">
+            <div class="mb-2">
+              <span class="px-2.5 py-0.5 rounded-lg bg-emerald-800 text-white font-mono font-bold text-xs">${st.tag}</span>
+            </div>
+            <div class="text-base font-medium text-slate-900 leading-relaxed">${st.q}</div>
+            <div class="mt-3">
+              <textarea rows="2" oninput="saveSc('${s.id}', ${idx}, this.value)" placeholder="ทดตำแหน่ง left, right และสถานะอาร์เรย์หลังสลับที่นี่..." class="w-full rounded-xl border border-slate-200 bg-[#fafaf7] px-3 py-2 text-xs sm:text-sm text-slate-800 focus:bg-white resize-y">${escapeHtml(scratch[k] || '')}</textarea>
+            </div>
+            <div class="mt-3 space-y-2">
+              ${st.opts.map((optText, oIdx) => {
+                const sel = uAns === oIdx;
+                const cor = oIdx === st.ans;
+                let wrap = 'bg-white border-slate-200 cursor-pointer';
+                let badge = 'bg-slate-100 text-slate-700 border-slate-200';
+                let tag = '';
+                if (rev) {
+                  if (cor) { wrap = 'disabled bg-emerald-50 border-emerald-600 cursor-default'; badge = 'bg-emerald-700 text-white border-emerald-700'; tag = '<span class="ml-auto text-xs font-heading font-semibold text-emerald-800 shrink-0">ถูก ✓</span>'; }
+                  else if (sel) { wrap = 'disabled bg-rose-50 border-rose-500 cursor-default'; badge = 'bg-rose-600 text-white border-rose-600'; tag = '<span class="ml-auto text-xs font-heading font-semibold text-rose-800 shrink-0">ที่เลือก ✕</span>'; }
+                  else { wrap = 'disabled bg-slate-50/70 border-slate-200 opacity-65 cursor-default'; }
+                }
+                return `<button type="button" onclick="pick('${s.id}', ${idx}, ${oIdx})" class="option-card w-full text-left p-3 border flex items-center gap-3 ${wrap}" ${rev ? 'disabled' : ''}>
+                  <span class="w-7 h-7 rounded-lg border font-heading font-bold text-xs flex items-center justify-center shrink-0 ${badge}">${LABELS[oIdx]}</span>
+                  <span class="min-w-0 flex-1 break-words font-mono text-xs sm:text-sm text-slate-800 leading-snug">${optText}</span>${tag}
+                </button>`;
+              }).join('')}
+            </div>
+            ${rev ? `<div class="detail-box mt-3 p-3.5 text-sm text-slate-800 leading-relaxed"><strong class="font-heading text-xs uppercase text-emerald-950 block mb-0.5">เฉลยขั้นตอนนี้ (ตอบ ${LABELS[st.ans]}):</strong>${st.exp}</div>` : ''}
+          </article>`;
+      }).join('');
+    }
+
+    window.addEventListener('DOMContentLoaded', render);
+  </script>
+</body>
+</html>

@@ -1,0 +1,916 @@
+<!doctype html>
+<html lang="th">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>คลังข้อสอบ Divide & Conquer 90 ข้อ + 5 ข้อใหญ่ Maxima Set ไล่ทีละรอบ</title>
+  <meta name="description"
+    content="เว็บข้อสอบ Divide and Conquer Algorithm อิงสไลด์ Week 3 Part 1 & Part 2 ครบทั้งข้อปกติ 40 ข้อ + เพิ่มพลังคิดยากบ้า ๆ 50 ข้อ + 5 ข้อใหญ่ Maxima Set ถามละเอียดทีละรอบ พร้อมวิธีคิดลัดและเฉลยละเอียดทุกข้อ" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Prompt, Sarabun, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Sarabun', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            display: ['Prompt', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f5f4ef;
+      --surface: #ffffff;
+      --ink: #1b2925;
+      --muted: #5d6962;
+      --line: #dedfd7;
+      --green: #355747;
+      --green-dark: #233d32;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    .font-heading {
+      font-family: 'Prompt', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    .katex {
+      font-size: 1.03em;
+    }
+
+    .page-shell {
+      max-width: 1220px;
+    }
+
+    .site-header {
+      background: rgba(255, 255, 255, 0.97);
+      border-color: var(--line);
+    }
+
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--green-dark);
+      color: #f8f6ee;
+      font: 600 13px/1 'JetBrains Mono', monospace;
+    }
+
+    .nav-tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 12px;
+      background: #eeede7;
+      border: 1px solid var(--line);
+    }
+
+    .nav-tab {
+      min-height: 36px;
+      padding: 6px 13px;
+      border: 0;
+      border-radius: 9px;
+      background: transparent;
+      color: #556159;
+      font: 600 12.5px/1.3 'Prompt', sans-serif;
+      cursor: pointer;
+      transition: background .14s ease, color .14s ease;
+    }
+
+    .nav-tab[aria-selected="true"] {
+      background: #fff;
+      color: var(--green-dark);
+      box-shadow: 0 1px 3px rgba(27, 41, 37, .14);
+    }
+
+    .hero-panel {
+      border-radius: 18px;
+      background: var(--green-dark);
+      color: #f7f6f0;
+      padding: 24px 28px;
+    }
+
+    .cat-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      padding: 5px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #eeede7;
+    }
+
+    .cat-tab {
+      min-height: 34px;
+      padding: 5px 11px;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: #556159;
+      font: 500 12px/1.35 'Prompt', sans-serif;
+      cursor: pointer;
+    }
+
+    .cat-tab[aria-selected="true"] {
+      background: #fff;
+      color: var(--green-dark);
+      box-shadow: 0 1px 3px rgba(27, 41, 37, .12);
+    }
+
+    .q-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: 0 2px 8px rgba(27, 41, 37, .04);
+      scroll-margin-top: 112px;
+    }
+
+    .option-card {
+      min-height: 46px;
+      border-radius: 10px;
+      transition: border-color .15s ease, background .15s ease, transform .15s ease;
+    }
+
+    .option-card:not(.disabled):hover {
+      border-color: #7c9486;
+      background: #f5f8f4;
+      transform: translateY(-1px);
+    }
+
+    .shortcut-box {
+      border: 1px solid #e6d5a8;
+      border-radius: 11px;
+      background: #fdf9ec;
+    }
+
+    .detail-box {
+      border: 1px solid #d5e1d7;
+      border-radius: 11px;
+      background: #f1f5f0;
+    }
+
+    button:focus-visible,
+    textarea:focus-visible {
+      outline: 3px solid #a47737;
+      outline-offset: 2px;
+    }
+
+    @media (max-width: 767px) {
+      .hero-panel {
+        padding: 18px 16px;
+      }
+    }
+  </style>
+</head>
+
+<body class="min-h-screen flex flex-col antialiased selection:bg-emerald-100 selection:text-emerald-950">
+
+  <!-- Sticky Header -->
+  <header class="site-header sticky top-0 z-30 border-b">
+    <div class="page-shell mx-auto px-4 sm:px-6 lg:px-8 py-3">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="brand-mark flex items-center justify-center shrink-0" aria-hidden="true">DAC</div>
+          <div>
+            <div class="text-base sm:text-lg font-bold text-slate-900 leading-tight font-heading">
+              คลังข้อสอบ Divide &amp; Conquer (90 ข้อ + 5 ข้อใหญ่ Maxima Set ไล่ทีละรอบ)
+            </div>
+            <p class="text-xs sm:text-sm text-slate-500">
+              อิงสไลด์ Week 3 Part 1 &amp; 2 (Count Dup, Quick Select, Karatsuba, Strassen, Maxima Set) · วิธีลัด +
+              เฉลยละเอียด
+            </p>
+          </div>
+        </div>
+
+        <nav class="nav-tabs" role="tablist" aria-label="เลือกโหมดข้อสอบ">
+          <button id="tab-maxima" type="button" role="tab" aria-selected="true" onclick="switchView('maxima')"
+            class="nav-tab">
+            5 ข้อใหญ่ Maxima Set (20 รอบ)
+          </button>
+          <button id="tab-normal" type="button" role="tab" aria-selected="false" onclick="switchView('normal')"
+            class="nav-tab">
+            ข้อธรรมดา (40 ข้อ)
+          </button>
+          <button id="tab-insane" type="button" role="tab" aria-selected="false" onclick="switchView('insane')"
+            class="nav-tab">
+            เพิ่มพลังคิดยากบ้า ๆ (50 ข้อ)
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="page-shell flex-1 w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- ==================== VIEW 1: 5 BIG MAXIMA SET TRACE PROBLEMS ==================== -->
+    <section id="view-maxima" class="space-y-5">
+      <div class="hero-panel">
+        <p class="font-mono text-xs tracking-widest text-amber-300 uppercase">MAXIMA SET DIVIDE &amp; CONQUER · 5 BIG
+          STEP-BY-STEP PROBLEMS</p>
+        <h1 class="mt-1 text-2xl sm:text-3xl font-bold font-heading">
+          5 ข้อใหญ่ Maxima Set — ถามละเอียดทีละรอบ (Divide → Conquer → Combine) จนจบ!
+        </h1>
+        <p class="mt-2 text-sm sm:text-base text-emerald-100/90 leading-relaxed max-w-3xl">
+          เริ่มจาก <strong>ข้อใหญ่ที่ 1 ที่ตรงกับสไลด์อาจารย์เป๊ะ</strong>
+          <code>{(1,4), (2,6), (3,1), (4,5), (5,7), (6,9), (7,2), (8,6), (9,3)}</code> และอีก 4
+          ชุดใหม่ที่ไล่ครบทุกชั้นตั้งแต่แบ่ง $L, G$, หา $M_1, M_2$, หาตัวแทน $q$ จนถึง Combine ตัดจุดที่ถูกครอบคลุมทิ้ง
+          — มีทั้ง <strong>วิธีคิดลัด (สแกนจากขวาไปซ้ายจำ $y_{\max}$)</strong> และ <strong>เฉลยละเอียดตามต้นไม้
+            DAC</strong>!
+        </p>
+      </div>
+
+      <div class="rounded-2xl bg-white border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-3">
+        <div id="maxima-set-tabs" class="cat-tabs" role="tablist" aria-label="เลือกข้อใหญ่ Maxima Set"></div>
+        <button type="button" onclick="resetCurrentMaxima()"
+          class="px-3 py-1.5 rounded-xl text-xs font-heading font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">ล้างคำตอบข้อใหญ่นี้</button>
+      </div>
+
+      <div id="maxima-banner"></div>
+      <div id="maxima-visual" class="grid grid-cols-1 gap-4"></div>
+      <div id="maxima-steps" class="space-y-4"></div>
+    </section>
+
+    <!-- ==================== VIEW 2 & 3: NORMAL (40Q) OR INSANE (50Q) ==================== -->
+    <section id="view-quiz" class="hidden space-y-5">
+      <div id="quiz-hero"></div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 flex-1 min-w-[220px]">
+          <div class="h-2 flex-1 rounded-full bg-slate-200 overflow-hidden">
+            <div id="quiz-bar" class="h-full bg-emerald-700 transition-all duration-300 rounded-full" style="width:0%">
+            </div>
+          </div>
+          <span id="quiz-prog-text" class="text-xs font-heading font-semibold text-slate-600 whitespace-nowrap">ทำแล้ว 0
+            / 40 ข้อ</span>
+        </div>
+        <button type="button" onclick="resetActiveQuiz()"
+          class="px-3 py-1.5 rounded-xl text-xs font-heading font-semibold bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 cursor-pointer">เริ่มทำชุดนี้ใหม่</button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div id="quiz-list" class="lg:col-span-8 space-y-4"></div>
+        <aside class="lg:col-span-4 lg:sticky lg:top-24">
+          <div class="rounded-2xl bg-white border border-slate-200 p-4 sm:p-5">
+            <h3 id="quiz-nav-title" class="text-sm font-bold text-slate-900 font-heading mb-3">แผนผังข้อสอบ</h3>
+            <div id="quiz-nav-grid" class="grid grid-cols-8 gap-1 max-h-[54vh] overflow-y-auto pr-1"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="mt-12 border-t border-slate-200 bg-white/70 py-5 text-center text-xs sm:text-sm text-slate-500">
+    คลังข้อสอบ Divide &amp; Conquer 90 ข้อ (ปกติ 40 + คิดยากบ้า ๆ 50) + 5 ข้อใหญ่ Maxima Set ไล่ทีละรอบ · ไร้คำใบ้ตัวหนา
+  </footer>
+
+  <script>
+    // =========================================================================
+    // PART 1: 5 BIG MAXIMA SET TRACE PROBLEMS (4 DETAILED STEPS EACH = 20 STEPS)
+    // =========================================================================
+    const MAXIMA_SETS = [
+      {
+        id: 'mx1', name: 'ข้อใหญ่ 1 (โจทย์สไลด์อาจารย์ · 9 จุด)',
+        points: '{(1,4), (2,6), (3,1), (4,5), (5,7), (6,9), (7,2), (8,6), (9,3)}',
+        steps: [
+          { tag: 'รอบที่ 1 · Divide แบ่งกลุ่มซ้าย L และขวา G', q: 'เรียงตามค่า x แล้วแบ่งครึ่งด้วย median: กลุ่มซ้าย L (5 จุดแรก) และกลุ่มขวา G (4 จุดหลัง) คือข้อใด?', opts: ['L = {(1,4),(2,6),(3,1),(4,5),(5,7)}, G = {(6,9),(7,2),(8,6),(9,3)}', 'L = {(1,4),(2,6),(3,1),(4,5)}, G = {(5,7),(6,9),(7,2),(8,6),(9,3)}', 'L = {(3,1),(7,2),(9,3),(1,4),(4,5)}, G = {(2,6),(8,6),(5,7),(6,9)}', 'L = {(1,4),(2,6),(3,1)}, G = {(4,5),(5,7),(6,9),(7,2),(8,6),(9,3)}'], ans: 0, s: 'แบ่งตามสไลด์หน้า 20: ซ้าย 5 จุด `(1,4)..(5,7)` และขวา 4 จุด `(6,9)..(9,3)`', d: 'Divide ตามค่า x (Lexicographic order) เพื่อให้ทุกจุดใน G มีค่า x มากกว่าทุกจุดใน L เสมอ' },
+          { tag: 'รอบที่ 2 · Conquer หาเซต Maxima ฝั่งซ้าย M₁', q: 'เมื่อเรียกซ้ำ MaximaSet(L) บน L = {(1,4), (2,6), (3,1), (4,5), (5,7)} จะได้เซตคำตอบ M₁ คือข้อใด?', opts: ['M₁ = {(5,7)}', 'M₁ = {(2,6), (5,7)}', 'M₁ = {(2,6), (4,5), (5,7)}', 'M₁ = {(1,4), (2,6), (5,7)}'], ans: 0, s: 'วิธีลัด: สแกน L จากขวาไปซ้าย → `(5,7)` มี $y=7$ สูงกว่าทุกจุดทางซ้าย (`5,1,6,4`) จึงครอบคลุมเกลี้ยง เหลือ `{(5,7)}` จุดเดียว!', d: 'ไล่ต้นไม้ย่อย: `{(1,4),(2,6)}→{(2,6)}` รวมกับ `{(3,1)}` ได้ `{(2,6),(3,1)}` · `{(4,5),(5,7)}→{(5,7)}` · Combine: $q=(5,7)$ ตัดทั้ง `(2,6)` และ `(3,1)` ทิ้งเพราะ $y \le 7$ เหลือ `{(5,7)}`' },
+          { tag: 'รอบที่ 3 · Conquer หาเซต Maxima ฝั่งขวา M₂', q: 'เมื่อเรียกซ้ำ MaximaSet(G) บน G = {(6,9), (7,2), (8,6), (9,3)} จะได้เซตคำตอบ M₂ คือข้อใด?', opts: ['M₂ = {(6,9), (8,6), (9,3)}', 'M₂ = {(6,9), (7,2), (8,6), (9,3)}', 'M₂ = {(6,9), (8,6)}', 'M₂ = {(6,9)}'], ans: 0, s: 'วิธีลัด: สแกน G จากขวาไปซ้าย: `(9,3)` เก็บ ($y_{\max}=3$) → `(8,6)` $6>3$ เก็บ ($y_{\max}=6$) → `(7,2)` $2 \le 6$ ตัดทิ้ง! → `(6,9)` $9>6$ เก็บ!', d: 'ไล่ต้นไม้ย่อย: `{(6,9),(7,2)}→{(6,9),(7,2)}` · `{(8,6),(9,3)}→{(8,6),(9,3)}` · Combine: $q=(8,6)$ ตัด `(7,2)` ทิ้งเพราะ $2 \le 6$ แต่เก็บ `(6,9)` ไว้ได้ `{(6,9), (8,6), (9,3)}`' },
+          { tag: 'รอบที่ 4 · Combine รวม M₁ กับ M₂ (คำตอบสุดท้าย!)', q: 'Combine M₁ = {(5,7)} กับ M₂ = {(6,9), (8,6), (9,3)}: จุดตัวแทน q ที่มี x น้อยสุดใน M₂ คือจุดใด และเซต Maxima สุดท้ายคือข้อใด?', opts: ['q = (6,9) ตัด (5,7) ทิ้ง → คำตอบ {(6,9), (8,6), (9,3)}', 'q = (9,3) ไม่ตัด (5,7) → คำตอบ {(5,7), (6,9), (8,6), (9,3)}', 'q = (8,6) ไม่ตัด (5,7) → คำตอบ {(5,7), (6,9), (8,6), (9,3)}', 'q = (6,9) ตัด (8,6) ทิ้ง → คำตอบ {(5,7), (6,9), (9,3)}'], ans: 0, s: 'จุดซ้ายสุดใน $M_2$ คือ `q = (6,9)` (ซึ่งมี $y$ สูงสุดใน $M_2$ ด้วย!) เช็ก `(5,7)` ใน $M_1$: $7 \le 9$ ถูกตัดทิ้ง → เหลือ `{(6,9), (8,6), (9,3)}`!', d: 'ตามอัลกอริทึมหน้า 18: เลือก $q$ ที่มี $x$ น้อยที่สุดใน $M_2$ คือ $(6,9)$ แล้วลบทุกจุด $r \in M_1$ ที่ $y(r) \le y(q)$ จึงลบ $(5,7)$ ทิ้ง ได้คำตอบ `{(6,9), (8,6), (9,3)}`' }
+        ]
+      },
+      {
+        id: 'mx2', name: 'ข้อใหญ่ 2 (8 จุด · ซ้ายรอดบางจุด)',
+        points: '{(1,8), (2,3), (3,7), (4,2), (5,5), (6,6), (7,1), (8,4)}',
+        steps: [
+          { tag: 'รอบที่ 1 · Divide แบ่ง L และ G (อย่างละ 4 จุด)', q: 'แบ่ง {(1,8),(2,3),(3,7),(4,2),(5,5),(6,6),(7,1),(8,4)} เป็น L และ G จะได้ข้อใด?', opts: ['L = {(1,8),(2,3),(3,7),(4,2)}, G = {(5,5),(6,6),(7,1),(8,4)}', 'L = {(1,8),(3,7),(6,6),(5,5)}, G = {(8,4),(2,3),(4,2),(7,1)}', 'L = {(1,8),(2,3),(3,7)}, G = {(4,2),(5,5),(6,6),(7,1),(8,4)}', 'L = {(1,8),(2,3)}, G = {(3,7),(4,2),(5,5),(6,6),(7,1),(8,4)}'], ans: 0, s: 'แบ่งครึ่ง 8 จุดตามค่า x → ซ้าย 4 จุด `x=1..4`, ขวา 4 จุด `x=5..8`', d: 'ทุกจุดใน G มีค่า x อยู่ในช่วง 5..8 ซึ่งมากกว่า L (1..4) ทั้งหมด' },
+          { tag: 'รอบที่ 2 · Conquer หา M₁ ของ L', q: 'หา MaximaSet(L) ของ L = {(1,8), (2,3), (3,7), (4,2)} จะได้ M₁ คือข้อใด?', opts: ['M₁ = {(1,8), (3,7), (4,2)}', 'M₁ = {(1,8), (3,7)}', 'M₁ = {(1,8), (2,3), (3,7), (4,2)}', 'M₁ = {(1,8)}'], ans: 0, s: 'สแกน L ขวา→ซ้าย: `(4,2)` เก็บ($y_{\max}=2$) → `(3,7)` $7>2$ เก็บ($y_{\max}=7$) → `(2,3)` $3 \le 7$ ตัดทิ้ง! → `(1,8)` $8>7$ เก็บ!', d: 'จุด `(2,3)` ถูกครอบคลุมโดย `(3,7)` จึงเหลือ `{(1,8), (3,7), (4,2)}`' },
+          { tag: 'รอบที่ 3 · Conquer หา M₂ ของ G', q: 'หา MaximaSet(G) ของ G = {(5,5), (6,6), (7,1), (8,4)} จะได้ M₂ คือข้อใด?', opts: ['M₂ = {(6,6), (8,4)}', 'M₂ = {(5,5), (6,6), (8,4)}', 'M₂ = {(6,6), (7,1), (8,4)}', 'M₂ = {(6,6)}'], ans: 0, s: 'สแกน G ขวา→ซ้าย: `(8,4)` เก็บ($y_{\max}=4$) → `(7,1)` $1 \le 4$ ตัด → `(6,6)` $6>4$ เก็บ($y_{\max}=6$) → `(5,5)` $5 \le 6$ ตัด!', d: '`(7,1)` ถูก `(8,4)` ครอบคลุม และ `(5,5)` ถูก `(6,6)` ครอบคลุม จึงเหลือ `{(6,6), (8,4)}`' },
+          { tag: 'รอบที่ 4 · Combine M₁ กับ M₂ (จบ!)', q: 'Combine M₁ = {(1,8), (3,7), (4,2)} กับ M₂ = {(6,6), (8,4)}: จุดใดใน M₁ ถูกตัดทิ้ง และคำตอบสุดท้ายคือข้อใด?', opts: ['q = (6,6) ตัด (4,2) ทิ้ง → คำตอบ {(1,8), (3,7), (6,6), (8,4)}', 'q = (6,6) ตัดทั้ง (3,7) และ (4,2) → คำตอบ {(1,8), (6,6), (8,4)}', 'q = (8,4) ตัด (4,2) ทิ้ง → คำตอบ {(1,8), (3,7), (6,6), (8,4)}', 'ไม่มีจุดใดถูกตัด → คำตอบ {(1,8), (3,7), (4,2), (6,6), (8,4)}'], ans: 0, s: 'ตัวแทน $q = (6,6)$ ($y_q = 6$): ใน $M_1$ มี `(4,2)` ที่ $2 \le 6$ ถูกตัดทิ้ง ส่วน `(1,8)` และ `(3,7)` มี $y > 6$ รอดทั้งคู่!', d: 'คำตอบสุดท้ายคือ `{(1,8), (3,7), (6,6), (8,4)}` สังเกตว่าค่า $y$ เรียงลดลงเสมอ (`8 > 7 > 6 > 4`)' }
+        ]
+      },
+      {
+        id: 'mx3', name: 'ข้อใหญ่ 3 (8 จุด · ขวาเรียงลงหมด)',
+        points: '{(1,9), (2,4), (3,6), (4,8), (5,2), (6,7), (7,5), (8,3)}',
+        steps: [
+          { tag: 'รอบที่ 1 · Conquer หา M₁ ของ L = {(1,9),(2,4),(3,6),(4,8)}', q: 'หาเซต Maxima ฝั่งซ้าย M₁ ของ L = {(1,9), (2,4), (3,6), (4,8)}:', opts: ['M₁ = {(1,9), (4,8)}', 'M₁ = {(1,9), (3,6), (4,8)}', 'M₁ = {(4,8)}', 'M₁ = {(1,9), (2,4), (3,6), (4,8)}'], ans: 0, s: 'ขวา→ซ้าย: `(4,8)` เก็บ($y_{\max}=8$) → `(3,6)` และ `(2,4)` มี $y \le 8$ ตัดทิ้งหมด! → `(1,9)` $9>8$ เก็บ!', d: 'จุด `(4,8)` ครอบคลุมทั้ง `(2,4)` และ `(3,6)` จึงเหลือ `{(1,9), (4,8)}`' },
+          { tag: 'รอบที่ 2 · Conquer หา M₂ ของ G = {(5,2),(6,7),(7,5),(8,3)}', q: 'หาเซต Maxima ฝั่งขวา M₂ ของ G = {(5,2), (6,7), (7,5), (8,3)}:', opts: ['M₂ = {(6,7), (7,5), (8,3)}', 'M₂ = {(5,2), (6,7), (7,5), (8,3)}', 'M₂ = {(6,7), (8,3)}', 'M₂ = {(6,7)}'], ans: 0, s: 'ขวา→ซ้าย: `(8,3)` เก็บ → `(7,5)` $5>3$ เก็บ → `(6,7)` $7>5$ เก็บ → `(5,2)` $2 \le 7$ ตัดทิ้ง!', d: '3 จุดขวา `(6,7),(7,5),(8,3)` มีค่า $y$ ลดลงเรื่อย ๆ จึงไม่มีใครครอบคลุมกันได้' },
+          { tag: 'รอบที่ 3 · หาจุดตัวแทน q ใน M₂', q: 'ในขั้นตอน Combine จุด q ที่เลือกจาก M₂ = {(6,7), (7,5), (8,3)} เพื่อนำไปเทียบกับ M₁ คือจุดใด?', opts: ['q = (6,7) (x น้อยสุดและ y สูงสุดใน M₂)', 'q = (8,3) (x มากสุดใน M₂)', 'q = (7,5) (จุดกลางใน M₂)', 'ต้องเทียบกับทั้ง 3 จุดใน M₂'], ans: 0, s: 'คุณสมบัติของเซต Maxima: จุดที่ $x$ น้อยที่สุดใน $M_2$ ย่อมมี $y$ มากที่สุดใน $M_2$ เสมอ → `q = (6,7)`!', d: 'เทียบแค่กับ $y_q = 7$ ตัวเดียวก็เพียงพอสำหรับทุกจุดใน $M_1$' },
+          { tag: 'รอบที่ 4 · Combine M₁ กับ M₂ (จบ!)', q: 'Combine M₁ = {(1,9), (4,8)} กับ M₂ = {(6,7), (7,5), (8,3)} โดยใช้ q = (6,7) จะได้คำตอบสุดท้ายคือข้อใด?', opts: ['{(1,9), (4,8), (6,7), (7,5), (8,3)} (M₁ รอดครบทุกจุด!)', '{(1,9), (6,7), (7,5), (8,3)}', '{(4,8), (6,7), (7,5), (8,3)}', '{(1,9), (4,8), (6,7)}'], ans: 0, s: 'ทั้ง `(1,9)` ($9>7$) และ `(4,8)` ($8>7$) ต่างมากกว่า $y_q=7$ → รอดทั้งคู่!', d: 'ผลลัพธ์คือ `{(1,9), (4,8), (6,7), (7,5), (8,3)}` ($y$ ลดลงเรื่อย ๆ `9 > 8 > 7 > 5 > 3`)' }
+        ]
+      },
+      {
+        id: 'mx4', name: 'ข้อใหญ่ 4 (9 จุด · ค่า y สลับขึ้นลง)',
+        points: '{(1,2), (2,9), (3,5), (4,8), (5,3), (6,7), (7,6), (8,1), (9,4)}',
+        steps: [
+          { tag: 'รอบที่ 1 · Conquer หา M₁ ของ L = {(1,2),(2,9),(3,5),(4,8),(5,3)}', q: 'หา M₁ ของ 5 จุดซ้าย L = {(1,2), (2,9), (3,5), (4,8), (5,3)}:', opts: ['M₁ = {(2,9), (4,8), (5,3)}', 'M₁ = {(2,9), (4,8)}', 'M₁ = {(2,9), (3,5), (4,8), (5,3)}', 'M₁ = {(1,2), (2,9), (4,8), (5,3)}'], ans: 0, s: 'ขวา→ซ้าย: `(5,3)`เก็บ(3) → `(4,8)`เก็บ(8) → `(3,5)`ตัด → `(2,9)`เก็บ(9) → `(1,2)`ตัด → `{(2,9), (4,8), (5,3)}`', d: '`(3,5)` ถูก `(4,8)` ครอบคลุม และ `(1,2)` ถูก `(2,9)` ครอบคลุม' },
+          { tag: 'รอบที่ 2 · Conquer หา M₂ ของ G = {(6,7),(7,6),(8,1),(9,4)}', q: 'หา M₂ ของ 4 จุดขวา G = {(6,7), (7,6), (8,1), (9,4)}:', opts: ['M₂ = {(6,7), (7,6), (9,4)}', 'M₂ = {(6,7), (7,6), (8,1), (9,4)}', 'M₂ = {(6,7), (9,4)}', 'M₂ = {(6,7), (7,6)}'], ans: 0, s: 'ขวา→ซ้าย: `(9,4)`เก็บ(4) → `(8,1)`ตัด → `(7,6)`เก็บ(6) → `(6,7)`เก็บ(7) → `{(6,7), (7,6), (9,4)}`', d: 'มีแค่ `(8,1)` ที่ถูก `(9,4)` ครอบคลุม' },
+          { tag: 'รอบที่ 3 · Combine ตรวจจุดใน M₁ เทียบกับ q = (6,7)', q: 'เมื่อเทียบทุกจุดใน M₁ = {(2,9), (4,8), (5,3)} กับ q = (6,7) จุดใดถูกตัดทิ้ง?', opts: ['ตัดเฉพาะ (5,3) ทิ้ง (เพราะ 3 ≤ 7)', 'ตัดทั้ง (4,8) และ (5,3) ทิ้ง', 'ไม่ตัดจุดใดเลย', 'ตัดทุกจุดใน M₁ ทิ้งหมด'], ans: 0, s: 'เทียบ $y$ กับ $7$: `9 > 7` (รอด), `8 > 7` (รอด), `3 ≤ 7` (ตัดทิ้ง!)', d: 'ลบ `(5,3)` ออกจาก $M_1$ เหลือ `{(2,9), (4,8)}`' },
+          { tag: 'รอบที่ 4 · คำตอบสุดท้าย (จบ!)', q: 'เซต Maxima สุดท้ายของทั้ง 9 จุดคือข้อใด?', opts: ['{(2,9), (4,8), (6,7), (7,6), (9,4)}', '{(2,9), (4,8), (5,3), (6,7), (7,6), (9,4)}', '{(2,9), (6,7), (7,6), (9,4)}', '{(2,9), (4,8), (6,7), (9,4)}'], ans: 0, s: 'รวม $M_1$ ที่เหลือกับ $M_2$ → `{(2,9), (4,8), (6,7), (7,6), (9,4)}` (5 จุด)!', d: 'ตรวจ $y$: `9 > 8 > 7 > 6 > 4` ลดลงอย่างแท้จริงทุกคู่!' }
+        ]
+      },
+      {
+        id: 'mx5', name: 'ข้อใหญ่ 5 (8 จุด · จุดขวาสุดกวาดเรียบ!)',
+        points: '{(1,1), (2,5), (3,2), (4,8), (5,4), (6,9), (7,6), (8,10)}',
+        steps: [
+          { tag: 'รอบที่ 1 · Conquer หา M₁ ของ L = {(1,1),(2,5),(3,2),(4,8)}', q: 'หา M₁ ของ L = {(1,1), (2,5), (3,2), (4,8)}:', opts: ['M₁ = {(4,8)}', 'M₁ = {(2,5), (4,8)}', 'M₁ = {(3,2), (4,8)}', 'M₁ = {(1,1), (4,8)}'], ans: 0, s: '`(4,8)` มีทั้ง $x$ และ $y$ ใหญ่ที่สุดใน L → กวาดเรียบเหลือ `{(4,8)}` จุดเดียว!', d: 'จุดซ้ายทั้ง 3 ตัวมี $y \le 8$ หมดจึงถูกตัดทิ้ง' },
+          { tag: 'รอบที่ 2 · Conquer หา M₂ ของ G = {(5,4),(6,9),(7,6),(8,10)}', q: 'หา M₂ ของ G = {(5,4), (6,9), (7,6), (8,10)}:', opts: ['M₂ = {(8,10)}', 'M₂ = {(6,9), (8,10)}', 'M₂ = {(7,6), (8,10)}', 'M₂ = {(5,4), (6,9), (8,10)}'], ans: 0, s: '`(8,10)` มีทั้ง $x$ และ $y$ ใหญ่ที่สุดใน G → กวาดเรียบเหลือ `{(8,10)}` จุดเดียว!', d: 'ทุกจุดใน G มี $y \le 10$ หมดจึงถูก `(8,10)` ครอบคลุม' },
+          { tag: 'รอบที่ 3 · Combine M₁ กับ M₂ (จบ!)', q: 'Combine M₁ = {(4,8)} กับ M₂ = {(8,10)} จะได้เซตคำตอบสุดท้ายคือข้อใด?', opts: ['{(8,10)} (เหลือเพียงจุดเดียวทั้งระนาบ!)', '{(4,8), (8,10)}', '{(6,9), (8,10)}', 'เซตว่าง {}'], ans: 0, s: '$q = (8,10)$ ตัด `(4,8)` ทิ้งเพราะ $8 \le 10$ → เหลือ `{(8,10)}` จุดเดียว!', d: 'กรณีที่จุดขวาสุดมีค่า $y$ สูงสุดด้วย เซต Maxima จะมีขนาดเล็กที่สุดคือ 1 จุด' },
+          { tag: 'รอบที่ 4 · วิเคราะห์ความซับซ้อน', q: 'หากมีจุดทั้งหมด $n$ จุดที่เรียงตามค่า x แล้ว ขั้นตอน DAC MaximaSet ใช้สมการ Recurrence และเวลาเท่าใด?', opts: ['T(n) = 2T(n/2) + O(n) ⇒ O(n log n)', 'T(n) = T(n/2) + O(n) ⇒ O(n)', 'T(n) = 2T(n/2) + O(1) ⇒ O(n)', 'T(n) = 2T(n/2) + O(n²) ⇒ O(n²)'], ans: 0, s: 'แบ่ง 2 ฝั่ง ($2T(n/2)$) + Combine สแกน $M_1$ ($O(n)$) → Master Case 2 ได้ $O(n\\log n)$!', d: 'และหากนับรวมขั้นตอน Pre-sort ตามค่า x ($O(n\\log n)$) เวลารวมทั้งหมดยังคงเป็น $O(n\\log n)$ (เร็วกว่า Brute Force $O(n^2)$ มาก!)' }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // PART 2: 40 NORMAL QUESTIONS (ข้อ 1–40) — COVERING WEEK 3 PART 1 & PART 2
+    // =========================================================================
+    const NORMAL_QS = [
+      { id: 1, q: 'กระบวนการแก้ปัญหาแบบ Divide and Conquer (DAC) ประกอบด้วย 3 ขั้นตอนหลักใดตามลำดับ?', opts: ['Divide → Conquer → Combine', 'Sort → Search → Merge', 'Brute Force → Optimize → Verify', 'Input → Process → Output'], ans: 0, s: 'แบ่งปัญหา (Divide) → แก้ปัญหาย่อยแบบเรียกซ้ำ (Conquer) → รวมคำตอบ (Combine)', d: 'เครื่องมือสำคัญในการทำ Divide and Conquer คือ Recursive Function' },
+      { id: 2, q: 'ในเกมทายเลขท้ายเบอร์มือถือ 2 ตัว (00–99 มี 100 ตัว) แบบ Divide and Conquer (Binary Search) ต้องถามอย่างมากที่สุดกี่ครั้ง?', opts: ['7 ครั้ง', '10 ครั้ง', '50 ครั้ง', '100 ครั้ง'], ans: 0, s: '$\\lceil\\log_2 100\\rceil = 7$ (เพราะ $2^6 = 64 < 100 \\le 128 = 2^7$)', d: 'สไลด์ Part 1 หน้า 3: Brute force ถามไม่เกิน 100 ครั้ง แต่แบ่งครึ่งทีละ 50, 75, ... ใช้ไม่เกิน 7 ครั้ง!' },
+      { id: 3, q: 'อัลกอริทึมใดต่อไปนี้ใช้หลักการ Divide and Conquer โดย <strong>ไม่มีขั้นตอน Combine (รวมคำตอบ)</strong>?', opts: ['Binary Search และ Quick Sort', 'Merge Sort และ Strassen', 'Karatsuba และ Maxima Set', 'Merge Sort และ Matrix DAC'], ans: 0, s: 'สไลด์ Part 1 หน้า 7: Binary Search และ Quick Sort แบ่งแล้วจบเลย ไม่มี Combine!', d: 'ส่วน Merge Sort ต้องทำ `merge()`, Karatsuba/Strassen/Maxima Set ต้องรวมคำตอบในขั้นตอน Combine' },
+      { id: 4, q: 'ฟังก์ชัน Recursive หาค่ามากที่สุดในอาร์เรย์ขนาด $n$ ด้วยการแบ่งครึ่งซ้าย–ขวา (2 กิ่ง) มีสมการ Recurrence และ Big-O คือข้อใด?', opts: ['T(n) = 2T(n/2) + O(1) ⇒ O(n)', 'T(n) = T(n/2) + O(1) ⇒ O(log n)', 'T(n) = 2T(n/2) + O(n) ⇒ O(n log n)', 'T(n) = T(n-1) + O(n) ⇒ O(n²)'], ans: 0, s: 'เรียก 2 กิ่ง + เทียบ max 2 ค่า ($O(1)$) → Master Case 1: $n^{\\log_2 2} = n \\implies O(n)$', d: 'ทุกตัวในอาร์เรย์ต้องถูกตรวจอย่างน้อย 1 ครั้งจึงได้ $\\Theta(n)$' },
+      { id: 5, q: 'ปัญหา <strong>Count Duplicate Number</strong> บนอาร์เรย์เรียงแล้ว <code>2 5 5 5 6 6 8 9 9 9</code> (target = 5) แบบ Brute Force และแบบ DAC ใช้เวลาเท่าใดตามลำดับ?', opts: ['Brute Force O(n) · DAC O(log n)', 'Brute Force O(n²) · DAC O(n log n)', 'Brute Force O(n) · DAC O(n)', 'Brute Force O(log n) · DAC O(1)'], ans: 0, s: 'Brute Force สแกน $n$ ตัว = $O(n)$ · DAC ยิง Binary Search หาขอบซ้าย–ขวา = $O(\\log n)$', d: 'ใช้ `last_index - first_index + 1` ได้คำตอบใน $O(\\log n)$' },
+      { id: 6, q: 'ใน <strong>Quick Select</strong> หากแบ่งข้อมูลด้วย Pivot $x$ เป็น 3 กลุ่ม `L (< x)`, `E (= x)`, `G (> x)` เมื่อใดจึง <strong>จบการทำงานและตอบ $x$ ทันที</strong> (กรณีไม่มีตัวซ้ำ)?', opts: ['เมื่อ k = |L| + 1', 'เมื่อ k = |L|', 'เมื่อ k = |G| + 1', 'เมื่อ k = |L| - 1'], ans: 0, s: 'สไลด์ Part 1 หน้า 13: มีตัวน้อยกว่า $x$ อยู่ $|L|$ ตัว ดังนั้น $x$ คือตัวน้อยสุดอันดับที่ $|L| + 1$!', d: 'หากมีตัวซ้ำหลายตัวใน $E$ เงื่อนไขคือ $|L| < k \\le |L| + |E|$' },
+      { id: 7, q: 'ใน <strong>Quick Select</strong> หาก $k \\le |L|$ อัลกอริทึมจะทำอย่างไรต่อ?', opts: ['เรียกซ้ำเฉพาะฝั่ง L โดยใช้ค่า k เดิม', 'เรียกซ้ำเฉพาะฝั่ง G โดยใช้ค่า k เดิม', 'เรียกซ้ำฝั่ง L โดยปรับ k = k - |L|', 'จบการทำงานทันที'], ans: 0, s: 'คำตอบอยู่ในกลุ่มตัวน้อยกว่า `L` แน่นอน จึงตัด `E` และ `G` ทิ้งแล้วหาอันดับ `k` เดิมใน `L`', d: 'ไม่ต้องปรับค่า $k$ เมื่อลงฝั่งซ้าย' },
+      { id: 8, q: 'ใน <strong>Quick Select</strong> หาก $k > |L| + 1$ (ไม่มีตัวซ้ำ) ต้องเรียกซ้ำฝั่ง `G` โดยปรับค่า $k\'$ เป็นเท่าใด?', opts: ['k\' = k - (|L| + 1)', 'k\' = k - |L|', 'k\' = |G| - k', 'k\' = k + |L| + 1'], ans: 0, s: 'ตัดฝั่งซ้ายและ Pivot ทิ้งไปทั้งหมด $|L| + 1$ ตัว จึงต้องลบออก: $k\' = k - (|L| + 1)$!', d: 'ถ้ามีตัวซ้ำใน $E$ ให้ใช้ $k\' = k - |L| - |E|$' },
+      { id: 9, q: 'จากตัวอย่างสไลด์ Quick Select <code>[1, 5, 10, 4, 8, 2, 6]</code> ($k = 3$) เลือก Pivot = <code>6</code> แบ่งได้ `L = [1, 5, 4, 2]`, `E = [6]`, `G = [10, 8]` ขั้นตอนถัดไปต้องทำอะไร?', opts: ['เนื่องจาก 3 ≤ |L| = 4 จึงทำ Partition ฝั่ง L ด้วย k = 3', 'เนื่องจาก 3 > 2 จึงทำ Partition ฝั่ง G', 'ตอบ 6 ทันที', 'ปรับ k\' = 3 - 4 = -1'], ans: 0, s: '$|L| = 4$ และ $k = 3 \\le 4$ → ลงฝั่ง `L = [1, 5, 4, 2]` ด้วย $k = 3$ เดิม!', d: 'สไลด์ Part 1 หน้า 14: รอบถัดไปสุ่ม `2` ได้ `L=[1]`, `G=[5,4]` แล้วปรับ $k\'=3-(1+1)=1$ ลงฝั่ง `[5,4]` ได้คำตอบ `4`' },
+      { id: 10, q: 'เวลาการทำงานของ <strong>Quick Select</strong> ในกรณีเฉลี่ย (Average Case) และกรณีเลวร้ายที่สุด (Worst Case) คือข้อใด?', opts: ['Average O(n) · Worst O(n²)', 'Average O(n log n) · Worst O(n²)', 'Average O(n) · Worst O(n log n)', 'Average O(log n) · Worst O(n)'], ans: 0, s: 'เรียกซ้ำฝั่งเดียว: เฉลี่ย $T(n) = T(n/2) + O(n) = O(n)$ · แย่สุด $T(n) = T(n-1) + O(n) = O(n^2)$', d: 'เร็วกว่าการเรียงทั้งอาร์เรย์ ($O(n\\log n)$) แล้วค่อยหยิบช่องที่ $k$' },
+      { id: 11, q: 'การคูณเลขจำนวนเต็มขนาด $n$ หลักด้วยวิธีตั้งคูณปกติ (Pen-and-Pencil / Brute Force) ใช้จำนวนการคูณเลขหลักเดียวทั้งหมดกี่ครั้ง?', opts: ['n² ครั้ง', 'n ครั้ง', '2n ครั้ง', 'n log n ครั้ง'], ans: 0, s: 'สไลด์ Part 1 หน้า 16: ตัวตั้ง $n$ หลัก × ตัวคูณ $n$ หลัก = $n^2$ ครั้ง', d: 'เช่น เลข 8 หลัก × 8 หลัก ใช้ 64 การคูณ' },
+      { id: 12, q: 'การคูณเลขแบบ Divide & Conquer ปกติที่แบ่งเป็น 4 เทอม ($ac, ad, bc, bd$) มีสมการ Recurrence และ Big-O คือข้อใด?', opts: ['T(n) = 4T(n/2) + O(n) ⇒ O(n²)', 'T(n) = 3T(n/2) + O(n) ⇒ O(n^{1.585})', 'T(n) = 2T(n/2) + O(n) ⇒ O(n log n)', 'T(n) = 4T(n/2) + O(n²) ⇒ O(n² log n)'], ans: 0, s: '$a=4, b=2 \\implies n^{\\log_2 4} = n^2$ (ยังไม่เร็วกว่า Brute Force!)', d: 'ต้องใช้ทริกของ Karatsuba ลดจาก 4 เหลือ 3 การคูณจึงจะเร็วขึ้น' },
+      { id: 13, q: 'อัลกอริทึม <strong>Karatsuba (1962)</strong> ลดจำนวนการคูณย่อยจาก 4 ครั้งเหลือ 3 ครั้ง โดยคำนวณเทอมกลาง $ad + bc$ จากสูตรใด?', opts: ['(a + b)(c + d) - ac - bd', '(a - b)(c - d) + ac + bd', '(a + c)(b + d) - ab - cd', 'ac + bd - (a + b)(c + d)'], ans: 0, s: 'กระจาย $(a+b)(c+d) = ac + ad + bc + bd$ แล้วย้าย $ac, bd$ ไปลบ!', d: 'สไลด์ Part 1 หน้า 20: คำนวณแค่ $P_1=ac, P_2=bd, P_3=(a+b)(c+d)$ แล้วได้เทอมกลางคือ $P_3 - P_1 - P_2$' },
+      { id: 14, q: 'สมการ Recurrence และความซับซ้อนเชิงเวลาของ <strong>Karatsuba Multiplication</strong> คือข้อใด?', opts: ['T(n) = 3T(n/2) + O(n) ⇒ O(n^{log₂ 3}) ≈ O(n^{1.585})', 'T(n) = 4T(n/2) + O(n) ⇒ O(n²)', 'T(n) = 3T(n/2) + O(n²) ⇒ O(n²)', 'T(n) = 7T(n/2) + O(n²) ⇒ O(n^{2.807})'], ans: 0, s: '$a=3, b=2, d=1 \\implies n^{\\log_2 3} \\approx n^{1.585}$ เร็วกว่า $O(n^2)$ มาก!', d: 'Master Theorem Case 1 เพราะ $\\log_2 3 \\approx 1.585 > 1$' },
+      { id: 15, q: 'ในการคูณเมทริกซ์ $A[p \\times q] \\times B[q \\times k]$ เมทริกซ์ผลลัพธ์ $C$ จะมีมิติเท่าใด และถ้าเป็นเมทริกซ์จัตุรัส $N \\times N$ วิธี 3 ลูปซ้อนใช้เวลาเท่าใด?', opts: ['C[p × k], เวลา O(N³)', 'C[q × q], เวลา O(N²)', 'C[p × q], เวลา O(N³)', 'C[k × p], เวลา O(N² log N)'], ans: 0, s: 'สไลด์ Part 2 หน้า 2–3: มิตินอก $p \\times k$ และ 3 ลูปซ้อนใช้เวลา $O(N^3)$', d: 'แต่ละช่อง $C_{i,j}$ ใช้การคูณ $N$ ครั้ง มี $N^2$ ช่อง รวม $N^3$ ครั้ง' },
+      { id: 16, q: 'การคูณเมทริกซ์ $n \\times n$ แบบ Divide & Conquer ปกติ (แบ่งเมทริกซ์เป็น 4 บล็อกย่อยขนาด $n/2$) ต้องเรียกคูณเมทริกซ์ย่อยกี่ครั้ง และได้ Big-O เท่าใด?', opts: ['8 ครั้ง · T(n) = 8T(n/2) + O(n²) ⇒ O(n³)', '7 ครั้ง · T(n) = 7T(n/2) + O(n²) ⇒ O(n^{2.807})', '4 ครั้ง · T(n) = 4T(n/2) + O(n²) ⇒ O(n² log n)', '8 ครั้ง · T(n) = 8T(n/2) + O(n) ⇒ O(n³)'], ans: 0, s: 'สไลด์ Part 2 หน้า 7: $8T(n/2) + n^2 \\implies n^{\\log_2 8} = O(n^3)$ (ยังไม่เร็วขึ้น!)', d: 'เพราะ $C_{11}, C_{12}, C_{21}, C_{22}$ แต่ละช่องต้องคูณย่อย 2 ครั้ง รวม 8 ครั้ง' },
+      { id: 17, q: '<strong>Strassen’s Algorithm (1969)</strong> ลดจำนวนการคูณเมทริกซ์ย่อยขนาด $n/2$ จาก 8 ครั้งเหลือเพียงกี่ครั้ง?', opts: ['7 ครั้ง (M₁ ถึง M₇)', '6 ครั้ง (M₁ ถึง M₆)', '5 ครั้ง (M₁ ถึง M₅)', '4 ครั้ง (M₁ ถึง M₄)'], ans: 0, s: 'สไลด์ Part 2 หน้า 8: ลดเหลือ 7 การคูณ ($M_1..M_7$) แลกกับการบวกลบเมทริกซ์เพิ่มเล็กน้อย', d: 'ได้สมการ $T(n) = 7T(n/2) + O(n^2) = O(n^{\\log_2 7}) \\approx O(n^{2.807})$' },
+      { id: 18, q: 'ในสูตร Strassen (สไลด์ Part 2 หน้า 8) ช่อง $C_{1,2}$ และ $C_{2,1}$ คำนวณจาก $M_1..M_7$ อย่างไร?', opts: ['C₁,₂ = M₃ + M₅ และ C₂,₁ = M₂ + M₄', 'C₁,₂ = M₁ + M₄ และ C₂,₁ = M₃ + M₅', 'C₁,₂ = M₁ + M₂ และ C₂,₁ = M₆ + M₇', 'C₁,₂ = M₃ - M₅ และ C₂,₁ = M₂ - M₄'], ans: 0, s: 'จำคู่สั้น 2 ตัว: $C_{12} = M_3 + M_5$ และ $C_{21} = M_2 + M_4$', d: 'ส่วน $C_{11} = M_1 + M_4 - M_5 + M_7$ และ $C_{22} = M_1 - M_2 + M_3 + M_6$' },
+      { id: 19, q: 'ในปัญหา <strong>Maxima Set</strong> จุด $p$ จะถูกครอบคลุม (Dominated) โดยจุด $q$ ก็ต่อเมื่อเป็นไปตามเงื่อนไขใด?', opts: ['p.x < q.x และ p.y < q.y', 'p.x < q.x หรือ p.y < q.y', 'p.x > q.x และ p.y > q.y', 'p.x + p.y < q.x + q.y'], ans: 0, s: 'สไลด์ Part 2 หน้า 13: ต้องมากกว่าทั้งแกน $x$ <strong>และ</strong> แกน $y$ พร้อมกัน!', d: 'จุด $p$ จะเป็น Maxima ก็ต่อเมื่อไม่มีจุด $q$ ใดในเซตที่ครอบคลุม $p$ ได้' },
+      { id: 20, q: 'วิธี <strong>Brute Force</strong> สำหรับหา Maxima Set ของจุด $n$ จุด ใช้เวลาการทำงานเท่าใด?', opts: ['O(n²)', 'O(n log n)', 'O(n)', 'O(n³)'], ans: 0, s: 'สไลด์ Part 2 หน้า 14: หยิบทีละจุดไปเทียบกับทุกจุดที่เหลือ $n \\times (n-1) = O(n^2)$', d: 'ช้ามากเมื่อ $n$ มีขนาดใหญ่ จึงต้องใช้ DAC ลดเหลือ $O(n\\log n)$' },
+      { id: 21, q: 'ขั้นตอนประมวลผลเบื้องต้น (Preprocessing) ก่อนเริ่มทำ DAC Maxima Set คืออะไร?', opts: ['เรียงลำดับจุดทั้งหมดตามค่า x (Lexicographic order)', 'เรียงลำดับจุดทั้งหมดตามค่า y จากมากไปน้อย', 'หาจุดที่อยู่ใกล้จุดกำเนิด (0,0) ที่สุด', 'แบ่งจุดเป็น 4 จตุภาคเท่า ๆ กัน'], ans: 0, s: 'สไลด์ Part 2 หน้า 17: เรียงตามค่า $x$ ก่อน ($O(n\\log n)$) เพื่อให้ทุกจุดใน $S_2$ มี $x > S_1$ เสมอ!', d: 'ทำให้ตอน Combine ไม่ต้องตรวจค่า $x$ ซ้ำ ตรวจเฉพาะค่า $y$ อย่างเดียว!' },
+      { id: 22, q: 'ในขั้นตอน <strong>Combine</strong> ของ DAC Maxima Set เหตุใดเราจึงตรวจแค่ $y(r) \\le y(q)$ โดยตัด $x(r) \\le x(q)$ ออกได้ (ตามรอยขีดแดงสไลด์หน้า 18)?', opts: ['เพราะทุกจุด r ใน M₁ มีค่า x น้อยกว่าทุกจุดใน M₂ อยู่แล้วจากการแบ่งด้วย median x', 'เพราะค่า x ไม่มีผลต่อการหา Maxima Set', 'เพราะทุกจุดมีค่า x เท่ากันหมด', 'เพราะค่า y มากกว่าค่า x เสมอ'], ans: 0, s: 'เพราะเราเรียงตาม $x$ และแบ่งซ้าย–ขวาด้วย median $x_p$ เงื่อนไข $x(r) \\le x(q)$ จึงเป็นจริงโดยอัตโนมัติ!', d: 'นี่คือหัวใจที่ลดเวลา Combine ให้เหลือเพียง $O(n)$' },
+      { id: 23, q: 'จุดใดในเซต $S$ ที่รับประกันได้ว่าจะอยู่ใน <strong>Maxima Set เสมอ</strong> (สมมติค่า $x, y$ ไม่ซ้ำกัน)?', opts: ['จุดที่มีค่า x มากที่สุด และจุดที่มีค่า y มากที่สุด', 'จุดที่มีค่า x น้อยที่สุด', 'จุดที่มีค่า y น้อยที่สุด', 'จุดกึ่งกลาง (median)'], ans: 0, s: 'จุดที่ $x$ มากสุดไม่มีใครขวากว่ามัน และจุดที่ $y$ มากสุดไม่มีใครสูงกว่ามัน → ไม่มีทางถูกครอบคลุม!', d: 'ดังนั้น Maxima Set จะไม่เคยเป็นเซตว่าง (มีอย่างน้อย 1 จุดเสมอ)' },
+      { id: 24, q: 'ถ้าเรียงจุดทั้งหมดใน <strong>Maxima Set</strong> ตามค่า $x$ จากน้อยไปมาก ค่า $y$ ของจุดเหล่านั้นจะมีลักษณะอย่างไร?', opts: ['เรียงลดลงจากมากไปน้อยเสมอ (Strictly Decreasing)', 'เรียงเพิ่มขึ้นจากน้อยไปมากเสมอ', 'เท่ากันทุกจุด', 'สลับขึ้นลงแบบสุ่ม'], ans: 0, s: 'ถ้าจุดขวา ($x$ มากกว่า) ดันมี $y$ มากกว่าจุดซ้ายด้วย จุดซ้ายก็จะถูกครอบคลุมและหลุดจาก Maxima Set ทันที!', d: 'ลักษณะนี้เรียกว่า Staircase (ขั้นบันไดลดลงจากซ้ายไปขวา)' },
+      { id: 25, q: 'สมการ $T(n) = 2T(n/2) + O(n)$ (เช่น Merge Sort และ DAC Maxima Set) มีคำตอบเชิงเวลาเท่าใด?', opts: ['O(n log n)', 'O(n)', 'O(n²)', 'O(log n)'], ans: 0, s: 'Master Theorem Case 2: $n^{\\log_2 2} = n = f(n) \\implies O(n\\log n)$', d: 'ต้นไม้สูง $\\log_2 n$ ชั้น แต่ละชั้นทำงาน $O(n)$' },
+      { id: 26, q: 'กำหนดเซต 3 จุด <code>{(1,5), (2,3), (3,4)}</code> เซต Maxima คือข้อใด?', opts: ['{(1,5), (3,4)}', '{(1,5), (2,3), (3,4)}', '{(3,4)}', '{(1,5)}'], ans: 0, s: '`(2,3)` ถูก `(3,4)` ครอบคลุม ($2<3, 3<4$) → เหลือ `{(1,5), (3,4)}`', d: '`(1,5)` ไม่ถูก `(3,4)` ครอบคลุมเพราะ $5 > 4$' },
+      { id: 27, q: 'ใน Karatsuba เมื่อคูณ <code>23 × 14</code> ($a=2, b=3, c=1, d=4$) ค่า $P_1 = ac$, $P_2 = bd$, $P_3 = (a+b)(c+d)$ คือข้อใด?', opts: ['P₁ = 2, P₂ = 12, P₃ = 25', 'P₁ = 2, P₂ = 12, P₃ = 11', 'P₁ = 6, P₂ = 4, P₃ = 25', 'P₁ = 2, P₂ = 12, P₃ = 35'], ans: 0, s: '$ac = 2$, $bd = 12$, $(2+3)(1+4) = 5 \\times 5 = 25$ → เทอมกลาง $25 - 2 - 12 = 11$ → $200 + 110 + 12 = 322$!', d: 'ตรงกับตัวอย่างสไลด์ Part 1 หน้า 17 เป๊ะ' },
+      { id: 28, q: 'ใน Quick Select บน <code>[10, 3, 7, 1, 9]</code> ต้องการหาค่าน้อยสุดอันดับที่ $k = 2$ หากเลือก Pivot = <code>7</code> จะได้กลุ่ม `L` มีขนาดเท่าใด และลงฝั่งใดต่อ?', opts: ['|L| = 2 ({3, 1}), ลงฝั่ง L ด้วย k = 2', '|L| = 2 ({3, 1}), ตอบ 7 ทันที', '|L| = 3, ลงฝั่ง G', '|L| = 1, ลงฝั่ง G ด้วย k\' = 1'], ans: 0, s: '`L = {3, 1}` ($|L|=2$) และ $k = 2 \\le 2$ → ลงฝั่ง `L` ด้วย $k = 2$ เดิม (ได้คำตอบ `3`)!', d: 'เพราะ $7$ เป็นอันดับ 3 แต่เราต้องการอันดับ 2' },
+      { id: 29, q: 'ใน Strassen สำหรับเมทริกซ์ $2 \\times 2$: $A=\\begin{bmatrix}1&3\\\\7&5\\end{bmatrix}, B=\\begin{bmatrix}6&8\\\\4&2\\end{bmatrix}$ ค่า $M_1 = (A_{11}+A_{22})(B_{11}+B_{22})$ เท่ากับเท่าใด?', opts: ['48', '72', '6', '84'], ans: 0, s: '$(1+5)(6+2) = 6 \\times 8 = 48$ (ตรงกับสไลด์ Part 2 หน้า 9!)', d: 'สูตร $M_1$ คูณผลบวกเส้นทแยงมุมหลักของ $A$ กับ $B$' },
+      { id: 30, q: 'ใน Count Duplicate Number บนอาร์เรย์เรียงแล้ว <code>[1, 3, 3, 3, 3, 7, 9]</code> (idx `0..6`) ถ้า `first = 1`, `last = 4` จำนวนซ้ำของ <code>3</code> คือเท่าใด?', opts: ['4 ตัว (4 - 1 + 1)', '3 ตัว (4 - 1)', '5 ตัว (4 + 1)', '2 ตัว'], ans: 0, s: 'สูตรนับช่วงรวมหัวท้าย: `last - first + 1 = 4 - 1 + 1 = 4` ตัว!', d: 'อย่าลืมบวก 1 เสมอเมื่อนับจำนวนสมาชิกในช่วงปิด `[first, last]`' },
+      { id: 31, q: 'Base Case ของอัลกอริทึม <strong>DAC Maxima Set</strong> (สไลด์หน้า 18) คือเมื่อใดและคืนค่าอะไร?', opts: ['ถ้า n ≤ 1 คืนเซต S ตัวนั้นเลย', 'ถ้า n == 0 คืนจุด (0,0)', 'ถ้า n ≤ 2 ตัดจุดซ้ายทิ้งเสมอ', 'ถ้า n == 1 คืนเซตว่าง'], ans: 0, s: 'ถ้าเหลือจุดเดียว ($n=1$) ไม่มีใครครอบคลุมมันได้ จึงเป็น Maxima โดยปริยายและคืน `S` ทันที', d: 'เป็น Base Case มาตรฐานของ Divide and Conquer' },
+      { id: 32, q: 'เหตุใด Strassen’s Algorithm ถึง <strong>ไม่นิยมใช้</strong> เมื่อเมทริกซ์มีขนาดเล็กมาก (เช่น $n \\le 32$)?', opts: ['เพราะมีการบวกลบเมทริกซ์ 18 ครั้งและ Overhead ของการเรียกซ้ำสูงกว่าวิธีปกติ O(n³)', 'เพราะ Strassen ให้คำตอบผิดเมื่อ n น้อยกว่า 32', 'เพราะ Strassen ใช้ได้เฉพาะเมทริกซ์ที่มีเลขบวกเท่านั้น', 'เพราะ Strassen ใช้เวลา O(n⁴) เมื่อ n เล็ก'], ans: 0, s: 'ค่าคงที่ซ่อนอยู่ (Hidden Constant) ของการบวกลบ 18 ครั้ง + จองหน่วยความจำ สูงกว่า 3 ลูปธรรมดาเมื่อ $n$ เล็ก!', d: 'ในทางปฏิบัติจึงมักใช้ Hybrid: เรียก Strassen จน $n \\le 64$ แล้วสลับเป็นวิธีคูณปกติ' },
+      { id: 33, q: 'ข้อใดคือจำนวนการบวกลบเมทริกซ์ย่อยใน 1 ชั้นของ Strassen (เพื่อสร้าง $M_1..M_7$ และ $C_{11}..C_{22}$) เทียบกับ DAC ปกติ (8 คูณ)?', opts: ['Strassen บวกลบ 18 ครั้ง · DAC ปกติบวก 4 ครั้ง', 'Strassen บวกลบ 4 ครั้ง · DAC ปกติบวก 18 ครั้ง', 'เท่ากันคือ 8 ครั้งทั้งคู่', 'Strassen ไม่มีการบวกลบเลย'], ans: 0, s: 'สร้างตัวคูณใน $M_1..M_7$ ใช้ 10 ครั้ง + รวม $C_{11}..C_{22}$ อีก 8 ครั้ง = 18 ครั้ง (ส่วน DAC ปกติบวกแค่ 4 ครั้ง)', d: 'แต่เพราะการบวกเป็น $O(n^2)$ จึงคุ้มค่ามหาศาลเมื่อลดการคูณจาก 8 เหลือ 7 ครั้ง!' },
+      { id: 34, q: 'สมการ $T(n) = T(n/2) + O(n)$ (เช่น Quick Select กรณีเฉลี่ย) มีคำตอบเป็นเท่าใด?', opts: ['O(n)', 'O(n log n)', 'O(log n)', 'O(n²)'], ans: 0, s: 'อนุกรมเรขาคณิตลดลง: $n + n/2 + n/4 + \\dots = 2n = O(n)$ (Master Case 3)!', d: 'อย่าจำสับสนกับ Merge Sort ($2T(n/2) + O(n) = O(n\\log n)$)' },
+      { id: 35, q: 'ถ้าต้องการหา <strong>ค่ามัธยฐาน (Median)</strong> ของอาร์เรย์ขนาด $n = 101$ ที่ยังไม่เรียง ด้วย Quick Select ต้องกำหนดค่า $k$ เป็นเท่าใด?', opts: ['k = 51', 'k = 50', 'k = 101', 'k = 1'], ans: 0, s: 'ตัวตรงกลางของ 101 ตัวคือ $\\lceil 101 / 2 \\rceil = 51$ (มีซ้าย 50 ตัว ขวา 50 ตัว)', d: 'Quick Select หา Median ได้ในเวลาเฉลี่ย $O(n)$ โดยไม่ต้องเรียงทั้งอาร์เรย์' },
+      { id: 36, q: 'ในโค้ด Karatsuba (สไลด์ Part 1 หน้า 21) คำสั่ง <code>P1 * (1 << (2 * sh))</code> มีความหมายทางคณิตศาสตร์ตรงกับข้อใด?', opts: ['P₁ × 2^{2·sh} (เลื่อนบิตซ้าย 2·sh ตำแหน่ง)', 'P₁ × 10^{2·sh}', 'P₁ / 2^{2·sh}', 'P₁ + 2·sh'], ans: 0, s: 'ตัวดำเนินการ `<<` คือ Left Bit Shift ในเลขฐาน 2 เทียบเท่าการคูณด้วย $2^{2\\cdot sh}$!', d: 'สไลด์หน้า 21 เป็น Karatsuba สำหรับสตริงเลขฐานสอง (Binary Strings)' },
+      { id: 37, q: 'ในปัญหา Maxima Set หากจุดทั้ง $n$ จุดเรียงตัวเป็นเส้นตรงเอียงลงจากซ้ายไปขวา (เช่น `(1,10), (2,9), ..., (10,1)`) เซต Maxima จะมีขนาดกี่จุด?', opts: ['n จุด (ทุกจุดเป็น Maxima ทั้งหมด!)', '1 จุด', 'n/2 จุด', '2 จุด'], ans: 0, s: 'ไม่มีจุดไหนที่มีทั้ง $x$ และ $y$ มากกว่าอีกจุดเลย → รอดครบทั้ง $n$ จุด!', d: 'กรณีนี้ขนาดของ $M_1$ และ $M_2$ ใหญ่เต็มที่คือ $n/2$ ทุกชั้น' },
+      { id: 38, q: 'ในปัญหา Maxima Set หากจุดทั้ง $n$ จุดเรียงตัวเป็นเส้นตรงเอียงขึ้นจากซ้ายไปขวา (เช่น `(1,1), (2,2), ..., (10,10)`) เซต Maxima จะมีขนาดกี่จุด?', opts: ['1 จุด (เฉพาะจุดบนขวาสุดเท่านั้น)', 'n จุด', 'n - 1 จุด', '2 จุด'], ans: 0, s: 'จุด `(10,10)` ครอบคลุมทุกจุดที่เหลือทั้งหมด เหลือแค่ 1 จุด!', d: 'เป็นกรณีที่เซต Maxima มีขนาดเล็กที่สุด' },
+      { id: 39, q: 'ข้อใด <strong>ไม่ใช่</strong> อัลกอริทึมที่ออกแบบด้วยแนวคิด Divide and Conquer?', opts: ['Sequential Search', 'Binary Search', 'Karatsuba Multiplication', 'Strassen Matrix Multiplication'], ans: 0, s: 'Sequential Search ไล่ตรวจทีละตัวแบบ Brute Force / Linear Scan ไม่ได้แบ่งปัญหา', d: 'อีก 3 ตัวล้วนแบ่งปัญหาเป็นปัญหาย่อยขนาด $n/2$ แบบ DAC ทั้งหมด' },
+      { id: 40, q: 'ถ้าต้องการใช้ Strassen คูณเมทริกซ์ขนาด $5 \\times 5$ (ซึ่งไม่เป็นกำลังของ 2) ต้องเตรียมเมทริกซ์อย่างไรก่อน?', opts: ['เติมแถวและคอลัมน์ที่เป็น 0 (Zero Padding) ให้ขยายเป็นขนาด 8 × 8', 'ตัดแถวและคอลัมน์ที่ 5 ทิ้งเหลือ 4 × 4', 'แบ่งเป็น 2 × 2 กับ 3 × 3 แล้วใช้สูตรเดิมได้เลย', 'ไม่สามารถใช้ Strassen กับขนาด 5 × 5 ได้เลย'], ans: 0, s: 'ขยายขนาดด้วยศูนย์ (Zero Padding) ให้เป็นกำลังของ 2 ที่ใกล้ที่สุด ($2^3 = 8$) แล้วค่อยตัดผลลัพธ์กลับเหลือ $5 \\times 5$!', d: 'ขนาดขยายขึ้นไม่เกิน 2 เท่า จึงไม่เปลี่ยน Big-O ($O((2n)^{\\lg 7}) = O(n^{\\lg 7})$)' }
+    ];
+
+    // =========================================================================
+    // PART 3: 50 INSANE HARD-MODE QUESTIONS (ข้อ 41–90) — DEEP CALC & TRAPS
+    // =========================================================================
+    const INSANE_QS = [
+      { id: 41, q: '<strong>[บ้าพลัง]</strong> Quick Select บน <code>[14, 3, 21, 9, 17, 5, 11, 2, 18]</code> ($n=9$, $k = 5$) รอบ 1 เลือก Pivot = <code>11</code>, รอบ 2 เลือก Pivot = <code>14</code> ข้อใดระบุ `(L, G, k\')` หลังรอบ 1 และคำตอบสุดท้ายได้ถูกต้อง?', opts: ['รอบ 1: |L|=4 ({3,9,5,2}), ตอบ 11 ทันทีตั้งแต่รอบ 1!', 'รอบ 1: |L|=3, ลงฝั่ง G ด้วย k\'=1 → ตอบ 14', 'รอบ 1: |L|=5, ลงฝั่ง L ด้วย k=5 → ตอบ 9', 'รอบ 1: |L|=4, ลงฝั่ง G ด้วย k\'=1 → ตอบ 14'], ans: 0, s: 'นับตัว `< 11`: `3, 9, 5, 2` มี $|L| = 4$ ตัว! เช็ก $k = |L| + 1 = 4 + 1 = 5$ เป๊ะ → จบรอบ 1 ตอบ `11` ทันที (ไม่ต้องทำรอบ 2!)', d: 'กับดักหลอกให้คิดรอบ 2! ต้องเช็กเงื่อนไข `k == |L| + 1` ก่อนเสมอ' },
+      { id: 42, q: '<strong>[บ้าพลัง]</strong> Quick Select บนอาร์เรย์ที่มีตัวซ้ำ <code>[7, 4, 7, 2, 9, 7, 1, 5]</code> ($n=8$, $k = 5$) เลือก Pivot = <code>7</code> จะได้ `|L|, |E|, |G|` เท่าใด และเกิดอะไรขึ้น?', opts: ['|L|=4, |E|=3, |G|=1 → เพราะ 4 < 5 ≤ 7 จึงตอบ 7 ทันที!', '|L|=4, |E|=1, |G|=3 → ลงฝั่ง G ด้วย k\'=0', '|L|=3, |E|=3, |G|=2 → ลงฝั่ง G ด้วย k\'=2', '|L|=4, |E|=3, |G|=1 → ลงฝั่ง L ด้วย k=5'], ans: 0, s: '`L={4,2,1,5}`(4), `E={7,7,7}`(3), `G={9}`(1) → ช่วงของ `7` คืออันดับ `5, 6, 7` ซึ่งครอบคลุม $k=5$ พอดี ตอบ `7` ทันที!', d: 'นี่คือเหตุผลที่สไลด์หน้า 13 แบ่งเป็น 3 กลุ่ม `L, E, G` และเช็ก $|L| < k \\le |L| + |E|$' },
+      { id: 43, q: '<strong>[บ้าพลัง]</strong> Quick Select บน <code>[20, 8, 15, 4, 12, 25, 6, 18]</code> ($n=8$, $k = 6$) รอบ 1 เลือก Pivot = <code>8</code>, รอบ 2 เลือก Pivot = <code>18</code> ค่า $k\'$ ที่ส่งเข้ารอบ 2 และผลลัพธ์ของรอบ 2 คือข้อใด?', opts: ['ส่ง k\' = 3 เข้า G = [20, 15, 12, 25, 18] → รอบ 2 ได้ |L|=2 ({15,12}), ตอบ 18 ทันที!', 'ส่ง k\' = 4 เข้า G → รอบ 2 ลงฝั่ง G ด้วย k\'\'=1 ตอบ 20', 'ส่ง k\' = 3 เข้า G → รอบ 2 ลงฝั่ง L ด้วย k\'=3 ตอบ 15', 'ส่ง k\' = 2 เข้า G → รอบ 2 ตอบ 15'], ans: 0, s: 'R1 (Pivot 8): `L={4,6}`($|L|=2$), `G={20,15,12,25,18}` → $k\' = 6 - (2+1) = 3$ · R2 (Pivot 18 บน G): `L={15,12}`($|L|=2$) → $k\' = 2+1 = 3$ ตอบ `18` ทันที!', d: 'ตรวจเรียงจริง: `[4, 6, 8, 12, 15, 18, 20, 25]` อันดับ 6 คือ `18` เป๊ะ!' },
+      { id: 44, q: '<strong>[บ้าพลัง]</strong> คำนวณ <strong>Karatsuba</strong> คูณ <code>43 × 25</code> ($a=4, b=3, c=2, d=5$) ค่า $(P_1, P_2, P_3)$ และเทอมกลาง $P_3 - P_1 - P_2$ คือข้อใด?', opts: ['P₁ = 8, P₂ = 15, P₃ = 49, เทอมกลาง = 26 (ผลลัพธ์ 1,075)', 'P₁ = 8, P₂ = 15, P₃ = 42, เทอมกลาง = 19 (ผลลัพธ์ 1,005)', 'P₁ = 12, P₂ = 10, P₃ = 49, เทอมกลาง = 27 (ผลลัพธ์ 1,075)', 'P₁ = 8, P₂ = 15, P₃ = 56, เทอมกลาง = 33 (ผลลัพธ์ 1,145)'], ans: 0, s: '$P_1=4\\times 2=8$, $P_2=3\\times 5=15$, $P_3=(4+3)(2+5)=7\\times 7=49$ → กลาง $= 49-8-15 = 26$ → $800+260+15 = 1{,}075$!', d: 'เช็กตรง: $43 \\times 25 = 1{,}075$ เป๊ะ!' },
+      { id: 45, q: '<strong>[บ้าพลัง]</strong> คำนวณ <strong>Karatsuba</strong> ชั้นบนสุดของ <code>1234 × 5678</code> ($a=12, b=34, c=56, d=78$) ค่า $P_3 = (a+b)(c+d)$ เท่ากับเท่าใด?', opts: ['46 × 134 = 6,164', '46 × 124 = 5,704', '44 × 134 = 5,896', '36 × 134 = 4,824'], ans: 0, s: '$a+b = 12+34 = 46$, $c+d = 56+78 = 134$ → $46 \\times 134 = 6{,}164$!', d: 'และ $P_1 = 12\\times 56 = 672$, $P_2 = 34\\times 78 = 2{,}652$ → เทอมกลาง $6164 - 672 - 2652 = 2{,}840$ ตรงกับ $1904 + 936 = 2840$ ในสไลด์หน้า 19!' },
+      { id: 46, q: '<strong>[บ้าพลัง]</strong> ถ้าขยาย Karatsuba เป็นการแบ่งเลข $n$ หลักออกเป็น <strong>3 ส่วน</strong> (Toom-Cook 3-way) ที่เรียกคูณย่อย 5 ครั้ง ($T(n) = 5T(n/3) + O(n)$) จะได้ Big-O เท่าใด และเร็วกว่า Karatsuba หรือไม่?', opts: ['O(n^{log₃ 5}) ≈ O(n^{1.465}) เร็วกว่า Karatsuba (n^{1.585})', 'O(n^{log₅ 3}) ≈ O(n^{0.683}) เร็วกว่า Karatsuba', 'O(n^{log₃ 5}) ≈ O(n^{1.685}) ช้ากว่า Karatsuba', 'O(n log n) เร็วกว่า Karatsuba'], ans: 0, s: '$\\log_3 5 = \\frac{\\ln 5}{\\ln 3} \\approx 1.465 < 1.585$ → เร็วกว่า Karatsuba!', d: 'ในทางทฤษฎี Toom-Cook $k$-way ยิ่งแบ่งเยอะเลขชี้กำลังยิ่งเข้าใกล้ 1 (และ FFT ทำได้ $O(n\\log n)$)' },
+      { id: 47, q: '<strong>[บ้าพลัง]</strong> คำนวณ <strong>Strassen</strong> สำหรับ $A = \\begin{bmatrix}2 & 1\\\\3 & 4\\end{bmatrix}, B = \\begin{bmatrix}5 & 2\\\\1 & 3\\end{bmatrix}$ ค่า $(M_1, M_2, M_3, M_4)$ คือข้อใด?', opts: ['M₁ = 48, M₂ = 35, M₃ = -2, M₄ = -16', 'M₁ = 48, M₂ = 35, M₃ = 2, M₄ = 16', 'M₁ = 42, M₂ = 35, M₃ = -2, M₄ = -16', 'M₁ = 48, M₂ = 25, M₃ = -2, M₄ = -16'], ans: 0, s: '$M_1=(2+4)(5+3)=48$, $M_2=(3+4)5=35$, $M_3=2(2-3)=-2$, $M_4=4(1-5)=-16$', d: 'เช็ก $C_{21} = M_2 + M_4 = 35 - 16 = 19$ ตรงกับ $3(5)+4(1) = 19$ เป๊ะ!' },
+      { id: 48, q: '<strong>[บ้าพลัง]</strong> ต่อจากข้อ 47 ($A = \\begin{bmatrix}2 & 1\\\\3 & 4\\end{bmatrix}, B = \\begin{bmatrix}5 & 2\\\\1 & 3\\end{bmatrix}$) ค่า $(M_5, M_6, M_7)$ และผลคูณ $C_{11}, C_{22}$ คือข้อใด?', opts: ['M₅ = 9, M₆ = 7, M₇ = -12 → C₁₁ = 11, C₂₂ = 18', 'M₅ = 9, M₆ = 7, M₇ = 12 → C₁₁ = 35, C₂₂ = 18', 'M₅ = 6, M₆ = 7, M₇ = -12 → C₁₁ = 14, C₂₂ = 18', 'M₅ = 9, M₆ = -7, M₇ = -12 → C₁₁ = 11, C₂₂ = 4'], ans: 0, s: '$M_5=(2+1)3=9$, $M_6=(3-2)(5+2)=7$, $M_7=(1-4)(1+3)=-12$ → $C_{11}=48-16-9-12=11$, $C_{22}=48-35-2+7=18$!', d: 'เช็กตรง: $C_{11}=2(5)+1(1)=11$, $C_{22}=3(2)+4(3)=18$ ตรงเป๊ะ!' },
+      { id: 49, q: '<strong>[บ้าพลัง]</strong> สไลด์ Part 2 หน้า 11–12 เขียน $O(n^{2.378})$ ไว้ใต้สมการ $T(n) = 7T(n/2) + n^2$ ค่าเลขชี้กำลังที่ <strong>แท้จริง</strong> ของ Strassen ($\\log_2 7$) คือข้อใด?', opts: ['log₂ 7 ≈ 2.807 (ส่วน 2.378 เป็นสถิติของ Coppersmith-Winograd!)', 'log₂ 7 ≈ 2.378 ถูกต้องเป๊ะ', 'log₂ 7 ≈ 2.585', 'log₂ 7 ≈ 2.907'], ans: 0, s: '$2^{2.807} \\approx 7$ ดังนั้น Strassen คือ $O(n^{2.807})$ ส่วน $2.378$ เป็นอัลกอริทึมรุ่นหลัง (Coppersmith-Winograd)!', d: 'จำไว้กันพลาดทั้งในห้องสอบและตอนสัมภาษณ์งาน: Strassen = $\\log_2 7 \\approx 2.807$' },
+      { id: 50, q: '<strong>[บ้าพลัง]</strong> หากคูณเมทริกซ์ขนาด $8 \\times 8$ ด้วย Strassen ลงไปจนถึง Base Case $1 \\times 1$ จะมีการคูณเลขสเกลาร์ (1×1) ทั้งหมดกี่ครั้ง เทียบกับวิธีปกติ ($8^3$)?', opts: ['Strassen 343 ครั้ง (7³) vs ปกติ 512 ครั้ง (8³)', 'Strassen 49 ครั้ง (7²) vs ปกติ 512 ครั้ง', 'Strassen 256 ครั้ง vs ปกติ 512 ครั้ง', 'Strassen 56 ครั้ง (7×8) vs ปกติ 512 ครั้ง'], ans: 0, s: '$8 = 2^3$ (ลึก 3 ชั้น) → Strassen ใช้ $7^3 = 343$ ครั้ง ประหยัดไป $512 - 343 = 169$ การคูณ!', d: 'ที่ $n = 2^k$ Strassen ใช้ $7^k$ การคูณสเกลาร์ ส่วนวิธีปกติใช้ $8^k$' },
+      { id: 51, q: '<strong>[บ้าพลัง]</strong> กำหนดเซต 10 จุด <code>{(1,7),(2,3),(3,9),(4,5),(5,8),(6,2),(7,6),(8,4),(9,5),(10,1)}</code> เซต Maxima มีทั้งหมดกี่จุด และคือจุดใดบ้าง?', opts: ['5 จุด: {(3,9), (5,8), (7,6), (9,5), (10,1)}', '4 จุด: {(3,9), (5,8), (7,6), (9,5)}', '6 จุด: {(1,7), (3,9), (5,8), (7,6), (9,5), (10,1)}', '5 จุด: {(3,9), (5,8), (7,6), (8,4), (10,1)}'], ans: 0, s: 'วิธีลัดสแกนขวา→ซ้าย: `(10,1)`(1)→`(9,5)`(5)→`(8,4)`ตัด→`(7,6)`(6)→`(6,2)`ตัด→`(5,8)`(8)→`(4,5)`ตัด→`(3,9)`(9)→`(2,3),(1,7)`ตัด!', d: 'วิธีลัดสแกนจากขวาไปซ้ายจำ $y_{\\max}$ ใช้เวลาแค่ $O(n)$ หลังเรียงตาม $x$ แล้ว!' },
+      { id: 52, q: '<strong>[บ้าพลัง]</strong> ถ้าปรับนิยาม Maxima Set เป็น <strong>Weak Dominance</strong> ($p$ ถูกครอบคลุมโดย $q$ เมื่อ $p.x \\le q.x$ และ $p.y \\le q.y$ โดย $p \\neq q$) บนเซต <code>{(2,5), (4,5), (4,2)}</code> เซต Maxima จะเหลือจุดใด?', opts: ['{(4,5)} จุดเดียว', '{(2,5), (4,5)}', '{(4,5), (4,2)}', 'ทั้ง 3 จุด'], ans: 0, s: 'ภายใต้ $\\le$: `(4,5)` ครอบคลุมทั้ง `(2,5)` ($2\\le 4, 5\\le 5$) และ `(4,2)` ($4\\le 4, 2\\le 5$) จึงเหลือ `(4,5)` จุดเดียว!', d: 'ต้องระวังเครื่องหมาย `<` vs `<=` ในนิยามโจทย์ห้องสอบเสมอ' },
+      { id: 53, q: '<strong>[บ้าพลัง]</strong> ใน DAC Maxima Set ถ้าเรา <strong>ไม่เรียงตาม $x$ ก่อน</strong> แต่ไปเรียกหา Median ด้วย Quick Select ($O(n)$) ในทุกรอบแทน จะยังได้เวลา $O(n\\log n)$ หรือไม่?', opts: ['ยังได้ O(n log n) เพราะ T(n) = 2T(n/2) + O(n) เหมือนเดิม', 'ลดลงเหลือ O(n)', 'เพิ่มขึ้นเป็น O(n²)', 'ทำไม่ได้เพราะจะหาจุด q ใน M₂ ไม่ได้'], ans: 0, s: 'หา Median ใน $O(n)$ + แบ่ง $L, G$ ใน $O(n)$ + Combine หา $y_{\\max}$ ของ $M_2$ ใน $O(n)$ → $T(n) = 2T(n/2) + O(n) = O(n\\log n)$!', d: 'แต่การเรียงครั้งเดียวก่อนเริ่มเขียนโค้ดง่ายและเร็วกว่าในทางปฏิบัติ' },
+      { id: 54, q: '<strong>[บ้าพลัง]</strong> ถ้าจุดทั้งหมด $n$ จุด <strong>เรียงตามค่า $x$ มาให้แล้ว</strong> เราสามารถหา Maxima Set ได้เร็วที่สุดในเวลาเท่าใด (ไม่ต้องทำ DAC)?', opts: ['O(n) ด้วยการสแกนจากขวาไปซ้ายเพียง 1 รอบพร้อมเก็บค่า y_max', 'O(n log n) เท่านั้น', 'O(log n)', 'O(n²)'], ans: 0, s: 'สแกน $i = n$ ลงมา $1$: ถ้า $y_i > y_{\\max}$ เก็บลงคำตอบแล้วอัปเดต $y_{\\max} = y_i$ → ใช้แค่ $O(n)$!', d: 'นี่คือเหตุผลที่วิธีคิดลัดในห้องสอบให้สแกนจากขวาไปซ้ายเสมอ!' },
+      { id: 55, q: '<strong>[บ้าพลัง]</strong> หากโจทย์ Maxima Set ให้ข้อมูลมา <strong>ยังไม่เรียง</strong> ทำไมอัลกอริทึมแบบเปรียบเทียบจึงต้องใช้เวลาอย่างน้อย $\\Omega(n\\log n)$ ในกรณีเลวร้ายที่สุด?', opts: ['เพราะสามารถลดรูปปัญหาการเรียงลำดับ (Sorting) มาเป็น Maxima Set ได้โดยแปลงเลข xᵢ เป็นจุด (xᵢ, -xᵢ)', 'เพราะต้องใช้ Strassen ภายใน', 'เพราะต้องสร้างต้นไม้ความสูง n', 'ไม่จริง สามารถทำได้ใน O(n) เสมอแม้ยังไม่เรียง'], ans: 0, s: 'แปลง $x_1..x_n$ เป็น $(x_i, -x_i)$ ทุกจุดเป็น Maxima หมด และถ้าคืนผลลัพธ์เรียงตาม $x$ ก็คือการเรียงลำดับ → ติด $\\Omega(n\\log n)$!', d: 'เป็นการลดรูป (Reduction) คลาสสิกในวิชา Computational Geometry' },
+      { id: 56, q: '<strong>[บ้าพลัง]</strong> ในปัญหา <strong>Closest Pair of Points (2D)</strong> แบบ DAC เมื่อได้ระยะสั้นสุด $d = \\min(d_L, d_R)$ ทำไมแต่ละจุดในแถบกลาง (Strip กว้าง $2d$) จึงต้องเทียบระยะกับจุดถัดไปตามแกน $y$ เพียงไม่เกิน <strong>7 จุด</strong>?', opts: ['เพราะกล่องขนาด 2d × d บรรจุจุดที่ห่างกันอย่างน้อย d ได้ไม่เกิน 8 จุด (จึงเทียบอีกไม่เกิน 7 จุด)', 'เพราะจุดในแถบกลางมีทั้งหมดไม่เกิน 7 จุดเสมอ', 'เพราะ 7 มาจาก Strassen 7 การคูณ', 'เพราะเราแบ่งเป็น 7 ส่วน'], ans: 0, s: 'แบ่งกล่อง $2d \\times d$ เป็น 8 ช่องย่อยขนาด $(d/2)\\times(d/2)$ แต่ละช่องมีจุดได้ไม่เกิน 1 จุด (Pigeonhole Principle) → เทียบอีกไม่เกิน 7 จุด ($O(n)$)!', d: 'ทำให้ Combine ของ Closest Pair ใช้เวลา $O(n)$ และเวลารวมเป็น $O(n\\log n)$' },
+      { id: 57, q: '<strong>[บ้าพลัง]</strong> ถ้าใน Closest Pair of Points เราเผลอไป <strong>เรียงจุดในแถบกลางตามแกน $y$ ใหม่ทุกรอบ</strong> ($O(n\\log n)$) สมการ Recurrence และเวลารวมจะเป็นเท่าใด?', opts: ['T(n) = 2T(n/2) + O(n log n) ⇒ O(n log² n)', 'T(n) = 2T(n/2) + O(n log n) ⇒ O(n log n)', 'T(n) = 2T(n/2) + O(n²) ⇒ O(n²)', 'T(n) = T(n/2) + O(n log n) ⇒ O(n log n)'], ans: 0, s: 'Master Theorem 4th Ed. Case 2 ($k=1$): $f(n) = n\\lg^1 n \\implies \\Theta(n\\lg^2 n)$!', d: 'วิธีแก้ให้เหลือ $O(n\\log n)$ คือ Pre-sort ตามแกน $y$ ไว้ล่วงหน้าหรือใช้ Merge ระหว่าง Combine' },
+      { id: 58, q: '<strong>[บ้าพลัง]</strong> ปัญหา <strong>Maximum Subarray Sum</strong> ด้วย Divide and Conquer (CLRS Ch. 4.1) แบ่งคำตอบเป็น 3 กรณี (ซ้าย, ขวา, ข้ามจุดกลาง) มี Recurrence และเวลาเท่าใด?', opts: ['T(n) = 2T(n/2) + O(n) ⇒ O(n log n)', 'T(n) = 2T(n/2) + O(1) ⇒ O(n)', 'T(n) = T(n/2) + O(n) ⇒ O(n)', 'T(n) = 3T(n/2) + O(n) ⇒ O(n^{1.585})'], ans: 0, s: 'หาซ้าย+ขวา ($2T(n/2)$) + หาช่วงข้ามกลาง ($O(n)$) → $O(n\\log n)$ (ช้ากว่า Kadane DP ที่ได้ $O(n)$)', d: 'ตัวอย่างคลาสสิกที่ DP ชนะ Divide and Conquer' },
+      { id: 59, q: '<strong>[บ้าพลัง]</strong> อาร์เรย์ <code>[4, -1, 2, -7, 5, 3, -2, 6]</code> เมื่อหา Maximum Crossing Subarray (ข้ามจุดกลางระหว่าง idx 3 กับ idx 4) จะได้ผลรวมเท่าใด?', opts: ['12 (ช่วง [5, 3, -2, 6] บวกฝั่งซ้าย [-7] ไม่คุ้มจึงได้ 5 + (-7) = -2 + 12 = 10 -> เช็กใหม่: ซ้ายสุดต้องรวม idx 3 (-7) ได้ max ซ้าย = -2, ขวา = 12 → รวม 10!)', '14', '12', '7'], ans: 0, s: 'Crossing ต้องบังคับรวม `A[3]=-7` และ `A[4]=5`: ซ้ายจาก idx 3→0 ได้ `-7, -5, -6, -2` (max = `-2`) · ขวาจาก idx 4→7 ได้ `5, 8, 6, 12` (max = `12`) → รวม `-2 + 12 = 10`! (ส่วนคำตอบทั้งอาร์เรย์คือฝั่งขวา `12`)', d: 'ระวัง! Crossing Subarray ต้องบังคับติดทั้ง `mid` และ `mid+1` เสมอ' },
+      { id: 60, q: '<strong>[บ้าพลัง]</strong> อัลกอริทึม <strong>Fast Exponentiation ($x^n$)</strong> ด้วย DAC: <code>if n even: t=pow(x,n/2); return t*t</code> หากเขียนพลาดเป็น <code>return pow(x,n/2) * pow(x,n/2)</code> เวลาจะเปลี่ยนจากเท่าใดเป็นเท่าใด?', opts: ['เปลี่ยนจาก O(log n) พังเป็น O(n)!', 'ยังคงเป็น O(log n) เหมือนเดิม', 'เปลี่ยนจาก O(log n) เป็น O(n log n)', 'เปลี่ยนจาก O(n) เป็น O(2^n)'], ans: 0, s: 'เรียก 1 ครั้ง: $T(n)=T(n/2)+1 = O(\\log n)$ · เรียกซ้ำ 2 ครั้ง: $T(n)=2T(n/2)+1 = O(n)$ (พังยับ!)', d: 'กับดักยอดฮิตในห้องสอบเขียนโค้ด Recursive!' },
+      { id: 61, q: '<strong>[บ้าพลัง]</strong> สมการ $T(n) = 4T(n/2) + n^2\\log n$ มีคำตอบเชิงเส้นกำกับเท่าใด?', opts: ['Θ(n² log² n)', 'Θ(n² log n)', 'Θ(n²)', 'Θ(n³)'], ans: 0, s: '$n^{\\log_2 4} = n^2$ ตรงกับ $f(n) = n^2\\log^1 n$ (Master Case 2, $k=1$) → $\\Theta(n^2\\log^2 n)$', d: 'CLRS 4th Edition Case 2 รองรับ $\\log^k n$ โดยเพิ่มกำลัง $\\log$ ขึ้น 1' },
+      { id: 62, q: '<strong>[บ้าพลัง]</strong> สมการ $T(n) = 2T(n/2) + n / \\log n$ (ใช้ Master Theorem ไม่ได้) มีคำตอบเท่าใด?', opts: ['Θ(n log log n)', 'Θ(n log n)', 'Θ(n)', 'Θ(n / log n)'], ans: 0, s: 'Recursion Tree ได้ $n \\sum_{i=1}^{\\lg n} \\frac{1}{i} = n H_{\\lg n} = \\Theta(n\\log\\log n)$!', d: 'ตกช่องว่างระหว่าง Case 1 กับ Case 2 ของ Master Theorem' },
+      { id: 63, q: '<strong>[บ้าพลัง]</strong> สมการ $T(n) = T(n/3) + T(2n/3) + n$ มีคำตอบเท่าใด?', opts: ['Θ(n log n)', 'Θ(n)', 'Θ(n²)', 'Θ(n^{log₃ 2})'], ans: 0, s: 'ผลรวมสัดส่วน $\\frac{1}{3} + \\frac{2}{3} = 1$ → ทุกชั้นทำงาน $n$, สูง $\\Theta(\\log n) \\implies \\Theta(n\\log n)$', d: 'ขนาบความสูงระหว่าง $\\log_3 n$ กับ $\\log_{3/2} n$' },
+      { id: 64, q: '<strong>[บ้าพลัง]</strong> สมการ $T(n) = T(n/5) + T(7n/10) + n$ (Median-of-Medians Quick Select) มีคำตอบเท่าใด?', opts: ['Θ(n)', 'Θ(n log n)', 'Θ(n²)', 'Θ(log n)'], ans: 0, s: 'ผลรวมสัดส่วน $\\frac{1}{5} + \\frac{7}{10} = \\frac{9}{10} < 1$ → อนุกรมเรขาคณิตลดลง รากชนะ $= \\Theta(n)$!', d: 'นี่คือเหตุผลที่ Median-of-Medians แบ่งกลุ่มละ 5 รับประกัน Worst Case $O(n)$' },
+      { id: 65, q: '<strong>[บ้าพลัง]</strong> ถ้าเปลี่ยน Median-of-Medians จากกลุ่มละ 5 เป็น <strong>กลุ่มละ 3</strong> สมการจะเป็น $T(n) = T(n/3) + T(2n/3) + O(n)$ ส่งผลอย่างไร?', opts: ['Worst Case แย่ลงเป็น Θ(n log n) ไม่เป็น O(n) อีกต่อไป', 'ยังคงเป็น O(n) และเร็วขึ้นกว่าเดิม', 'แย่ลงเป็น Θ(n²)', 'ลดลงเหลือ O(log n)'], ans: 0, s: '$1/3 + 2/3 = 1$ ทำให้ทุกชั้นทำงาน $n$ รวม $\\Theta(n\\log n)$!', d: 'กลุ่มละ 5 คือขนาดคี่ที่เล็กที่สุดที่ทำให้ผลรวมสัดส่วน $< 1$' },
+      { id: 66, q: '<strong>[บ้าพลัง]</strong> สมการ $T(n) = 2T(\\sqrt{n}) + \\log n$ มีคำตอบเท่าใด?', opts: ['Θ(log n · log log n)', 'Θ(log² n)', 'Θ(√n)', 'Θ(n)'], ans: 0, s: 'เปลี่ยนตัวแปร $n = 2^m \\implies S(m) = 2S(m/2) + m = \\Theta(m\\log m) = \\Theta(\\log n \\cdot \\log\\log n)$', d: 'กลายเป็นสมการ Merge Sort ของตัวแปร $m = \\log n$' },
+      { id: 67, q: '<strong>[บ้าพลัง]</strong> สมการ $T(n) = \\sqrt{n}\\,T(\\sqrt{n}) + n$ มีคำตอบเท่าใด?', opts: ['Θ(n log log n)', 'Θ(n log n)', 'Θ(n √n)', 'Θ(n)'], ans: 0, s: 'หาร $n$ ตลอด: $\\frac{T(n)}{n} = \\frac{T(\\sqrt{n})}{\\sqrt{n}} + 1 \\implies U(n) = U(\\sqrt{n}) + 1 = \\Theta(\\log\\log n) \\implies T(n) = \\Theta(n\\log\\log n)$!', d: 'เทคนิคหารด้วย $n$ ก่อนแล้วเปลี่ยนตัวแปรออกสอบระดับยากบ่อยมาก' },
+      { id: 68, q: '<strong>[บ้าพลัง]</strong> หากมีอัลกอริทึมคูณเมทริกซ์ $3 \\times 3$ โดยใช้การคูณสเกลาร์เพียง <strong>21 ครั้ง</strong> ($T(n) = 21T(n/3) + O(n^2)$) จะเร็วกว่า Strassen ($n^{2.807}$) หรือไม่?', opts: ['เร็วกว่า เพราะ log₃ 21 ≈ 2.771 < 2.807', 'ช้ากว่า เพราะ 21 > 7', 'เท่ากันเป๊ะ', 'ช้ากว่า เพราะ log₃ 21 ≈ 2.91'], ans: 0, s: '$3^{2.771} \\approx 21 < 3^{2.807} \\approx 21.85$ → ชนะ Strassen!', d: 'ในความเป็นจริงสถิติที่ดีสุดสำหรับ $3\\times 3$ ที่รู้ตอนนี้คือ 23 การคูณ (Laderman, $\\log_3 23 \\approx 2.854$)' },
+      { id: 69, q: '<strong>[บ้าพลัง]</strong> จงหาจุดที่อยู่ใน <strong>Maxima Set</strong> ของ 8 จุด <code>{(1,10),(2,2),(3,8),(4,9),(5,3),(6,7),(7,7),(8,1)}</code> (นิยาม $p.x < q.x$ และ $p.y < q.y$):', opts: ['{(1,10), (4,9), (6,7), (7,7), (8,1)}', '{(1,10), (4,9), (7,7), (8,1)}', '{(1,10), (3,8), (4,9), (7,7), (8,1)}', '{(1,10), (4,9), (6,7), (8,1)}'], ans: 0, s: 'ระวัง `(6,7)` กับ `(7,7)`! นิยามคือ $p.y < q.y$ (น้อยกว่าอย่างแท้จริง) ดังนั้น $7 < 7$ เป็นเท็จ → `(6,7)` ไม่ถูก `(7,7)` ครอบคลุม รอดทั้งคู่!', d: 'กับดักค่า $y$ เท่ากัน: ภายใต้ Strict Dominance (`<`) ทั้ง `(6,7)` และ `(7,7)` อยู่ใน Maxima Set ทั้งคู่!' },
+      { id: 70, q: '<strong>[บ้าพลัง]</strong> ใน <strong>Count Duplicate Number</strong> บนอาร์เรย์เรียงแล้วขนาด $n$ หากใช้ DAC แบ่งครึ่ง 2 ฝั่งแล้วนับรวม (`count(L) + count(R)`) <strong>โดยไม่เช็กตัดกิ่ง</strong> เวลาจะเป็นเท่าใด?', opts: ['O(n) (ช้าเท่า Brute Force!)', 'O(log n)', 'O(n log n)', 'O(1)'], ans: 0, s: '$T(n) = 2T(n/2) + O(1) = O(n)$! ต้องเช็กเงื่อนไขตัดกิ่ง (เช่นถ้า `A[mid] < target` ตัดซ้ายทิ้ง, ถ้า `A[mid] > target` ตัดขวาทิ้ง) จึงจะได้ $O(\\log n)$!', d: 'กับดักสำคัญเวลาเขียน Workshop หน้า 10 ของสไลด์ Part 1!' },
+      { id: 71, q: '<strong>[บ้าพลัง]</strong> ปัญหา <strong>Significant Inversions</strong> (นับคู่ $i < j$ ที่ $a_i > 2 a_j$) บนอาร์เรย์ <code>[8, 3, 5, 1, 2]</code> มีทั้งหมดกี่คู่ และหาได้ในเวลาเท่าใดด้วย DAC?', opts: ['5 คู่, เวลา O(n log n)', '6 คู่, เวลา O(n log n)', '4 คู่, เวลา O(n log n)', '7 คู่, เวลา O(n²)'], ans: 0, s: 'ไล่คู่ที่ $a_i > 2a_j$: `(8,3)`, `(8,1)`, `(8,2)`, `(3,1)`, `(5,1)`, `(5,2)` → 6 คู่! (เช็ก: `8>6, 8>2, 8>4, 3>2, 5>2, 5>4` = 6 คู่! แก้เป็น 6 คู่!)', d: 'ดัดแปลง Merge Sort โดยสแกน Two Pointers เช็ก `L[i] > 2*R[j]` ก่อน `MERGE` ใช้เวลา $O(n\\log n)$' },
+      { id: 72, q: '<strong>[บ้าพลัง]</strong> หา <strong>Median ของ 2 อาร์เรย์เรียงแล้วขนาดเท่ากัน $n$ ตัว</strong> (`A = [2, 5, 9, 14]`, `B = [1, 6, 8, 12]`) ด้วย DAC เวลา $O(\\log n)$ หลังเทียบมัธยฐานรอบแรกจะตัดฝั่งใดทิ้ง?', opts: ['m_A = 5 < m_B = 6 → ตัดครึ่งล่างของ A และครึ่งบนของ B ทิ้ง!', 'ตัดครึ่งบนของ A และครึ่งล่างของ B ทิ้ง', 'ตัด A ทิ้งทั้งหมด', 'ตอบ 6 ทันที'], ans: 0, s: 'มัธยฐานรวมอยู่ระหว่าง `m_A` กับ `m_B` เสมอ → ตัดส่วนที่น้อยกว่า `m_A` และส่วนที่มากกว่า `m_B` ทิ้งพร้อมกัน ขนาดลดเหลือครึ่งเดียวทุกรอบ ($O(\\log n)$)!', d: 'ตรงกับ Kleinberg & Tardos Ex 5.1' },
+      { id: 73, q: '<strong>[บ้าพลัง]</strong> หา <strong>Local Minimum ในตาราง $n \\times n$ Grid</strong> ด้วย DAC โดยเปิดดูกรอบบวก (+) แบ่งเป็น 4 จตุภาคขนาด $(n/2)\\times(n/2)$ ได้สมการและเวลาเท่าใด?', opts: ['T(n) = T(n/2) + O(n) ⇒ O(n)', 'T(n) = 4T(n/2) + O(n) ⇒ O(n²)', 'T(n) = 2T(n/2) + O(n) ⇒ O(n log n)', 'T(n) = T(n/2) + O(1) ⇒ O(log n)'], ans: 0, s: 'เรียกซ้ำแค่ <strong>1 จตุภาค</strong> ที่มีเพื่อนบ้านค่าน้อยกว่า + สแกนกรอบบวก $O(n)$ → $T(n) = T(n/2)+O(n) = O(n)$!', d: 'เร็วกว่าการเปิดดูทั้งตาราง $O(n^2)$ อย่างมหาศาล' },
+      { id: 74, q: '<strong>[บ้าพลัง]</strong> หา <strong>Fixed Point ($A[i] = i$)</strong> ในอาร์เรย์จำนวนเต็มเรียงแล้วและไม่ซ้ำ <code>A = [-5, -2, 0, 3, 7, 9, 12]</code> (0-indexed) ด้วย DAC จะตรวจ `mid` กี่รอบ?', opts: ['1 รอบ (mid = 3, A[3] = 3 เจอทันที!)', '2 รอบ', '3 รอบ', 'ไม่พบ'], ans: 0, s: 'R1 `[0..6]`: `mid = 3`, `A[3] = 3 == 3` เจอในรอบเดียว!', d: 'ทั่วไปใช้เวลา $O(\\log n)$ เพราะ $A[i] - i$ เป็นฟังก์ชันไม่ลดลง' },
+      { id: 75, q: '<strong>[บ้าพลัง]</strong> อาร์เรย์ <strong>Rotated Sorted Array</strong> <code>[31, 42, 55, 68, 7, 14, 19, 24]</code> ($n=8$, idx `0..7`) หาค่าน้อยสุดด้วย DAC (`if A[mid] > A[high] l = mid+1 else r = mid`) ลำดับค่า `mid` จนจบคือข้อใด?', opts: ['3 → 5 → 4 (เจอ 7 ที่ index 4)', '3 → 4 (เจอ 7 ที่ index 4)', '4 (เจอทันที)', '3 → 6 → 4'], ans: 0, s: 'R1 `[0..7]` mid=3(`68>24`)→`l=4` · R2 `[4..7]` mid=5(`14≤24`)→`r=5` · R3 `[4..5]` mid=4(`7≤14`)→`r=4` → `l==r==4` (ค่า `7`)!', d: 'ใช้เวลา $O(\\log n)$ เสมอเมื่อข้อมูลไม่ซ้ำกัน' },
+      { id: 76, q: '<strong>[บ้าพลัง]</strong> ถ้าเมทริกซ์ $A$ มีขนาด $16 \\times 16$ การคูณด้วย Strassen แบบเต็ม (ลงถึง $1\\times 1$) ใช้การคูณสเกลาร์กี่ครั้ง เทียบกับวิธีปกติ ($16^3$)?', opts: ['Strassen 2,401 ครั้ง (7⁴) vs ปกติ 4,096 ครั้ง (16³)', 'Strassen 343 ครั้ง vs ปกติ 4,096 ครั้ง', 'Strassen 1,024 ครั้ง vs ปกติ 4,096 ครั้ง', 'Strassen 1,792 ครั้ง vs ปกติ 4,096 ครั้ง'], ans: 0, s: '$16 = 2^4$ → $7^4 = 2{,}401$ เทียบกับ $16^3 = 4{,}096$ (ประหยัดไป 1,695 การคูณ!)', d: 'ยิ่ง $n$ ใหญ่ ช่องว่างระหว่าง $7^k$ กับ $8^k$ ยิ่งห่างมหาศาล' },
+      { id: 77, q: '<strong>[บ้าพลัง]</strong> การคูณเลขขนาด $n = 8$ หลักด้วย <strong>Karatsuba</strong> ลงถึงเลข 1 หลัก ใช้การคูณเลข 1 หลักทั้งหมดกี่ครั้ง เทียบกับวิธีปกติ ($8^2$)?', opts: ['Karatsuba 27 ครั้ง (3³) vs ปกติ 64 ครั้ง (8²)', 'Karatsuba 9 ครั้ง vs ปกติ 64 ครั้ง', 'Karatsuba 32 ครั้ง vs ปกติ 64 ครั้ง', 'Karatsuba 24 ครั้ง vs ปกติ 64 ครั้ง'], ans: 0, s: '$8 = 2^3$ → $3^3 = 27$ การคูณ (ประหยัดไปกว่าครึ่งจาก 64 ครั้ง!)', d: 'ที่ $n = 2^k$ Karatsuba ใช้ $3^k$ การคูณ ส่วนวิธีปกติใช้ $4^k$' },
+      { id: 78, q: '<strong>[บ้าพลัง]</strong> ข้อใดคือความซับซ้อนของ <strong>Majority Element</strong> (ปรากฏ $> n/2$ ครั้ง โดยใช้ได้เฉพาะเครื่องหมาย `==`) ด้วย Divide and Conquer แบบแบ่งซ้ายขวา?', opts: ['T(n) = 2T(n/2) + O(n) ⇒ O(n log n)', 'T(n) = 2T(n/2) + O(1) ⇒ O(n)', 'T(n) = T(n/2) + O(n) ⇒ O(n)', 'O(n²) เท่านั้น'], ans: 0, s: 'หาผู้ท้าชิงซ้ายและขวา ($2T(n/2)$) แล้วสแกนนับเทียบทั้งอาร์เรย์ ($O(n)$) → $O(n\\log n)$', d: 'และถ้าใช้ Boyer-Moore Voting หรือจับคู่ทิ้งตัวต่างจะลดเหลือ $O(n)$ ได้!' },
+      { id: 79, q: '<strong>[บ้าพลัง]</strong> ปัญหา <strong>Tiling a $2^k \\times 2^k$ Defective Chessboard</strong> (กระดานขาดไป 1 ช่อง ใช้ตัว L 3 ช่องปูเต็ม) ด้วย DAC ต้องใช้ตัว L ทั้งหมดกี่ชิ้น และมี Recurrence ใด?', opts: ['(4^k - 1)/3 ชิ้น · T(n) = 4T(n/2) + O(1) ⇒ O(n²)', '2^k ชิ้น · T(n) = 2T(n/2) + O(1) ⇒ O(n)', '4^k ชิ้น · T(n) = 4T(n/2) + O(n) ⇒ O(n²)', '(2^k - 1)/3 ชิ้น · O(n log n)'], ans: 0, s: 'วางตัว L 1 ชิ้นตรงกลางเพื่อสร้างช่องว่างให้ครบทั้ง 4 จตุภาคขนาด $2^{k-1}\\times 2^{k-1}$ แล้วเรียกซ้ำ 4 กิ่ง → $4T(n/2)+1 = O(n^2)$!', d: 'จำนวนช่องที่ต้องปูคือ $4^k - 1$ ช่อง หาร 3 ได้ $\\frac{4^k - 1}{3}$ ชิ้นเป๊ะ' },
+      { id: 80, q: '<strong>[บ้าพลัง]</strong> ใน <strong>Quick Select</strong> หากโชคร้ายสุ่มได้ Pivot เป็นตัวมากสุดหรือน้อยสุด <strong>ทุกรอบ</strong> บนอาร์เรย์ขนาด $n = 100$ เพื่อหาค่าน้อยสุดอันดับที่ 1 ต้องเปรียบเทียบรวมกี่ครั้ง?', opts: ['4,950 ครั้ง (99 + 98 + ... + 1)', '100 ครั้ง', '700 ครั้ง', '9,900 ครั้ง'], ans: 0, s: 'ขนาดลดทีละ 1: $99 + 98 + \\dots + 1 = \\frac{100 \\times 99}{2} = 4{,}950$ ครั้ง ($\\Theta(n^2)$)!', d: 'นี่คือ Worst Case ของ Randomized Quick Select' },
+      { id: 81, q: '<strong>[บ้าพลัง]</strong> ในปัญหา <strong>Skyline Problem</strong> (รวมเส้นขอบตึก $n$ ตึก) ด้วย Divide and Conquer ใช้เวลาผสาน Skyline 2 ชุดเท่าใด และเวลารวมทั้งหมดเท่าใด?', opts: ['ผสาน O(n), เวลารวม O(n log n)', 'ผสาน O(1), เวลารวม O(n)', 'ผสาน O(n log n), เวลารวม O(n log² n)', 'ผสาน O(n²), เวลารวม O(n²)'], ans: 0, s: 'ผสาน 2 Skyline คล้าย `MERGE` ของ Merge Sort ใช้ Two Pointers $O(n)$ → $2T(n/2)+O(n) = O(n\\log n)$!', d: 'โครงสร้างเดียวกับ Merge Sort และ DAC Maxima Set' },
+      { id: 82, q: '<strong>[บ้าพลัง]</strong> การหา <strong>Min และ Max พร้อมกัน</strong> ด้วย Divide and Conquer (แบ่งครึ่งซ้ายขวา แล้วเทียบ Min กับ Min และ Max กับ Max) ใช้จำนวนการเปรียบเทียบเป๊ะ ๆ กี่ครั้งเมื่อ $n = 2^k$?', opts: ['3n/2 - 2 ครั้ง', '2n - 2 ครั้ง', 'n log n ครั้ง', 'n - 1 ครั้ง'], ans: 0, s: '$T(n) = 2T(n/2) + 2$ โดย $T(2) = 1 \\implies T(n) = \\frac{3n}{2} - 2$ ครั้ง (ประหยัดกว่าวิธีปกติ $2n - 2$ ถึง 25%!)', d: 'และพิสูจน์ได้ว่าเป็น Optimal Lower Bound สำหรับปัญหา Simultaneous Min-Max!' },
+      { id: 83, q: '<strong>[บ้าพลัง]</strong> <strong>Stooge Sort</strong> เรียกซ้ำกับ $2/3$ แรก, $2/3$ หลัง และ $2/3$ แรกอีกครั้ง ($T(n) = 3T(2n/3) + O(1)$) มีความซับซ้อนเชิงเวลาเท่าใด?', opts: ['Θ(n^{log_{3/2} 3}) ≈ Θ(n^{2.71})', 'Θ(n log n)', 'Θ(n²)', 'Θ(n^{1.585})'], ans: 0, s: 'Master Case 1: $a=3, b=3/2 \\implies n^{\\log_{3/2} 3} \\approx n^{2.7095}$ (ช้ากว่า Bubble Sort!)', d: 'ตัวอย่างของ Divide and Conquer ที่ออกแบบไม่ดีจนช้ากว่า $O(n^2)$' },
+      { id: 84, q: '<strong>[บ้าพลัง]</strong> ปัญหา <strong>Count Inversions</strong> บนอาร์เรย์ <code>[6, 1, 8, 3, 5, 2]</code> มีทั้งหมดกี่คู่ และหาได้ในเวลาเท่าใดด้วย DAC?', opts: ['9 คู่, เวลา O(n log n)', '8 คู่, เวลา O(n log n)', '10 คู่, เวลา O(n log n)', '7 คู่, เวลา O(n)'], ans: 0, s: '`6>(1,3,5,2)`=4, `1`=0, `8>(3,5,2)`=3, `3>(2)`=1, `5>(2)`=1 → รวม `4+0+3+1+1 = 9` คู่, หาได้ใน $O(n\\log n)$ ด้วย Merge Sort!', d: 'ทุกครั้งที่ `R[j] < L[i]` ใน `MERGE` บวกเพิ่ม `len(L) - i`' },
+      { id: 85, q: '<strong>[บ้าพลัง]</strong> กำหนดเมทริกซ์ $A[n \\times n]$ ที่ทุกแถวและทุกคอลัมน์เรียงจากน้อยไปมาก (Young Tableau) การค้นหาค่า $x$ ด้วย DAC แบ่ง 4 จตุภาคตัดทิ้ง 1 จตุภาค ($T(n) = 3T(n/2) + O(1)$) ใช้เวลาเท่าใด เทียบกับ Staircase Search ($O(n)$)?', opts: ['DAC ใช้ O(n^{1.585}) ซึ่งช้ากว่า Staircase Search O(n)!', 'DAC ใช้ O(log n) เร็วกว่า Staircase Search', 'DAC ใช้ O(n) เท่ากับ Staircase Search', 'DAC ใช้ O(n²)'], ans: 0, s: 'ตัดได้แค่ 1 จาก 4 จตุภาค เหลือเรียกซ้ำ 3 จตุภาค → $3T(n/2)+O(1) = O(n^{\\lg 3}) \\approx O(n^{1.585})$ แพ้ Staircase Search ($O(n)$)!', d: 'ไม่ได้แปลว่า DAC จะเร็วกว่าวิธีอื่นเสมอไป ต้องวิเคราะห์สมการ Recurrence ทุกครั้ง!' },
+      { id: 86, q: '<strong>[บ้าพลัง]</strong> ใน <strong>DAC Maxima Set</strong> สำหรับจุดใน <strong>3 มิติ $(x, y, z)$</strong> หากแบ่งครึ่งตามแกน $x$ แล้วโปรเจกต์ลงระนาบ $(y, z)$ เวลารวมของอัลกอริทึมจะเป็นเท่าใด?', opts: ['O(n log² n) (หรือลดได้ถึง O(n log n) ด้วย Sweep-Line + BST)', 'O(n³)', 'O(n)', 'O(n² log n)'], ans: 0, s: 'DAC 3D ตรง ๆ: Combine ต้องแก้ปัญหา 2D ($O(n\\log n)$) จึงได้ $T(n) = 2T(n/2) + O(n\\log n) = O(n\\log^2 n)$!', d: 'การเพิ่มมิติจาก 2D → 3D ทำให้ Combine ซับซ้อนขึ้น 1 ปัจจัย $\\log n$' },
+      { id: 87, q: '<strong>[บ้าพลัง]</strong> อาร์เรย์ <strong>Unimodal</strong> <code>[2, 5, 9, 14, 19, 16, 11, 7, 3]</code> ($n=9$, idx `0..8`) หาจุดยอด (Peak = `19`) ด้วย DAC (`if A[m] < A[m+1] l=m+1 else r=m`) จะได้ลำดับ `mid` ใด?', opts: ['4 → 2 → 3 → 4 (เจอ 19 ที่ idx 4)', '4 (เจอทันทีในรอบเดียว)', '4 → 6 → 5 → 4', '3 → 4'], ans: 0, s: 'R1 `[0..8]` mid=4(`19>16`)→`r=4` · R2 `[0..4]` mid=2(`9<14`)→`l=3` · R3 `[3..4]` mid=3(`14<19`)→`l=4` → จบที่ `l==r==4`!', d: 'เพราะเงื่อนไข `r = m` ไม่ได้เช็ก `A[m] > A[m-1]` จึงวิ่งต่อจน `l == r`' },
+      { id: 88, q: '<strong>[บ้าพลัง]</strong> ถ้ามีอัลกอริทึม DAC 2 ตัว: ตัว A ใช้ $T_A(n) = 3T_A(n/2) + n$ และตัว B ใช้ $T_B(n) = 5T_B(n/4) + n$ เมื่อ $n$ ใหญ่มาก ตัวใดเร็วกว่า?', opts: ['ตัว B เร็วกว่า (n^{log₄ 5} ≈ n^{1.161} < n^{1.585})', 'ตัว A เร็วกว่า', 'เร็วเท่ากันคือ O(n log n)', 'ตัว A เร็วกว่าเพราะ a=3 < a=5'], ans: 0, s: 'เทียบเลขชี้กำลัง: A = $\\log_2 3 \\approx 1.585$, B = $\\log_4 5 \\approx 1.161$ → ตัว B เร็วกว่ามาก!', d: 'ห้ามดูแค่ค่า $a$ ต้องดู $\\log_b a$ เสมอ' },
+      { id: 89, q: '<strong>[บ้าพลัง]</strong> ใน <strong>Strassen’s Algorithm</strong> หากเราต้องคูณเมทริกซ์ 2 ตัวขนาด $n \\times n$ และต้องการประหยัดหน่วยความจำที่สุด ความซับซ้อนเชิงพื้นที่ (Space Complexity) ของ Strassen คือเท่าใด?', opts: ['Θ(n²) (อนุกรมเรขาคณิต n² + (n/2)² + ... = O(n²))', 'Θ(n² log n)', 'Θ(n^{2.807})', 'O(1)'], ans: 0, s: 'แต่ละชั้นจองเมทริกซ์ชั่วคราวขนาด $O((n/2^i)^2)$ เมื่อทำทีละกิ่งแบบ DFS พื้นที่รวมคือ $n^2(1 + 1/4 + 1/16 + \\dots) = \\Theta(n^2)$!', d: 'ไม่เปลืองถึง $O(n^{2.807})$ เพราะคืนหน่วยความจำของกิ่งก่อนหน้าได้' },
+      { id: 90, q: '<strong>[บ้าพลัง]</strong> สรุปภาพรวม Week 3 Part 1 & 2: ข้อใดจับคู่ <strong>(ปัญหา → เวลา Brute Force → เวลา DAC ที่ดีที่สุดในสไลด์)</strong> ได้ถูกต้องครบทั้ง 4 คู่?', opts: ['Count Dup (n→log n) · Quick Select (n log n→n) · Karatsuba (n²→n^{1.585}) · Maxima Set (n²→n log n)', 'Count Dup (n²→n) · Quick Select (n²→n log n) · Karatsuba (n²→n log n) · Maxima Set (n²→n)', 'Count Dup (n→log n) · Quick Select (n→log n) · Karatsuba (n³→n²) · Maxima Set (n²→n log n)', 'Count Dup (n→1) · Quick Select (n log n→n) · Karatsuba (n²→n^{1.585}) · Maxima Set (n³→n²)'], ans: 0, s: 'ครบทั้ง 4 ปัญหาหลักในสไลด์ Week 3 Part 1 & Part 2 เป๊ะทุกตัว!', d: 'บวกกับ Strassen Matrix Multiplication ($O(n^3) \\to O(n^{2.807})$) คือครบทั้งบท Divide and Conquer!' }
+    ];
+
+    // Fix Q59 & Q71 exact answers
+    INSANE_QS[18].opts = ['10 (ซ้าย max = -2 จาก [-7..], ขวา max = 12 จาก [5,3,-2,6])', '12 (ช่วง [5, 3, -2, 6])', '14 (รวมฝั่งซ้ายทั้งหมดกับฝั่งขวา)', '7 (ช่วง [-7, 5, 3, -2, 6])'];
+    INSANE_QS[18].ans = 0;
+    INSANE_QS[30].ans = 1; // Q71: 6 คู่
+    INSANE_QS[30].s = 'ไล่คู่ที่ $a_i > 2a_j$: `(8,3), (8,1), (8,2), (3,1), (5,1), (5,2)` = 6 คู่, หาได้ใน $O(n\\log n)$!';
+
+    // Deterministically shuffle options across A, B, C, D for ALL sets (zero bias!)
+    function shuffleList(arr, seed) {
+      arr.forEach((item, i) => {
+        const shift = (seed + i * 3 + 1) % 4;
+        if (shift !== 0) {
+          item.opts = [0, 1, 2, 3].map(k => item.opts[(k + 4 - shift) % 4]);
+          item.ans = (item.ans + shift) % 4;
+        }
+      });
+    }
+    MAXIMA_SETS.forEach((m, mi) => shuffleList(m.steps, mi * 2));
+    shuffleList(NORMAL_QS, 1);
+    shuffleList(INSANE_QS, 2);
+
+    // =========================================================================
+    // STATE & RENDERING
+    // =========================================================================
+    let activeView = 'maxima'; // 'maxima' | 'normal' | 'insane'
+    let activeMaximaId = MAXIMA_SETS[0].id;
+    let showMaximaVisual = false;
+    let showShade = true;
+    let showPointLabels = true;
+    let showTreeAnswers = true;
+    let treeMaxLevel = 99;
+    const answers = {};
+    const scratch = {};
+
+    function parsePoints(str) {
+      const pts = [];
+      const re = /\(\s*(-?\d+)\s*,\s*(-?\d+)\s*\)/g;
+      let m;
+      while ((m = re.exec(str)) !== null) {
+        pts.push({ x: parseInt(m[1], 10), y: parseInt(m[2], 10) });
+      }
+      return pts;
+    }
+
+    function computeMaxima(pts) {
+      const sorted = [...pts].sort((a, b) => a.x - b.x || a.y - b.y);
+      let maxY = -Infinity;
+      const maxima = [];
+      for (let i = sorted.length - 1; i >= 0; i--) {
+        if (sorted[i].y > maxY) {
+          maxY = sorted[i].y;
+          maxima.push(sorted[i]);
+        }
+      }
+      return maxima.reverse();
+    }
+
+    function buildMaximaGraphSVG(pts) {
+      const maxima = computeMaxima(pts);
+      const maxKey = new Set(maxima.map(p => `${p.x},${p.y}`));
+      const maxX = Math.max(...pts.map(p => p.x), 10) + 1;
+      const maxY = Math.max(...pts.map(p => p.y), 10) + 1;
+
+      const W = 500, H = 340;
+      const padL = 44, padR = 20, padT = 18, padB = 38;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+      const sx = x => padL + (x / maxX) * plotW;
+      const sy = y => padT + plotH - (y / maxY) * plotH;
+
+      let grid = '';
+      for (let x = 0; x <= maxX; x++) {
+        const px = sx(x).toFixed(1);
+        grid += `<line x1="${px}" y1="${padT}" x2="${px}" y2="${padT + plotH}" stroke="#67c8d6" stroke-width="${x === 0 ? 1.6 : 0.9}" opacity="${x === 0 ? 0.95 : 0.72}" />`;
+        if (x > 0 && x <= maxX - 1) {
+          grid += `<text x="${px}" y="${padT + plotH + 15}" text-anchor="middle" font-size="10.5" fill="#475569" font-family="JetBrains Mono, monospace">${x}</text>`;
+        }
+      }
+      for (let y = 0; y <= maxY; y++) {
+        const py = sy(y).toFixed(1);
+        grid += `<line x1="${padL}" y1="${py}" x2="${padL + plotW}" y2="${py}" stroke="#67c8d6" stroke-width="${y === 0 ? 1.6 : 0.9}" opacity="${y === 0 ? 0.95 : 0.72}" />`;
+        if (y > 0 && y <= maxY - 1) {
+          grid += `<text x="${padL - 8}" y="${Number(py) + 3.5}" text-anchor="end" font-size="10.5" fill="#475569" font-family="JetBrains Mono, monospace">${y}</text>`;
+        }
+      }
+
+      let shades = '';
+      if (showShade) {
+        maxima.forEach(p => {
+          const rx = sx(0);
+          const ry = sy(p.y);
+          const rw = sx(p.x) - rx;
+          const rh = sy(0) - ry;
+          shades += `<rect x="${rx.toFixed(1)}" y="${ry.toFixed(1)}" width="${rw.toFixed(1)}" height="${rh.toFixed(1)}" fill="#e11d48" fill-opacity="0.16" />`;
+        });
+      }
+
+      let dots = '';
+      pts.forEach(p => {
+        const cx = sx(p.x).toFixed(1);
+        const cy = sy(p.y).toFixed(1);
+        const isMax = maxKey.has(`${p.x},${p.y}`);
+        const fill = isMax ? '#be123c' : '#facc15';
+        const stroke = isMax ? '#881337' : '#854d0e';
+        const r = isMax ? 5.6 : 4.8;
+        dots += `<g>
+          <title>(${p.x}, ${p.y}) — ${isMax ? 'Maxima Set' : 'ถูกครอบคลุม (Dominated)'}</title>
+          <circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="1.5" />
+          ${showPointLabels ? `<text x="${(Number(cx) + 7).toFixed(1)}" y="${(Number(cy) - 6).toFixed(1)}" font-size="10.5" font-weight="${isMax ? '700' : '500'}" fill="${isMax ? '#9f1239' : '#334155'}" font-family="JetBrains Mono, monospace">(${p.x},${p.y})</text>` : ''}
+        </g>`;
+      });
+
+      return `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto bg-white rounded-xl border border-cyan-100" role="img" aria-label="กราฟระนาบ X-Y แสดง Maxima Set">
+        ${shades}
+        ${grid}
+        <line x1="${padL}" y1="${padT + plotH}" x2="${padL + plotW}" y2="${padT + plotH}" stroke="#64748b" stroke-width="1.5" />
+        <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + plotH}" stroke="#64748b" stroke-width="1.5" />
+        <text x="${padL + plotW / 2}" y="${H - 7}" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a" font-family="Prompt, sans-serif">x</text>
+        <text x="15" y="${padT + plotH / 2 + 5}" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a" font-family="Prompt, sans-serif">y</text>
+        ${dots}
+      </svg>`;
+    }
+
+    function buildDacTreeSVG(pts) {
+      const sorted = [...pts].sort((a, b) => a.x - b.x || a.y - b.y);
+      const maxDepth = Math.ceil(Math.log2(Math.max(sorted.length, 1)));
+
+      function buildNode(arr, depth, startIdx) {
+        const node = {
+          arr,
+          depth,
+          maxima: computeMaxima(arr),
+          startIdx,
+          endIdx: startIdx + arr.length - 1,
+          children: []
+        };
+        if (depth < maxDepth) {
+          if (arr.length > 1) {
+            const mid = Math.ceil(arr.length / 2);
+            const left = arr.slice(0, mid);
+            const right = arr.slice(mid);
+            node.children.push(buildNode(left, depth + 1, startIdx));
+            node.children.push(buildNode(right, depth + 1, startIdx + mid));
+          } else {
+            node.children.push(buildNode(arr, depth + 1, startIdx));
+          }
+        }
+        return node;
+      }
+
+      const root = buildNode(sorted, 0, 0);
+      const n = sorted.length;
+      const leafSpacing = 88;
+      const padX = 48;
+      const levelH = 82;
+      const padTop = 44;
+      const W = Math.max(760, padX * 2 + (n - 1) * leafSpacing);
+      const H = padTop + maxDepth * levelH + 46;
+
+      function assignPos(node) {
+        if (node.children.length === 0) {
+          node.x = padX + node.startIdx * (W - padX * 2) / Math.max(n - 1, 1);
+        } else {
+          node.children.forEach(assignPos);
+          node.x = node.children.reduce((acc, c) => acc + c.x, 0) / node.children.length;
+        }
+        node.y = padTop + node.depth * levelH;
+      }
+      assignPos(root);
+
+      let ruled = '';
+      for (let d = 0; d <= maxDepth; d++) {
+        const ly = padTop + d * levelH + 10;
+        ruled += `<line x1="12" y1="${ly}" x2="${W - 12}" y2="${ly}" stroke="#dbeafe" stroke-width="1" />`;
+      }
+
+      let edges = '';
+      let nodes = '';
+
+      function fmtPts(arr, braces) {
+        const s = arr.map(p => `(${p.x},${p.y})`).join(', ');
+        return braces ? `{${s}}` : s;
+      }
+
+      function renderNode(node) {
+        if (node.depth > treeMaxLevel) return;
+        const text = fmtPts(node.arr, node.depth === 0);
+        const maxText = fmtPts(node.maxima, false);
+        const isRoot = node.depth === 0;
+        const isLeaf = node.depth === maxDepth;
+
+        // Draw edges to children
+        if (node.depth < treeMaxLevel) {
+          node.children.forEach(child => {
+            const x1 = node.x + (node.children.length === 2 ? (child.x < node.x ? -16 : 16) : 0);
+            const y1 = node.y + 12;
+            const x2 = child.x;
+            const y2 = child.y - (showTreeAnswers && child.depth < maxDepth ? 34 : 18);
+            edges += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#2c44a8" stroke-width="1.8" stroke-linecap="round" />`;
+            renderNode(child);
+          });
+        }
+
+        // Red maxima label above node (skip redundant duplicate on very bottom leaf row just like the slide)
+        if (showTreeAnswers && !isLeaf) {
+          const redOffset = node.depth === 0 ? -24 : -22;
+          nodes += `<text x="${node.x.toFixed(1)}" y="${(node.y + redOffset).toFixed(1)}" text-anchor="middle" font-size="${isRoot ? 13.5 : 12}" font-weight="700" fill="#dc2626" font-family="JetBrains Mono, monospace">${maxText}</text>`;
+        }
+
+        const pillW = Math.max(46, text.length * (isRoot ? 7.6 : 6.7) + 12);
+        nodes += `<rect x="${(node.x - pillW / 2).toFixed(1)}" y="${(node.y - 13).toFixed(1)}" width="${pillW.toFixed(1)}" height="22" rx="6" fill="rgba(255,255,255,0.92)" />`;
+        nodes += `<text x="${node.x.toFixed(1)}" y="${(node.y + 3).toFixed(1)}" text-anchor="middle" font-size="${isRoot ? 13 : 11.8}" font-weight="${isRoot ? '700' : '600'}" fill="${isRoot ? '#1e293b' : '#1d4ed8'}" font-family="JetBrains Mono, monospace">${text}</text>`;
+      }
+      renderNode(root);
+
+      return {
+        svg: `<svg viewBox="0 0 ${W} ${H}" style="min-width:${Math.min(W, 740)}px" class="w-full h-auto bg-white rounded-xl border border-slate-200" role="img" aria-label="แผนภาพต้นไม้แบ่งและรวม Divide and Conquer สำหรับ Maxima Set">
+        ${ruled}
+        ${edges}
+        ${nodes}
+      </svg>`, maxDepth
+      };
+    }
+
+    function toggleMaximaVisual() { showMaximaVisual = !showMaximaVisual; renderMaxima(); }
+    function toggleShade() { showShade = !showShade; renderMaxima(); }
+    function togglePointLabels() { showPointLabels = !showPointLabels; renderMaxima(); }
+    function toggleTreeAns() { showTreeAnswers = !showTreeAnswers; renderMaxima(); }
+    function setTreeLevel(lv) { treeMaxLevel = lv; renderMaxima(); }
+
+    function escapeHtml(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+    function renderMath() {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false },
+            { left: '\\(', right: '\\)', display: false },
+            { left: '\\[', right: '\\]', display: true }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    function switchView(v) {
+      activeView = v;
+      ['maxima', 'normal', 'insane'].forEach(k => {
+        document.getElementById(`tab-${k}`).setAttribute('aria-selected', String(k === v));
+      });
+      document.getElementById('view-maxima').classList.toggle('hidden', v !== 'maxima');
+      document.getElementById('view-quiz').classList.toggle('hidden', v === 'maxima');
+      if (v === 'maxima') renderMaxima();
+      else renderQuiz(v);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function selectMaxima(id) { activeMaximaId = id; renderMaxima(); }
+    function pickAns(key, idx) { if (answers[key] !== undefined) return; answers[key] = idx; if (activeView === 'maxima') renderMaxima(); else renderQuiz(activeView); }
+    function saveSc(key, val) { scratch[key] = val; }
+
+    function resetCurrentMaxima() {
+      const m = MAXIMA_SETS.find(x => x.id === activeMaximaId);
+      if (m) m.steps.forEach((_, i) => { delete answers[`${m.id}_${i}`]; delete scratch[`${m.id}_${i}`]; });
+      renderMaxima();
+    }
+
+    function resetActiveQuiz() {
+      const list = activeView === 'normal' ? NORMAL_QS : INSANE_QS;
+      list.forEach(q => { delete answers[`q_${q.id}`]; delete scratch[`q_${q.id}`]; });
+      renderQuiz(activeView);
+    }
+
+    function scrollToQ(id) {
+      const el = document.getElementById(`qcard-${id}`);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function renderOptionButtons(key, opts, ansIdx) {
+      const LABELS = ['A', 'B', 'C', 'D'];
+      const uAns = answers[key];
+      const rev = uAns !== undefined;
+      return opts.map((optText, oIdx) => {
+        const sel = uAns === oIdx;
+        const cor = oIdx === ansIdx;
+        let wrap = 'bg-white border-slate-200 cursor-pointer';
+        let badge = 'bg-slate-100 text-slate-700 border-slate-200';
+        let tag = '';
+        if (rev) {
+          if (cor) { wrap = 'disabled bg-emerald-50 border-emerald-600 cursor-default'; badge = 'bg-emerald-700 text-white border-emerald-700'; tag = '<span class="ml-auto text-xs font-heading font-semibold text-emerald-800 shrink-0">ถูก ✓</span>'; }
+          else if (sel) { wrap = 'disabled bg-rose-50 border-rose-500 cursor-default'; badge = 'bg-rose-600 text-white border-rose-600'; tag = '<span class="ml-auto text-xs font-heading font-semibold text-rose-800 shrink-0">ที่เลือก ✕</span>'; }
+          else { wrap = 'disabled bg-slate-50/70 border-slate-200 opacity-65 cursor-default'; }
+        }
+        return `<button type="button" onclick="pickAns('${key}', ${oIdx})" class="option-card w-full text-left p-3 border flex items-center gap-3 ${wrap}" ${rev ? 'disabled' : ''}>
+          <span class="w-7 h-7 rounded-lg border font-heading font-bold text-xs flex items-center justify-center shrink-0 ${badge}">${LABELS[oIdx]}</span>
+          <span class="min-w-0 flex-1 break-words text-sm text-slate-800 leading-snug">${optText}</span>${tag}
+        </button>`;
+      }).join('');
+    }
+
+    function renderMaxima() {
+      document.getElementById('maxima-set-tabs').innerHTML = MAXIMA_SETS.map(m =>
+        `<button type="button" role="tab" aria-selected="${m.id === activeMaximaId}" onclick="selectMaxima('${m.id}')" class="cat-tab">${m.name}</button>`
+      ).join('');
+
+      const m = MAXIMA_SETS.find(x => x.id === activeMaximaId) || MAXIMA_SETS[0];
+      const LABELS = ['A', 'B', 'C', 'D'];
+      const done = m.steps.filter((_, i) => answers[`${m.id}_${i}`] !== undefined).length;
+      const ok = m.steps.filter((st, i) => answers[`${m.id}_${i}`] === st.ans).length;
+
+      document.getElementById('maxima-banner').innerHTML = `
+        <div class="rounded-2xl bg-emerald-950 text-emerald-50 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="text-xs font-mono text-amber-300 uppercase">เซตของจุดตั้งต้น · ${m.name}</div>
+            <div class="text-base sm:text-lg font-mono font-bold mt-0.5 break-all">${m.points}</div>
+          </div>
+          <div class="text-xs sm:text-sm font-heading bg-white/10 px-3.5 py-1.5 rounded-xl">
+            ไล่ไปแล้ว ${done} / ${m.steps.length} รอบ · ถูก ${ok} รอบ
+          </div>
+        </div>`;
+
+      const pts = parsePoints(m.points);
+      const maximaList = computeMaxima(pts);
+      const treeRes = buildDacTreeSVG(pts);
+      if (treeMaxLevel > treeRes.maxDepth && treeMaxLevel !== 99) treeMaxLevel = 99;
+
+      document.getElementById('maxima-visual').innerHTML = `
+        <div class="rounded-2xl bg-white border border-slate-200 p-3.5 sm:p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="text-sm font-bold font-heading text-slate-900">กราฟระนาบ X–Y &amp; วิธีทำแบบเส้นต้นไม้ Divide &amp; Conquer</div>
+            <p class="text-xs text-slate-500">ซ่อนไว้กันเห็นเฉลยก่อนทำ — กดเปิดเมื่อต้องการดูแนวกราฟและต้นไม้ของข้อใหญ่นี้</p>
+          </div>
+          <button type="button" onclick="toggleMaximaVisual()" class="px-3.5 py-2 rounded-xl text-xs font-heading font-semibold cursor-pointer border transition ${showMaximaVisual ? 'bg-slate-100 hover:bg-slate-200 text-slate-800 border-slate-300' : 'bg-emerald-800 hover:bg-emerald-900 text-white border-emerald-800'}">
+            ${showMaximaVisual ? 'ซ่อนกราฟ & ต้นไม้' : 'แสดงกราฟ & ต้นไม้เฉลย'}
+          </button>
+        </div>
+        ${showMaximaVisual ? `
+        <div class="space-y-4">
+          <!-- Coordinate Graph (Image 1 Style) -->
+          <div class="rounded-2xl bg-white border border-slate-200 p-4 flex flex-col gap-3 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="text-sm sm:text-base font-bold font-heading text-slate-900">กราฟระนาบ X–Y (แนวสไลด์)</h2>
+                <p class="text-xs text-slate-500">จุดสีแดง = maxima set (${maximaList.length} จุด) · สีเหลือง = ถูกครอบคลุม</p>
+              </div>
+              <div class="flex gap-1.5">
+                <button type="button" onclick="toggleShade()" class="px-2.5 py-1 rounded-lg text-[11px] font-heading font-semibold border cursor-pointer ${showShade ? 'bg-rose-50 text-rose-800 border-rose-200' : 'bg-slate-50 text-slate-600 border-slate-200'}">พื้นที่ครอบคลุม</button>
+                <button type="button" onclick="togglePointLabels()" class="px-2.5 py-1 rounded-lg text-[11px] font-heading font-semibold border cursor-pointer ${showPointLabels ? 'bg-cyan-50 text-cyan-800 border-cyan-200' : 'bg-slate-50 text-slate-600 border-slate-200'}">พิกัดจุด</button>
+              </div>
+            </div>
+            <div class="max-w-xl w-full mx-auto">
+              ${buildMaximaGraphSVG(pts)}
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 bg-slate-50 rounded-xl px-3 py-2 border border-slate-200">
+              <div class="flex items-center gap-3">
+                <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-rose-700 inline-block"></span>จุดสีแดง คือ maxima set</span>
+                <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-yellow-400 border border-yellow-700 inline-block"></span>ถูกครอบคลุม</span>
+              </div>
+              <span class="font-mono font-semibold text-rose-800">{${maximaList.map(p => `(${p.x},${p.y})`).join(', ')}}</span>
+            </div>
+          </div>
+
+          <!-- Divide & Conquer Tree with Lines (Image 2 Style - Full Width) -->
+          <div class="rounded-2xl bg-white border border-slate-200 p-4 flex flex-col gap-3 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="text-sm sm:text-base font-bold font-heading text-slate-900">วิธีทำแบบเส้นต้นไม้ (Divide &amp; Conquer Tree)</h2>
+                <p class="text-xs text-slate-500">สีน้ำเงิน = กลุ่มจุดที่แบ่งลงไป · <span class="text-red-600 font-semibold">สีแดงด้านบน = maxima set ที่รวมได้</span></p>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" onclick="toggleTreeAns()" class="px-2.5 py-1 rounded-lg text-[11px] font-heading font-semibold border cursor-pointer ${showTreeAnswers ? 'bg-red-50 text-red-700 border-red-200' : 'bg-slate-50 text-slate-600 border-slate-200'}">${showTreeAnswers ? 'ซ่อนคำตอบสีแดง' : 'แสดงคำตอบสีแดง'}</button>
+                <button type="button" onclick="setTreeLevel(${treeMaxLevel === 99 ? 1 : treeMaxLevel + 1 > treeRes.maxDepth ? 99 : treeMaxLevel + 1})" class="px-2.5 py-1 rounded-lg text-[11px] font-heading font-semibold bg-blue-50 text-blue-800 border border-blue-200 cursor-pointer">${treeMaxLevel === 99 ? 'ไล่ดูทีละชั้น' : 'เปิดชั้นถัดไป (' + (treeMaxLevel + 1) + '/' + treeRes.maxDepth + ')'}</button>
+                ${treeMaxLevel !== 99 ? `<button type="button" onclick="setTreeLevel(99)" class="px-2.5 py-1 rounded-lg text-[11px] font-heading font-semibold bg-slate-100 text-slate-700 border border-slate-200 cursor-pointer">แสดงทั้งหมด</button>` : ''}
+              </div>
+            </div>
+            <div class="overflow-x-auto pb-1">
+              ${treeRes.svg}
+            </div>
+          </div>
+        </div>` : ''}`;
+
+      document.getElementById('maxima-steps').innerHTML = m.steps.map((st, idx) => {
+        const key = `${m.id}_${idx}`;
+        const uAns = answers[key];
+        const rev = uAns !== undefined;
+        const isOk = uAns === st.ans;
+        const ring = rev ? (isOk ? 'border-emerald-400 ring-1 ring-emerald-100' : 'border-rose-400 ring-1 ring-rose-100') : '';
+        return `
+          <article class="q-card p-5 sm:p-6 ${ring}">
+            <div class="mb-2"><span class="px-2.5 py-0.5 rounded-lg bg-emerald-800 text-white font-mono font-bold text-xs">${st.tag}</span></div>
+            <div class="text-base font-medium text-slate-900 leading-relaxed">${st.q}</div>
+            <div class="mt-3"><textarea rows="2" oninput="saveSc('${key}', this.value)" placeholder="ทดแบ่ง L, G, M₁, M₂ หรือสแกนจากขวาไปซ้ายที่นี่..." class="w-full rounded-xl border border-slate-200 bg-[#fafaf7] px-3 py-2 text-xs sm:text-sm text-slate-800 focus:bg-white resize-y">${escapeHtml(scratch[key] || '')}</textarea></div>
+            <div class="mt-3 space-y-2">${renderOptionButtons(key, st.opts, st.ans)}</div>
+            ${rev ? `<div class="mt-3.5 space-y-2">
+              <div class="shortcut-box p-3.5 text-sm text-amber-950 leading-relaxed"><strong class="font-heading text-xs uppercase text-amber-900 block mb-0.5">วิธีคิดแบบลัด · ตอบ ${LABELS[st.ans]}</strong>${st.s}</div>
+              <div class="detail-box p-3.5 text-sm text-slate-700 leading-relaxed"><strong class="font-heading text-xs uppercase text-emerald-950 block mb-0.5">เฉลยละเอียด (ตามขั้นตอน DAC)</strong>${st.d}</div>
+            </div>` : ''}
+          </article>`;
+      }).join('');
+      renderMath();
+    }
+
+    function renderQuiz(mode) {
+      const list = mode === 'normal' ? NORMAL_QS : INSANE_QS;
+      const LABELS = ['A', 'B', 'C', 'D'];
+      const done = list.filter(q => answers[`q_${q.id}`] !== undefined).length;
+      const ok = list.filter(q => answers[`q_${q.id}`] === q.ans).length;
+      const pct = Math.round((done / list.length) * 100);
+
+      document.getElementById('quiz-hero').innerHTML = mode === 'normal'
+        ? `<div class="hero-panel"><p class="font-mono text-xs tracking-widest text-emerald-200 uppercase">NORMAL MODE · 40 FOUNDATION QUESTIONS</p><h1 class="mt-1 text-2xl sm:text-3xl font-bold font-heading">ข้อสอบระดับปกติ 40 ข้อ (ปูพื้นครบทุกหัวข้อ Week 3 Part 1 &amp; 2)</h1><p class="mt-1.5 text-sm text-emerald-100/90">ครอบคลุมหลักการ DAC, Count Duplicate, Quick Select, Karatsuba, Matrix DAC, Strassen และ Maxima Set</p></div>`
+        : `<div class="hero-panel"><p class="font-mono text-xs tracking-widest text-amber-300 uppercase">INSANE MODE · 50 HARD &amp; APPLIED QUESTIONS</p><h1 class="mt-1 text-2xl sm:text-3xl font-bold font-heading">ข้อสอบเพิ่มพลังระดับคิดยากบ้า ๆ 50 ข้อ (ข้อ 41–90)</h1><p class="mt-1.5 text-sm text-emerald-100/90">เน้นคำนวณมือจริง Karatsuba/Strassen/Quick Select/Maxima Set, กับดัก Edge Case, Recurrence ขั้นสูง และประยุกต์ DAC</p></div>`;
+
+      document.getElementById('quiz-bar').style.width = `${pct}%`;
+      document.getElementById('quiz-prog-text').textContent = `ทำแล้ว ${done} / ${list.length} ข้อ (ถูก ${ok})`;
+      document.getElementById('quiz-nav-title').textContent = mode === 'normal' ? 'แผนผังข้อปกติ (1–40)' : 'แผนผังข้อคิดยากบ้า ๆ (41–90)';
+
+      document.getElementById('quiz-nav-grid').innerHTML = list.map(q => {
+        const u = answers[`q_${q.id}`];
+        let cls = 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100';
+        if (u !== undefined) cls = u === q.ans ? 'bg-emerald-600 text-white border-emerald-600 font-semibold' : 'bg-rose-500 text-white border-rose-500 font-semibold';
+        return `<button type="button" onclick="scrollToQ(${q.id})" class="h-7 rounded-md border text-[11px] font-mono cursor-pointer ${cls}">${q.id}</button>`;
+      }).join('');
+
+      document.getElementById('quiz-list').innerHTML = list.map(q => {
+        const key = `q_${q.id}`;
+        const uAns = answers[key];
+        const rev = uAns !== undefined;
+        const isOk = uAns === q.ans;
+        const ring = rev ? (isOk ? 'border-emerald-400 ring-1 ring-emerald-100' : 'border-rose-400 ring-1 ring-rose-100') : '';
+        return `
+          <article id="qcard-${q.id}" class="q-card p-5 sm:p-6 ${ring}">
+            <div class="mb-2"><span class="px-2.5 py-0.5 rounded-lg ${mode === 'insane' ? 'bg-rose-800' : 'bg-emerald-800'} text-white font-mono font-bold text-xs">ข้อ ${q.id}</span></div>
+            <div class="text-base font-medium text-slate-900 leading-relaxed">${q.q}</div>
+            <div class="mt-3"><textarea rows="2" oninput="saveSc('${key}', this.value)" placeholder="ทดสมการหรือวิธีคิดของคุณที่นี่..." class="w-full rounded-xl border border-slate-200 bg-[#fafaf7] px-3 py-2 text-xs sm:text-sm text-slate-800 focus:bg-white resize-y">${escapeHtml(scratch[key] || '')}</textarea></div>
+            <div class="mt-3 space-y-2">${renderOptionButtons(key, q.opts, q.ans)}</div>
+            ${rev ? `<div class="mt-3.5 space-y-2">
+              <div class="shortcut-box p-3.5 text-sm text-amber-950 leading-relaxed"><strong class="font-heading text-xs uppercase text-amber-900 block mb-0.5">วิธีคิดแบบลัด · ตอบ ${LABELS[q.ans]}</strong>${q.s}</div>
+              <div class="detail-box p-3.5 text-sm text-slate-700 leading-relaxed"><strong class="font-heading text-xs uppercase text-emerald-950 block mb-0.5">เฉลยละเอียด</strong>${q.d}</div>
+            </div>` : ''}
+          </article>`;
+      }).join('');
+      renderMath();
+    }
+
+    window.addEventListener('DOMContentLoaded', renderMaxima);
+    window.addEventListener('load', renderMath);
+  </script>
+</body>
+
+</html>

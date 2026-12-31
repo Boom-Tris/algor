@@ -907,7 +907,7 @@
                   เลือกหัวข้อที่ต้องการแล้วอ่านต่อได้ทันที</p>
               </div>
               <div class="intro-count">
-                <strong>14</strong>
+                <strong>15</strong>
                 <span>หัวข้อเรียน<br>พร้อมตัวอย่างและตาราง</span>
               </div>
             </section>
@@ -932,6 +932,7 @@
                 <option value="quickselect">Quickselect · หาอันดับ</option>
                 <option value="matrix">Matrix multiplication</option>
                 <option value="maxima">Maxima Set · จุดเด่น</option>
+                <option value="code">Code · รวมโค้ดครบทุกเรื่อง</option>
                 <option value="pdf">สรุปจาก PDF</option>
               </select>
             </div>
@@ -1740,6 +1741,9 @@
                         <option value="bubble">Bubble Sort</option>
                         <option value="merge">Merge Sort</option>
                         <option value="quick">Quick Sort</option>
+                        <option value="heap">Heap Sort</option>
+                        <option value="shell">Shell Sort</option>
+                        <option value="counting">Counting Sort</option>
                         <option value="quickselect">Quickselect · หาอันดับกลาง</option>
                       </select>
                       <div id="sort-demo-bars"
@@ -1841,6 +1845,35 @@
                       <p class="mt-1 text-sm text-slate-600"><strong>จำสั้น ๆ:</strong> เฉลี่ย $\Theta(n)$; แย่ที่สุด
                         $T(n)=T(n-1)+\Theta(n)=\Theta(n^2)$</p>
                     </article>
+                    <article class="rounded-xl border border-slate-200 p-4">
+                      <h4 class="font-semibold text-slate-900">Shell Sort</h4>
+                      <p class="mt-2 text-sm leading-relaxed text-slate-600"><strong>วิธีทำ:</strong> ทำ Insertion Sort
+                        แบบเว้นระยะ <code>gap</code> แล้วลด <code>gap</code> ลงทีละครึ่งจนเหลือ 1</p>
+                      <p class="mt-2 text-sm text-slate-600"><strong>Base:</strong> $gap = 0$ หรือ $n\le1$</p>
+                      <p class="mt-1 text-sm text-slate-600"><strong>T(n):</strong> ขึ้นกับลำดับ gap; แบบ
+                        $n/2^k$ แย่สุด $O(n^2)$, เกือบเรียง $O(n\log n)$</p>
+                      <p class="mt-1 text-sm text-slate-600"><strong>จำสั้น ๆ:</strong> ในที่เดิม $\Theta(1)$ แต่
+                        <strong>ไม่ Stable</strong></p>
+                    </article>
+                    <article class="rounded-xl border border-slate-200 p-4">
+                      <h4 class="font-semibold text-slate-900">Counting Sort <span
+                          class="text-xs font-medium text-slate-500">(ไม่ใช้การเปรียบเทียบ)</span></h4>
+                      <p class="mt-2 text-sm leading-relaxed text-slate-600"><strong>วิธีทำ:</strong> นับความถี่แต่ละค่าลง
+                        <code>count</code> → ทำ prefix sum → วางลง <code>output</code> จากหลังมาหน้า</p>
+                      <p class="mt-2 text-sm text-slate-600"><strong>T(n):</strong> ทุกกรณี $\Theta(n+k)$ เมื่อ $k$
+                        คือช่วงค่าข้อมูล</p>
+                      <p class="mt-1 text-sm text-slate-600"><strong>จำสั้น ๆ:</strong> เร็วมากเมื่อ $k = O(n)$;
+                        ใช้พื้นที่เสริม $\Theta(n+k)$ และ <strong>Stable</strong></p>
+                    </article>
+                    <article class="rounded-xl border border-slate-200 p-4">
+                      <h4 class="font-semibold text-slate-900">Heap Sort</h4>
+                      <p class="mt-2 text-sm leading-relaxed text-slate-600"><strong>วิธีทำ:</strong> สร้าง Max-Heap
+                        แล้วย้ายค่าราก (มากสุด) ไปท้ายอาร์เรย์ จากนั้น <code>heapify</code> ซ้ำ</p>
+                      <p class="mt-2 text-sm text-slate-600"><strong>T(n):</strong> สร้าง heap $O(n)$ + ดึงออก
+                        $n$ ครั้ง $= \Theta(n\log n)$</p>
+                      <p class="mt-1 text-sm text-slate-600"><strong>จำสั้น ๆ:</strong> ทุกกรณี $\Theta(n\log n)$,
+                        พื้นที่เสริม $\Theta(1)$, <strong>ไม่ Stable</strong></p>
+                    </article>
                   </div>
                 </section>
                 <section class="mt-6" aria-labelledby="sorting-comparison-title">
@@ -1908,6 +1941,35 @@
                           <td class="p-2.5">Θ(n²)</td>
                           <td class="p-2.5">Θ(log n) avg; Θ(n) worst</td>
                           <td class="p-2.5">ไม่</td>
+                        </tr>
+                        <tr>
+                          <th scope="row" class="p-2.5 font-semibold">Heap</th>
+                          <td class="p-2.5">size ≤ 1</td>
+                          <td class="p-2.5">Θ(n log n)</td>
+                          <td class="p-2.5">Θ(n log n)</td>
+                          <td class="p-2.5">Θ(n log n)</td>
+                          <td class="p-2.5">Θ(1)</td>
+                          <td class="p-2.5">ไม่</td>
+                        </tr>
+                        <tr>
+                          <th scope="row" class="p-2.5 font-semibold">Shell <span
+                              class="font-normal text-slate-500">(gap = n/2ᵏ)</span></th>
+                          <td class="p-2.5">gap = 0</td>
+                          <td class="p-2.5">Θ(n log n)</td>
+                          <td class="p-2.5">~O(n¹·³–n¹·⁵)</td>
+                          <td class="p-2.5">O(n²)</td>
+                          <td class="p-2.5">Θ(1)</td>
+                          <td class="p-2.5">ไม่</td>
+                        </tr>
+                        <tr>
+                          <th scope="row" class="p-2.5 font-semibold">Counting <span
+                              class="font-normal text-slate-500">(ช่วงค่า k)</span></th>
+                          <td class="p-2.5">ไม่เปรียบเทียบ</td>
+                          <td class="p-2.5">Θ(n + k)</td>
+                          <td class="p-2.5">Θ(n + k)</td>
+                          <td class="p-2.5">Θ(n + k)</td>
+                          <td class="p-2.5">Θ(n + k)</td>
+                          <td class="p-2.5">ใช่</td>
                         </tr>
                         <tr>
                           <th scope="row" class="p-2.5 font-semibold">Quickselect <span
@@ -2282,6 +2344,66 @@
                   <p class="text-xs font-bold uppercase tracking-wide text-emerald-800">Strassen · ใช้ผลคูณบล็อก 7 ค่า</p>
                   <h4 class="mt-1 text-lg font-bold text-slate-900">สูตร M₁–M₇ และการประกอบ C</h4>
                   <p class="mt-2 text-sm">กำหนด A₁₁=a, A₁₂=b, A₂₁=c, A₂₂=d และ B₁₁=e, B₁₂=f, B₂₁=g, B₂₂=h. แต่ละ M เป็นการคูณเมทริกซ์ขนาด n/2.</p>
+                  <figure class="mt-4 rounded-xl border border-slate-200 bg-slate-50/60 p-4">
+                    <div class="grid items-center gap-4 lg:grid-cols-[minmax(0,1fr)_auto]">
+                      <div class="overflow-x-auto">
+                        <svg viewBox="0 0 640 220" class="w-full h-auto max-w-[640px] mx-auto" role="img" aria-label="แผนภาพการแบ่งเมทริกซ์ A และ B ขนาด 4×4 ออกเป็นบล็อกย่อย 2×2 สำหรับ Strassen Algorithm">
+                          <!-- Matrix A -->
+                          <text x="16" y="118" font-size="22" font-weight="600" fill="#0f172a" font-family="Prompt, sans-serif">A =</text>
+                          <text x="116" y="28" text-anchor="middle" font-size="16" font-weight="600" fill="#0f172a">A₁₁</text>
+                          <text x="220" y="28" text-anchor="middle" font-size="16" font-weight="600" fill="#0f172a">A₁₂</text>
+                          <text x="116" y="206" text-anchor="middle" font-size="16" font-weight="600" fill="#0f172a">A₂₁</text>
+                          <text x="220" y="206" text-anchor="middle" font-size="16" font-weight="600" fill="#0f172a">A₂₂</text>
+                          <!-- Left & right brackets for A -->
+                          <path d="M 74 34 L 62 34 L 62 186 L 74 186" fill="none" stroke="#0f172a" stroke-width="2.4" />
+                          <path d="M 262 34 L 274 34 L 274 186 L 262 186" fill="none" stroke="#0f172a" stroke-width="2.4" />
+                          <!-- Quadrant cross lines for A -->
+                          <line x1="72" y1="110" x2="264" y2="110" stroke="#334155" stroke-width="1.4" />
+                          <line x1="168" y1="42" x2="168" y2="178" stroke="#334155" stroke-width="1.4" />
+                          <!-- Subtle quadrant highlights for A -->
+                          <rect x="72" y="42" width="96" height="68" fill="#dbeafe" fill-opacity="0.28" />
+                          <rect x="168" y="42" width="96" height="68" fill="#fef3c7" fill-opacity="0.28" />
+                          <rect x="72" y="110" width="96" height="68" fill="#dcfce7" fill-opacity="0.28" />
+                          <rect x="168" y="110" width="96" height="68" fill="#fce7f3" fill-opacity="0.28" />
+                          <!-- Elements of A -->
+                          <g font-size="14" fill="#1e293b" text-anchor="middle" font-family="JetBrains Mono, monospace">
+                            <text x="96" y="68">a₁₁</text><text x="142" y="68">a₁₂</text><text x="194" y="68">a₁₃</text><text x="240" y="68">a₁₄</text>
+                            <text x="96" y="96">a₂₁</text><text x="142" y="96">a₂₂</text><text x="194" y="96">a₂₃</text><text x="240" y="96">a₂₄</text>
+                            <text x="96" y="136">a₃₁</text><text x="142" y="136">a₃₂</text><text x="194" y="136">a₃₃</text><text x="240" y="136">a₃₄</text>
+                            <text x="96" y="164">a₄₁</text><text x="142" y="164">a₄₂</text><text x="194" y="164">a₄₃</text><text x="240" y="164">a₄₄</text>
+                          </g>
+
+                          <!-- Matrix B -->
+                          <text x="336" y="118" font-size="22" font-weight="600" fill="#0f172a" font-family="Prompt, sans-serif">B =</text>
+                          <text x="436" y="28" text-anchor="middle" font-size="16" font-weight="600" fill="#0f172a">B₁₁</text>
+                          <text x="540" y="28" text-anchor="middle" font-size="16" font-weight="600" fill="#0f172a">B₁₂</text>
+                          <text x="436" y="206" text-anchor="middle" font-size="16" font-weight="600" fill="#0f172a">B₂₁</text>
+                          <text x="540" y="206" text-anchor="middle" font-size="16" font-weight="600" fill="#0f172a">B₂₂</text>
+                          <!-- Left & right brackets for B -->
+                          <path d="M 394 34 L 382 34 L 382 186 L 394 186" fill="none" stroke="#0f172a" stroke-width="2.4" />
+                          <path d="M 582 34 L 594 34 L 594 186 L 582 186" fill="none" stroke="#0f172a" stroke-width="2.4" />
+                          <!-- Quadrant cross lines for B -->
+                          <line x1="392" y1="110" x2="584" y2="110" stroke="#334155" stroke-width="1.4" />
+                          <line x1="488" y1="42" x2="488" y2="178" stroke="#334155" stroke-width="1.4" />
+                          <!-- Subtle quadrant highlights for B -->
+                          <rect x="392" y="42" width="96" height="68" fill="#dbeafe" fill-opacity="0.28" />
+                          <rect x="488" y="42" width="96" height="68" fill="#fef3c7" fill-opacity="0.28" />
+                          <rect x="392" y="110" width="96" height="68" fill="#dcfce7" fill-opacity="0.28" />
+                          <rect x="488" y="110" width="96" height="68" fill="#fce7f3" fill-opacity="0.28" />
+                          <!-- Elements of B -->
+                          <g font-size="14" fill="#1e293b" text-anchor="middle" font-family="JetBrains Mono, monospace">
+                            <text x="416" y="68">b₁₁</text><text x="462" y="68">b₁₂</text><text x="514" y="68">b₁₃</text><text x="560" y="68">b₁₄</text>
+                            <text x="416" y="96">b₂₁</text><text x="462" y="96">b₂₂</text><text x="514" y="96">b₂₃</text><text x="560" y="96">b₂₄</text>
+                            <text x="416" y="136">b₃₁</text><text x="462" y="136">b₃₂</text><text x="514" y="136">b₃₃</text><text x="560" y="136">b₃₄</text>
+                            <text x="416" y="164">b₄₁</text><text x="462" y="164">b₄₂</text><text x="514" y="164">b₄₃</text><text x="560" y="164">b₄₄</text>
+                          </g>
+                        </svg>
+                      </div>
+                      <figcaption class="max-w-[230px] rounded-xl border border-slate-200 bg-white p-3.5 text-sm leading-relaxed text-slate-700">
+                        ลดปัญหาการรวมคำตอบซึ่งต้องมีการคูณทั้งหมด <strong class="text-rose-700 text-base">8</strong> ครั้ง โดยนำเสนอการรวมคำตอบแบบใหม่ (เหลือ <strong class="text-emerald-800 text-base">7</strong> ครั้ง: M₁–M₇)
+                      </figcaption>
+                    </div>
+                  </figure>
                   <div class="mt-3 grid gap-2 sm:grid-cols-2">
                     <p class="rounded-lg border border-slate-200 bg-slate-50 p-3 text-sm"><strong>M₁</strong> = (A₁₁ + A₂₂)(B₁₁ + B₂₂)</p>
                     <p class="rounded-lg border border-slate-200 bg-slate-50 p-3 text-sm"><strong>M₂</strong> = (A₂₁ + A₂₂)B₁₁</p>
@@ -2329,6 +2451,25 @@
                   <p class="text-xs font-bold uppercase tracking-wide text-emerald-800">จุดที่ไม่มีจุดอื่นครอบงำ</p>
                   <h3 class="mt-1 text-xl font-bold text-slate-900">Finding Maxima Set ในระนาบ (x,y)</h3>
                   <p class="mt-2 text-sm">q ครอบงำ p เมื่อ $q_x\ge p_x$ และ $q_y\ge p_y$ และมีอย่างน้อยหนึ่งแกนที่มากกว่าแบบเคร่งครัด จุดที่ไม่มี q เช่นนี้คือ maxima</p>
+                </section>
+                <section class="rounded-xl border border-slate-200 bg-white p-4 space-y-3">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <h4 class="font-bold text-slate-900">กราฟระนาบ X–Y &amp; ต้นไม้ Divide and Conquer แบบมีเส้น</h4>
+                      <p class="text-xs text-slate-500">ชุดตัวอย่าง S = {(1,4), (2,6), (3,1), (4,5), (5,7), (6,9), (7,2), (8,6), (9,3)}</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                      <button type="button" onclick="toggleGuideMaximaVisual()" id="guide-maxima-toggle"
+                        class="min-h-9 rounded-lg border border-emerald-700 bg-emerald-800 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-emerald-950">
+                        แสดงกราฟ &amp; ต้นไม้
+                      </button>
+                      <a href="Divide_and_Conquer.html"
+                        class="min-h-9 inline-flex items-center rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 transition hover:bg-slate-100">
+                        ไปฝึก 5 ข้อใหญ่ →
+                      </a>
+                    </div>
+                  </div>
+                  <div id="guide-maxima-visual" class="hidden space-y-4"></div>
                 </section>
                 <section class="grid gap-3 md:grid-cols-2">
                   <article class="rounded-xl border border-slate-200 bg-white p-4">
@@ -2391,6 +2532,19 @@
                     </article>
                   </div>
                 </section>
+              </div>
+
+              <div id="sorting-guide-code" class="hidden mx-auto max-w-6xl space-y-5" role="region" aria-label="Code รวมโค้ดครบทุกเรื่อง">
+                <section class="rounded-xl border border-emerald-200 bg-emerald-50 p-4 sm:p-5">
+                  <p class="text-xs font-bold uppercase tracking-wide text-emerald-800">CODE LIBRARY · 16 ALGORITHMS</p>
+                  <h3 class="mt-1 text-xl font-bold text-slate-900 sm:text-2xl">รวมโค้ด C++ ครบทุกเรื่อง พร้อมคำอธิบายละเอียด, สมการ T(n) และ Big-O</h3>
+                  <p class="mt-1.5 text-sm text-slate-700">เลือกดูแยกตามหมวด <strong>Sorting</strong>, <strong>Search</strong> และ <strong>Divide &amp; Conquer</strong> (รวม Karatsuba, Strassen, Quickselect, Maxima Set และ Fast Power) พร้อมปุ่มคัดลอกโค้ดและจุดพลาดบ่อย</p>
+                </section>
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                  <div id="code-lib-tabs" class="flex flex-wrap gap-2" role="tablist" aria-label="กรองหมวดโค้ด"></div>
+                  <span id="code-lib-count" class="text-xs font-semibold text-slate-600"></span>
+                </div>
+                <div id="code-lib-grid" class="space-y-4"></div>
               </div>
 
               <div id="sorting-guide-pdf" class="hidden mx-auto max-w-6xl" role="region" aria-label="สรุปจาก PDF">
@@ -4018,6 +4172,79 @@
           ['ส่วนสีเขียว', 'pivot ที่วางตำแหน่งแล้ว', 'emerald']
         ]
       },
+      heap: {
+        name: 'Heap Sort · Max-Heap',
+        lines: [
+          'void heapify(int size, int i) {',
+          '    int largest = i, l = 2*i + 1, r = 2*i + 2;',
+          '    if (l < size && a[l] > a[largest]) largest = l;',
+          '    if (r < size && a[r] > a[largest]) largest = r;',
+          '    if (largest != i) {',
+          '        swap(a[i], a[largest]);',
+          '        heapify(size, largest);',
+          '    }',
+          '}',
+          'for (int i = n/2 - 1; i >= 0; --i) heapify(n, i);',
+          'for (int end = n - 1; end > 0; --end) {',
+          '    swap(a[0], a[end]);',
+          '    heapify(end, 0);',
+          '}'
+        ],
+        legend: [
+          ['i / largest', 'โหนดพ่อและตำแหน่งค่ามากสุดที่พบ', 'amber'],
+          ['l / r', 'ลูกซ้ายและลูกขวาใน heap', 'sky'],
+          ['end', 'ขอบเขตท้ายของ heap ที่กำลังย้ายไปวาง', 'rose'],
+          ['ส่วนสีเขียว', 'ค่าท้ายอาร์เรย์ที่เรียงเข้าที่แล้ว', 'emerald']
+        ]
+      },
+      shell: {
+        name: 'Shell Sort · gap = n/2',
+        lines: [
+          'for (int gap = n / 2; gap > 0; gap /= 2) {',
+          '    for (int i = gap; i < n; ++i) {',
+          '        int temp = a[i];',
+          '        int j = i;',
+          '        while (j >= gap && a[j - gap] > temp) {',
+          '            a[j] = a[j - gap];',
+          '            j -= gap;',
+          '        }',
+          '        a[j] = temp;',
+          '    }',
+          '}'
+        ],
+        legend: [
+          ['gap', 'ระยะห่างระหว่างคู่ที่เทียบ', 'teal'],
+          ['i', 'ตำแหน่งค่าที่หยิบมาแทรก', 'amber'],
+          ['j', 'ตำแหน่งที่กำลังเทียบ/เลื่อนถอยหลัง', 'sky'],
+          ['temp', 'ค่าที่พักไว้เพื่อแทรก', 'rose'],
+          ['ส่วนสีเขียว', 'เรียงเสร็จสมบูรณ์แล้ว', 'emerald']
+        ]
+      },
+      counting: {
+        name: 'Counting Sort · stable',
+        lines: [
+          'int k = *max_element(a.begin(), a.end());',
+          'vector<int> count(k + 1, 0), output(n);',
+          'for (int i = 0; i < n; ++i) {',
+          '    count[a[i]]++;',
+          '}',
+          'for (int v = 1; v <= k; ++v) {',
+          '    count[v] += count[v - 1];',
+          '}',
+          'for (int i = n - 1; i >= 0; --i) {',
+          '    int pos = --count[a[i]];',
+          '    output[pos] = a[i];',
+          '}',
+          'a = output;'
+        ],
+        legend: [
+          ['i', 'ตำแหน่งที่กำลังอ่านจากอาร์เรย์เดิม', 'amber'],
+          ['pos', 'ตำแหน่งปลายทางใน output', 'sky'],
+          ['count', 'ตารางนับความถี่ / prefix sum', 'teal'],
+          ['output', 'อาร์เรย์ผลลัพธ์ที่จัดเรียงแล้ว', 'rose'],
+          ['ส่วนสีเขียว', 'เขียนผลลัพธ์กลับครบแล้ว', 'emerald']
+        ]
+      },
       quickselect: {
         name: 'Quickselect · Lomuto partition',
         lines: [
@@ -4081,7 +4308,7 @@
     }
 
     function selectSortingGuideSection(sectionName) {
-      const sections = ['summary', 'divide', 'subtract', 'summation', 'exceptions', 'loop', 'sort', 'search', 'dac', 'karatsuba', 'quickselect', 'matrix', 'maxima', 'pdf'];
+      const sections = ['summary', 'divide', 'subtract', 'summation', 'exceptions', 'loop', 'sort', 'search', 'dac', 'karatsuba', 'quickselect', 'matrix', 'maxima', 'code', 'pdf'];
       if (!sections.includes(sectionName)) return;
 
       document.getElementById('sorting-guide-select').value = sectionName;
@@ -4096,6 +4323,7 @@
       document.getElementById('sorting-guide-content').scrollTop = 0;
       if (sectionName === 'sort') resetSortAnimation();
       else pauseSortAnimation();
+      if (sectionName === 'code') renderCodeLibrary();
       renderMath();
       if (sectionName === 'karatsuba') replayKaratsubaAnimation();
     }
@@ -4657,6 +4885,161 @@
         };
         if (algorithm === 'quick') quickSort(0, values.length - 1);
         else quickSelect(0, values.length - 1);
+      } else if (algorithm === 'heap') {
+        const heapify = (size, root, sortedTail) => {
+          let largest = root;
+          const left = 2 * root + 1;
+          const right = 2 * root + 2;
+          addFrame(
+            sortedTail,
+            `heapify(size=${size}, i=${root}): เช็กลูกซ้าย ${left < size ? left : '-'} และขวา ${right < size ? right : '-'}`,
+            1,
+            [
+              variable('i', root, 'amber', root),
+              ...(left < size ? [variable('l', left, 'sky', left)] : []),
+              ...(right < size ? [variable('r', right, 'sky', right)] : []),
+              variable('largest', largest, 'rose', largest)
+            ]
+          );
+          if (left < size && values[left] > values[largest]) {
+            largest = left;
+            addFrame(
+              sortedTail,
+              `a[${left}] = ${values[left]} > a[${root}] → อัปเดต largest = ${left}`,
+              2,
+              [variable('i', root, 'amber', root), variable('largest', largest, 'rose', largest)]
+            );
+          }
+          if (right < size && values[right] > values[largest]) {
+            largest = right;
+            addFrame(
+              sortedTail,
+              `a[${right}] = ${values[right]} ใหญ่สุด → อัปเดต largest = ${right}`,
+              3,
+              [variable('i', root, 'amber', root), variable('largest', largest, 'rose', largest)]
+            );
+          }
+          if (largest !== root) {
+            [values[root], values[largest]] = [values[largest], values[root]];
+            addFrame(
+              sortedTail,
+              `สลับ a[${root}] ↔ a[${largest}] แล้วไล่ heapify ลงที่ ${largest}`,
+              5,
+              [variable('i', root, 'amber', root), variable('largest', largest, 'rose', largest)]
+            );
+            heapify(size, largest, sortedTail);
+          }
+        };
+        for (let i = Math.floor(values.length / 2) - 1; i >= 0; i -= 1) {
+          addFrame([], `สร้าง Max-Heap: เรียก heapify(n=${values.length}, i=${i})`, 9, [variable('i', i, 'amber', i)]);
+          heapify(values.length, i, []);
+        }
+        for (let end = values.length - 1; end > 0; end -= 1) {
+          [values[0], values[end]] = [values[end], values[0]];
+          const tail = range(end, values.length);
+          addFrame(
+            tail,
+            `ดึงค่ามากสุด a[0] (เดิม) มาสลับเก็บที่ท้าย end = ${end}`,
+            11,
+            [variable('end', end, 'rose', end), variable('i', 0, 'amber', 0)]
+          );
+          heapify(end, 0, tail);
+        }
+        addFrame(allIndices(), `เรียงเสร็จแล้ว: [${values.join(', ')}]`, 13);
+      } else if (algorithm === 'shell') {
+        for (let gap = Math.floor(values.length / 2); gap > 0; gap = Math.floor(gap / 2)) {
+          addFrame(
+            [],
+            `เริ่มรอบใหม่ด้วย gap = ${gap}`,
+            0,
+            [variable('gap', gap, 'teal')]
+          );
+          for (let i = gap; i < values.length; i += 1) {
+            const temp = values[i];
+            let j = i;
+            addFrame(
+              [],
+              `พัก temp = a[${i}] = ${temp} (gap = ${gap})`,
+              2,
+              [variable('gap', gap, 'teal'), variable('i', i, 'amber', i), variable('temp', temp, 'rose', undefined, 'ค่าที่พักไว้')]
+            );
+            while (j >= gap && values[j - gap] > temp) {
+              addFrame(
+                [],
+                `เทียบ a[${j - gap}] = ${values[j - gap]} > temp = ${temp} → เลื่อนไปขวา ${gap} ช่อง`,
+                4,
+                [variable('gap', gap, 'teal'), variable('i', i, 'amber', i), variable('j', j - gap, 'sky', j - gap), variable('temp', temp, 'rose')]
+              );
+              values[j] = values[j - gap];
+              j -= gap;
+              addFrame(
+                [],
+                `เลื่อนค่าไปวางที่ index ${j + gap} แล้วถอย j เป็น ${j}`,
+                5,
+                [variable('gap', gap, 'teal'), variable('i', i, 'amber', i), variable('j', j, 'sky', j >= 0 ? j : undefined), variable('temp', temp, 'rose')]
+              );
+            }
+            values[j] = temp;
+            addFrame(
+              [],
+              `วาง temp = ${temp} ลงที่ index ${j}`,
+              8,
+              [variable('gap', gap, 'teal'), variable('i', i, 'amber', i), variable('j', j, 'sky', j), variable('temp', temp, 'rose', j)]
+            );
+          }
+        }
+        addFrame(allIndices(), `เรียงเสร็จแล้ว: [${values.join(', ')}]`, 10);
+      } else if (algorithm === 'counting') {
+        const k = Math.max(...values);
+        const count = Array(k + 1).fill(0);
+        const output = Array(values.length).fill('-');
+        addFrame(
+          [],
+          `หาค่าสูงสุด k = ${k} และสร้างตาราง count ขนาด ${k + 1}`,
+          1,
+          [variable('k', k, 'teal'), variable('count', `[${count.join(', ')}]`, 'teal')]
+        );
+        for (let i = 0; i < values.length; i += 1) {
+          count[values[i]] += 1;
+          addFrame(
+            [],
+            `นับ a[${i}] = ${values[i]} → count[${values[i]}] = ${count[values[i]]}`,
+            3,
+            [variable('i', i, 'amber', i), variable('count', `[${count.join(', ')}]`, 'teal')]
+          );
+        }
+        for (let v = 1; v <= k; v += 1) {
+          count[v] += count[v - 1];
+          addFrame(
+            [],
+            `ทำ prefix sum: count[${v}] += count[${v - 1}] → ${count[v]}`,
+            6,
+            [variable('v', v, 'sky'), variable('count', `[${count.join(', ')}]`, 'teal')]
+          );
+        }
+        for (let i = values.length - 1; i >= 0; i -= 1) {
+          const val = values[i];
+          count[val] -= 1;
+          const pos = count[val];
+          output[pos] = val;
+          addFrame(
+            [],
+            `อ่านจากหลัง a[${i}] = ${val} → วางที่ output[${pos}]`,
+            10,
+            [
+              variable('i', i, 'amber', i),
+              variable('pos', pos, 'sky', pos),
+              variable('count', `[${count.join(', ')}]`, 'teal'),
+              variable('output', `[${output.join(', ')}]`, 'rose')
+            ]
+          );
+        }
+        for (let i = 0; i < values.length; i += 1) {
+          values[i] = output[i];
+        }
+        addFrame(allIndices(), `คัดลอก output กลับ a เรียงเสร็จแล้ว: [${values.join(', ')}]`, 12, [
+          variable('output', `[${output.join(', ')}]`, 'emerald')
+        ]);
       }
 
       if (algorithm === 'quickselect') {
@@ -4667,7 +5050,7 @@
           15,
           [variable('k', middle, 'teal', middle), variable('a[k]', values[middle], 'rose', middle)]
         );
-      } else if (algorithm !== 'insertion' && algorithm !== 'selection' && algorithm !== 'bubble' && algorithm !== 'merge') {
+      } else if (algorithm !== 'insertion' && algorithm !== 'selection' && algorithm !== 'bubble' && algorithm !== 'merge' && algorithm !== 'heap' && algorithm !== 'shell' && algorithm !== 'counting') {
         addFrame(allIndices(), `เรียงเสร็จแล้ว: [${values.join(', ')}]`, 13);
       }
       return frames;
@@ -4687,7 +5070,7 @@
         emerald: { bar: 'bg-emerald-700', chip: 'bg-emerald-100 text-emerald-950 ring-emerald-200', dot: 'bg-emerald-700' },
         slate: { bar: 'bg-slate-400', chip: 'bg-slate-100 text-slate-800 ring-slate-200', dot: 'bg-slate-400' }
       };
-      const markerPriority = { pivot: 6, key: 6, minIdx: 5, k: 4, 'j + 1': 3, j: 3, i: 2 };
+      const markerPriority = { pivot: 6, key: 6, temp: 6, minIdx: 5, largest: 5, k: 4, pos: 4, 'j + 1': 3, j: 3, l: 3, r: 3, end: 3, i: 2 };
       const maxValue = Math.max(...frame.values);
       bars.innerHTML = frame.values.map((value, index) => {
         const markers = frame.variables.filter(item => item.index === index);
@@ -5516,6 +5899,24 @@
         action: 'เริ่มทำข้อสอบ'
       },
       {
+        href: 'Divide_and_Conquer.html',
+        type: 'practice',
+        kind: 'ชุดฝึก',
+        badge: '95',
+        title: 'Divide & Conquer · 90 ข้อ + 5 ข้อใหญ่ Maxima Set',
+        description: 'ครบทั้ง Count Dup, Quick Select, Karatsuba, Strassen และ Maxima Set ไล่ทีละรอบ พร้อมกราฟระนาบ X–Y และต้นไม้ DAC',
+        action: 'เริ่มทำข้อสอบ'
+      },
+      {
+        href: 'Quicksort.html',
+        type: 'practice',
+        kind: 'ชุดฝึก',
+        badge: '18',
+        title: 'Quicksort แบบสลับฝั่งซ้าย–ขวา (Hole-Filling Partition)',
+        description: 'ฝึกไล่รอบสลับฝั่ง ขวาหา < Pivot → ซ้ายหา > Pivot จนชนกัน ครบทั้ง Pivot ตัวหน้าและตัวกลาง',
+        action: 'เริ่มทำข้อสอบ'
+      },
+      {
         href: 'Sorting & Searching 75.html',
         type: 'practice',
         kind: 'ชุดฝึก',
@@ -5525,6 +5926,953 @@
         action: 'เริ่มทำข้อสอบ'
       }
     ];
+
+    const DEFAULT_MAXIMA_ANIM_PTS = [
+      { x: 1, y: 4 }, { x: 2, y: 6 }, { x: 3, y: 1 },
+      { x: 4, y: 5 }, { x: 5, y: 7 }, { x: 6, y: 9 },
+      { x: 7, y: 2 }, { x: 8, y: 6 }, { x: 9, y: 3 }
+    ];
+    let MAXIMA_ANIM_PTS = DEFAULT_MAXIMA_ANIM_PTS.map(p => ({ ...p }));
+    let showMaximaCustomInput = false;
+    let maximaCustomError = '';
+    let maximaAnimStep = 0;
+    let maximaAnimTimer = null;
+
+    function calcMaximaPts(arr) {
+      const s = [...arr].sort((a, b) => a.x - b.x || a.y - b.y);
+      let my = -Infinity;
+      const out = [];
+      for (let i = s.length - 1; i >= 0; i -= 1) {
+        if (s[i].y > my) {
+          my = s[i].y;
+          out.push(s[i]);
+        }
+      }
+      return out.reverse();
+    }
+
+    function buildMaximaTreeData(pts) {
+      const sorted = [...pts].sort((a, b) => a.x - b.x || a.y - b.y);
+      const maxDepth = Math.max(1, Math.ceil(Math.log2(sorted.length)));
+      const levelCounts = {};
+      const byDepth = Array.from({ length: maxDepth + 1 }, () => []);
+      const build = (arr, depth, startIdx) => {
+        levelCounts[depth] = levelCounts[depth] || 0;
+        const id = `${depth}_${levelCounts[depth]++}`;
+        const node = { id, arr, depth, maxima: calcMaximaPts(arr), startIdx, children: [] };
+        byDepth[depth].push(node);
+        if (depth < maxDepth) {
+          if (arr.length > 1) {
+            const mid = Math.ceil(arr.length / 2);
+            node.children.push(build(arr.slice(0, mid), depth + 1, startIdx));
+            node.children.push(build(arr.slice(mid), depth + 1, startIdx + mid));
+          } else {
+            node.children.push(build(arr, depth + 1, startIdx));
+          }
+        }
+        return node;
+      };
+      const root = build(sorted, 0, 0);
+      return { sorted, root, maxDepth, byDepth };
+    }
+
+    function buildMaximaAnimFrames(pts) {
+      const { sorted, maxDepth, byDepth } = buildMaximaTreeData(pts);
+      const fmt = (arr, br) => {
+        const s = arr.map(p => `(${p.x},${p.y})`).join(', ');
+        return br ? `{${s}}` : s;
+      };
+      const frames = [{
+        phase: 'เริ่มต้น',
+        badge: 'bg-slate-700 text-white',
+        title: 'เรียงจุดทั้งหมดตามค่า x จากน้อยไปมาก',
+        desc: `ชุดข้อมูล S มี ${sorted.length} จุด: ${fmt(sorted, true)} พร้อมเริ่มแบ่งครึ่งแบบ Divide and Conquer`,
+        treeDepth: 0,
+        revealedRedIds: [],
+        activeNodeIds: ['0_0'],
+        splitLines: [],
+        cutoff: null,
+        maximaKeys: [],
+        eliminatedKeys: []
+      }];
+
+      // Divide phases
+      for (let d = 1; d < maxDepth; d += 1) {
+        const nodesAtD = byDepth[d];
+        const splits = [];
+        for (let i = 0; i < nodesAtD.length - 1; i += 1) {
+          const leftLast = nodesAtD[i].arr[nodesAtD[i].arr.length - 1].x;
+          const rightFirst = nodesAtD[i + 1].arr[0].x;
+          splits.push((leftLast + rightFirst) / 2);
+        }
+        frames.push({
+          phase: `Divide · ชั้น ${d}`,
+          badge: 'bg-sky-700 text-white',
+          title: `แบ่งข้อมูลออกเป็น ${nodesAtD.length} กลุ่มย่อย`,
+          desc: nodesAtD.map(nd => fmt(nd.arr, false)).join('  |  '),
+          treeDepth: d,
+          revealedRedIds: [],
+          activeNodeIds: nodesAtD.filter(nd => nd.arr.length > 1).map(nd => nd.id),
+          splitLines: splits,
+          cutoff: null,
+          maximaKeys: [],
+          eliminatedKeys: []
+        });
+      }
+
+      // Base Case
+      const leaves = byDepth[maxDepth];
+      const baseSplits = [];
+      for (let i = 0; i < leaves.length - 1; i += 1) {
+        baseSplits.push((leaves[i].arr[0].x + leaves[i + 1].arr[0].x) / 2);
+      }
+      frames.push({
+        phase: 'Base Case',
+        badge: 'bg-amber-600 text-white',
+        title: `เหลือใบละ 1 จุด (${leaves.length} ใบ)`,
+        desc: 'ทุกใบมีเพียงจุดเดียว ไม่มีจุดอื่นครอบคลุมได้ จึงคืนตัวเองขึ้นไปเป็น maxima ของกลุ่มย่อย',
+        treeDepth: maxDepth,
+        revealedRedIds: [],
+        activeNodeIds: leaves.map(nd => nd.id),
+        splitLines: baseSplits,
+        cutoff: null,
+        maximaKeys: [],
+        eliminatedKeys: []
+      });
+
+      // Combine bottom-up, one merging node at a time!
+      const revealedRedIds = [];
+      const globalMaxima = new Set();
+      const globalElim = new Set();
+
+      for (let d = maxDepth - 1; d >= 0; d -= 1) {
+        const nodesAtD = byDepth[d];
+        const merging = nodesAtD.filter(nd => nd.children.length === 2);
+        // Pass-through single-child nodes reveal quietly together with this level
+        nodesAtD.filter(nd => nd.children.length < 2).forEach(nd => revealedRedIds.push(nd.id));
+
+        merging.forEach((nd, idx) => {
+          const leftMax = nd.children[0].maxima;
+          const rightMax = nd.children[1].maxima;
+          const q = rightMax[0];
+          const cut = leftMax.filter(p => p.y <= q.y);
+          const keptLeft = leftMax.filter(p => p.y > q.y);
+
+          // Update point status sets for graph
+          leftMax.forEach(p => { globalMaxima.add(`${p.x},${p.y}`); });
+          rightMax.forEach(p => { globalMaxima.add(`${p.x},${p.y}`); });
+          cut.forEach(p => {
+            const k = `${p.x},${p.y}`;
+            globalMaxima.delete(k);
+            globalElim.add(k);
+          });
+          revealedRedIds.push(nd.id);
+
+          const isRoot = d === 0;
+          const splitX = (nd.children[0].arr[nd.children[0].arr.length - 1].x + nd.children[1].arr[0].x) / 2;
+          const xMin = Math.max(0, nd.arr[0].x - 0.6);
+          const xMax = nd.arr[nd.arr.length - 1].x + 0.5;
+          const cutDesc = cut.length
+            ? `ตัด ${fmt(cut, false)} ทิ้ง (y ≤ ${q.y})`
+            : `ไม่ตัดจุดใดทิ้ง (ฝั่งซ้ายทุกจุดมี y > ${q.y})`;
+          const keptNote = keptLeft.length ? `เก็บ ${fmt(keptLeft, false)} ไว้` : '';
+
+          frames.push({
+            phase: isRoot ? 'เสร็จสมบูรณ์' : (merging.length > 1 ? `Combine · ชั้น ${d + 1}→${d} (${idx + 1}/${merging.length})` : `Combine · ชั้น ${d + 1}→${d}`),
+            badge: isRoot ? 'bg-emerald-700 text-white' : 'bg-rose-700 text-white',
+            title: isRoot
+              ? `Combine ราก: รวม M₁ กับ M₂ → คำตอบสุดท้าย!`
+              : `รวม ${fmt(leftMax, true)} กับ ${fmt(rightMax, true)}`,
+            desc: `ตัวแทน q = (${q.x},${q.y}) (เส้นประ y = ${q.y}) → ${cutDesc}${keptNote ? ' · ' + keptNote : ''} → ได้ ${fmt(nd.maxima, true)}`,
+            treeDepth: maxDepth,
+            revealedRedIds: revealedRedIds.slice(),
+            activeNodeIds: [nd.id],
+            splitLines: [splitX],
+            cutoff: { xMin, xMax, y: q.y, label: `q=(${q.x},${q.y})` },
+            maximaKeys: Array.from(globalMaxima),
+            eliminatedKeys: Array.from(globalElim)
+          });
+        });
+      }
+      return frames;
+    }
+
+    let MAXIMA_ANIM_FRAMES = buildMaximaAnimFrames(MAXIMA_ANIM_PTS);
+
+    function toggleMaximaCustomInput() {
+      showMaximaCustomInput = !showMaximaCustomInput;
+      maximaCustomError = '';
+      renderMaximaAnimFrame();
+    }
+
+    function applyCustomMaximaPoints() {
+      const inp = document.getElementById('mx-custom-input');
+      if (!inp) return;
+      const pts = [];
+      const re = /(-?\d+(?:\.\d+)?)\s*[, ]\s*(-?\d+(?:\.\d+)?)/g;
+      let m;
+      while ((m = re.exec(inp.value)) !== null) {
+        pts.push({ x: Number(m[1]), y: Number(m[2]) });
+      }
+      if (pts.length < 2) {
+        maximaCustomError = 'กรุณาใส่อย่างน้อย 2 จุด เช่น (1,4), (2,6), (3,1), (4,5)';
+        renderMaximaAnimFrame();
+        return;
+      }
+      if (pts.length > 14) {
+        maximaCustomError = 'ใส่ได้สูงสุด 14 จุด เพื่อให้กราฟและต้นไม้อ่านง่าย';
+        renderMaximaAnimFrame();
+        return;
+      }
+      pauseMaximaAnim();
+      maximaCustomError = '';
+      MAXIMA_ANIM_PTS = pts;
+      MAXIMA_ANIM_FRAMES = buildMaximaAnimFrames(MAXIMA_ANIM_PTS);
+      maximaAnimStep = 0;
+      const label = document.getElementById('guide-maxima-set-label');
+      if (label) label.textContent = `ชุดข้อมูล S = {${pts.map(p => `(${p.x},${p.y})`).join(', ')}}`;
+      renderMaximaAnimFrame();
+    }
+
+    function randomCustomMaximaPoints() {
+      const count = 8;
+      const xs = Array.from({ length: count }, (_, i) => i + 1);
+      const ys = Array.from({ length: 10 }, (_, i) => i + 1).sort(() => Math.random() - 0.5).slice(0, count);
+      const pts = xs.map((x, i) => ({ x, y: ys[i] }));
+      pauseMaximaAnim();
+      maximaCustomError = '';
+      MAXIMA_ANIM_PTS = pts;
+      MAXIMA_ANIM_FRAMES = buildMaximaAnimFrames(MAXIMA_ANIM_PTS);
+      maximaAnimStep = 0;
+      renderMaximaAnimFrame();
+    }
+
+    function resetDefaultMaximaPoints() {
+      pauseMaximaAnim();
+      maximaCustomError = '';
+      MAXIMA_ANIM_PTS = DEFAULT_MAXIMA_ANIM_PTS.map(p => ({ ...p }));
+      MAXIMA_ANIM_FRAMES = buildMaximaAnimFrames(MAXIMA_ANIM_PTS);
+      maximaAnimStep = 0;
+      renderMaximaAnimFrame();
+    }
+
+    function pauseMaximaAnim() {
+      if (maximaAnimTimer) {
+        clearInterval(maximaAnimTimer);
+        maximaAnimTimer = null;
+      }
+      const playBtn = document.getElementById('mx-anim-play');
+      const pauseBtn = document.getElementById('mx-anim-pause');
+      if (playBtn) playBtn.disabled = false;
+      if (pauseBtn) pauseBtn.disabled = true;
+    }
+
+    function playMaximaAnim() {
+      pauseMaximaAnim();
+      if (maximaAnimStep >= MAXIMA_ANIM_FRAMES.length - 1) maximaAnimStep = 0;
+      renderMaximaAnimFrame();
+      const playBtn = document.getElementById('mx-anim-play');
+      const pauseBtn = document.getElementById('mx-anim-pause');
+      if (playBtn) playBtn.disabled = true;
+      if (pauseBtn) pauseBtn.disabled = false;
+      maximaAnimTimer = setInterval(() => {
+        if (maximaAnimStep < MAXIMA_ANIM_FRAMES.length - 1) {
+          maximaAnimStep += 1;
+          renderMaximaAnimFrame();
+        } else {
+          pauseMaximaAnim();
+        }
+      }, 1700);
+    }
+
+    function stepMaximaAnim(delta) {
+      pauseMaximaAnim();
+      maximaAnimStep = Math.max(0, Math.min(MAXIMA_ANIM_FRAMES.length - 1, maximaAnimStep + delta));
+      renderMaximaAnimFrame();
+    }
+
+    function resetMaximaAnim() {
+      pauseMaximaAnim();
+      maximaAnimStep = 0;
+      renderMaximaAnimFrame();
+    }
+
+    function renderMaximaAnimFrame() {
+      const box = document.getElementById('guide-maxima-visual');
+      if (!box) return;
+      const frame = MAXIMA_ANIM_FRAMES[maximaAnimStep];
+      const pts = MAXIMA_ANIM_PTS;
+      const calcMax = (arr) => {
+        const s = [...arr].sort((a, b) => a.x - b.x || a.y - b.y);
+        let my = -Infinity;
+        const out = [];
+        for (let i = s.length - 1; i >= 0; i--) {
+          if (s[i].y > my) { my = s[i].y; out.push(s[i]); }
+        }
+        return out.reverse();
+      };
+
+      const maxSet = new Set(frame.maximaKeys);
+      const elimSet = new Set(frame.eliminatedKeys);
+      const activeSet = new Set(frame.activeNodeIds);
+
+      // Build X-Y Coordinate Graph SVG (dynamic axis scale)
+      const maxXVal = Math.max(10, Math.ceil(Math.max(...pts.map(p => p.x)) + 1));
+      const maxYVal = Math.max(10, Math.ceil(Math.max(...pts.map(p => p.y)) + 1));
+      const W = 500, H = 340, padL = 44, padR = 20, padT = 18, padB = 38;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+      const sx = x => padL + (x / maxXVal) * plotW, sy = y => padT + plotH - (y / maxYVal) * plotH;
+      let grid = '', shades = '', guides = '', dots = '';
+      const xStep = maxXVal > 14 ? Math.ceil(maxXVal / 10) : 1;
+      const yStep = maxYVal > 14 ? Math.ceil(maxYVal / 10) : 1;
+      for (let i = 0; i <= maxXVal; i += xStep) {
+        const px = sx(i).toFixed(1);
+        grid += `<line x1="${px}" y1="${padT}" x2="${px}" y2="${padT + plotH}" stroke="#67c8d6" stroke-width="${i === 0 ? 1.6 : 0.9}" opacity="${i === 0 ? 0.95 : 0.72}" />`;
+        if (i > 0 && i < maxXVal) grid += `<text x="${px}" y="${padT + plotH + 15}" text-anchor="middle" font-size="10.5" fill="#475569">${i}</text>`;
+      }
+      for (let i = 0; i <= maxYVal; i += yStep) {
+        const py = sy(i).toFixed(1);
+        grid += `<line x1="${padL}" y1="${py}" x2="${padL + plotW}" y2="${py}" stroke="#67c8d6" stroke-width="${i === 0 ? 1.6 : 0.9}" opacity="${i === 0 ? 0.95 : 0.72}" />`;
+        if (i > 0 && i < maxYVal) grid += `<text x="${padL - 8}" y="${Number(py) + 3.5}" text-anchor="end" font-size="10.5" fill="#475569">${i}</text>`;
+      }
+      pts.forEach(p => {
+        if (maxSet.has(`${p.x},${p.y}`)) {
+          shades += `<rect x="${sx(0).toFixed(1)}" y="${sy(p.y).toFixed(1)}" width="${(sx(p.x) - sx(0)).toFixed(1)}" height="${(sy(0) - sy(p.y)).toFixed(1)}" fill="#e11d48" fill-opacity="0.15" />`;
+        }
+      });
+      frame.splitLines.forEach(vx => {
+        const px = sx(vx).toFixed(1);
+        guides += `<line x1="${px}" y1="${padT}" x2="${px}" y2="${padT + plotH}" stroke="#0284c7" stroke-width="1.4" stroke-dasharray="5 4" opacity="0.85" />`;
+      });
+      if (frame.cutoff) {
+        const cy = sy(frame.cutoff.y).toFixed(1);
+        const cx1 = sx(frame.cutoff.xMin).toFixed(1), cx2 = sx(frame.cutoff.xMax).toFixed(1);
+        guides += `<line x1="${cx1}" y1="${cy}" x2="${cx2}" y2="${cy}" stroke="#dc2626" stroke-width="2" stroke-dasharray="6 4" />`;
+        guides += `<rect x="${(Number(cx1) + 4).toFixed(1)}" y="${(Number(cy) - 18).toFixed(1)}" width="58" height="16" rx="4" fill="#fef2f2" stroke="#fca5a5" />`;
+        guides += `<text x="${(Number(cx1) + 33).toFixed(1)}" y="${(Number(cy) - 7).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="#b91c1c">${frame.cutoff.label}</text>`;
+      }
+      pts.forEach(p => {
+        const k = `${p.x},${p.y}`;
+        const cx = sx(p.x).toFixed(1), cy = sy(p.y).toFixed(1);
+        const isMax = maxSet.has(k), isElim = elimSet.has(k);
+        const fill = isMax ? '#be123c' : (isElim ? '#cbd5e1' : '#facc15');
+        const stroke = isMax ? '#881337' : (isElim ? '#64748b' : '#854d0e');
+        const opacity = isElim ? 0.65 : 1;
+        dots += `<g opacity="${opacity}">` +
+          `<circle cx="${cx}" cy="${cy}" r="${isMax ? 6 : 4.8}" fill="${fill}" stroke="${stroke}" stroke-width="1.5" />` +
+          (isElim ? `<line x1="${(Number(cx)-4).toFixed(1)}" y1="${(Number(cy)-4).toFixed(1)}" x2="${(Number(cx)+4).toFixed(1)}" y2="${(Number(cy)+4).toFixed(1)}" stroke="#dc2626" stroke-width="1.6" />` +
+            `<line x1="${(Number(cx)+4).toFixed(1)}" y1="${(Number(cy)-4).toFixed(1)}" x2="${(Number(cx)-4).toFixed(1)}" y2="${(Number(cy)+4).toFixed(1)}" stroke="#dc2626" stroke-width="1.6" />` : '') +
+          `<text x="${(Number(cx) + 7).toFixed(1)}" y="${(Number(cy) - 6).toFixed(1)}" font-size="10.5" font-weight="${isMax ? '700' : '500'}" fill="${isMax ? '#9f1239' : (isElim ? '#64748b' : '#334155')}">(${p.x},${p.y})</text>` +
+          `</g>`;
+      });
+
+      // Build Divide & Conquer Tree SVG
+      const maxDepth = Math.ceil(Math.log2(pts.length));
+      const levelCounts = {};
+      const build = (arr, depth, startIdx) => {
+        levelCounts[depth] = levelCounts[depth] || 0;
+        const id = `${depth}_${levelCounts[depth]++}`;
+        const node = { id, arr, depth, maxima: calcMax(arr), startIdx, children: [] };
+        if (depth < maxDepth) {
+          if (arr.length > 1) {
+            const mid = Math.ceil(arr.length / 2);
+            node.children.push(build(arr.slice(0, mid), depth + 1, startIdx));
+            node.children.push(build(arr.slice(mid), depth + 1, startIdx + mid));
+          } else node.children.push(build(arr, depth + 1, startIdx));
+        }
+        return node;
+      };
+      const root = build(pts, 0, 0);
+      const tw = 860, th = 44 + maxDepth * 82 + 46, padX = 48;
+      const pos = (node) => {
+        if (!node.children.length) node.x = padX + node.startIdx * (tw - padX * 2) / (pts.length - 1);
+        else { node.children.forEach(pos); node.x = node.children.reduce((a, c) => a + c.x, 0) / node.children.length; }
+        node.y = 44 + node.depth * 82;
+      };
+      pos(root);
+      let ruled = '', edges = '', nodes = '';
+      for (let d = 0; d <= maxDepth; d++) ruled += `<line x1="12" y1="${44 + d * 82 + 10}" x2="${tw - 12}" y2="${44 + d * 82 + 10}" stroke="#dbeafe" stroke-width="1" />`;
+      const fmt = (arr, br) => { const s = arr.map(p => `(${p.x},${p.y})`).join(', '); return br ? `{${s}}` : s; };
+      const draw = (node) => {
+        if (node.depth > frame.treeDepth) return;
+        const isRoot = node.depth === 0, isLeaf = node.depth === maxDepth;
+        const isActive = activeSet.has(node.id);
+        const redSet = new Set(frame.revealedRedIds || []);
+        const showRed = !isLeaf && redSet.has(node.id);
+        const txt = fmt(node.arr, isRoot), mtxt = fmt(node.maxima, false);
+        if (node.depth < frame.treeDepth) {
+          node.children.forEach(c => {
+            const x1 = node.x + (node.children.length === 2 ? (c.x < node.x ? -16 : 16) : 0);
+            const cHasRed = c.depth < maxDepth && redSet.has(c.id);
+            edges += `<line x1="${x1.toFixed(1)}" y1="${(node.y + 12).toFixed(1)}" x2="${c.x.toFixed(1)}" y2="${(c.y - (cHasRed ? 34 : 18)).toFixed(1)}" stroke="${isActive ? '#0284c7' : '#2c44a8'}" stroke-width="${isActive ? 2.2 : 1.7}" stroke-linecap="round" />`;
+            draw(c);
+          });
+        }
+        if (showRed) {
+          nodes += `<text x="${node.x.toFixed(1)}" y="${(node.y - (isRoot ? 24 : 22)).toFixed(1)}" text-anchor="middle" font-size="${isRoot ? 13.5 : 12}" font-weight="700" fill="#dc2626">${mtxt}</text>`;
+        }
+        const pw = Math.max(46, txt.length * (isRoot ? 7.6 : 6.7) + 12);
+        nodes += `<rect x="${(node.x - pw / 2).toFixed(1)}" y="${(node.y - 13).toFixed(1)}" width="${pw.toFixed(1)}" height="22" rx="6" fill="${isActive ? '#fef3c7' : 'rgba(255,255,255,0.94)'}" stroke="${isActive ? '#d97706' : 'none'}" stroke-width="${isActive ? 1.6 : 0}" />`;
+        nodes += `<text x="${node.x.toFixed(1)}" y="${(node.y + 3).toFixed(1)}" text-anchor="middle" font-size="${isRoot ? 13 : 11.8}" font-weight="${isRoot || isActive ? '700' : '600'}" fill="${isRoot ? '#1e293b' : (isActive ? '#92400e' : '#1d4ed8')}">${txt}</text>`;
+      };
+      draw(root);
+
+      const isPlaying = Boolean(maximaAnimTimer);
+      box.innerHTML = `
+        <div class="rounded-xl border border-emerald-200 bg-emerald-50/70 p-3.5 sm:p-4 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="rounded-md px-2 py-0.5 text-[11px] font-bold ${frame.badge}">${frame.phase}</span>
+              <span class="text-xs font-semibold text-slate-600">ขั้น ${maximaAnimStep + 1} / ${MAXIMA_ANIM_FRAMES.length}</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <button id="mx-anim-play" type="button" onclick="playMaximaAnim()" ${isPlaying ? 'disabled' : ''} class="min-h-9 rounded-lg bg-emerald-800 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-emerald-950 disabled:cursor-not-allowed disabled:opacity-50">เล่น</button>
+              <button id="mx-anim-pause" type="button" onclick="pauseMaximaAnim()" ${!isPlaying ? 'disabled' : ''} class="min-h-9 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50">หยุด</button>
+              <button type="button" onclick="stepMaximaAnim(-1)" ${maximaAnimStep === 0 ? 'disabled' : ''} class="min-h-9 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50">← ย้อนกลับ</button>
+              <button type="button" onclick="stepMaximaAnim(1)" ${maximaAnimStep === MAXIMA_ANIM_FRAMES.length - 1 ? 'disabled' : ''} class="min-h-9 rounded-lg border border-emerald-700 bg-white px-3 py-1.5 text-xs font-semibold text-emerald-900 transition hover:bg-emerald-100 disabled:cursor-not-allowed disabled:opacity-50">ขั้นถัดไป →</button>
+              <button type="button" onclick="resetMaximaAnim()" class="min-h-9 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-100">เริ่มใหม่</button>
+              <button type="button" onclick="toggleMaximaCustomInput()" class="min-h-9 rounded-lg border ${showMaximaCustomInput ? 'border-amber-600 bg-amber-100 text-amber-950' : 'border-sky-700 bg-sky-50 text-sky-900'} px-3 py-1.5 text-xs font-semibold transition hover:opacity-90">${showMaximaCustomInput ? 'ปิดช่องใส่ข้อมูล' : 'ใส่ข้อมูลเอง'}</button>
+            </div>
+          </div>
+          ${showMaximaCustomInput ? `
+          <div class="rounded-lg border border-sky-200 bg-white p-3 space-y-2">
+            <label for="mx-custom-input" class="block text-xs font-semibold text-slate-700">กรอกคู่อันดับ (x, y) เช่น <code>(1,4), (2,6), (3,1), (4,5), (5,7)</code></label>
+            <div class="flex flex-wrap gap-2">
+              <input id="mx-custom-input" type="text" value="${pts.map(p => `(${p.x},${p.y})`).join(', ')}"
+                class="min-w-[220px] flex-1 rounded-lg border border-slate-300 px-3 py-1.5 font-mono text-xs text-slate-900 focus:border-emerald-700 focus:outline-none"
+                placeholder="(1,4), (2,6), (3,1), (4,5)" />
+              <button type="button" onclick="applyCustomMaximaPoints()" class="min-h-9 rounded-lg bg-sky-700 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-sky-900">ใช้ข้อมูลนี้</button>
+              <button type="button" onclick="randomCustomMaximaPoints()" class="min-h-9 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-100">สุ่ม 8 จุด</button>
+              <button type="button" onclick="resetDefaultMaximaPoints()" class="min-h-9 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-100">ค่าเริ่มต้น</button>
+            </div>
+            ${maximaCustomError ? `<p class="text-xs font-semibold text-rose-700">${maximaCustomError}</p>` : ''}
+          </div>` : ''}
+          <div class="rounded-lg border border-emerald-100 bg-white p-3">
+            <p class="text-sm font-bold text-slate-900">${frame.title}</p>
+            <p class="mt-0.5 text-xs sm:text-sm text-slate-700">${frame.desc}</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+          <div class="lg:col-span-5 rounded-xl border border-slate-200 bg-slate-50/40 p-3 flex flex-col justify-between">
+            <svg viewBox="0 0 ${W} ${H}" class="w-full h-auto bg-white rounded-lg border border-cyan-100" role="img" aria-label="กราฟระนาบ X-Y แสดง Maxima Set">
+              ${shades}${grid}${guides}
+              <line x1="${padL}" y1="${padT + plotH}" x2="${padL + plotW}" y2="${padT + plotH}" stroke="#64748b" stroke-width="1.5" />
+              <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + plotH}" stroke="#64748b" stroke-width="1.5" />
+              <text x="${padL + plotW / 2}" y="${H - 7}" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">x</text>
+              <text x="15" y="${padT + plotH / 2 + 5}" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">y</text>
+              ${dots}
+            </svg>
+            <p class="mt-2 text-center text-[11px] sm:text-xs text-slate-600">จุดสีแดง = maxima · สีเหลือง = รอตรวจ · กากบาทสีเทา = ตัดทิ้ง</p>
+          </div>
+          <div class="lg:col-span-7 rounded-xl border border-slate-200 bg-slate-50/40 p-3 flex flex-col justify-center overflow-x-auto">
+            <svg viewBox="0 0 ${tw} ${th}" class="w-full h-auto bg-white rounded-lg border border-slate-200" role="img" aria-label="แผนภาพต้นไม้แบ่งและรวม Divide and Conquer">
+              ${ruled}${edges}${nodes}
+            </svg>
+          </div>
+        </div>`;
+    }
+
+    function toggleGuideMaximaVisual() {
+      const box = document.getElementById('guide-maxima-visual');
+      const btn = document.getElementById('guide-maxima-toggle');
+      if (!box || !btn) return;
+      const opening = box.classList.contains('hidden');
+      box.classList.toggle('hidden', !opening);
+      btn.textContent = opening ? 'ซ่อนกราฟ & ต้นไม้' : 'แสดงกราฟ & ต้นไม้';
+      if (!opening) pauseMaximaAnim();
+      else renderMaximaAnimFrame();
+    }
+
+    // ================= CODE LIBRARY (SORTING / SEARCH / DAC) =================
+    const CODE_LIBRARY_ITEMS = [
+      // --- SORTING (8) ---
+      {
+        id: 'insertion', cat: 'sorting', title: 'Insertion Sort',
+        tn: 'T(n) = T(n-1) + \\Theta(n)', best: 'O(n)', avg: 'O(n²)', worst: 'O(n²)', space: 'O(1)', extra: 'Stable: ใช่',
+        code: `void insertionSort(vector<int>& a) {
+    int n = a.size();
+    for (int i = 1; i < n; ++i) {
+        int key = a[i];        // พักค่าปัจจุบันไว้
+        int j = i - 1;
+        while (j >= 0 && a[j] > key) {
+            a[j + 1] = a[j];   // เลื่อนค่าที่มากกว่าไปขวา 1 ช่อง
+            --j;
+        }
+        a[j + 1] = key;        // แทรก key ลงช่องว่าง
+    }
+}`,
+        steps: [
+          'เริ่มที่ i = 1 เพราะถือว่า a[0] เรียงอยู่แล้ว',
+          'พักค่า a[i] ไว้ใน key เพื่อไม่ให้โดนทับตอนเลื่อนข้อมูล',
+          'ลูป while เดินถอยหลังตราบที่ a[j] > key แล้วดันค่าไปขวาทีละช่อง',
+          'วาง key ที่ j + 1 ทำให้ช่วงซ้าย a[0..i] เรียงสมบูรณ์ทุกรอบ'
+        ],
+        tip: 'ถ้าข้อมูลเกือบเรียงหรือเรียงแล้ว ลูป while แทบไม่ทำงาน → Best Case O(n) แต่ถ้าเรียงกลับด้านต้องเลื่อนทุกตัว → O(n²)'
+      },
+      {
+        id: 'selection', cat: 'sorting', title: 'Selection Sort',
+        tn: 'T(n) = T(n-1) + (n-1) = \\frac{n(n-1)}{2}', best: 'O(n²)', avg: 'O(n²)', worst: 'O(n²)', space: 'O(1)', extra: 'Stable: ไม่',
+        code: `void selectionSort(vector<int>& a) {
+    int n = a.size();
+    for (int i = 0; i < n - 1; ++i) {
+        int minIdx = i;
+        for (int j = i + 1; j < n; ++j) {
+            if (a[j] < a[minIdx])
+                minIdx = j;    // อัปเดตตำแหน่งค่าน้อยสุด
+        }
+        swap(a[i], a[minIdx]); // สลับมาวางที่ตำแหน่ง i
+    }
+}`,
+        steps: [
+          'ลูปนอก i ชี้ตำแหน่งที่ต้องการหาค่ามาใส่ให้ถูกต้อง',
+          'ลูปใน j สแกนช่วงที่เหลือ i+1..n-1 เพื่อหา index ของค่าน้อยที่สุด (minIdx)',
+          'สลับ a[i] กับ a[minIdx] เพียงครั้งเดียวต่อรอบ (รวมสลับไม่เกิน n-1 ครั้ง)'
+        ],
+        tip: 'แม้ข้อมูลเรียงแล้วก็ยังต้องสแกนหา minIdx ทุกครั้ง → ทุกกรณีเป็น Θ(n²) เท่ากันหมด'
+      },
+      {
+        id: 'bubble', cat: 'sorting', title: 'Bubble Sort (Early-Stop)',
+        tn: 'T(n) = T(n-1) + \\Theta(n)', best: 'O(n)', avg: 'O(n²)', worst: 'O(n²)', space: 'O(1)', extra: 'Stable: ใช่',
+        code: `void bubbleSort(vector<int>& a) {
+    int n = a.size();
+    for (int end = n - 1; end > 0; --end) {
+        bool swapped = false;
+        for (int j = 0; j < end; ++j) {
+            if (a[j] > a[j + 1]) {
+                swap(a[j], a[j + 1]);
+                swapped = true;
+            }
+        }
+        if (!swapped) break;   // ไม่มีการสลับเลย = เรียงเสร็จแล้ว
+    }
+}`,
+        steps: [
+          'ลูปในเทียบคู่ติดกัน a[j] กับ a[j+1] แล้วสลับถ้าตัวซ้ายมากกว่า → ดันค่ามากสุดไปท้ายสุดในแต่ละรอบ',
+          'end ลดลงทีละ 1 เพราะท้ายอาร์เรย์เข้าที่แล้ว',
+          'ตัวแปร swapped ช่วยหยุดก่อนเวลา (Early-Stop) หากจบรอบโดยไม่มีการสลับ'
+        ],
+        tip: 'ถ้าไม่มี !swapped break จะได้ Best Case เป็น O(n²) แทน O(n)'
+      },
+      {
+        id: 'shell', cat: 'sorting', title: 'Shell Sort (gap = n/2)',
+        tn: 'T(n) \\approx O(n^{1.3} \\text{–} n^{1.5}) \\text{ (gap = } n/2^k \\text{ แย่สุด } O(n^2)\\text{)}', best: 'O(n log n)', avg: '~O(n¹·³–n¹·⁵)', worst: 'O(n²)', space: 'O(1)', extra: 'Stable: ไม่',
+        code: `void shellSort(vector<int>& a) {
+    int n = a.size();
+    for (int gap = n / 2; gap > 0; gap /= 2) {
+        for (int i = gap; i < n; ++i) {
+            int temp = a[i];
+            int j = i;
+            while (j >= gap && a[j - gap] > temp) {
+                a[j] = a[j - gap];
+                j -= gap;
+            }
+            a[j] = temp;
+        }
+    }
+}`,
+        steps: [
+          'เริ่มจากระยะห่าง gap = n/2 แล้วหาร 2 ไปเรื่อย ๆ จนรอบสุดท้าย gap = 1',
+          'ในแต่ละ gap ทำเหมือน Insertion Sort แต่เทียบ/เลื่อนข้ามทีละ gap ช่อง',
+          'ช่วยดันค่าที่อยู่ผิดที่ไกล ๆ เข้าใกล้ตำแหน่งจริงเร็วขึ้น ก่อนปิดท้ายด้วย gap = 1'
+        ],
+        tip: 'รอบสุดท้าย (gap = 1) คือ Insertion Sort บนข้อมูลที่เกือบเรียงแล้ว จึงทำงานไวมาก'
+      },
+      {
+        id: 'merge', cat: 'sorting', title: 'Merge Sort (Recursive Top-Down)',
+        tn: 'T(n) = 2T(n/2) + \\Theta(n)', best: 'O(n log n)', avg: 'O(n log n)', worst: 'O(n log n)', space: 'O(n)', extra: 'Stable: ใช่',
+        code: `void merge(vector<int>& a, int l, int m, int r) {
+    vector<int> L(a.begin() + l, a.begin() + m + 1);
+    vector<int> R(a.begin() + m + 1, a.begin() + r + 1);
+    int i = 0, j = 0, k = l;
+    while (i < (int)L.size() && j < (int)R.size()) {
+        if (L[i] <= R[j]) a[k++] = L[i++];
+        else              a[k++] = R[j++];
+    }
+    while (i < (int)L.size()) a[k++] = L[i++];
+    while (j < (int)R.size()) a[k++] = R[j++];
+}
+
+void mergeSort(vector<int>& a, int l, int r) {
+    if (l >= r) return;        // Base Case: เหลือ 0–1 ตัว
+    int m = l + (r - l) / 2;
+    mergeSort(a, l, m);        // T(n/2)
+    mergeSort(a, m + 1, r);    // T(n/2)
+    merge(a, l, m, r);         // Θ(n)
+}`,
+        steps: [
+          'Divide: แบ่งครึ่งช่วง [l, r] ด้วย m = l + (r - l) / 2 (ป้องกัน overflow)',
+          'Conquer: เรียกซ้ำเรียงครึ่งซ้ายและครึ่งขวาจนเหลือ 1 ตัว',
+          'Combine: ฟังก์ชัน merge ใช้ Two Pointers รวม L และ R ที่เรียงแล้วกลับเข้า a ในเวลา O(n)'
+        ],
+        tip: 'ใช้เครื่องหมาย <= ใน L[i] <= R[j] เพื่อรักษาความเสถียร (Stable) ของข้อมูลที่ค่าเท่ากัน'
+      },
+      {
+        id: 'quick', cat: 'sorting', title: 'Quick Sort (Lomuto Partition)',
+        tn: 'T(n) = T(k) + T(n-k-1) + \\Theta(n)', best: 'O(n log n)', avg: 'O(n log n)', worst: 'O(n²)', space: 'O(log n)', extra: 'Stable: ไม่',
+        code: `int partition(vector<int>& a, int low, int high) {
+    int pivot = a[high];
+    int i = low;
+    for (int j = low; j < high; ++j) {
+        if (a[j] <= pivot) {
+            swap(a[i], a[j]);
+            ++i;
+        }
+    }
+    swap(a[i], a[high]);       // วาง pivot ลงตำแหน่งจริง
+    return i;
+}
+
+void quickSort(vector<int>& a, int low, int high) {
+    if (low >= high) return;
+    int p = partition(a, low, high);
+    quickSort(a, low, p - 1);
+    quickSort(a, p + 1, high);
+}`,
+        steps: [
+          'เลือก pivot = a[high] แล้วให้ i ชี้ขอบเขตฝั่งค่าที่ ≤ pivot',
+          'j สแกนจาก low..high-1 ถ้าเจอ a[j] ≤ pivot ให้สลับเข้าโซนซ้ายแล้วเพิ่ม i',
+          'หลังจบลูป สลับ pivot ไปไว้ที่ i (ตำแหน่งจริงของมัน) แล้วเรียกซ้ำซ้าย–ขวาโดยไม่รวม p'
+        ],
+        tip: 'ถ้า pivot แบ่งสมดุลได้ T(n) = 2T(n/2) + Θ(n) = Θ(n log n) แต่ถ้าแบ่งเอียงสุดทุกรอบได้ T(n) = T(n-1) + Θ(n) = Θ(n²)'
+      },
+      {
+        id: 'heap', cat: 'sorting', title: 'Heap Sort (Max-Heap)',
+        tn: 'T(n) = O(n) + n \\cdot O(\\log n) = \\Theta(n \\log n)', best: 'O(n log n)', avg: 'O(n log n)', worst: 'O(n log n)', space: 'O(1)', extra: 'Stable: ไม่',
+        code: `void heapify(vector<int>& a, int size, int i) {
+    int largest = i, l = 2 * i + 1, r = 2 * i + 2;
+    if (l < size && a[l] > a[largest]) largest = l;
+    if (r < size && a[r] > a[largest]) largest = r;
+    if (largest != i) {
+        swap(a[i], a[largest]);
+        heapify(a, size, largest);
+    }
+}
+
+void heapSort(vector<int>& a) {
+    int n = a.size();
+    for (int i = n / 2 - 1; i >= 0; --i)
+        heapify(a, n, i);      // สร้าง Max-Heap: O(n)
+    for (int end = n - 1; end > 0; --end) {
+        swap(a[0], a[end]);    // ดึงค่ามากสุดไปท้าย
+        heapify(a, end, 0);    // ซ่อม Heap ที่เหลือ: O(log n)
+    }
+}`,
+        steps: [
+          'ลูปแรกเริ่มที่ n/2 - 1 (โหนดแม่ตัวสุดท้าย) ถอยไป 0 เพื่อสร้าง Max-Heap ใน O(n)',
+          'ลูปสองสลับราก a[0] (ค่ามากสุด) ไปเก็บไว้ท้ายสุดที่ end',
+          'ลดขนาด heap เหลือ end แล้วเรียก heapify(a, end, 0) เพื่อดันค่ามากสุดตัวถัดไปขึ้นมาราก'
+        ],
+        tip: 'เด่นตรงการันตี Worst Case O(n log n) แบบ In-place Space O(1) ไม่ต้องจองอาร์เรย์เสริมเหมือน Merge Sort'
+      },
+      {
+        id: 'counting', cat: 'sorting', title: 'Counting Sort (Stable)',
+        tn: 'T(n) = \\Theta(n + k) \\text{ (เมื่อ } k = \\max(a)\\text{)}', best: 'O(n + k)', avg: 'O(n + k)', worst: 'O(n + k)', space: 'O(n + k)', extra: 'Stable: ใช่',
+        code: `vector<int> countingSort(const vector<int>& a) {
+    int n = a.size();
+    int k = *max_element(a.begin(), a.end());
+    vector<int> count(k + 1, 0), output(n);
+
+    for (int x : a) count[x]++;                  // 1. นับความถี่
+    for (int v = 1; v <= k; ++v)
+        count[v] += count[v - 1];                // 2. prefix sum
+    for (int i = n - 1; i >= 0; --i) {           // 3. วางจากหลัง→หน้า (Stable)
+        output[--count[a[i]]] = a[i];
+    }
+    return output;
+}`,
+        steps: [
+          'นับจำนวนครั้งที่แต่ละค่าปรากฏลงใน count[x]',
+          'ทำ prefix sum เพื่อให้ count[v] บอกจำนวนสมาชิกที่มีค่า ≤ v (คือตำแหน่งปลายทาง)',
+          'วนจากหลังมาหน้า (n-1 → 0) ลด count[a[i]] แล้ววางลง output เพื่อรักษาความ Stable'
+        ],
+        tip: 'ไม่ใช้การเปรียบเทียบ (Non-comparison Sort) เร็วมากเมื่อ k = O(n) แต่ถ้า k ใหญ่มาก เช่น 10⁹ จะเปลืองหน่วยความจำ'
+      },
+      // --- SEARCH (3) ---
+      {
+        id: 'linear-search', cat: 'search', title: 'Linear / Sequential Search',
+        tn: 'T(n) = T(n-1) + \\Theta(1) = \\Theta(n)', best: 'O(1)', avg: 'O(n)', worst: 'O(n)', space: 'O(1)', extra: 'ไม่ต้องเรียงก่อน',
+        code: `int linearSearch(const vector<int>& a, int target) {
+    for (int i = 0; i < (int)a.size(); ++i) {
+        if (a[i] == target) return i;
+    }
+    return -1;
+}`,
+        steps: [
+          'ไล่ตรวจทีละช่องตั้งแต่ index 0 จนถึง n - 1',
+          'ถ้าเจอค่าที่ตรงกับ target ให้คืน index ทันที (Best Case O(1) เมื่อเจอที่ช่องแรก)',
+          'ถ้าไล่ครบแล้วยังไม่เจอให้คืน -1 (Worst Case O(n))'
+        ],
+        tip: 'เหมาะกับข้อมูลขนาดเล็กหรือข้อมูลที่ยังไม่เรียงลำดับ'
+      },
+      {
+        id: 'binary-search', cat: 'search', title: 'Binary Search (Iterative)',
+        tn: 'T(n) = T(n/2) + \\Theta(1) = \\Theta(\\log n)', best: 'O(1)', avg: 'O(log n)', worst: 'O(log n)', space: 'O(1)', extra: 'ต้องเรียงก่อน',
+        code: `int binarySearch(const vector<int>& a, int target) {
+    int l = 0, r = (int)a.size() - 1;
+    while (l <= r) {
+        int mid = l + (r - l) / 2;
+        if (a[mid] == target)      return mid;
+        else if (a[mid] < target)  l = mid + 1;   // ตัดครึ่งซ้ายทิ้ง
+        else                       r = mid - 1;   // ตัดครึ่งขวาทิ้ง
+    }
+    return -1;
+}`,
+        steps: [
+          'ต้องเรียงข้อมูลจากน้อยไปมากก่อนเสมอ',
+          'เช็กตัวกลาง mid = l + (r - l) / 2 ถ้าตรงให้คืน mid',
+          'ถ้า a[mid] < target แปลว่าคำตอบอยู่ฝั่งขวาเท่านั้น → l = mid + 1 มิฉะนั้น r = mid - 1',
+          'ขนาดช่วงค้นหาลดลงครึ่งหนึ่งทุกรอบ → ไม่เกิน ⌈log₂(n+1)⌉ ครั้ง'
+        ],
+        tip: 'ห้ามเขียน l = mid หรือ r = mid ในเงื่อนไข while (l <= r) เพราะจะเกิด infinite loop'
+      },
+      {
+        id: 'count-dup', cat: 'search', title: 'Count Duplicate Number (DAC Binary Search)',
+        tn: 'T(n) = 2 \\cdot O(\\log n) = O(\\log n)', best: 'O(log n)', avg: 'O(log n)', worst: 'O(log n)', space: 'O(1)', extra: 'ต้องเรียงก่อน',
+        code: `int findBound(const vector<int>& a, int target, bool isFirst) {
+    int l = 0, r = (int)a.size() - 1, ans = -1;
+    while (l <= r) {
+        int mid = l + (r - l) / 2;
+        if (a[mid] == target) {
+            ans = mid;
+            if (isFirst) r = mid - 1;   // บีบไปซ้ายสุด
+            else         l = mid + 1;   // บีบไปขวาสุด
+        } else if (a[mid] < target) l = mid + 1;
+        else                        r = mid - 1;
+    }
+    return ans;
+}
+
+int countDuplicates(const vector<int>& a, int target) {
+    int first = findBound(a, target, true);
+    if (first == -1) return 0;
+    int last = findBound(a, target, false);
+    return last - first + 1;
+}`,
+        steps: [
+          'ยิง Binary Search ครั้งที่ 1 หาขอบซ้ายสุด (first): เมื่อเจอ target ให้บันทึกแล้วขยับ r = mid - 1 ต่อ',
+          'ถ้าไม่พบ (first == -1) คืน 0 ทันที',
+          'ยิง Binary Search ครั้งที่ 2 หาขอบขวาสุด (last): เมื่อเจอ target ให้ขยับ l = mid + 1 ต่อ',
+          'จำนวนทั้งหมดในช่วงปิด [first, last] คือ last - first + 1'
+        ],
+        tip: 'อย่าลืม +1 ในสูตร last - first + 1 และต้องเป็นข้อมูลที่เรียงแล้วเท่านั้น'
+      },
+      // --- DIVIDE & CONQUER (5) ---
+      {
+        id: 'quickselect', cat: 'dac', title: 'Quickselect (หาค่าอันดับที่ k)',
+        tn: 'T(n) = T(n/2) + \\Theta(n) = \\Theta(n) \\text{ (เฉลี่ย)}', best: 'O(n)', avg: 'O(n)', worst: 'O(n²)', space: 'O(1) / O(log n)', extra: 'ไม่ต้องเรียงทั้งชุด',
+        code: `int quickSelect(vector<int>& a, int l, int r, int k) {
+    // k เป็น 0-indexed (ค่าที่น้อยสุดลำดับ k)
+    while (l <= r) {
+        int p = partition(a, l, r); // ใช้ Lomuto partition
+        if (p == k)      return a[p];
+        else if (k < p)  r = p - 1; // ลงเฉพาะฝั่งซ้าย
+        else             l = p + 1; // ลงเฉพาะฝั่งขวา
+    }
+    return -1;
+}`,
+        steps: [
+          'ทำ partition 1 รอบเพื่อให้ pivot ไปอยู่ตำแหน่งจริง p',
+          'ถ้า p == k แปลว่าเจอคำตอบแล้ว คืน a[p] ทันที',
+          'ถ้า k < p ลงไปค้นต่อเฉพาะฝั่งซ้าย (r = p - 1) และถ้า k > p ลงเฉพาะฝั่งขวา (l = p + 1)',
+          'เรียกฝั่งเดียวต่างจาก Quick Sort ที่เรียก 2 ฝั่ง → อนุกรม n + n/2 + n/4 + … = O(n)'
+        ],
+        tip: 'ระวังโจทย์ 1-indexed vs 0-indexed! ถ้าโจทย์ใช้ L, E, G และ 1-indexed: k ≤ |L| ลงซ้าย, |L| < k ≤ |L|+|E| ตอบ pivot, k > |L|+|E| ลงขวาด้วย k\' = k - |L| - |E|'
+      },
+      {
+        id: 'karatsuba', cat: 'dac', title: 'Karatsuba Multiplication (คูณเลขใหญ่)',
+        tn: 'T(n) = 3T(n/2) + \\Theta(n) = \\Theta(n^{\\log_2 3}) \\approx O(n^{1.585})', best: 'O(n¹·⁵⁸⁵)', avg: 'O(n¹·⁵⁸⁵)', worst: 'O(n¹·⁵⁸⁵)', space: 'O(n)', extra: 'ลด 4 เหลือ 3 การคูณ',
+        code: `long long karatsuba(long long x, long long y) {
+    if (x < 10 || y < 10) return x * y;     // Base Case: เลขหลักเดียว
+    int n = max(to_string(x).size(), to_string(y).size());
+    int m = n / 2;
+    long long base = pow(10, m);
+
+    long long a = x / base, b = x % base;   // x = a·10^m + b
+    long long c = y / base, d = y % base;   // y = c·10^m + d
+
+    long long P1 = karatsuba(a, c);             // ac
+    long long P2 = karatsuba(b, d);             // bd
+    long long P3 = karatsuba(a + b, c + d);     // (a+b)(c+d)
+    long long mid = P3 - P1 - P2;               // ad + bc
+
+    return P1 * base * base + mid * base + P2;
+}`,
+        steps: [
+          'แบ่งเลข x, y ออกเป็นครึ่งบน (a, c) และครึ่งล่าง (b, d) อย่างละ m = n/2 หลัก',
+          'แทนที่จะคูณ 4 ครั้ง (ac, ad, bc, bd) ให้เรียกคูณซ้ำแค่ 3 ครั้งคือ P1 = ac, P2 = bd, P3 = (a+b)(c+d)',
+          'ได้เทอมกลาง ad + bc จากสูตร P3 - P1 - P2 แล้วเลื่อนหลักกลับมารวมกัน',
+          'Master Theorem Case 1: a=3, b=2, f(n)=n → n^(log₂3) ≈ n^1.585 เร็วกว่าวิธีปกติ O(n²)'
+        ],
+        tip: 'สำหรับสตริงเลขฐานสองในสไลด์ ใช้ bit shift: (P1 << (2*sh)) + (mid << sh) + P2'
+      },
+      {
+        id: 'strassen', cat: 'dac', title: 'Strassen Matrix Multiplication',
+        tn: 'T(n) = 7T(n/2) + \\Theta(n^2) = \\Theta(n^{\\log_2 7}) \\approx O(n^{2.807})', best: 'O(n²·⁸⁰⁷)', avg: 'O(n²·⁸⁰⁷)', worst: 'O(n²·⁸⁰⁷)', space: 'O(n²)', extra: 'ลด 8 เหลือ 7 การคูณ',
+        code: `// กำหนด A แบ่งเป็น A11, A12, A21, A22 และ B แบ่งเป็น B11, B12, B21, B22 (ขนาด n/2)
+Matrix strassen(const Matrix& A, const Matrix& B) {
+    int n = A.size();
+    if (n == 1) return {{ A[0][0] * B[0][0] }};
+    // ... แบ่ง A11..A22 และ B11..B22 ...
+    Matrix M1 = strassen(add(A11, A22), add(B11, B22));
+    Matrix M2 = strassen(add(A21, A22), B11);
+    Matrix M3 = strassen(A11, sub(B12, B22));
+    Matrix M4 = strassen(A22, sub(B21, B11));
+    Matrix M5 = strassen(add(A11, A12), B22);
+    Matrix M6 = strassen(sub(A21, A11), add(B11, B12));
+    Matrix M7 = strassen(sub(A12, A22), add(B21, B22));
+
+    Matrix C11 = add(sub(add(M1, M4), M5), M7);
+    Matrix C12 = add(M3, M5);
+    Matrix C21 = add(M2, M4);
+    Matrix C22 = add(add(sub(M1, M2), M3), M6);
+    return combine(C11, C12, C21, C22);
+}`,
+        steps: [
+          'แบ่งเมทริกซ์ A และ B ขนาด n×n เป็น 4 บล็อกย่อยขนาด (n/2)×(n/2)',
+          'คำนวณผลคูณย่อยเพียง 7 ตัว (M1–M7) แทน 8 ตัวแบบ DAC ปกติ แลกกับการบวกลบเมทริกซ์เพิ่ม (O(n²))',
+          'ประกอบคำตอบ C11 = M1+M4-M5+M7, C12 = M3+M5, C21 = M2+M4, C22 = M1-M2+M3+M6',
+          'Master Theorem Case 1: n^(log₂7) ≈ n^2.807 (เร็วกว่า 3 ลูปปกติ O(n³))'
+        ],
+        tip: 'ถ้า n ไม่เป็นกำลังของ 2 ให้เติมศูนย์ (Zero Padding) เป็นกำลังของ 2 ที่ใกล้ที่สุดก่อน แล้วค่อยตัดกลับ'
+      },
+      {
+        id: 'maxima-dac', cat: 'dac', title: 'Maxima Set (Divide & Conquer)',
+        tn: 'T(n) = 2T(n/2) + \\Theta(n) = \\Theta(n \\log n)', best: 'O(n log n)', avg: 'O(n log n)', worst: 'O(n log n)', space: 'O(n)', extra: 'Pre-sort ตาม x ก่อน',
+        code: `struct Point { int x, y; };
+
+vector<Point> maximaDAC(const vector<Point>& pts, int l, int r) {
+    if (l == r) return { pts[l] };             // Base Case: 1 จุด
+    int m = l + (r - l) / 2;
+    auto ML = maximaDAC(pts, l, m);            // T(n/2)
+    auto MR = maximaDAC(pts, m + 1, r);        // T(n/2)
+
+    int maxYR = MR[0].y;                       // จุดซ้ายสุดใน MR มี y สูงสุดเสมอ
+    vector<Point> res;
+    for (auto& p : ML)
+        if (p.y > maxYR) res.push_back(p);     // คัดฝั่งซ้ายที่สูงกว่า maxYR
+    for (auto& p : MR) res.push_back(p);       // เก็บฝั่งขวา MR ทั้งหมด
+    return res;
+}
+// ก่อนเรียกให้ sort(pts) ตาม x จากน้อยไปมากก่อน: O(n log n)`,
+        steps: [
+          'Pre-sort จุดตามค่า x จากน้อยไปมาก เพื่อให้ทุกจุดในฝั่งขวา MR มีค่า x มากกว่า ML เสมอ',
+          'Divide & Conquer หา maxima ของซ้าย (ML) และขวา (MR) แยกกัน',
+          'Combine: ตัวแทน q = MR[0] (x น้อยสุดใน MR) จะมีค่า y สูงสุดใน MR → ตัดทุกจุดใน ML ที่ y ≤ q.y ทิ้ง',
+          'รวม ML ที่เหลือเข้ากับ MR ในเวลา O(n) → เวลารวม O(n log n)'
+        ],
+        tip: 'วิธีคิดลัดในห้องสอบ: หลังเรียงตาม x ให้สแกนจากขวาไปซ้ายจำ maxY ถ้า y > maxY เก็บเป็น maxima (O(n))'
+      },
+      {
+        id: 'fast-pow', cat: 'dac', title: 'Fast Exponentiation (xⁿ แบบ DAC)',
+        tn: 'T(n) = T(n/2) + \\Theta(1) = \\Theta(\\log n)', best: 'O(1)', avg: 'O(log n)', worst: 'O(log n)', space: 'O(log n)', extra: 'ห้ามเรียกซ้ำ 2 ครั้ง!',
+        code: `long long fastPow(long long x, long long n) {
+    if (n == 0) return 1;
+    long long half = fastPow(x, n / 2);  // เรียกครั้งเดียวแล้วเก็บไว้!
+    if (n % 2 == 0) return half * half;
+    return half * half * x;
+}`,
+        steps: [
+          'Base Case: n == 0 คืน 1',
+          'เรียก fastPow(x, n/2) เพียงครั้งเดียวแล้วเก็บลงตัวแปร half',
+          'ถ้า n เป็นเลขคู่คืน half * half · ถ้าเป็นเลขคี่คูณ x เพิ่มอีก 1 ตัว'
+        ],
+        tip: 'กับดักยอดฮิต: ถ้าเขียน return fastPow(x, n/2) * fastPow(x, n/2) จะกลายเป็น T(n) = 2T(n/2) + 1 = O(n) ทันที!'
+      }
+    ];
+
+    let activeCodeCat = 'all';
+
+    function escapeCodeHtml(str) {
+      return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function setCodeLibCat(cat) {
+      activeCodeCat = cat;
+      renderCodeLibrary();
+      renderMath();
+    }
+
+    function copyCodeSnippet(id, btn) {
+      const item = CODE_LIBRARY_ITEMS.find(x => x.id === id);
+      if (!item || !navigator.clipboard) return;
+      navigator.clipboard.writeText(item.code).then(() => {
+        const old = btn.textContent;
+        btn.textContent = 'คัดลอกแล้ว ✓';
+        setTimeout(() => { btn.textContent = old; }, 1400);
+      });
+    }
+
+    function renderCodeLibrary() {
+      const tabsEl = document.getElementById('code-lib-tabs');
+      const gridEl = document.getElementById('code-lib-grid');
+      const countEl = document.getElementById('code-lib-count');
+      if (!tabsEl || !gridEl) return;
+
+      const cats = [
+        ['all', 'ทั้งหมด'],
+        ['sorting', 'Sorting'],
+        ['search', 'Search'],
+        ['dac', 'Divide & Conquer']
+      ];
+      tabsEl.innerHTML = cats.map(([k, label]) => {
+        const n = k === 'all' ? CODE_LIBRARY_ITEMS.length : CODE_LIBRARY_ITEMS.filter(x => x.cat === k).length;
+        const active = k === activeCodeCat;
+        return `<button type="button" role="tab" aria-selected="${active}" onclick="setCodeLibCat('${k}')"
+          class="min-h-9 rounded-lg border px-3 py-1.5 text-xs font-semibold transition ${active ? 'border-emerald-800 bg-emerald-800 text-white' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-100'}">${label} (${n})</button>`;
+      }).join('');
+
+      const list = activeCodeCat === 'all'
+        ? CODE_LIBRARY_ITEMS
+        : CODE_LIBRARY_ITEMS.filter(x => x.cat === activeCodeCat);
+      if (countEl) countEl.textContent = `แสดง ${list.length} / ${CODE_LIBRARY_ITEMS.length} โค้ด`;
+
+      const catBadge = {
+        sorting: ['Sorting', 'bg-sky-100 text-sky-900 border-sky-200'],
+        search: ['Search', 'bg-amber-100 text-amber-900 border-amber-200'],
+        dac: ['Divide & Conquer', 'bg-rose-100 text-rose-900 border-rose-200']
+      };
+
+      gridEl.innerHTML = list.map(item => {
+        const [cname, ccls] = catBadge[item.cat];
+        return `
+          <article class="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-sm space-y-3">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="rounded-md border px-2 py-0.5 text-[11px] font-bold ${ccls}">${cname}</span>
+                  <h4 class="text-base sm:text-lg font-bold text-slate-900">${item.title}</h4>
+                </div>
+                <p class="mt-1 text-xs sm:text-sm text-slate-700"><strong>สมการ T(n):</strong> $${item.tn}$</p>
+              </div>
+              <button type="button" onclick="copyCodeSnippet('${item.id}', this)"
+                class="min-h-8 rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 transition hover:bg-slate-100">คัดลอกโค้ด</button>
+            </div>
+
+            <div class="flex flex-wrap gap-1.5 text-[11px] font-semibold">
+              <span class="rounded-md bg-emerald-50 text-emerald-900 border border-emerald-200 px-2 py-0.5">Best: ${item.best}</span>
+              <span class="rounded-md bg-sky-50 text-sky-900 border border-sky-200 px-2 py-0.5">Avg: ${item.avg}</span>
+              <span class="rounded-md bg-rose-50 text-rose-900 border border-rose-200 px-2 py-0.5">Worst: ${item.worst}</span>
+              <span class="rounded-md bg-slate-100 text-slate-800 border border-slate-200 px-2 py-0.5">Space: ${item.space}</span>
+              <span class="rounded-md bg-amber-50 text-amber-900 border border-amber-200 px-2 py-0.5">${item.extra}</span>
+            </div>
+
+            <pre class="overflow-x-auto rounded-xl border border-slate-800 bg-slate-950 p-3.5 text-xs leading-6 text-slate-100 font-mono"><code>${escapeCodeHtml(item.code)}</code></pre>
+
+            <div class="grid gap-3 md:grid-cols-2">
+              <div class="rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs sm:text-sm text-slate-700">
+                <p class="font-bold text-slate-900 mb-1">คำอธิบายโค้ดทีละส่วน</p>
+                <ul class="list-disc pl-4 space-y-1">
+                  ${item.steps.map(s => `<li>${s}</li>`).join('')}
+                </ul>
+              </div>
+              <div class="rounded-xl border border-amber-200 bg-amber-50/70 p-3 text-xs sm:text-sm text-amber-950">
+                <p class="font-bold text-amber-900 mb-1">ข้อควรจำ / จุดพลาดบ่อย</p>
+                <p>${item.tip}</p>
+              </div>
+            </div>
+          </article>`;
+      }).join('');
+    }
 
     function renderResourceLinks() {
       const query = document.getElementById('resource-search').value.trim().toLocaleLowerCase('th');
