@@ -562,6 +562,46 @@
       color: #fcd34d;
     }
 
+    .karatsuba-flow-path {
+      fill: none;
+      stroke-dasharray: 1000;
+      stroke-dashoffset: 0;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-width: 4;
+    }
+
+    .karatsuba-flow-path.input-flow { stroke: #eab308; }
+    .karatsuba-flow-path.ac-flow { stroke: #0891b2; }
+    .karatsuba-flow-path.bd-flow { stroke: #7c3aed; }
+    .karatsuba-flow-path.cross-flow { stroke: #f97316; }
+    .karatsuba-flow-path.answer-flow { stroke: #059669; }
+
+    .karatsuba-flow.is-animating .karatsuba-flow-path {
+      animation: karatsuba-line-draw 1s ease-out both;
+    }
+
+    .karatsuba-flow.is-animating .flow-in-a { animation-delay: .05s; }
+    .karatsuba-flow.is-animating .flow-in-b { animation-delay: .18s; }
+    .karatsuba-flow.is-animating .flow-in-c { animation-delay: .31s; }
+    .karatsuba-flow.is-animating .flow-mid-a { animation-delay: .72s; }
+    .karatsuba-flow.is-animating .flow-mid-b { animation-delay: .85s; }
+    .karatsuba-flow.is-animating .flow-mid-c { animation-delay: .98s; }
+    .karatsuba-flow.is-animating .flow-answer-a { animation-delay: 1.35s; }
+    .karatsuba-flow.is-animating .flow-answer-b { animation-delay: 1.48s; }
+    .karatsuba-flow.is-animating .flow-answer-c { animation-delay: 1.61s; }
+
+    @keyframes karatsuba-line-draw {
+      from { stroke-dashoffset: 1000; }
+      to { stroke-dashoffset: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .karatsuba-flow.is-animating .karatsuba-flow-path {
+        animation: none;
+      }
+    }
+
     .pdf-lesson-more>summary {
       padding-block: 4px;
     }
@@ -867,7 +907,7 @@
                   เลือกหัวข้อที่ต้องการแล้วอ่านต่อได้ทันที</p>
               </div>
               <div class="intro-count">
-                <strong>9</strong>
+                <strong>14</strong>
                 <span>หัวข้อเรียน<br>พร้อมตัวอย่างและตาราง</span>
               </div>
             </section>
@@ -887,6 +927,11 @@
                 <option value="loop">Loop และศัพท์สำคัญ</option>
                 <option value="sort">Sorting</option>
                 <option value="search">Search</option>
+                <option value="dac">Divide &amp; Conquer · วิธีคิด</option>
+                <option value="karatsuba">Karatsuba · คูณเลข</option>
+                <option value="quickselect">Quickselect · หาอันดับ</option>
+                <option value="matrix">Matrix multiplication</option>
+                <option value="maxima">Maxima Set · จุดเด่น</option>
                 <option value="pdf">สรุปจาก PDF</option>
               </select>
             </div>
@@ -1941,6 +1986,409 @@
                         </tr>
                       </tbody>
                     </table>
+                  </div>
+                </section>
+              </div>
+
+              <div id="sorting-guide-dac" class="hidden space-y-4" role="region" aria-label="Divide and Conquer">
+                <section class="rounded-xl border border-emerald-200 bg-emerald-50 p-4 sm:p-5">
+                  <p class="text-xs font-bold uppercase tracking-wide text-emerald-800">Divide · Conquer · Combine</p>
+                  <h3 class="mt-1 text-xl font-bold text-slate-900">คิดโจทย์ Divide and Conquer เป็น 3 จังหวะ</h3>
+                  <p class="mt-2 text-sm text-slate-700">อย่าเริ่มจากท่อง Big-O: วาดว่าแบ่งอะไร, แก้ส่วนย่อยอย่างไร, แล้วคำตอบกลับมารวมกันตรงไหน</p>
+                  <div class="mt-4 grid gap-3 md:grid-cols-3">
+                    <article class="rounded-xl border border-slate-200 bg-white p-4">
+                      <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-emerald-800 font-bold text-white">1</span>
+                      <h4 class="mt-2 font-bold text-slate-900">Divide · แบ่ง</h4>
+                      <p class="mt-1 text-sm text-slate-600">ระบุจำนวนปัญหาย่อย a และขนาดแต่ละส่วน n/b ให้ชัด</p>
+                    </article>
+                    <article class="rounded-xl border border-slate-200 bg-white p-4">
+                      <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-sky-800 font-bold text-white">2</span>
+                      <h4 class="mt-2 font-bold text-slate-900">Conquer · แก้</h4>
+                      <p class="mt-1 text-sm text-slate-600">ระบุ Base case แล้วแก้แต่ละส่วนด้วย recursion หรือวิธีตรง</p>
+                    </article>
+                    <article class="rounded-xl border border-slate-200 bg-white p-4">
+                      <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-amber-700 font-bold text-white">3</span>
+                      <h4 class="mt-2 font-bold text-slate-900">Combine · รวม</h4>
+                      <p class="mt-1 text-sm text-slate-600">นับงานบวกเพิ่มตอนรวม เช่น Θ(n) หรือ Θ(n²) แล้วเขียน recurrence</p>
+                    </article>
+                  </div>
+                </section>
+                <section class="overflow-hidden rounded-xl border border-slate-200">
+                  <h4 class="bg-slate-900 px-4 py-3 font-bold text-white">ตัวอย่างแยก recurrence จากสิ่งที่ทำจริง</h4>
+                  <div class="overflow-x-auto">
+                    <table class="w-full min-w-[680px] border-collapse text-left text-sm">
+                      <thead class="bg-slate-100"><tr><th class="p-3">โจทย์</th><th class="p-3">แบ่งและรวม</th><th class="p-3">เวลา</th></tr></thead>
+                      <tbody class="divide-y divide-slate-200">
+                        <tr><th scope="row" class="p-3">Karatsuba</th><td class="p-3">3 คูณย่อยขนาด n/2 และบวกเลข Θ(n)</td><td class="p-3">$3T(n/2)+\Theta(n)=\Theta(n^{1.585})$</td></tr>
+                        <tr><th scope="row" class="p-3">คูณเมทริกซ์มาตรฐานแบบแบ่งบล็อก</th><td class="p-3">8 คูณย่อยขนาด n/2 และบวกบล็อก Θ(n²)</td><td class="p-3">$8T(n/2)+\Theta(n^2)=\Theta(n^3)$</td></tr>
+                        <tr><th scope="row" class="p-3">Maxima Set</th><td class="p-3">แก้ซ้าย/ขวา แล้วสแกนกรองจุด Θ(n)</td><td class="p-3">$2T(n/2)+\Theta(n)=\Theta(n\log n)$</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </section>
+                <p class="rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-950"><strong>เช็กก่อนตอบ:</strong> มี Base case หรือยัง? นับจำนวนกิ่งถูกไหม? งาน Combine ต้องทำกับสมาชิกกี่ตัว? Quickselect ไม่เรียกซ้ำสองฝั่ง เพราะทิ้งฝั่งที่ไม่มีอันดับ k ได้</p>
+              </div>
+
+              <div id="sorting-guide-karatsuba" class="hidden space-y-4" role="region" aria-label="Karatsuba">
+                <section class="rounded-xl border border-slate-200 bg-white p-4 sm:p-5">
+                  <p class="text-xs font-bold uppercase tracking-wide text-emerald-800">คูณเลขใหญ่ด้วย 3 ผลคูณ</p>
+                  <h3 class="mt-1 text-xl font-bold text-slate-900">Karatsuba: จาก 4 การคูณ เหลือ 3</h3>
+                  <p class="mt-2 text-sm text-slate-700">แยกเลขเป็นส่วนหน้าและส่วนท้ายที่ฐาน 10: $x=a\cdot10^m+b$, $y=c\cdot10^m+d$.</p>
+                  <form id="karatsuba-calculator" class="mt-4 rounded-xl border border-emerald-200 bg-emerald-50 p-4"
+                    onsubmit="calculateKaratsuba(event)" novalidate>
+                    <h4 class="font-bold text-emerald-950">ลองใส่ตัวเลขของคุณ</h4>
+                    <div class="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_10rem_auto] lg:items-end">
+                      <div>
+                        <label for="karatsuba-input-x" class="mb-1 block text-sm font-semibold text-slate-800">จำนวน X</label>
+                        <input id="karatsuba-input-x" type="text" inputmode="numeric" autocomplete="off" maxlength="1000"
+                          value="1234" oninput="updateSuggestedKaratsubaSplit()" aria-describedby="karatsuba-input-help"
+                          class="min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900">
+                      </div>
+                      <div>
+                        <label for="karatsuba-input-y" class="mb-1 block text-sm font-semibold text-slate-800">จำนวน Y</label>
+                        <input id="karatsuba-input-y" type="text" inputmode="numeric" autocomplete="off" maxlength="1000"
+                          value="567" oninput="updateSuggestedKaratsubaSplit()" aria-describedby="karatsuba-input-help"
+                          class="min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900">
+                      </div>
+                      <div>
+                        <label for="karatsuba-split-width" class="mb-1 block text-sm font-semibold text-slate-800">แบ่งท้าย m หลัก</label>
+                        <input id="karatsuba-split-width" type="number" min="1" max="1000" step="1" value="2"
+                          oninput="markKaratsubaSplitManual()"
+                          class="min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900">
+                      </div>
+                      <div class="flex gap-2 lg:flex-col">
+                        <button type="submit"
+                          class="min-h-11 flex-1 rounded-lg bg-emerald-800 px-4 py-2 text-sm font-semibold text-white transition hover:bg-emerald-950">คำนวณทีละขั้น</button>
+                        <button type="button" onclick="useSuggestedKaratsubaSplit()"
+                          class="min-h-11 rounded-lg border border-emerald-800 bg-white px-3 py-2 text-sm font-semibold text-emerald-900 transition hover:bg-emerald-100">แบ่งครึ่งอัตโนมัติ</button>
+                      </div>
+                    </div>
+                    <p id="karatsuba-input-help" class="mt-2 text-xs text-slate-600">ใส่จำนวนเต็มไม่ติดลบได้สูงสุด 1,000 หลัก; m คือจำนวนหลักท้ายที่จะแบ่งไว้ และปรับเองได้</p>
+                    <p id="karatsuba-error" class="mt-2 hidden rounded-lg border border-rose-200 bg-rose-50 p-3 text-sm font-semibold text-rose-900" role="alert"></p>
+                  </form>
+                  <section class="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-3 sm:p-4"
+                    aria-labelledby="karatsuba-flow-title">
+                    <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
+                      <div>
+                        <h4 id="karatsuba-flow-title" class="font-bold text-slate-900">เส้นทางการคำนวณ</h4>
+                        <p class="text-xs text-slate-600">ลูกศรแสดงการไหลของ a,b,c,d ไปยังผลคูณ 3 ค่า แล้วประกอบเป็นคำตอบ</p>
+                      </div>
+                      <button type="button" onclick="replayKaratsubaAnimation()"
+                        class="min-h-11 rounded-lg border border-emerald-800 bg-white px-3 py-2 text-sm font-semibold text-emerald-900 transition hover:bg-emerald-50"
+                        aria-controls="karatsuba-flow-svg">เล่นเส้นคิดซ้ำ</button>
+                    </div>
+                    <div id="karatsuba-flow-diagram" class="karatsuba-flow is-animating overflow-x-auto rounded-lg bg-white">
+                      <svg id="karatsuba-flow-svg" class="block h-auto w-full min-w-[960px]" viewBox="0 0 1180 330"
+                        role="img" aria-labelledby="karatsuba-svg-title karatsuba-svg-description">
+                        <title id="karatsuba-svg-title">ผังการคำนวณ Karatsuba z1, z2 และ z3</title>
+                        <desc id="karatsuba-svg-description">แยกตัวเลขเป็น a,b,c,d คำนวณ z1 เท่ากับ ac, z2 เท่ากับ bd, z3 เท่ากับ (a+b)(c+d) แล้วหาค่ากลาง z3 ลบ z1 ลบ z2 ก่อนประกอบผลลัพธ์</desc>
+                        <defs>
+                          <marker id="karatsuba-arrow-yellow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 z" fill="#eab308" /></marker>
+                          <marker id="karatsuba-arrow-cyan" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 z" fill="#0891b2" /></marker>
+                          <marker id="karatsuba-arrow-violet" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed" /></marker>
+                          <marker id="karatsuba-arrow-orange" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 z" fill="#f97316" /></marker>
+                          <marker id="karatsuba-arrow-green" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 z" fill="#059669" /></marker>
+                        </defs>
+                        <g aria-hidden="true">
+                          <path class="karatsuba-flow-path input-flow flow-in-a" pathLength="1000" marker-end="url(#karatsuba-arrow-yellow)" d="M250 170 C290 170 295 65 340 65" />
+                          <path class="karatsuba-flow-path input-flow flow-in-b" pathLength="1000" marker-end="url(#karatsuba-arrow-yellow)" d="M250 180 L340 180" />
+                          <path class="karatsuba-flow-path input-flow flow-in-c" pathLength="1000" marker-end="url(#karatsuba-arrow-yellow)" d="M250 190 C290 190 295 285 340 285" />
+                          <path class="karatsuba-flow-path ac-flow flow-mid-a" pathLength="1000" marker-end="url(#karatsuba-arrow-cyan)" d="M600 65 C645 65 655 145 700 150" />
+                          <path class="karatsuba-flow-path bd-flow flow-mid-b" pathLength="1000" marker-end="url(#karatsuba-arrow-violet)" d="M600 175 L700 180" />
+                          <path class="karatsuba-flow-path cross-flow flow-mid-c" pathLength="1000" marker-end="url(#karatsuba-arrow-orange)" d="M600 285 C645 285 655 215 700 210" />
+                          <path class="karatsuba-flow-path ac-flow flow-answer-a" pathLength="1000" marker-end="url(#karatsuba-arrow-cyan)" d="M600 45 C720 0 860 0 970 145" />
+                          <path class="karatsuba-flow-path bd-flow flow-answer-b" pathLength="1000" marker-end="url(#karatsuba-arrow-violet)" d="M600 195 C720 330 860 330 970 215" />
+                          <path class="karatsuba-flow-path answer-flow flow-answer-c" pathLength="1000" marker-end="url(#karatsuba-arrow-green)" d="M890 180 L970 180" />
+                        </g>
+                        <g font-family="system-ui, sans-serif">
+                          <rect x="20" y="100" width="230" height="160" rx="14" fill="#fffbeb" stroke="#facc15" stroke-width="2" />
+                          <text x="38" y="128" fill="#854d0e" font-size="16" font-weight="700">1 · แบ่งหลัก</text>
+                          <text id="karatsuba-svg-x-value" x="38" y="158" fill="#0f172a" font-size="14">X = 1,234</text>
+                          <text id="karatsuba-svg-x-split" x="38" y="181" fill="#475569" font-size="13">a=12 | b=34</text>
+                          <text id="karatsuba-svg-y-value" x="38" y="211" fill="#0f172a" font-size="14">Y = 567</text>
+                          <text id="karatsuba-svg-y-split" x="38" y="234" fill="#475569" font-size="13">c=5 | d=67 · m=2</text>
+
+                          <rect x="340" y="25" width="260" height="80" rx="12" fill="#ecfeff" stroke="#67e8f9" stroke-width="2" />
+                          <text x="358" y="53" fill="#155e75" font-size="15" font-weight="700">2 · z₁ = ac</text>
+                          <text id="karatsuba-svg-ac" x="358" y="81" fill="#0f172a" font-size="14">z₁ = 60</text>
+
+                          <rect x="340" y="140" width="260" height="80" rx="12" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="2" />
+                          <text x="358" y="168" fill="#5b21b6" font-size="15" font-weight="700">2 · z₂ = bd</text>
+                          <text id="karatsuba-svg-bd" x="358" y="196" fill="#0f172a" font-size="14">z₂ = 2,278</text>
+
+                          <rect x="340" y="245" width="260" height="80" rx="12" fill="#fff7ed" stroke="#fdba74" stroke-width="2" />
+                          <text x="358" y="273" fill="#9a3412" font-size="15" font-weight="700">3 · z₃ = (a+b)(c+d)</text>
+                          <text id="karatsuba-svg-cross" x="358" y="301" fill="#0f172a" font-size="14">z₃ = 3,312</text>
+
+                          <text x="292" y="48" fill="#a16207" font-size="12" font-weight="700">a × c</text>
+                          <text x="292" y="169" fill="#a16207" font-size="12" font-weight="700">b × d</text>
+                          <text x="282" y="272" fill="#a16207" font-size="12" font-weight="700">(a+b)(c+d)</text>
+                          <text x="700" y="119" fill="#475569" font-size="12">z₃ − z₁ − z₂</text>
+
+                          <rect x="700" y="130" width="190" height="100" rx="12" fill="#fff7ed" stroke="#fb923c" stroke-width="2" />
+                          <text x="718" y="162" fill="#9a3412" font-size="15" font-weight="700">4 · ค่ากลาง</text>
+                          <text id="karatsuba-svg-middle" x="718" y="193" fill="#0f172a" font-size="14">z₃ − z₁ − z₂ = 974</text>
+
+                          <text x="744" y="18" fill="#0e7490" font-size="12" font-weight="700">z₁ × 10^(2m)</text>
+                          <text x="842" y="321" fill="#6d28d9" font-size="12" font-weight="700">z₂</text>
+                          <rect x="970" y="130" width="195" height="100" rx="12" fill="#ecfdf5" stroke="#34d399" stroke-width="2" />
+                          <text x="988" y="162" fill="#065f46" font-size="15" font-weight="700">5 · ประกอบคำตอบ</text>
+                          <text x="988" y="187" fill="#475569" font-size="12">z₁·10^(2m) + mid·10^m + z₂</text>
+                          <text id="karatsuba-svg-result" x="988" y="211" fill="#064e3b" font-size="15" font-weight="700">699,678</text>
+                        </g>
+                      </svg>
+                    </div>
+                  </section>
+                  <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+                    <article class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+                      <span class="font-bold text-emerald-800">STEP 1 · แบ่ง</span>
+                      <p id="karatsuba-split-x" class="mt-2 break-all text-sm">1234 = 12 × 10^2 + 34</p>
+                      <p id="karatsuba-split-y" class="mt-1 break-all text-sm">567 = 05 × 10^2 + 67</p>
+                      <p id="karatsuba-split-meta" class="mt-2 break-all text-xs text-slate-500">a=12, b=34, c=5, d=67, m=2</p>
+                    </article>
+                    <article class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+                      <span class="font-bold text-sky-800">STEP 2 · คำนวณ z₁ และ z₂</span>
+                      <p id="karatsuba-ac-line" class="mt-2 break-all text-sm">z₁ = ac = 12 × 5 = 60</p>
+                      <p id="karatsuba-bd-line" class="mt-2 break-all text-sm">z₂ = bd = 34 × 67 = 2,278</p>
+                    </article>
+                    <article class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+                      <span class="font-bold text-amber-800">STEP 3 · คำนวณ z₃</span>
+                      <p id="karatsuba-sum-line" class="mt-2 break-all text-sm">z₃ = (a+b)(c+d) = 46 × 72 = 3,312</p>
+                    </article>
+                    <article class="rounded-xl border border-amber-200 bg-amber-50 p-4">
+                      <span class="font-bold text-amber-900">STEP 4 · หาค่ากลาง</span>
+                      <p id="karatsuba-middle-line" class="mt-2 break-all text-sm">z₃ − z₁ − z₂ = 3,312 − 60 − 2,278 = 974</p>
+                    </article>
+                    <article class="rounded-xl border border-emerald-200 bg-emerald-50 p-4">
+                      <span class="font-bold text-emerald-900">STEP 5 · วางหลัก</span>
+                      <p class="mt-2 text-sm">$z_1\cdot10^{2m}+(z_3-z_1-z_2)\cdot10^m+z_2$</p>
+                      <p id="karatsuba-combine-line" class="mt-2 break-all text-sm font-bold text-emerald-950">z₁ × 10^4 + (z₃−z₁−z₂) × 10^2 + z₂ = 600,000 + 97,400 + 2,278 = 699,678</p>
+                    </article>
+                  </div>
+                  <div class="mt-4 overflow-x-auto rounded-xl border border-slate-200 bg-white p-4 text-center text-lg font-bold text-slate-900">
+                    <span id="karatsuba-final-result" role="status" aria-live="polite">1234 × 567 = 699,678</span>
+                  </div>
+                </section>
+                <section class="grid gap-3 md:grid-cols-2">
+                  <article class="rounded-xl border border-slate-200 p-4">
+                    <h4 class="font-bold text-slate-900">ทำไมค่ากลางใช้ได้?</h4>
+                    <p class="mt-2 text-sm">$z_3=(a+b)(c+d)=ac+ad+bc+bd$ ดังนั้น $z_3-z_1-z_2=ad+bc$ เมื่อกำหนด $z_1=ac$ และ $z_2=bd$</p>
+                  </article>
+                  <article class="rounded-xl border border-slate-200 p-4">
+                    <h4 class="font-bold text-slate-900">สรุปเวลา</h4>
+                    <p class="mt-2 text-sm">มี 3 ปัญหาย่อยขนาดครึ่ง และบวกเลขยาว Θ(n): $T(n)=3T(n/2)+\Theta(n)=\Theta(n^{\log_2 3})\approx\Theta(n^{1.585})$</p>
+                  </article>
+                </section>
+              </div>
+
+              <div id="sorting-guide-quickselect" class="hidden space-y-4" role="region" aria-label="Quickselect">
+                <section class="rounded-xl border border-sky-200 bg-sky-50 p-4">
+                  <p class="text-xs font-bold uppercase tracking-wide text-sky-800">เลือกเฉพาะฝั่งที่มีคำตอบ</p>
+                  <h3 class="mt-1 text-xl font-bold text-slate-900">Quickselect ทีละขั้น (อันดับ k เริ่มนับจาก 1)</h3>
+                  <p class="mt-2 text-sm text-slate-700">หลังเลือก pivot แบ่งเป็น <strong>L</strong> (&lt; pivot), <strong>E</strong> (= pivot), <strong>G</strong> (&gt; pivot). ถ้า $k\le|L|$ ไป L; ถ้า $|L|&lt;k\le|L|+|E|$ ได้ pivot; ถ้า $k&gt;|L|+|E|$ ไป G โดยตั้ง $k'=k-|L|-|E|$.</p>
+                  <p class="mt-2 text-sm font-semibold text-sky-950">ลองหาคำตอบเองก่อน แล้วกด “ดูเฉลยทีละขั้น” ในแต่ละข้อ</p>
+                </section>
+                <article class="rounded-xl border border-slate-200 bg-white p-4 sm:p-5">
+                  <h4 class="font-bold text-slate-900">ข้อ 1 · หาอันดับที่ 3 ของ [12, 3, 5, 7, 4, 19, 26]</h4>
+                  <details class="mt-3 rounded-lg border border-slate-200 bg-slate-50 p-3">
+                    <summary class="min-h-11 cursor-pointer py-2 font-semibold text-emerald-900">ดูเฉลยทีละขั้น</summary>
+                    <ol class="list-inside list-decimal space-y-2 text-sm">
+                      <li>pivot 7 → L=[3,5,4] มี 3 ค่า, E=[7], G=[12,19,26]. k=3 จึงไป L.</li>
+                      <li>ใน L เลือก pivot 4 → L=[3], E=[4], G=[5]. k=3&gt;2 จึงไป G ด้วย $k'=3-1-1=1$.</li>
+                      <li>G มีค่าเดียว ดังนั้นคำตอบ <strong>อันดับที่ 3 = 5</strong>.</li>
+                    </ol>
+                  </details>
+                </article>
+                <article class="rounded-xl border border-slate-200 bg-white p-4 sm:p-5">
+                  <h4 class="font-bold text-slate-900">ข้อ 2 · หาอันดับที่ 6 ของ [9, 1, 8, 2, 7, 3, 6, 4, 5]</h4>
+                  <details class="mt-3 rounded-lg border border-slate-200 bg-slate-50 p-3">
+                    <summary class="min-h-11 cursor-pointer py-2 font-semibold text-emerald-900">ดูเฉลยทีละขั้น</summary>
+                    <ol class="list-inside list-decimal space-y-2 text-sm">
+                      <li>pivot 5 → L=[1,2,3,4], E=[5], G=[9,8,7,6]. k=6 จึงไป G ด้วย $k'=6-4-1=1$.</li>
+                      <li>pivot 8 ใน G → L=[7,6], E=[8], G=[9]. k=1 จึงไป L.</li>
+                      <li>pivot 7 → L=[6], E=[7]. k=1 จึงไป L และได้คำตอบ <strong>6</strong>.</li>
+                    </ol>
+                  </details>
+                </article>
+                <article class="rounded-xl border border-slate-200 bg-white p-4 sm:p-5">
+                  <h4 class="font-bold text-slate-900">ข้อ 3 · มีค่าซ้ำ: หาอันดับที่ 4 ของ [4, 2, 7, 2, 9, 2, 5, 7]</h4>
+                  <details class="mt-3 rounded-lg border border-slate-200 bg-slate-50 p-3">
+                    <summary class="min-h-11 cursor-pointer py-2 font-semibold text-emerald-900">ดูเฉลยทีละขั้น</summary>
+                    <ol class="list-inside list-decimal space-y-2 text-sm">
+                      <li>pivot 5 → L=[4,2,2,2] มี 4 ค่า จึงไป L ด้วย k=4.</li>
+                      <li>pivot 2 → L=[], E=[2,2,2] มี 3 ค่า, G=[4]. k=4&gt;3 จึงไป G ด้วย $k'=4-0-3=1$.</li>
+                      <li>คำตอบ <strong>อันดับที่ 4 = 4</strong>; ค่าซ้ำใน E ต้องนับเป็นหลายอันดับ.</li>
+                    </ol>
+                  </details>
+                </article>
+                <article class="rounded-xl border border-amber-200 bg-amber-50 p-4 sm:p-5">
+                  <h4 class="font-bold text-amber-950">ข้อ 4 · คะแนน: คะแนน [71, 92, 55, 88, 60, 92, 77, 69] ต้องการอันดับสูงสุดที่ 3</h4>
+                  <details class="mt-3 rounded-lg border border-amber-200 bg-white p-3">
+                    <summary class="min-h-11 cursor-pointer py-2 font-semibold text-amber-900">ดูเฉลยทีละขั้น</summary>
+                    <ol class="list-inside list-decimal space-y-2 text-sm text-amber-950">
+                      <li>แปลงเป็นอันดับจากน้อยไปมาก: $k=8-3+1=6$.</li>
+                      <li>pivot 77 → L=[55,60,69,71] มี 4 ค่า, E=[77], G=[88,92,92]. ไป G ด้วย $k'=6-4-1=1$.</li>
+                      <li>pivot 92 → L=[88], E=[92,92]. k'=1 อยู่ใน L จึงได้ <strong>อันดับสูงสุดที่ 3 = 88</strong>.</li>
+                    </ol>
+                  </details>
+                </article>
+                <article class="rounded-xl border border-amber-200 bg-amber-50 p-4 sm:p-5">
+                  <h4 class="font-bold text-amber-950">ข้อ 5 · เวลาแฝง: หาอันดับที่ 5 ของ [42, 18, 35, 27, 18, 50, 31, 24, 41, 29]</h4>
+                  <details class="mt-3 rounded-lg border border-amber-200 bg-white p-3">
+                    <summary class="min-h-11 cursor-pointer py-2 font-semibold text-amber-900">ดูเฉลยทีละขั้น</summary>
+                    <ol class="list-inside list-decimal space-y-2 text-sm text-amber-950">
+                      <li>pivot 31 → L=[18,18,27,24,29] มี 5 ค่า จึงไป L ด้วย k=5.</li>
+                      <li>pivot 24 → L=[18,18] มี 2 ค่า, E=[24], G=[27,29]. ไป G ด้วย $k'=5-2-1=2$.</li>
+                      <li>pivot 27 → E=[27], G=[29]. ไป G ด้วย $k''=2-0-1=1$ จึงได้ <strong>อันดับที่ 5 = 29</strong>.</li>
+                    </ol>
+                  </details>
+                </article>
+                <p class="rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-950"><strong>จำให้ขึ้นใจ:</strong> Quickselect ทำ partition แบบ Quick Sort แต่เรียกซ้ำเพียงฝั่งเดียว จึงเฉลี่ย Θ(n); กรณี pivot แย่มากซ้ำ ๆ อาจเป็น Θ(n²).</p>
+              </div>
+
+              <div id="sorting-guide-matrix" class="hidden space-y-4" role="region" aria-label="Matrix multiplication">
+                <section class="rounded-xl border border-slate-200 bg-white p-4 sm:p-5">
+                  <p class="text-xs font-bold uppercase tracking-wide text-emerald-800">แถวคูณหลัก · บวกผลคูณ</p>
+                  <h3 class="mt-1 text-xl font-bold text-slate-900">Matrix multiplication: คิดทีละช่อง</h3>
+                  <p class="mt-2 text-sm">A ขนาด p×q คูณ B ขนาด q×k ได้ C ขนาด p×k; มิติด้านใน q ต้องเท่ากัน</p>
+                  <div class="mt-4 rounded-xl border border-sky-200 bg-sky-50 p-4 text-center text-base font-semibold">$C_{ij}=\sum_{r=1}^{q}A_{ir}B_{rj}$</div>
+                </section>
+                <section class="overflow-hidden rounded-xl border border-slate-200">
+                  <h4 class="bg-slate-900 px-4 py-3 font-bold text-white">ตัวอย่าง A×B จากรูป · คำนวณช่องของ C ทีละช่อง</h4>
+                  <div class="grid gap-3 p-4 sm:grid-cols-2">
+                    <div class="rounded-lg border border-slate-200 p-3 text-center">
+                      <p class="font-semibold">A = [[1, 3], [7, 5]]</p>
+                      <p class="mt-1 font-semibold">B = [[6, 8], [4, 2]]</p>
+                    </div>
+                    <ol class="list-inside list-decimal space-y-2 text-sm">
+                      <li>$C_{11}$: แถว 1 · หลัก 1 = 1×6 + 3×4 = <strong>18</strong></li>
+                      <li>$C_{12}$: แถว 1 · หลัก 2 = 1×8 + 3×2 = <strong>14</strong></li>
+                      <li>$C_{21}$: แถว 2 · หลัก 1 = 7×6 + 5×4 = <strong>62</strong></li>
+                      <li>$C_{22}$: แถว 2 · หลัก 2 = 7×8 + 5×2 = <strong>66</strong></li>
+                    </ol>
+                  </div>
+                  <p class="border-t border-slate-200 bg-emerald-50 p-4 text-center text-lg font-bold text-emerald-950">C = [[18, 14], [62, 66]]</p>
+                </section>
+                <section class="rounded-xl border border-slate-200 bg-white p-4">
+                  <h4 class="font-bold text-slate-900">แบบแบ่งบล็อก (D&amp;C) และ Strassen</h4>
+                  <p class="mt-2 text-sm">$C_{11}=A_{11}B_{11}+A_{12}B_{21}$; $C_{12}=A_{11}B_{12}+A_{12}B_{22}$; ทำแบบเดียวกันกับ C₂₁,C₂₂.</p>
+                  <div class="mt-3 grid gap-3 sm:grid-cols-2">
+                    <p class="rounded-lg bg-slate-50 p-3 text-sm"><strong>คูณตรง/แบ่ง 8 บล็อก:</strong><br>$T(n)=8T(n/2)+\Theta(n^2)=\Theta(n^3)$</p>
+                    <p class="rounded-lg bg-slate-50 p-3 text-sm"><strong>Strassen ลดเหลือ 7 บล็อก:</strong><br>$T(n)=7T(n/2)+\Theta(n^2)=\Theta(n^{2.807})$</p>
+                  </div>
+                  <p class="mt-3 text-sm text-slate-600">คูณเมทริกซ์ n×n แบบตรงมี 3 ลูป เวลา Θ(n³); กรณี A(p×q) และ B(q×k) ใช้ Θ(pqk).</p>
+                </section>
+                <section class="rounded-xl border border-emerald-200 bg-white p-4 sm:p-5">
+                  <p class="text-xs font-bold uppercase tracking-wide text-emerald-800">Strassen · ใช้ผลคูณบล็อก 7 ค่า</p>
+                  <h4 class="mt-1 text-lg font-bold text-slate-900">สูตร M₁–M₇ และการประกอบ C</h4>
+                  <p class="mt-2 text-sm">กำหนด A₁₁=a, A₁₂=b, A₂₁=c, A₂₂=d และ B₁₁=e, B₁₂=f, B₂₁=g, B₂₂=h. แต่ละ M เป็นการคูณเมทริกซ์ขนาด n/2.</p>
+                  <div class="mt-3 grid gap-2 sm:grid-cols-2">
+                    <p class="rounded-lg border border-slate-200 bg-slate-50 p-3 text-sm"><strong>M₁</strong> = (A₁₁ + A₂₂)(B₁₁ + B₂₂)</p>
+                    <p class="rounded-lg border border-slate-200 bg-slate-50 p-3 text-sm"><strong>M₂</strong> = (A₂₁ + A₂₂)B₁₁</p>
+                    <p class="rounded-lg border border-slate-200 bg-slate-50 p-3 text-sm"><strong>M₃</strong> = A₁₁(B₁₂ − B₂₂)</p>
+                    <p class="rounded-lg border border-slate-200 bg-slate-50 p-3 text-sm"><strong>M₄</strong> = A₂₂(B₂₁ − B₁₁)</p>
+                    <p class="rounded-lg border border-slate-200 bg-slate-50 p-3 text-sm"><strong>M₅</strong> = (A₁₁ + A₁₂)B₂₂</p>
+                    <p class="rounded-lg border border-slate-200 bg-slate-50 p-3 text-sm"><strong>M₆</strong> = (A₂₁ − A₁₁)(B₁₁ + B₁₂)</p>
+                    <p class="rounded-lg border border-slate-200 bg-slate-50 p-3 text-sm sm:col-span-2"><strong>M₇</strong> = (A₁₂ − A₂₂)(B₂₁ + B₂₂)</p>
+                  </div>
+                  <div class="mt-3 overflow-x-auto rounded-lg border border-slate-200">
+                    <table class="w-full min-w-[560px] border-collapse text-left text-sm">
+                      <thead class="bg-slate-100"><tr><th class="p-3">บล็อกผลลัพธ์</th><th class="p-3">สูตรรวม</th></tr></thead>
+                      <tbody class="divide-y divide-slate-200">
+                        <tr><th scope="row" class="p-3">C₁₁</th><td class="p-3">$M_1+M_4-M_5+M_7$</td></tr>
+                        <tr><th scope="row" class="p-3">C₁₂</th><td class="p-3">$M_3+M_5$</td></tr>
+                        <tr><th scope="row" class="p-3">C₂₁</th><td class="p-3">$M_2+M_4$</td></tr>
+                        <tr><th scope="row" class="p-3">C₂₂</th><td class="p-3">$M_1-M_2+M_3+M_6$</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </section>
+                <section class="rounded-xl border border-sky-200 bg-sky-50 p-4 sm:p-5">
+                  <h4 class="font-bold text-sky-950">แทนค่าตัวอย่าง A=[[1,3],[7,5]], B=[[6,8],[4,2]]</h4>
+                  <div class="mt-3 grid gap-2 sm:grid-cols-2">
+                    <p class="rounded-lg bg-white p-3 text-sm"><strong>1 · คำนวณ 7 ผลคูณ</strong><br>
+                      M₁=(1+5)(6+2)=48; M₂=(7+5)6=72;<br>
+                      M₃=1(8−2)=6; M₄=5(4−6)=−10;<br>
+                      M₅=(1+3)2=8; M₆=(7−1)(6+8)=84;<br>
+                      M₇=(3−5)(4+2)=−12
+                    </p>
+                    <p class="rounded-lg bg-white p-3 text-sm"><strong>2 · ประกอบผลลัพธ์ทีละช่อง</strong><br>
+                      C₁₁=48−10−8−12=18;<br>
+                      C₁₂=6+8=14;<br>
+                      C₂₁=72−10=62;<br>
+                      C₂₂=48−72+6+84=66
+                    </p>
+                  </div>
+                  <p class="mt-3 rounded-lg border border-sky-200 bg-white p-3 text-center font-bold text-sky-950">C = [[18,14],[62,66]] · M₄ และ M₇ ติดลบได้จากการลบบล็อก</p>
+                  <p class="mt-3 text-sm text-sky-950"><strong>สรุป:</strong> จากเดิมคูณบล็อก 8 ครั้ง เหลือ 7 ครั้ง แต่มีการบวก/ลบบล็อกเพิ่ม ซึ่งรวมงาน Θ(n²); จึงได้ $T(n)=7T(n/2)+\Theta(n^2)=\Theta(n^{\log_2 7})\approx\Theta(n^{2.807})$.</p>
+                </section>
+              </div>
+
+              <div id="sorting-guide-maxima" class="hidden space-y-4" role="region" aria-label="Maxima Set">
+                <section class="rounded-xl border border-emerald-200 bg-emerald-50 p-4">
+                  <p class="text-xs font-bold uppercase tracking-wide text-emerald-800">จุดที่ไม่มีจุดอื่นครอบงำ</p>
+                  <h3 class="mt-1 text-xl font-bold text-slate-900">Finding Maxima Set ในระนาบ (x,y)</h3>
+                  <p class="mt-2 text-sm">q ครอบงำ p เมื่อ $q_x\ge p_x$ และ $q_y\ge p_y$ และมีอย่างน้อยหนึ่งแกนที่มากกว่าแบบเคร่งครัด จุดที่ไม่มี q เช่นนี้คือ maxima</p>
+                </section>
+                <section class="grid gap-3 md:grid-cols-2">
+                  <article class="rounded-xl border border-slate-200 bg-white p-4">
+                    <h4 class="font-bold text-slate-900">Brute Force · ตรวจทุกจุด</h4>
+                    <ol class="mt-2 list-inside list-decimal space-y-2 text-sm">
+                      <li>หยิบจุด p ทีละจุด.</li>
+                      <li>เทียบกับจุด q ทุกจุดอื่น.</li>
+                      <li>ถ้ามี q ที่ x และ y ไม่น้อยกว่า p (และมีอย่างน้อยหนึ่งแกนมากกว่า) ให้ตัด p; ถ้าไม่มีให้เก็บ.</li>
+                    </ol>
+                    <p class="mt-3 rounded-lg bg-slate-50 p-3 text-sm">ตรวจได้ถึง n(n−1) คู่ จึงเป็น Θ(n²)</p>
+                  </article>
+                  <article class="rounded-xl border border-slate-200 bg-white p-4">
+                    <h4 class="font-bold text-slate-900">Divide and Conquer · คัดฝั่งซ้าย</h4>
+                    <ol class="mt-2 list-inside list-decimal space-y-2 text-sm">
+                      <li>เรียงจุดตาม x แล้วแบ่ง L/R; จุดที่ x ซ้ำต้องจัดการเป็นกลุ่มเดียวกัน.</li>
+                      <li>หา maxima ของแต่ละครึ่ง.</li>
+                      <li>จุด R มี x มากกว่า L; หา y สูงสุดของ R แล้วเก็บจุด maxima ใน L ที่ y สูงกว่าค่านั้น.</li>
+                    </ol>
+                    <p class="mt-3 rounded-lg bg-slate-50 p-3 text-sm">$T(n)=2T(n/2)+\Theta(n)=\Theta(n\log n)$ หลังเรียงจุด</p>
+                  </article>
+                </section>
+                <section class="overflow-hidden rounded-xl border border-slate-200 bg-white">
+                  <h4 class="px-4 py-3 font-bold text-slate-900">Brute Force · เช็กจุดที่โจทย์ให้ทีละจุด</h4>
+                  <p class="px-4 pb-3 text-sm">S={(1,4),(2,6),(3,1),(4,5),(5,7),(6,9),(7,2),(8,6),(9,3)}</p>
+                  <div class="overflow-x-auto">
+                    <table class="w-full min-w-[570px] border-collapse text-left text-sm">
+                      <thead class="bg-slate-100"><tr><th class="p-3">จุด p</th><th class="p-3">จุดที่ครอบงำ p</th><th class="p-3">ตัด/เก็บ</th></tr></thead>
+                      <tbody class="divide-y divide-slate-200">
+                        <tr><td class="p-3">(1,4)</td><td class="p-3">(2,6)</td><td class="p-3 font-bold text-rose-800">ตัดออก</td></tr>
+                        <tr><td class="p-3">(2,6)</td><td class="p-3">(6,9)</td><td class="p-3 font-bold text-rose-800">ตัดออก</td></tr>
+                        <tr><td class="p-3">(3,1)</td><td class="p-3">(4,5)</td><td class="p-3 font-bold text-rose-800">ตัดออก</td></tr>
+                        <tr><td class="p-3">(4,5)</td><td class="p-3">(5,7)</td><td class="p-3 font-bold text-rose-800">ตัดออก</td></tr>
+                        <tr><td class="p-3">(5,7)</td><td class="p-3">(6,9)</td><td class="p-3 font-bold text-rose-800">ตัดออก</td></tr>
+                        <tr><td class="p-3">(6,9)</td><td class="p-3">ไม่มี</td><td class="p-3 font-bold text-emerald-800">เก็บ</td></tr>
+                        <tr><td class="p-3">(7,2)</td><td class="p-3">(8,6)</td><td class="p-3 font-bold text-rose-800">ตัดออก</td></tr>
+                        <tr><td class="p-3">(8,6)</td><td class="p-3">ไม่มี</td><td class="p-3 font-bold text-emerald-800">เก็บ</td></tr>
+                        <tr><td class="p-3">(9,3)</td><td class="p-3">ไม่มี</td><td class="p-3 font-bold text-emerald-800">เก็บ</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </section>
+                <section class="rounded-xl border border-slate-200 bg-white p-4 sm:p-5">
+                  <h4 class="font-bold text-slate-900">Divide and Conquer · แบ่งจริงแล้วรวม maxima</h4>
+                  <p class="mt-2 text-sm">เรียงตาม x แล้วแบ่งครึ่ง ชุดตัวอย่างนี้มี x ไม่ซ้ำ จึงได้ทุกจุดใน R มี x มากกว่าทุกจุดใน L</p>
+                  <div class="mt-4 grid gap-3 lg:grid-cols-3">
+                    <article class="rounded-xl border border-sky-200 bg-sky-50 p-4">
+                      <span class="font-bold text-sky-900">STEP 1 · แบ่ง S</span>
+                      <p class="mt-2 text-sm"><strong>L:</strong> {(1,4),(2,6),(3,1),(4,5),(5,7)}</p>
+                      <p class="mt-1 text-sm"><strong>R:</strong> {(6,9),(7,2),(8,6),(9,3)}</p>
+                    </article>
+                    <article class="rounded-xl border border-amber-200 bg-amber-50 p-4">
+                      <span class="font-bold text-amber-900">STEP 2 · แก้ซ้าย/ขวา</span>
+                      <p class="mt-2 text-sm">L แบ่งต่อ: {(2,6)} ถูก (5,7) ครอบงำ จึงได้ $M_L={(5,7)}$.</p>
+                      <p class="mt-2 text-sm">R แบ่งเป็น {(6,9),(7,2)} และ {(8,6),(9,3)}; หลังรวม จุด (7,2) ถูก (8,6) ครอบงำ จึงได้ $M_R={(6,9),(8,6),(9,3)}$.</p>
+                    </article>
+                    <article class="rounded-xl border border-emerald-200 bg-emerald-50 p-4">
+                      <span class="font-bold text-emerald-900">STEP 3 · รวมคำตอบ</span>
+                      <p class="mt-2 text-sm">(5,7) ฝั่ง L ถูก (6,9) ฝั่ง R ครอบงำ จึงตัดออก แล้วเก็บ maxima ฝั่ง R ไว้</p>
+                      <p class="mt-3 font-bold text-emerald-950">Maxima(S) = {(6,9), (8,6), (9,3)}</p>
+                    </article>
                   </div>
                 </section>
               </div>
@@ -3134,6 +3582,129 @@
       }
     }
 
+    let karatsubaSplitWidthManual = false;
+
+    function updateSuggestedKaratsubaSplit() {
+      if (karatsubaSplitWidthManual) return;
+
+      const x = document.getElementById('karatsuba-input-x').value.trim();
+      const y = document.getElementById('karatsuba-input-y').value.trim();
+      if (!/^\d+$/.test(x) || !/^\d+$/.test(y)) return;
+
+      const xDigits = x.replace(/^0+(?=\d)/, '').length;
+      const yDigits = y.replace(/^0+(?=\d)/, '').length;
+      document.getElementById('karatsuba-split-width').value =
+        String(Math.max(1, Math.ceil(Math.max(xDigits, yDigits) / 2)));
+    }
+
+    function markKaratsubaSplitManual() {
+      karatsubaSplitWidthManual = true;
+    }
+
+    function useSuggestedKaratsubaSplit() {
+      karatsubaSplitWidthManual = false;
+      updateSuggestedKaratsubaSplit();
+    }
+
+    function calculateKaratsuba(event) {
+      if (event) event.preventDefault();
+
+      const xInput = document.getElementById('karatsuba-input-x').value.trim();
+      const yInput = document.getElementById('karatsuba-input-y').value.trim();
+      const splitInput = document.getElementById('karatsuba-split-width');
+      const error = document.getElementById('karatsuba-error');
+      const showError = message => {
+        error.textContent = message;
+        error.classList.remove('hidden');
+      };
+
+      error.textContent = '';
+      error.classList.add('hidden');
+
+      if (!/^\d{1,1000}$/.test(xInput) || !/^\d{1,1000}$/.test(yInput)) {
+        showError('กรุณากรอก X และ Y เป็นจำนวนเต็มไม่ติดลบ ตัวเลขละ 1–1,000 หลัก');
+        return;
+      }
+
+      const splitWidth = splitInput.valueAsNumber;
+      if (!Number.isInteger(splitWidth) || splitWidth < 1 || splitWidth > 1000) {
+        showError('ค่า m ต้องเป็นจำนวนเต็มตั้งแต่ 1 ถึง 1,000');
+        return;
+      }
+
+      const x = BigInt(xInput);
+      const y = BigInt(yInput);
+      const power = 10n ** BigInt(splitWidth);
+      const a = x / power;
+      const b = x % power;
+      const c = y / power;
+      const d = y % power;
+      const ac = a * c;
+      const bd = b * d;
+      const sumProduct = (a + b) * (c + d);
+      const middle = sumProduct - ac - bd;
+      const highTerm = ac * power * power;
+      const middleTerm = middle * power;
+      const product = highTerm + middleTerm + bd;
+      const format = value => value.toLocaleString('en-US');
+      const compact = value => {
+        const formatted = format(value);
+        return formatted.length > 10
+          ? `${formatted.slice(0, 4)}…${formatted.slice(-3)}`
+          : formatted;
+      };
+      const width = Math.max(x.toString().length, y.toString().length, splitWidth * 2);
+      const split = value => {
+        const padded = value.toString().padStart(width, '0');
+        const splitAt = width - splitWidth;
+        return {
+          high: padded.slice(0, splitAt) || '0',
+          low: padded.slice(splitAt)
+        };
+      };
+      const xParts = split(x);
+      const yParts = split(y);
+
+      document.getElementById('karatsuba-split-x').textContent =
+        `${x.toString()} = ${xParts.high} × 10^${splitWidth} + ${xParts.low}`;
+      document.getElementById('karatsuba-split-y').textContent =
+        `${y.toString()} = ${yParts.high} × 10^${splitWidth} + ${yParts.low}`;
+      document.getElementById('karatsuba-split-meta').textContent =
+        `a=${format(a)}, b=${format(b)}, c=${format(c)}, d=${format(d)}, m=${splitWidth}`;
+      document.getElementById('karatsuba-ac-line').textContent =
+        `z₁ = ac = ${format(a)} × ${format(c)} = ${format(ac)}`;
+      document.getElementById('karatsuba-bd-line').textContent =
+        `z₂ = bd = ${format(b)} × ${format(d)} = ${format(bd)}`;
+      document.getElementById('karatsuba-sum-line').textContent =
+        `z₃ = (a+b)(c+d) = ${format(a + b)} × ${format(c + d)} = ${format(sumProduct)}`;
+      document.getElementById('karatsuba-middle-line').textContent =
+        `ค่ากลาง = z₃ − z₁ − z₂ = ${format(sumProduct)} − ${format(ac)} − ${format(bd)} = ${format(middle)}`;
+      document.getElementById('karatsuba-combine-line').textContent =
+        `z₁ × 10^${2 * splitWidth} + (z₃−z₁−z₂) × 10^${splitWidth} + z₂ = ${format(highTerm)} + ${format(middleTerm)} + ${format(bd)} = ${format(product)}`;
+      document.getElementById('karatsuba-final-result').textContent =
+        `${x.toString()} × ${y.toString()} = ${product.toString()}`;
+      document.getElementById('karatsuba-svg-x-value').textContent = `X = ${compact(x)}`;
+      document.getElementById('karatsuba-svg-x-split').textContent =
+        `a=${compact(a)} | b=${compact(b)}`;
+      document.getElementById('karatsuba-svg-y-value').textContent = `Y = ${compact(y)}`;
+      document.getElementById('karatsuba-svg-y-split').textContent =
+        `c=${compact(c)} | d=${compact(d)} · m=${splitWidth}`;
+      document.getElementById('karatsuba-svg-ac').textContent = `z₁ = ac = ${compact(ac)}`;
+      document.getElementById('karatsuba-svg-bd').textContent = `z₂ = bd = ${compact(bd)}`;
+      document.getElementById('karatsuba-svg-cross').textContent =
+        `z₃ = ${compact(sumProduct)}`;
+      document.getElementById('karatsuba-svg-middle').textContent =
+        `ค่ากลาง = ${compact(middle)}`;
+      document.getElementById('karatsuba-svg-result').textContent = compact(product);
+      replayKaratsubaAnimation();
+    }
+
+    function replayKaratsubaAnimation() {
+      const diagram = document.getElementById('karatsuba-flow-diagram');
+      diagram.classList.remove('is-animating');
+      requestAnimationFrame(() => diagram.classList.add('is-animating'));
+    }
+
     function escapeHtml(str) {
       return str
         .replace(/&/g, '&amp;')
@@ -3510,7 +4081,7 @@
     }
 
     function selectSortingGuideSection(sectionName) {
-      const sections = ['summary', 'divide', 'subtract', 'summation', 'exceptions', 'loop', 'sort', 'search', 'pdf'];
+      const sections = ['summary', 'divide', 'subtract', 'summation', 'exceptions', 'loop', 'sort', 'search', 'dac', 'karatsuba', 'quickselect', 'matrix', 'maxima', 'pdf'];
       if (!sections.includes(sectionName)) return;
 
       document.getElementById('sorting-guide-select').value = sectionName;
@@ -3526,6 +4097,7 @@
       if (sectionName === 'sort') resetSortAnimation();
       else pauseSortAnimation();
       renderMath();
+      if (sectionName === 'karatsuba') replayKaratsubaAnimation();
     }
 
     function renderGrowthChart() {
@@ -5304,6 +5876,7 @@
     }
 
     window.addEventListener('DOMContentLoaded', renderAll);
+    window.addEventListener('DOMContentLoaded', calculateKaratsuba);
   </script>
 </body>
 
