@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>คลังข้อสอบ O, Ω, Θ & สมการปิดจบ T(n) พลัง 5x (ครบ 160 ข้อ)</title>
+  <meta name="description" content="เว็บข้อสอบปรนัย O, Ω, Θ และสมการปิดจบ T(n) ระดับพลัง 5x รวม 160 ข้อ: ปรนัย Θ & T(n) 40 ข้อ + ปรนัย Big-O 40 ข้อ + ปรนัย Big-Ω 40 ข้อ + แนวภาพ 1 Recurrence 20 ข้อ + แนวภาพ 2 เทียบ f vs g 20 คู่" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Prompt, Sarabun, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Sarabun', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            display: ['Prompt', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f5f4ef;
+      --surface: #ffffff;
+      --ink: #1b2925;
+      --muted: #5d6962;
+      --line: #dedfd7;
+      --green: #355747;
+      --green-dark: #233d32;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+
+    h1, h2, h3, h4, .font-heading { font-family: 'Prompt', -apple-system, BlinkMacSystemFont, sans-serif; }
+    .katex { font-size: 1.03em; }
+
+    .page-shell { max-width: 1220px; }
+    .site-header { background: rgba(255, 255, 255, 0.97); border-color: var(--line); }
+
+    .brand-mark {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: var(--green-dark); color: #f8f6ee;
+      font: 600 13px/1 'JetBrains Mono', monospace;
+    }
+
+    .nav-tabs {
+      display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px;
+      border-radius: 12px; background: #eeede7; border: 1px solid var(--line);
+    }
+    .nav-tab {
+      min-height: 36px; padding: 6px 13px; border: 0; border-radius: 9px;
+      background: transparent; color: #556159; font: 600 12.5px/1.3 'Prompt', sans-serif;
+      cursor: pointer; transition: background .14s ease, color .14s ease;
+    }
+    .nav-tab[aria-selected="true"] { background: #fff; color: var(--green-dark); box-shadow: 0 1px 3px rgba(27,41,37,.14); }
+
+    .hero-panel { border-radius: 18px; background: var(--green-dark); color: #f7f6f0; padding: 24px 28px; }
+
+    .q-card {
+      background: #fff; border: 1px solid var(--line); border-radius: 16px;
+      box-shadow: 0 2px 8px rgba(27,41,37,.04); scroll-margin-top: 112px;
+    }
+    .option-card {
+      min-height: 46px; border-radius: 10px;
+      transition: border-color .15s ease, background .15s ease, transform .15s ease;
+    }
+    .option-card:not(.disabled):hover { border-color: #7c9486; background: #f5f8f4; transform: translateY(-1px); }
+
+    .shortcut-box { border: 1px solid #e6d5a8; border-radius: 11px; background: #fdf9ec; }
+    .detail-box { border: 1px solid #d5e1d7; border-radius: 11px; background: #f1f5f0; }
+
+    button:focus-visible, textarea:focus-visible { outline: 3px solid #a47737; outline-offset: 2px; }
+    @media (max-width: 767px) { .hero-panel { padding: 18px 16px; } }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-emerald-100 selection:text-emerald-950">
+
+  <!-- Sticky Header -->
+  <header class="site-header sticky top-0 z-30 border-b">
+    <div class="page-shell mx-auto px-4 sm:px-6 lg:px-8 py-3">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="brand-mark flex items-center justify-center shrink-0" aria-hidden="true">Θ5x</div>
+          <div>
+            <div class="text-base sm:text-lg font-bold text-slate-900 leading-tight font-heading">
+              คลังข้อสอบ O, Ω, Θ &amp; สมการปิดจบ T(n) พลัง 5x (ครบ 160 ข้อ)
+            </div>
+            <p class="text-xs sm:text-sm text-slate-500">
+              Θ &amp; T(n) (40) · Big-O (40) · Big-Ω (40) · แนวภาพ 1 Recurrence (20) · แนวภาพ 2 เทียบ f vs g (20)
+            </p>
+          </div>
+        </div>
+
+        <nav class="nav-tabs" role="tablist" aria-label="เลือกโหมดข้อสอบ">
+          <button id="tab-theta" type="button" role="tab" aria-selected="true" onclick="switchView('theta')" class="nav-tab">
+            ปรนัย Θ &amp; T(n) (40)
+          </button>
+          <button id="tab-bigo" type="button" role="tab" aria-selected="false" onclick="switchView('bigo')" class="nav-tab">
+            ปรนัย Big-O (40)
+          </button>
+          <button id="tab-omega" type="button" role="tab" aria-selected="false" onclick="switchView('omega')" class="nav-tab">
+            ปรนัย Big-Ω (40)
+          </button>
+          <button id="tab-rec" type="button" role="tab" aria-selected="false" onclick="switchView('rec')" class="nav-tab">
+            แนวภาพ 1: Recurrence (20)
+          </button>
+          <button id="tab-cmp" type="button" role="tab" aria-selected="false" onclick="switchView('cmp')" class="nav-tab">
+            แนวภาพ 2: เทียบ (20)
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="page-shell flex-1 w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- ==================== VIEW 1: 40 HARD MCQs (THETA / BIG-O / BIG-OMEGA) ==================== -->
+    <section id="view-mcq" class="space-y-5">
+      <div id="mcq-hero" class="hero-panel"></div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 flex-1 min-w-[220px]">
+          <div class="h-2 flex-1 rounded-full bg-slate-200 overflow-hidden">
+            <div id="mcq-bar" class="h-full bg-emerald-700 transition-all duration-300 rounded-full" style="width:0%"></div>
+          </div>
+          <span id="mcq-prog" class="text-xs font-heading font-semibold text-slate-600 whitespace-nowrap">ทำแล้ว 0 / 40 ข้อ</span>
+        </div>
+        <button type="button" onclick="resetMcq()" class="px-3 py-1.5 rounded-xl text-xs font-heading font-semibold bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 cursor-pointer">ล้างคำตอบชุดนี้</button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div id="mcq-list" class="lg:col-span-8 space-y-4"></div>
+        <aside class="lg:col-span-4 lg:sticky lg:top-24">
+          <div class="rounded-2xl bg-white border border-slate-200 p-4 sm:p-5">
+            <h3 class="text-sm font-bold text-slate-900 font-heading mb-3">แผนผังข้อสอบ (1–40)</h3>
+            <div id="mcq-nav" class="grid grid-cols-8 gap-1"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: IMAGE 1 STYLE — 20 HARD RECURRENCES ==================== -->
+    <section id="view-rec" class="hidden space-y-5">
+      <div class="hero-panel">
+        <p class="font-mono text-xs tracking-widest text-amber-300 uppercase">IMAGE 1 STYLE · 20 HARD RECURRENCE RELATIONS (FIND Θ)</p>
+        <h1 class="mt-1 text-2xl sm:text-3xl font-bold font-heading">
+          แนวภาพที่ 1: แก้สมการ Recurrence Relations ระดับโหด 20 ข้อ (กดเลือกปุ่ม $\Theta$ ทีละข้อ)
+        </h1>
+        <p class="mt-2 text-sm sm:text-base text-emerald-100/90 leading-relaxed max-w-3xl">
+          จัดเต็ม 20 สมการระดับพลัง 5x ครบทั้ง Master Theorem 4th Ed. ($\lg^k n$), ช่องว่างที่ใช้ Master ไม่ได้ ($n/\lg n$), เปลี่ยนตัวแปร $T(\sqrt{n})$, แบ่งไม่เท่ากัน และสายลบขั้นสูง — กดเลือกปุ่ม $\Theta$ ตรวจทันทีทีละข้อ!
+        </p>
+      </div>
+
+      <div class="q-card p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-sm font-heading font-bold text-slate-900">เลือกคำตอบครบทั้ง 20 ข้อ (กดเพื่อตรวจทีละข้อ):</span>
+          <div class="flex items-center gap-3">
+            <span id="rec-score" class="text-xs font-mono font-bold text-emerald-800">ตอบแล้ว 0/20 (ถูก 0)</span>
+            <button type="button" onclick="resetGrid('rec')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-heading font-semibold text-slate-700 cursor-pointer">ล้างคำตอบ</button>
+          </div>
+        </div>
+        <textarea rows="2" placeholder="ช่องทดสมการ Master Theorem / Recursion Tree / เปลี่ยนตัวแปรของคุณที่นี่..." class="w-full rounded-xl border border-slate-200 bg-[#fafaf7] px-3 py-2 text-xs sm:text-sm text-slate-800 focus:bg-white resize-y"></textarea>
+        <div id="rec-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        <div>
+          <button type="button" onclick="toggleGridSol('rec')" id="btn-rec-sol" class="px-4 py-2 rounded-xl text-xs font-heading font-semibold bg-emerald-50 hover:bg-emerald-100 text-emerald-950 border border-emerald-200 cursor-pointer">เปิดดูเฉลยละเอียดครบทั้ง 20 ข้อ</button>
+          <div id="rec-sol-box" class="hidden detail-box mt-3 p-4 text-xs sm:text-sm text-slate-800 space-y-1.5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: IMAGE 2 STYLE — 20 HARD f(n) vs g(n) PAIRS ==================== -->
+    <section id="view-cmp" class="hidden space-y-5">
+      <div class="hero-panel">
+        <p class="font-mono text-xs tracking-widest text-amber-300 uppercase">IMAGE 2 STYLE · 20 HARD ASYMPTOTIC COMPARISON PAIRS (O, Ω, Θ)</p>
+        <h1 class="mt-1 text-2xl sm:text-3xl font-bold font-heading">
+          แนวภาพที่ 2: เปรียบเทียบ $f(n)$ vs $g(n)$ ระดับโหด 20 คู่ (กดเลือก $O, \Omega, \Theta$)
+        </h1>
+        <p class="mt-2 text-sm sm:text-base text-emerald-100/90 leading-relaxed max-w-3xl">
+          คัด 20 คู่ฟังก์ชันหลอกระดับข้อสอบจริง ($n^{1/\lg n}$, $\sqrt{2}^{\lg n}$, $(\lg n)^{\lg n}$, $(\lg n)!$, $2^{\sqrt{2\lg n}}$, $n^{\lg 7}$ vs $7^{\lg n}$, $(n+1)!$ vs $n!$, $\sum 1/i^2$, ฯลฯ) — กดเลือกปุ่ม <strong>$O$</strong>, <strong>$\Omega$</strong> หรือ <strong>$\Theta$</strong> เพื่อตรวจทีละคู่!
+        </p>
+      </div>
+
+      <div class="q-card p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-sm font-heading font-bold text-slate-900">เลือกคำตอบครบทั้ง 20 คู่ (กดเพื่อตรวจทีละคู่):</span>
+          <div class="flex items-center gap-3">
+            <span id="cmp-score" class="text-xs font-mono font-bold text-emerald-800">ตอบแล้ว 0/20 (ถูก 0)</span>
+            <button type="button" onclick="resetGrid('cmp')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-heading font-semibold text-slate-700 cursor-pointer">ล้างคำตอบ</button>
+          </div>
+        </div>
+        <textarea rows="2" placeholder="ช่องทดเทค log₂ หรือเช็กลิมิต f(n)/g(n) ของคุณที่นี่..." class="w-full rounded-xl border border-slate-200 bg-[#fafaf7] px-3 py-2 text-xs sm:text-sm text-slate-800 focus:bg-white resize-y"></textarea>
+        <div id="cmp-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        <div>
+          <button type="button" onclick="toggleGridSol('cmp')" id="btn-cmp-sol" class="px-4 py-2 rounded-xl text-xs font-heading font-semibold bg-emerald-50 hover:bg-emerald-100 text-emerald-950 border border-emerald-200 cursor-pointer">เปิดดูเฉลยละเอียดครบทั้ง 20 คู่</button>
+          <div id="cmp-sol-box" class="hidden detail-box mt-3 p-4 text-xs sm:text-sm text-slate-800 space-y-1.5"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="mt-12 border-t border-slate-200 bg-white/70 py-5 text-center text-xs sm:text-sm text-slate-500">
+    คลังข้อสอบ O, Ω, Θ &amp; สมการปิดจบ T(n) พลัง 5x (Θ 40 + Big-O 40 + Big-Ω 40 + Recurrence 20 + เทียบ 20 = 160 ข้อ) · ไร้คำใบ้ตัวหนา
+  </footer>
+
+  <script>
+    // =========================================================================
+    // PART 1A: 40 HARD Θ & EXACT CLOSED-FORM T(n) MCQs
+    // =========================================================================
+    const MCQS = [
+      { id: 1, q: "สมการ $T(n) = T(n-1) + 4$ โดยกำหนด <strong>$T(0) = 6$</strong> สมการปิดจบ $T(n)$ และขอบเขต $\\Theta$ คือข้อใด?", opts: ["$T(n) = 4n + 6,\\; \\Theta(n)$","$T(n) = 4n + 2,\\; \\Theta(n)$","$T(n) = 4n - 6,\\; \\Theta(n)$","$T(n) = 6n + 4,\\; \\Theta(n)$"], ans: 0, s: "แทน $n=0$ ต้องได้ $6$! ถ้าเผลอใช้ $T(1)=6$ จะได้ $4n+2$ ผิดทันที! → $4n + 6, \\Theta(n)$", d: "กระจาย $n$ ชั้นลงถึง $T(0)$: $T(n) = T(0) + 4n = 4n + 6 = \\Theta(n)$" },
+      { id: 2, q: "เทียบกับข้อ 1: สมการเดียวกัน $T(n) = T(n-1) + 4$ แต่เปลี่ยนเงื่อนไขเริ่มต้นเป็น <strong>$T(1) = 6$</strong> สมการปิดจบ $T(n)$ และขอบเขต $\\Theta$ คือข้อใด?", opts: ["$T(n) = 4n + 2,\\; \\Theta(n)$","$T(n) = 4n + 6,\\; \\Theta(n)$","$T(n) = 4n - 2,\\; \\Theta(n)$","$T(n) = 4n + 4,\\; \\Theta(n)$"], ans: 0, s: "แทน $n=1$: $4(1)+2 = 6$ เป๊ะ! (หัก $4$ ออก 1 รอบเพราะหยุดที่ $T(1)$ ไม่ใช่ $T(0)$) → $4n + 2, \\Theta(n)$", d: "กระจาย $n-1$ ชั้นลงถึง $T(1)$: $T(n) = T(1) + 4(n-1) = 6 + 4n - 4 = 4n + 2 = \\Theta(n)$" },
+      { id: 3, q: "สมการ $T(n) = 2T(n-1) + 1$ โดยกำหนด <strong>$T(0) = 3$</strong> สมการปิดจบ $T(n)$ และ $\\Theta$ คือข้อใด?", opts: ["$T(n) = 2^{n+2} - 1,\\; \\Theta(2^n)$","$T(n) = 2^{n+1} - 1,\\; \\Theta(2^n)$","$T(n) = 3\\cdot 2^n - 1,\\; \\Theta(2^n)$","$T(n) = 2^n + 2,\\; \\Theta(2^n)$"], ans: 0, s: "เช็ก $n=0\\to 3, n=1\\to 7$: $2^{0+2}-1 = 3$, $2^{1+2}-1 = 7$ เป๊ะ! → $2^{n+2} - 1, \\Theta(2^n)$", d: "$2^n T(0) + (2^n - 1) = 3\\cdot 2^n + 2^n - 1 = 4\\cdot 2^n - 1 = 2^{n+2} - 1 = \\Theta(2^n)$" },
+      { id: 4, q: "เทียบกับข้อ 3: $T(n) = 2T(n-1) + 1$ แต่กำหนด <strong>$T(1) = 3$</strong> สมการปิดจบ $T(n)$ และ $\\Theta$ คือข้อใด?", opts: ["$T(n) = 2^{n+1} - 1,\\; \\Theta(2^n)$","$T(n) = 2^{n+2} - 1,\\; \\Theta(2^n)$","$T(n) = 3\\cdot 2^{n-1} - 1,\\; \\Theta(2^n)$","$T(n) = 2^n + 1,\\; \\Theta(2^n)$"], ans: 0, s: "เช็ก $n=1\\to 3, n=2\\to 7$: $2^{1+1}-1 = 3$, $2^{2+1}-1 = 7$ เป๊ะ!", d: "$2^{n-1} T(1) + (2^{n-1}-1) = 3\\cdot 2^{n-1} + 2^{n-1} - 1 = 4\\cdot 2^{n-1} - 1 = 2^{n+1} - 1 = \\Theta(2^n)$" },
+      { id: 5, q: "สมการ $T(n) = 3T(n-1) + 2$ โดยกำหนด <strong>$T(0) = 4$</strong> สมการปิดจบ $T(n)$ และ $\\Theta$ คือข้อใด?", opts: ["$T(n) = 5\\cdot 3^n - 1,\\; \\Theta(3^n)$","$T(n) = 4\\cdot 3^n + 2,\\; \\Theta(3^n)$","$T(n) = 5\\cdot 3^{n-1} - 1,\\; \\Theta(3^n)$","$T(n) = 3^{n+1} + 1,\\; \\Theta(3^n)$"], ans: 0, s: "เช็ก $n=0\\to 4, n=1\\to 14$: $5(1)-1=4$, $5(3)-1=14$ เป๊ะ!", d: "$3^n(4) + 2\\frac{3^n-1}{3-1} = 4\\cdot 3^n + (3^n - 1) = 5\\cdot 3^n - 1 = \\Theta(3^n)$" },
+      { id: 6, q: "สมการ $T(n) = T(n/2) + n$ โดยกำหนด <strong>$T(1) = 5$</strong> (เมื่อ $n = 2^k$) สมการปิดจบ $T(n)$ และ $\\Theta$ คือข้อใด?", opts: ["$T(n) = 2n + 3,\\; \\Theta(n)$","$T(n) = 2n - 1,\\; \\Theta(n)$","$T(n) = 2n + 5,\\; \\Theta(n)$","$T(n) = n\\lg n + 5,\\; \\Theta(n\\lg n)$"], ans: 0, s: "เช็ก $n=1\\to 5, n=2\\to 7$: $2(1)+3=5$, $2(2)+3=7$ เป๊ะ! (ถ้าเผลอจำสูตร $2n-1$ จาก $T(1)=1$ จะผิดทันที!)", d: "$T(n) = T(1) + (n + n/2 + \\dots + 2) = 5 + (2n - 2) = 2n + 3 = \\Theta(n)$" },
+      { id: 7, q: "สมการ $T(n) = 2T(n/2) + n$ โดยกำหนด <strong>$T(1) = 4$</strong> (เมื่อ $n = 2^k$) สมการปิดจบ $T(n)$ และ $\\Theta$ คือข้อใด?", opts: ["$T(n) = n\\lg n + 4n,\\; \\Theta(n\\lg n)$","$T(n) = n\\lg n + n,\\; \\Theta(n\\lg n)$","$T(n) = n\\lg n + 4,\\; \\Theta(n\\lg n)$","$T(n) = 4n\\lg n + n,\\; \\Theta(n\\lg n)$"], ans: 0, s: "เช็ก $n=1\\to 4, n=2\\to 10$: $2(1)+4(2)=10$ เป๊ะ! ($T(1)=4$ คูณจำนวนใบ $n$ ได้ $+4n$ ไม่ใช่ $+4$!)", d: "$n T(1) + n\\lg n = 4n + n\\lg n = \\Theta(n\\lg n)$" },
+      { id: 8, q: "สมการ $T(n) = 4T(n/2) + n$ โดยกำหนด <strong>$T(1) = 2$</strong> (เมื่อ $n = 2^k$) สมการปิดจบ $T(n)$ และ $\\Theta$ คือข้อใด?", opts: ["$T(n) = 3n^2 - n,\\; \\Theta(n^2)$","$T(n) = 2n^2 - n,\\; \\Theta(n^2)$","$T(n) = 3n^2 + n,\\; \\Theta(n^2)$","$T(n) = 2n^2 + 2n,\\; \\Theta(n^2)$"], ans: 0, s: "เช็ก $n=1\\to 2, n=2\\to 10$: $3(4)-2=10$ เป๊ะ!", d: "จาก $r = 4/2 = 2$: $T(n) = 2n^2 + n(n-1) = 3n^2 - n = \\Theta(n^2)$" },
+      { id: 9, q: "สมการ $T(n) = 2T(n/2) + 3$ โดยกำหนด <strong>$T(1) = 5$</strong> (เมื่อ $n = 2^k$) สมการปิดจบ $T(n)$ และ $\\Theta$ คือข้อใด?", opts: ["$T(n) = 8n - 3,\\; \\Theta(n)$","$T(n) = 5n + 3,\\; \\Theta(n)$","$T(n) = 8n - 5,\\; \\Theta(n)$","$T(n) = 3n\\lg n + 5,\\; \\Theta(n\\lg n)$"], ans: 0, s: "เช็ก $n=1\\to 5, n=2\\to 13$: $8(2)-3 = 13$ เป๊ะ!", d: "$n T(1) + 3(n-1) = 5n + 3n - 3 = 8n - 3 = \\Theta(n)$" },
+      { id: 10, q: "สมการ $T(n) = T(n-1) + 2n$ โดยกำหนด <strong>$T(0) = 5$</strong> สมการปิดจบ $T(n)$ และ $\\Theta$ คือข้อใด?", opts: ["$T(n) = n^2 + n + 5,\\; \\Theta(n^2)$","$T(n) = n^2 + 5,\\; \\Theta(n^2)$","$T(n) = n^2 + n + 3,\\; \\Theta(n^2)$","$T(n) = 2n^2 + 5,\\; \\Theta(n^2)$"], ans: 0, s: "เช็ก $n=0\\to 5, n=1\\to 7, n=2\\to 11$: $4+2+5=11$ เป๊ะ!", d: "$T(0) + 2\\sum_{i=1}^{n} i = 5 + n(n+1) = n^2 + n + 5 = \\Theta(n^2)$" },
+      { id: 11, q: "สมการ $T(n) = T(n-1) + 2n$ แต่เปลี่ยนเป็น <strong>$T(1) = 5$</strong> สมการปิดจบ $T(n)$ และ $\\Theta$ คือข้อใด?", opts: ["$T(n) = n^2 + n + 3,\\; \\Theta(n^2)$","$T(n) = n^2 + n + 5,\\; \\Theta(n^2)$","$T(n) = n^2 + n + 4,\\; \\Theta(n^2)$","$T(n) = n^2 + 4,\\; \\Theta(n^2)$"], ans: 0, s: "เช็ก $n=1\\to 5, n=2\\to 9$: $1+1+3=5$, $4+2+3=9$ เป๊ะ!", d: "$5 + 2(2 + 3 + \\dots + n) = 5 + (n^2+n-2) = n^2 + n + 3 = \\Theta(n^2)$" },
+      { id: 12, q: "สมการ $T(n) = T(n-2) + 3$ โดยกำหนด <strong>$T(0) = 7$</strong> (เมื่อ $n$ เป็นเลขคู่) สมการปิดจบ $T(n)$ และ $\\Theta$ คือข้อใด?", opts: ["$T(n) = \\frac{3}{2}n + 7,\\; \\Theta(n)$","$T(n) = 3n + 7,\\; \\Theta(n)$","$T(n) = \\frac{3}{2}n + 4,\\; \\Theta(n)$","$T(n) = \\frac{3}{2}n^2 + 7,\\; \\Theta(n^2)$"], ans: 0, s: "ลดทีละ 2 จึงมี $n/2$ รอบ → $\\frac{3}{2}n + 7$ (เช็ก $n=2\\to 10$ เป๊ะ!)", d: "$T(0) + 3(n/2) = \\frac{3}{2}n + 7 = \\Theta(n)$" },
+      { id: 13, q: "สมการ $T(n) = 3T(n/3) + 2n$ โดยกำหนด <strong>$T(1) = 5$</strong> (เมื่อ $n = 3^k$) สมการปิดจบ $T(n)$ และ $\\Theta$ คือข้อใด?", opts: ["$T(n) = 2n\\log_3 n + 5n,\\; \\Theta(n\\log n)$","$T(n) = 2n\\log_3 n + 5,\\; \\Theta(n\\log n)$","$T(n) = 5n\\log_3 n + 2n,\\; \\Theta(n\\log n)$","$T(n) = 2n\\log_2 n + 5n,\\; \\Theta(n\\log n)$"], ans: 0, s: "เช็ก $n=3$: $3(5)+6=21$; สูตรได้ $2(3)(1)+15=21$ เป๊ะ!", d: "มี $\\log_3 n$ ชั้น ชั้นละ $2n$ + ใบ $n$ ใบ ใบละ $T(1)=5$ → $2n\\log_3 n + 5n = \\Theta(n\\log n)$" },
+      { id: 14, q: "สมการ $T(n) = 2T(n-1) - 3$ โดยกำหนด <strong>$T(0) = 5$</strong> สมการปิดจบ $T(n)$ และ $\\Theta$ คือข้อใด?", opts: ["$T(n) = 2^{n+1} + 3,\\; \\Theta(2^n)$","$T(n) = 5\\cdot 2^n - 3,\\; \\Theta(2^n)$","$T(n) = 2^{n+2} + 1,\\; \\Theta(2^n)$","$T(n) = 2^n + 4,\\; \\Theta(2^n)$"], ans: 0, s: "เช็ก $n=0\\to 5, n=1\\to 7, n=2\\to 11$: $2^1+3=5, 2^2+3=7, 2^3+3=11$ เป๊ะ!", d: "$2^n(5) - 3(2^n-1) = 2\\cdot 2^n + 3 = 2^{n+1} + 3 = \\Theta(2^n)$" },
+      { id: 15, q: "สมการ $T(n) = 9T(n/3) + n$ โดยกำหนด <strong>$T(1) = 1$</strong> (เมื่อ $n = 3^k$) สมการปิดจบ $T(n)$ และ $\\Theta$ คือข้อใด?", opts: ["$T(n) = \\frac{3}{2}n^2 - \\frac{1}{2}n,\\; \\Theta(n^2)$","$T(n) = \\frac{9}{8}n^2 - \\frac{1}{8}n,\\; \\Theta(n^2)$","$T(n) = 2n^2 - n,\\; \\Theta(n^2)$","$T(n) = n^2\\log_3 n + n,\\; \\Theta(n^2\\log n)$"], ans: 0, s: "เช็ก $n=3$: $9(1)+3=12$; สูตรได้ $\\frac{3}{2}(9)-\\frac{3}{2}=12$ เป๊ะ! ($r = 9/3 = 3$)", d: "สูตร Exact Master: $(1 + \\frac{1}{3-1})n^2 - \\frac{1}{3-1}n = \\frac{3}{2}n^2 - \\frac{1}{2}n = \\Theta(n^2)$" },
+      { id: 16, q: "ต้องการพิสูจน์ว่า $\\frac{1}{4}n^2 - 5n = \\Theta(n^2)$ หากเลือก $n_0 = 21$ ค่า $(c_1, c_2)$ ที่ถูกต้องคือข้อใด?", opts: ["$c_1 = 1/84,\\; c_2 = 1/4$","$c_1 = 1/4,\\; c_2 = 1/2$","$c_1 = 1/21,\\; c_2 = 1/4$","$c_1 = 1/80,\\; c_2 = 1/4$"], ans: 0, s: "หาร $n^2$: $\\frac{1}{4} - \\frac{5}{21} = \\frac{21-20}{84} = \\frac{1}{84}$ และฝั่งบน $\\le \\frac{1}{4}$!", d: "ทุก $n \\ge 21$ ค่า $\\frac{1}{4} - \\frac{5}{n}$ เพิ่มขึ้นเสมอ จึงใช้ $c_1 = 1/84, c_2 = 1/4$" },
+      { id: 17, q: "คู่พยาน $(c, n_0)$ ใดพิสูจน์ <strong>ไม่สำเร็จ</strong> สำหรับ $7n + 12 = O(n)$?", opts: ["$c = 9,\\; n_0 = 5$","$c = 9,\\; n_0 = 6$","$c = 10,\\; n_0 = 4$","$c = 19,\\; n_0 = 1$"], ans: 0, s: "เช็ก $c=9, n_0=5$: $7(5)+12 = 47 \\not\\le 45 = 9(5)$ (พังที่ $n=5$! ต้อง $n_0 \\ge 6$)", d: "แก้อสมการ $7n+12 \\le 9n \\iff n \\ge 6$" },
+      { id: 18, q: "ข้อความใดต่อไปนี้ <strong>เป็นจริงเสมอ</strong> สำหรับฟังก์ชันบวก $f(n), g(n)$?", opts: ["$f(n) = \\Theta(g(n)) \\iff f(n) = O(g(n))$ และ $g(n) = O(f(n))$","$f(n) = O(g(n)) \\implies f(n) = \\Theta(g(n))$","$f(n) = \\Theta(g(n)) \\implies 2^{f(n)} = \\Theta(2^{g(n)})$","$f(n) + g(n) = \\Theta(\\min(f(n), g(n)))$"], ans: 0, s: "$g = O(f) \\iff f = \\Omega(g)$ ดังนั้น $f=O(g) \\land g=O(f) \\iff f=\\Theta(g)$!", d: "ส่วนข้อ C ผิดเพราะ $2n = \\Theta(n)$ แต่ $2^{2n} = 4^n \\neq \\Theta(2^n)$" },
+      { id: 19, q: "ฟังก์ชัน $f(n) = 3n^2 + 10n\\lg n + 500$ อยู่ในชั้น $\\Theta$ ใด และข้อใดเป็น <strong>เท็จ</strong>?", opts: ["$f(n) = \\Theta(n^2)$ และข้อที่เป็นเท็จคือ $f(n) = o(n^2)$","$f(n) = \\Theta(n^2)$ และข้อที่เป็นเท็จคือ $f(n) = O(n^3)$","$f(n) = \\Theta(n^2\\lg n)$ และข้อที่เป็นเท็จคือ $f(n) = \\Omega(n)$","$f(n) = \\Theta(n^2)$ และข้อที่เป็นเท็จคือ $f(n) = \\Omega(n\\lg n)$"], ans: 0, s: "เพราะ $\\lim \\frac{f(n)}{n^2} = 3 \\neq 0$ จึงไม่เป็น $o(n^2)$!", d: "ฟังก์ชันที่เป็น $\\Theta(g)$ ไม่มีทางเป็น $o(g)$ หรือ $\\omega(g)$ ได้" },
+      { id: 20, q: "ฟังก์ชัน $f(n) = n^{2/\\lg n} + 5\\lg(n^3)$ อยู่ในชั้น $\\Theta$ ใด?", opts: ["$\\Theta(\\log n)$","$\\Theta(1)$","$\\Theta(n)$","$\\Theta(n^2)$"], ans: 0, s: "$n^{2/\\lg n} = (2^{\\lg n})^{2/\\lg n} = 2^2 = 4$ (ค่าคงที่!) บวก $15\\lg n \\implies \\Theta(\\log n)$!", d: "พจน์แรกหลอกตาด้วยกำลัง $2/\\lg n$ แต่แท้จริงคือค่าคงที่ $4$" },
+      { id: 21, q: "ฟังก์ชัน $f(n) = 4^{\\lg n} + n^{\\lg 4}$ อยู่ในชั้น $\\Theta$ ใด?", opts: ["$\\Theta(n^2)$","$\\Theta(4^n)$","$\\Theta(n\\log n)$","$\\Theta(n^4)$"], ans: 0, s: "$4^{\\lg n} = n^{\\lg 4} = n^2$ → บวกกันได้ $2n^2 = \\Theta(n^2)$!", d: "ใช้เอกลักษณ์ $a^{\\lg n} = n^{\\lg a}$" },
+      { id: 22, q: "ฟังก์ชัน $f(n) = \\lg(n!^2) + n\\lg(n^5)$ อยู่ในชั้น $\\Theta$ ใด?", opts: ["$\\Theta(n\\log n)$","$\\Theta(n^2\\log n)$","$\\Theta(n^2)$","$\\Theta(\\log^2 n)$"], ans: 0, s: "$2\\lg(n!) + 5n\\lg n = \\Theta(n\\lg n) + \\Theta(n\\lg n) = \\Theta(n\\lg n)$!", d: "ดึงเลขชี้กำลังลงมาข้างหน้า $\\lg$ เป็นแค่ตัวคูณค่าคงที่ 2 และ 5" },
+      { id: 23, q: "ฟังก์ชัน $f(n) = (n + 50)^3 - (n - 50)^3$ อยู่ในชั้น $\\Theta$ ใด?", opts: ["$\\Theta(n^2)$","$\\Theta(n^3)$","$\\Theta(n)$","$\\Theta(1)$"], ans: 0, s: "พจน์ $n^3$ หักล้างกันหมด! เหลือ $300n^2 + 250{,}000 = \\Theta(n^2)$!", d: "กับดักพจน์นำหักล้างกัน: $(n^3+150n^2+\\dots) - (n^3-150n^2+\\dots) = 300n^2 + 250{,}000$" },
+      { id: 24, q: "ฟังก์ชัน $f(n) = \\frac{n^3 + 5n^2}{n + \\lg n}$ อยู่ในชั้น $\\Theta$ ใด?", opts: ["$\\Theta(n^2)$","$\\Theta(n^3)$","$\\Theta(n^2 / \\log n)$","$\\Theta(n^3 / \\log n)$"], ans: 0, s: "พจน์นำเศษคือ $n^3$, พจน์นำส่วนคือ $n$ → หารกันได้ $\\Theta(n^2)$!", d: "ตัดพจน์รอง $5n^2$ และ $\\lg n$ ออกได้เลย" },
+      { id: 25, q: "ถ้า $f(n) = n\\cos(n) + 3n$ จะอยู่ในชั้น $\\Theta$ ใด?", opts: ["$\\Theta(n)$","$O(n)$ เท่านั้น ไม่เป็น $\\Omega(n)$","$\\Omega(n)$ เท่านั้น ไม่เป็น $O(n)$","หาขอบเขตไม่ได้เพราะ $\\cos(n)$ แกว่ง"], ans: 0, s: "$-1 \\le \\cos n \\le 1 \\implies 2n \\le f(n) \\le 4n \\implies \\Theta(n)$!", d: "ถูกประกบด้วย $c_1 = 2$ และ $c_2 = 4$ สำหรับทุก $n \\ge 1$" },
+      { id: 26, q: "ถ้า $f(n) = n(1 + \\sin n)$ ข้อใดกล่าวถึงขอบเขตของ $f(n)$ ได้ถูกต้อง?", opts: ["$f(n) = O(n)$ แต่ไม่เป็น $\\Omega(n)$ (จึงไม่เป็น $\\Theta(n)$)","$f(n) = \\Theta(n)$","$f(n) = \\Omega(n)$ แต่ไม่เป็น $O(n)$","$f(n) = \\Theta(1)$"], ans: 0, s: "$1 + \\sin n$ เข้าใกล้ $0$ ได้เรื่อย ๆ จึงไม่มี $c_1 > 0$ ที่คุมฝั่งล่างได้ตลอด! เป็นได้แค่ $O(n)$!", d: "ต่างจากข้อ 25 ที่บวก $3n$ ทำให้ต่ำสุดคือ $2n$" },
+      { id: 27, q: "ฟังก์ชัน $f(n) = \\sum_{i=1}^{n} \\frac{2^i}{i}$ อยู่ในชั้น $\\Theta$ ใด?", opts: ["$\\Theta(2^n / n)$","$\\Theta(2^n)$","$\\Theta(2^n \\log n)$","$\\Theta(n 2^n)$"], ans: 0, s: "พจน์สุดท้าย $\\frac{2^n}{n}$ โตเร็วกว่าพจน์ก่อนหน้าเกือบ 2 เท่าทุกขั้น → พจน์สุดท้ายชนะ $= \\Theta(2^n / n)$!", d: "คล้ายอนุกรมเรขาคณิตเพิ่มขึ้น พจน์ท้ายสุดครอบงำผลรวมทั้งหมด" },
+      { id: 28, q: "ฟังก์ชัน $f(n) = \\sum_{i=1}^{n} \\lg(i^3)$ อยู่ในชั้น $\\Theta$ ใด?", opts: ["$\\Theta(n\\log n)$","$\\Theta(n^3\\log n)$","$\\Theta(n\\log^3 n)$","$\\Theta(n)$"], ans: 0, s: "$3\\sum_{i=1}^{n}\\lg i = 3\\lg(n!) = \\Theta(n\\log n)$!", d: "ดึงกำลัง 3 ออกมาหน้า $\\lg$ ได้ค่าคงที่ 3" },
+      { id: 29, q: "ข้อใด <strong>ไม่ใช่</strong> ความหมายของ $f(n) = \\Theta(g(n))$?", opts: ["$\\lim_{n\\to\\infty} \\frac{f(n)}{g(n)} = 0$","$f(n) = O(g(n))$ และ $f(n) = \\Omega(g(n))$","$\\exists c_1, c_2, n_0 > 0: c_1 g(n) \\le f(n) \\le c_2 g(n)\\; \\forall n \\ge n_0$","$g(n) = \\Theta(f(n))$"], ans: 0, s: "ลิมิต $= 0$ คือ $o(g(n))$ (น้อยกว่าอย่างแท้จริง) ไม่ใช่ $\\Theta$!", d: "สำหรับ $\\Theta$ ค่าลิมิตต้องเป็นค่าคงที่บวก $0 < L < \\infty$" },
+      { id: 30, q: "หาก $f(n) = \\Theta(n^2)$ และ $g(n) = \\Theta(n\\lg n)$ แล้ว $f(n) \\cdot g(n) + (g(n))^2$ อยู่ในชั้น $\\Theta$ ใด?", opts: ["$\\Theta(n^3\\log n)$","$\\Theta(n^2\\log^2 n)$","$\\Theta(n^3\\log^2 n)$","$\\Theta(n^4)$"], ans: 0, s: "$n^3\\lg n + n^2\\lg^2 n$ → พจน์นำ $n^3\\lg n$ ชนะ $= \\Theta(n^3\\log n)$!", d: "เปรียบเทียบ $n^3\\lg n$ กับ $n^2\\lg^2 n$: หารกันได้ $n / \\lg n \\to \\infty$" },
+      { id: 31, q: "โค้ด <code>for(i=1; i<=n; i++) for(j=1; j<=i*i; j++) for(k=1; k<=j; k++) s++;</code> มีเวลาการทำงานเป็น $\\Theta$ ใด?", opts: ["$\\Theta(n^5)$","$\\Theta(n^4)$","$\\Theta(n^6)$","$\\Theta(n^3)$"], ans: 0, s: "`k`=$j$ → `j`=$(i^2)^2=i^4$ → `i`=$n^5 \\implies \\Theta(n^5)$!", d: "$\\sum_{i=1}^{n} \\frac{i^4+i^2}{2} = \\Theta(n^5)$" },
+      { id: 32, q: "โค้ด <code>for(i=1; i<=n; i++) for(j=1; j<=i*i; j++) if(j%i==0) for(k=1; k<=j; k++) s++;</code> มีเวลาการทำงานเป็น $\\Theta$ ใด?", opts: ["$\\Theta(n^4)$","$\\Theta(n^5)$","$\\Theta(n^3)$","$\\Theta(n^4\\log n)$"], ans: 0, s: "`if(j%i==0)` ผ่านเฉพาะ $j=i,2i,\\dots,i^2$ ลดลง 1 ดีกรี → $\\Theta(n^4)$!", d: "$\\sum_{i=1}^{n} i\\frac{i(i+1)}{2} = \\Theta(n^4)$" },
+      { id: 33, q: "โค้ด <code>for(i=1; i<=n; i=i*2) for(j=1; j<=i; j++) s++;</code> มีเวลาการทำงานเป็น $\\Theta$ ใด?", opts: ["$\\Theta(n)$","$\\Theta(n\\log n)$","$\\Theta(\\log n)$","$\\Theta(n^2)$"], ans: 0, s: "$1 + 2 + 4 + \\dots + n = 2n - 1 = \\Theta(n)$!", d: "อนุกรมเรขาคณิตเพิ่มขึ้น พจน์ท้ายสุดชนะ" },
+      { id: 34, q: "โค้ด <code>for(i=1; i<=n; i++) for(j=1; j<=n; j=j+i) s++;</code> มีเวลาการทำงานเป็น $\\Theta$ ใด?", opts: ["$\\Theta(n\\log n)$","$\\Theta(n^2)$","$\\Theta(n)$","$\\Theta(n\\sqrt{n})$"], ans: 0, s: "$\\sum_{i=1}^{n} \\frac{n}{i} = n H_n = \\Theta(n\\log n)$!", d: "อนุกรมฮาร์มอนิกคูณ $n$" },
+      { id: 35, q: "โค้ด <code>for(i=1; i<=n; i++) for(j=i; j<=n; j=j*2) s++;</code> (เริ่มที่ `j = i`!) มีเวลาการทำงานเป็น $\\Theta$ ใด?", opts: ["$\\Theta(n)$","$\\Theta(n\\log n)$","$\\Theta(\\log^2 n)$","$\\Theta(n^2)$"], ans: 0, s: "$\\sum_{i=1}^{n} \\lg(n/i) = n\\lg n - \\lg(n!) = \\Theta(n)$!", d: "จาก Stirling $n\\lg n - (n\\lg n - n\\lg e) = \\Theta(n)$" },
+      { id: 36, q: "โค้ด <code>for(i=1; i*i<=n; i++) for(j=1; j<=i*i; j++) s++;</code> มีเวลาการทำงานเป็น $\\Theta$ ใด?", opts: ["$\\Theta(n\\sqrt{n})$","$\\Theta(n)$","$\\Theta(n^2)$","$\\Theta(n^2\\sqrt{n})$"], ans: 0, s: "$\\sum_{i=1}^{\\sqrt{n}} i^2 = \\Theta((\\sqrt{n})^3) = \\Theta(n^{3/2}) = \\Theta(n\\sqrt{n})$!", d: "ซัมกำลังสองถึง $\\sqrt{n}$ ได้กำลังสามของ $\\sqrt{n}$" },
+      { id: 37, q: "โค้ด <code>i = 2; while(i < n) { s++; i = i * i; }</code> มีเวลาการทำงานเป็น $\\Theta$ ใด?", opts: ["$\\Theta(\\log\\log n)$","$\\Theta(\\log n)$","$\\Theta(\\sqrt{n})$","$\\Theta(1)$"], ans: 0, s: "$i = 2^{2^k} \\ge n \\implies k = \\lg\\lg n \\implies \\Theta(\\log\\log n)$!", d: "ยกกำลังสองทุกรอบทำให้เลขชี้กำลังคูณ 2 ทุกรอบ" },
+      { id: 38, q: "โค้ด <code>for(i=1; i<=n; i=i*2) for(j=1; j<=n; j=j*3) s++;</code> มีเวลาการทำงานเป็น $\\Theta$ ใด?", opts: ["$\\Theta(\\log^2 n)$","$\\Theta(\\log n)$","$\\Theta(n\\log n)$","$\\Theta(n)$"], ans: 0, s: "ลูปนอก $\\log_2 n$ × ลูปใน $\\log_3 n = \\Theta(\\log^2 n)$!", d: "ฐานของลอการิทึมไม่เปลี่ยน $\\Theta$" },
+      { id: 39, q: "โค้ด <code>for(i=1; i<=n; i++) for(j=1; j<=n; j++) { s++; if(j==5) break; }</code> มีเวลาการทำงานเป็น $\\Theta$ ใด?", opts: ["$\\Theta(n)$","$\\Theta(n^2)$","$\\Theta(1)$","$\\Theta(n\\log n)$"], ans: 0, s: "ลูปในทำแค่ $j = 1..5$ แล้ว `break` ทุกรอบ → $5n = \\Theta(n)$!", d: "กับดัก `break` คงที่ในลูปใน" },
+      { id: 40, q: "โค้ด Recursive <code>void g(int n){ if(n<=1) return; for(i=0;i<n;i++) s++; g(n/3); g(n/3); g(n/3); }</code> มีเวลาเป็น $\\Theta$ ใด?", opts: ["$\\Theta(n\\log n)$","$\\Theta(n)$","$\\Theta(n^{\\log_3 3})$","$\\Theta(n^2)$"], ans: 0, s: "$T(n) = 3T(n/3) + n$ → Master Case 2 ($\\log_3 3 = 1 = d$) ได้ $\\Theta(n\\log n)$!", d: "ทุกชั้นทำงาน $n$, สูง $\\log_3 n$ ชั้น" }
+    ];
+
+    // =========================================================================
+    // PART 1B: 40 HARD BIG-O (UPPER BOUND) MCQs — LEVEL 5X
+    // =========================================================================
+    const BIGO_MCQS = [
+      { id: 1, q: "ข้อใด <strong>ไม่ใช่</strong> ขอบเขตบน (Upper Bound) ที่ถูกต้องของ $f(n) = 5n^2\\lg n + 20n^2$?", opts: ["$O(n^2)$","$O(n^2\\lg n)$","$O(n^{2.01})$","$O(n^3)$"], ans: 0, s: "$\\frac{5n^2\\lg n}{n^2} = 5\\lg n \\to \\infty$ จึงคุมด้วย $O(n^2)$ ไม่ได้!", d: "ขอบเขตบนต้องโตเท่ากับหรือเร็วกว่า $n^2\\lg n$ เสมอ" },
+      { id: 2, q: "ต้องการพิสูจน์ $8n^2 + 12n + 20 = O(n^2)$ โดยเลือก $n_0 = 2$ ค่าจำนวนเต็ม $c$ <strong>น้อยที่สุด</strong> ที่ใช้เป็นพยานได้คือเท่าใด?", opts: ["$c = 19$","$c = 40$","$c = 15$","$c = 20$"], ans: 0, s: "แทน $n=2$: $8(4)+12(2)+20 = 76 \\le c(4) \\implies c \\ge 19$ (และทุก $n \\ge 2$ ค่า $8+12/n+20/n^2$ ลดลงเรื่อย ๆ)!", d: "เช็ก $n=2$: $76/4 = 19$ เป๊ะ และเป็นฟังก์ชันลดสำหรับ $n \\ge 2$" },
+      { id: 3, q: "คู่พยาน $(c, n_0)$ ใดพิสูจน์ $3n^2 + 10n = O(n^2)$ <strong>ไม่สำเร็จ</strong>?", opts: ["$c = 5,\\; n_0 = 4$","$c = 5,\\; n_0 = 5$","$c = 6,\\; n_0 = 4$","$c = 13,\\; n_0 = 1$"], ans: 0, s: "แก้อสมการ $3n^2+10n \\le 5n^2 \\iff n \\ge 5$ ดังนั้น $n_0=4$ พัง ($88 \\not\\le 80$)!", d: "ต้องเลือก $n_0 \\ge 5$ เมื่อใช้ $c = 5$" },
+      { id: 4, q: "ข้อความใดต่อไปนี้เป็น <strong>เท็จ</strong> เกี่ยวกับ Big-O?", opts: ["$f(n) = O(g(n)) \\implies 2^{f(n)} = O(2^{g(n)})$","$f(n) = O(g(n)) \\implies f(n)^2 = O(g(n)^2)$","$f(n) = O(g(n)) \\implies \\lg f(n) = O(\\lg g(n))$ (เมื่อ $f,g \\ge 2$)","$f_1=O(g_1), f_2=O(g_2) \\implies f_1 f_2 = O(g_1 g_2)$"], ans: 0, s: "ตัวค้าน: $2n = O(n)$ แต่ $2^{2n} = 4^n \\neq O(2^n)$!", d: "ค่าคงที่ในเลขชี้กำลังกลายเป็นกำลัง ไม่ใช่ตัวคูณค่าคงที่" },
+      { id: 5, q: "สมการ $T(n) = 2T(n-1) + 5$ เมื่อ $T(0) = 2$ มีขอบเขตบนที่กระชับที่สุดและสมการปิดจบคือข้อใด?", opts: ["$T(n) = 7\\cdot 2^n - 5 = O(2^n)$","$T(n) = 2\\cdot 2^n + 5 = O(2^n)$","$T(n) = 7\\cdot 2^{n-1} - 5 = O(2^n)$","$T(n) = 5n + 2 = O(n)$"], ans: 0, s: "เช็ก $n=0\\to 2, n=1\\to 9$: $7(1)-5=2$, $7(2)-5=9$ เป๊ะ!", d: "$2^n(2) + 5(2^n - 1) = 7\\cdot 2^n - 5 = O(2^n)$" },
+      { id: 6, q: "ฟังก์ชัน $f(n) = (n + 10)^5$ อยู่ในขอบเขตบนใดที่กระชับที่สุด?", opts: ["$O(n^5)$","$O(n^4)$","$O(n^5\\lg n)$","$O(10^n)$"], ans: 0, s: "เอกลักษณ์ CLRS: $(n + a)^b = \\Theta(n^b) \\implies O(n^5)$", d: "พจน์นำคือ $n^5$ พจน์ที่เหลือดีกรีต่ำกว่า 5 ทั้งหมด" },
+      { id: 7, q: "ข้อใด <strong>เป็นจริง</strong> สำหรับ $2^{n+5}$ และ $2^{3n}$?", opts: ["$2^{n+5} = O(2^n)$ แต่ $2^{3n} \\neq O(2^n)$","ทั้งคู่เป็น $O(2^n)$","$2^{3n} = O(2^n)$ แต่ $2^{n+5} \\neq O(2^n)$","ไม่เป็น $O(2^n)$ ทั้งคู่"], ans: 0, s: "$2^{n+5} = 32\\cdot 2^n = O(2^n)$ แต่ $2^{3n} = 8^n \\neq O(2^n)$!", d: "บวกค่าคงที่ในเลขชี้กำลังได้แค่ตัวคูณ $2^5 = 32$ แต่คูณ $n$ เปลี่ยนฐานเป็น $8^n$" },
+      { id: 8, q: "ในการพิสูจน์ $T(n) = 2T(\\lfloor n/2\\rfloor) + 3 = O(n)$ ด้วย Substitution Method หากเดา $T(n) \\le cn - d$ ต้องเลือก $d$ อย่างน้อยเท่าใด?", opts: ["$d \\ge 3$","$d \\ge 1$","$d \\ge 2$","$d \\ge 6$"], ans: 0, s: "$2(cn/2 - d) + 3 = cn - 2d + 3 \\le cn - d \\iff d \\ge 3$!", d: "เทคนิค Subtracting a Lower-Order Term ของ CLRS Ch. 4.3" },
+      { id: 9, q: "ขอบเขตบน $O$ ที่กระชับที่สุดของ $f(n) = n\\lg(n!) + n^2\\lg n$ คือข้อใด?", opts: ["$O(n^2\\lg n)$","$O(n\\lg n)$","$O(n^2)$","$O(n^2\\lg^2 n)$"], ans: 0, s: "$n\\cdot\\Theta(n\\lg n) + n^2\\lg n = \\Theta(n^2\\lg n) \\implies O(n^2\\lg n)$!", d: "จาก Stirling $\\lg(n!) = \\Theta(n\\lg n)$ คูณ $n$ ได้ $n^2\\lg n$" },
+      { id: 10, q: "ฟังก์ชัน $f(n) = \\sum_{i=1}^{n} \\frac{1}{i^3}$ มีขอบเขตบนที่กระชับที่สุดคือข้อใด?", opts: ["$O(1)$","$O(\\log n)$","$O(n)$","$O(1/n^2)$"], ans: 0, s: "อนุกรม $p$-series ที่ $p = 3 > 1$ ลู่เข้าค่าคงที่ $\\zeta(3) \\approx 1.202 = O(1)$!", d: "ต่างจาก Harmonic ($p=1$) ที่เป็น $O(\\log n)$" },
+      { id: 11, q: "ถ้า $f(n) = O(n^2)$ และ $g(n) = O(n^3)$ แล้ว $f(n) + g(n)$ มีขอบเขตบนใดที่ถูกต้องและกระชับที่สุดจากข้อมูลที่มี?", opts: ["$O(n^3)$","$O(n^2)$","$O(n^5)$","$O(n^6)$"], ans: 0, s: "กฎการบวก Big-O: $O(f) + O(g) = O(\\max(f, g)) = O(n^3)$!", d: "พจน์ $n^3$ ครอบงำ $n^2$" },
+      { id: 12, q: "โค้ด <code>for(i=1; i<=n; i*=2) for(j=1; j<=n; j++) s++;</code> มีขอบเขตบนที่กระชับที่สุดคือข้อใด?", opts: ["$O(n\\log n)$","$O(n)$","$O(n^2)$","$O(\\log^2 n)$"], ans: 0, s: "ลูปนอก $\\lg n$ × ลูปในอิสระ $n = O(n\\log n)$!", d: "ต่างจากกรณี `j <= i` ที่ได้ $O(n)$" },
+      { id: 13, q: "สมการ $T(n) = 3T(n/4) + n$ มีขอบเขตบนที่กระชับที่สุดคือข้อใด?", opts: ["$O(n)$","$O(n^{\\log_4 3})$","$O(n\\log n)$","$O(n^2)$"], ans: 0, s: "Master Case 3: $\\log_4 3 \\approx 0.79 < 1$, รากบน $n$ ชนะ $\\implies O(n)$!", d: "เช็ก Regularity: $3(n/4) = \\frac{3}{4}n \\le cn$" },
+      { id: 14, q: "ฟังก์ชัน $f(n) = \\lg(2^n + n^{100})$ มีขอบเขตบนที่กระชับที่สุดคือข้อใด?", opts: ["$O(n)$","$O(2^n)$","$O(\\log n)$","$O(n^{100})$"], ans: 0, s: "$2^n$ ชนะ $n^{100}$ → $\\lg(O(2^n)) = O(n)$!", d: "เมื่อ $n$ ใหญ่ $2^n + n^{100} \\le 2\\cdot 2^n \\implies \\lg(\\cdot) \\le n + 1 = O(n)$" },
+      { id: 15, q: "ถ้า $f(n) = n^{100}$ และ $g(n) = 1.001^n$ ข้อใดเป็นจริง?", opts: ["$f(n) = O(g(n))$","$g(n) = O(f(n))$","$f(n) = \\Theta(g(n))$","เปรียบเทียบไม่ได้"], ans: 0, s: "เอ็กซ์โพเนนเชียลฐาน $> 1$ ชนะพหุนามทุกดีกรีเสมอ!", d: "$\\lim \\frac{n^{100}}{1.001^n} = 0 \\implies f(n) = o(g(n)) \\subset O(g(n))$" },
+      { id: 16, q: "อัลกอริทึม <strong>BUILD-MAX-HEAP</strong> บนอาร์เรย์ขนาด $n$ มีขอบเขตบนที่กระชับที่สุดคือข้อใด?", opts: ["$O(n)$","$O(n\\log n)$","$O(\\log n)$","$O(n^2)$"], ans: 0, s: "$\\sum_{h=0}^{\\lg n} \\frac{n}{2^{h+1}} O(h) = O(2n) = O(n)$!", d: "โหนดส่วนใหญ่ใกล้ใบมีความสูงต่ำมาก" },
+      { id: 17, q: "ฟังก์ชัน $f(n) = \\frac{n^2 + 3^n}{2^n + n^5}$ มีขอบเขตบนที่กระชับที่สุดคือข้อใด?", opts: ["$O(1.5^n)$","$O(3^n)$","$O(2^n)$","$O(n^2)$"], ans: 0, s: "พจน์นำเศษ $3^n$, พจน์นำส่วน $2^n$ → หารกันได้ $(3/2)^n = O(1.5^n)$!", d: "ตัดพหุนาม $n^2, n^5$ ทิ้งได้เพราะแพ้เอ็กซ์โพเนนเชียลขาดลอย" },
+      { id: 18, q: "สมการ $T(n) = T(n-1) + \\frac{1}{n}$ (เมื่อ $T(1) = 1$) มีขอบเขตบนที่กระชับที่สุดคือข้อใด?", opts: ["$O(\\log n)$","$O(1)$","$O(n)$","$O(n\\log n)$"], ans: 0, s: "$1 + \\frac{1}{2} + \\frac{1}{3} + \\dots + \\frac{1}{n} = H_n = O(\\log n)$!", d: "อนุกรมฮาร์มอนิก" },
+      { id: 19, q: "โค้ด <code>for(i=1; i*i*i<=n; i++) for(j=1; j<=i*i; j++) s++;</code> มีขอบเขตบนที่กระชับที่สุดคือข้อใด?", opts: ["$O(n)$","$O(n^{2/3})$","$O(n^{4/3})$","$O(n^2)$"], ans: 0, s: "$\\sum_{i=1}^{n^{1/3}} i^2 = O((n^{1/3})^3) = O(n)$!", d: "ซัมกำลังสองถึงรากที่ 3 ของ $n$ ได้กำลังสามของ $n^{1/3}$ คือ $n$" },
+      { id: 20, q: "ถ้า $f(n) = O(1)$ ข้อใดเป็นไป <strong>ไม่ได้</strong>?", opts: ["$f(n) = \\lg\\lg n$","$f(n) = 10^9$","$f(n) = \\sin(n) + 2$","$f(n) = n^{1/\\lg n}$"], ans: 0, s: "$\\lg\\lg n \\to \\infty$ จึงไม่ถูกคุมด้วยค่าคงที่! (ส่วน $n^{1/\\lg n} = 2 = O(1)$)", d: "ทุกตัวอื่นมีค่าคงที่คุมด้านบนได้ทั้งหมด" },
+      { id: 21, q: "ฟังก์ชัน $f(n) = 2^{\\lg^2 n}$ กับ $g(n) = n^{\\lg n}$ มีความสัมพันธ์ Big-O อย่างไร?", opts: ["$f(n) = O(g(n))$ และ $g(n) = O(f(n))$ (เท่ากันเป๊ะ!)","$f(n) = O(g(n))$ เท่านั้น","$g(n) = O(f(n))$ เท่านั้น","ไม่เป็น $O$ ของกันและกัน"], ans: 0, s: "$n^{\\lg n} = (2^{\\lg n})^{\\lg n} = 2^{\\lg^2 n}$ เท่ากันทุกค่า $n > 0$!", d: "เทค $\\lg$ ทั้งสองฝั่งได้ $(\\lg n)^2$ เท่ากัน" },
+      { id: 22, q: "สมการ $T(n) = 2T(n/2) + n\\lg^3 n$ มีขอบเขตบนที่กระชับที่สุดคือข้อใด?", opts: ["$O(n\\lg^4 n)$","$O(n\\lg^3 n)$","$O(n^2)$","$O(n\\lg^2 n)$"], ans: 0, s: "Master 4th Ed. Case 2 ($k=3$): $n^{\\lg 2} = n \\implies O(n\\lg^{3+1} n) = O(n\\lg^4 n)$!", d: "เพิ่มกำลัง $\\lg$ ขึ้น 1" },
+      { id: 23, q: "Quicksort มาตรฐาน (Lomuto Partition) มีขอบเขตบน Worst Case และ Expected Case คือข้อใดตามลำดับ?", opts: ["Worst $O(n^2)$, Expected $O(n\\log n)$","Worst $O(n\\log n)$, Expected $O(n\\log n)$","Worst $O(n^2)$, Expected $O(n^2)$","Worst $O(n^2)$, Expected $O(n)$"], ans: 0, s: "แบ่ง $n-1$ กับ $0$ ได้ $O(n^2)$ · สุ่ม Pivot เฉลี่ยได้ $O(n\\log n)$", d: "ระวังอย่าสับสนกับ Heapsort/Merge Sort ที่ Worst Case เป็น $O(n\\log n)$" },
+      { id: 24, q: "ฟังก์ชัน $f(n) = \\sum_{i=1}^{n} 3^i$ มีขอบเขตบนที่กระชับที่สุดคือข้อใด?", opts: ["$O(3^n)$","$O(n\\cdot 3^n)$","$O(3^{n+1}/n)$","$O(9^n)$"], ans: 0, s: "$\\frac{3^{n+1}-3}{2} \\le \\frac{3}{2}\\cdot 3^n = O(3^n)$!", d: "อนุกรมเรขาคณิตเพิ่มขึ้น พจน์สุดท้ายชนะ" },
+      { id: 25, q: "หาก $f(n) = O(g(n))$ และ $g(n) = o(h(n))$ จะสรุปได้แน่นอนว่า:", opts: ["$f(n) = o(h(n))$ (และจึงเป็น $O(h(n))$ ด้วย)","$f(n) = \\Theta(h(n))$","$h(n) = O(f(n))$","$f(n) = \\omega(h(n))$"], ans: 0, s: "$\\frac{f}{h} = \\frac{f}{g}\\cdot\\frac{g}{h} \\le c\\cdot 0 = 0 \\implies f = o(h)$!", d: "สมบัติถ่ายทอดผสมระหว่าง $O$ กับ $o$" },
+      { id: 26, q: "โค้ด <code>for(i=n; i>1; i=floor(sqrt(i))) for(j=1; j<=n; j++) s++;</code> มีขอบเขตบนที่กระชับที่สุดคือข้อใด?", opts: ["$O(n\\log\\log n)$","$O(n\\log n)$","$O(n\\sqrt{n})$","$O(n)$"], ans: 0, s: "ลูปนอกถอดรากซ้ำทำ $\\lg\\lg n$ รอบ × ลูปในอิสระ $n = O(n\\log\\log n)$!", d: "ระวังลูปในวิ่งถึง $n$ (ไม่ได้วิ่งถึง $i$)" },
+      { id: 27, q: "ฟังก์ชัน $f(n) = \\binom{n}{3} = \\frac{n(n-1)(n-2)}{6}$ มีขอบเขตบนที่กระชับที่สุดคือข้อใด?", opts: ["$O(n^3)$","$O(3^n)$","$O(n!)$","$O(n^2)$"], ans: 0, s: "พหุนามดีกรี 3 $\\implies O(n^3)$!", d: "ทั่วไป $\\binom{n}{k} = O(n^k)$ เมื่อ $k$ คงที่" },
+      { id: 28, q: "สมการ $T(n) = 5T(n/2) + n^2$ มีขอบเขตบนที่กระชับที่สุดคือข้อใด?", opts: ["$O(n^{\\lg 5})$","$O(n^2\\lg n)$","$O(n^2)$","$O(n^3)$"], ans: 0, s: "Case 1: $\\lg 5 \\approx 2.322 > 2$ ใบชนะ $= O(n^{\\lg 5})$!", d: "DPV Ex 2.4 Algorithm A" },
+      { id: 29, q: "ฟังก์ชัน $f(n) = \\lg(\\lg(n!))$ มีขอบเขตบนที่กระชับที่สุดคือข้อใด?", opts: ["$O(\\log n)$","$O(\\log\\log n)$","$O(n\\log n)$","$O(n)$"], ans: 0, s: "$\\lg(\\Theta(n\\lg n)) = \\lg n + \\lg\\lg n = O(\\log n)$!", d: "เทค $\\lg$ ซ้ำบน $n\\lg n$ ได้ $\\lg n$ ไม่ใช่ $\\lg\\lg n$!" },
+      { id: 30, q: "ถ้าอัลกอริทึม A ทำงานไม่เกิน $O(n^2)$ และอัลกอริทึม B ทำงานไม่เกิน $O(n\\log n)$ ข้อใดกล่าว <strong>ผิด</strong>?", opts: ["B ต้องทำงานเร็วกว่า A สำหรับทุกค่า $n \\ge 1$ เสมอ","A อาจทำงานจริงเพียง $\\Theta(n)$ ก็ได้","เมื่อ $n$ ใหญ่พอ B มีขอบเขตบนดีกว่า A","ถ้า A ทำ $\\Theta(n^2)$ และ B ทำ $\\Theta(n\\log n)$ แล้ว B จะเร็วกว่าเมื่อ $n$ ใหญ่พอ"], ans: 0, s: "Big-O เป็นแค่ขอบเขตบน และไม่สน $n$ เล็ก ๆ! (A อาจเป็น $n$ จริง หรือชนะตอน $n$ น้อยก็ได้)", d: "กับดักความเข้าใจผิดเรื่อง Big-O ในห้องสอบ" },
+      { id: 31, q: "สมการ $T(n) = T(n/2) + T(n/3) + n$ มีขอบเขตบนที่กระชับที่สุดคือข้อใด?", opts: ["$O(n)$","$O(n\\log n)$","$O(n^2)$","$O(n^{\\lg 3})$"], ans: 0, s: "$1/2 + 1/3 = 5/6 < 1$ → อนุกรมเรขาคณิตลดลง รากบนชนะ $= O(n)$!", d: "ผลรวมสัดส่วนน้อยกว่า 1 เสมอได้ $O(n)$" },
+      { id: 32, q: "ฟังก์ชัน $f(n) = \\sum_{i=1}^{n} \\frac{n}{2^i}$ มีขอบเขตบนที่กระชับที่สุดคือข้อใด?", opts: ["$O(n)$","$O(n\\log n)$","$O(1)$","$O(n^2)$"], ans: 0, s: "ดึง $n$ ออก: $n(\\frac{1}{2} + \\frac{1}{4} + \\dots) < n = O(n)$!", d: "อนุกรมเรขาคณิต $|x| = 1/2 < 1$ คูณ $n$" },
+      { id: 33, q: "Counting Sort เรียงจำนวนเต็ม $n$ ตัวในช่วง $0..k$ มีขอบเขตบนคือข้อใด และเมื่อ $k = n^2$ จะเป็นเท่าใด?", opts: ["$O(n + k)$, เมื่อ $k = n^2$ ได้ $O(n^2)$","$O(n\\log k)$, เมื่อ $k = n^2$ ได้ $O(n\\log n)$","$O(n)$ เสมอไม่ว่า $k$ จะเท่าไร","$O(nk)$, เมื่อ $k = n^2$ ได้ $O(n^3)$"], ans: 0, s: "$O(n + n^2) = O(n^2)$ (จึงต้องใช้ Radix Sort ฐาน $n$ แทนเพื่อลดเหลือ $O(n)$!)", d: "Counting Sort เร็วเฉพาะเมื่อ $k = O(n)$" },
+      { id: 34, q: "ฟังก์ชัน $f(n) = (\\lg n)^{\\sqrt{n}}$ กับ $g(n) = 2^n$ ข้อใดเป็นจริง?", opts: ["$f(n) = O(g(n))$","$g(n) = O(f(n))$","$f(n) = \\Theta(g(n))$","เปรียบเทียบไม่ได้"], ans: 0, s: "เทค $\\lg$: $\\sqrt{n}\\lg\\lg n < n \\implies f(n) = o(g(n)) \\subset O(g(n))$!", d: "เทค $\\lg$ เป็นไม้ตายในการเทียบฟังก์ชันเลขชี้กำลัง" },
+      { id: 35, q: "สมการ $T(n) = 2T(n/4) + 1$ มีขอบเขตบนที่กระชับที่สุดคือข้อใด?", opts: ["$O(\\sqrt{n})$","$O(\\log n)$","$O(n)$","$O(n^2)$"], ans: 0, s: "Master Case 1: $n^{\\log_4 2} = n^{1/2} = \\sqrt{n}$ ชนะ $1 \\implies O(\\sqrt{n})$!", d: "$\\log_4 2 = 0.5$" },
+      { id: 36, q: "โค้ด <code>for(i=1; i<=n; i++) for(j=1; j<=n; j*=2) for(k=1; k<=j; k++) s++;</code> มีขอบเขตบนที่กระชับที่สุดคือข้อใด?", opts: ["$O(n^2)$","$O(n^2\\log n)$","$O(n\\log n)$","$O(n^3)$"], ans: 0, s: "2 ลูปในทำ $1+2+4+\\dots+n = O(n)$ × ลูปนอก $n$ รอบ $= O(n^2)$!", d: "อย่าเผลอคูณ $\\log n$ เกิน เพราะ `k` วิ่งถึง `j` เป็นอนุกรมเรขาคณิต!" },
+      { id: 37, q: "ฟังก์ชัน $f(n) = \\sqrt{n^2 + 10n + 100}$ มีขอบเขตบนที่กระชับที่สุดคือข้อใด?", opts: ["$O(n)$","$O(\\sqrt{n})$","$O(n^2)$","$O(n\\sqrt{n})$"], ans: 0, s: "$\\sqrt{n^2 + 10n + 100} \\le \\sqrt{n^2 + 20n + 100} = n + 10 = O(n)$!", d: "รากที่สองของพหุนามดีกรี 2 คือดีกรี 1" },
+      { id: 38, q: "สมการ $T(n) = T(n-1) + T(n-2) + 1$ (Fibonacci Recursive) มีขอบเขตบนที่กระชับที่สุดในช้อยส์ใด?", opts: ["$O(\\phi^n)$ โดย $\\phi = \\frac{1+\\sqrt{5}}{2} \\approx 1.618$","$O(n^2)$","$O(n\\log n)$","$O(1.5^n)$"], ans: 0, s: "จำนวนโหนดโตตามเลขฟีโบนัชชี $F_n = \\Theta(\\phi^n) \\approx \\Theta(1.618^n)$ (เล็กกว่า $2^n$ แต่โตกว่า $1.5^n$)", d: "DPV Ex 0.3" },
+      { id: 39, q: "ฟังก์ชัน $f(n) = n\\cdot \\lg(n^2 + 1) + 50n$ มีขอบเขตบนที่กระชับที่สุดคือข้อใด?", opts: ["$O(n\\log n)$","$O(n)$","$O(n^2\\log n)$","$O(n^2)$"], ans: 0, s: "$\\lg(n^2+1) = \\Theta(\\log n)$ คูณ $n$ ได้ $O(n\\log n)$!", d: "พจน์ $50n$ ถูก $n\\log n$ ครอบงำ" },
+      { id: 40, q: "ถ้ากราฟมีจุดยอด $V$ และเส้นเชื่อม $E$ เก็บแบบ Adjacency List อัลกอริทึม BFS และ DFS มีขอบเขตบนเวลาทำงานคือข้อใด?", opts: ["$O(V + E)$","$O(V^2)$","$O(VE)$","$O(E\\log V)$"], ans: 0, s: "แวะทุกจุดยอดครั้งเดียว ($V$) + สแกนทุกเส้นเชื่อม ($E$) $= O(V + E)$!", d: "ต่างจาก Adjacency Matrix ที่ใช้ $O(V^2)$" }
+    ];
+
+    // =========================================================================
+    // PART 1C: 40 HARD BIG-OMEGA (LOWER BOUND) MCQs — LEVEL 5X
+    // =========================================================================
+    const OMEGA_MCQS = [
+      { id: 1, q: "ข้อใด <strong>ไม่ใช่</strong> ขอบเขตล่าง (Lower Bound) ที่ถูกต้องของ $f(n) = 3n^2 + 7n$?", opts: ["$\\Omega(n^2\\lg n)$","$\\Omega(n^2)$","$\\Omega(n\\lg n)$","$\\Omega(1)$"], ans: 0, s: "$n^2\\lg n$ โตเร็วกว่า $3n^2+7n$ จึงเป็นขอบเขตล่างไม่ได้!", d: "ขอบเขตล่าง $\\Omega(g)$ ต้องโตไม่เร็วกว่า $f(n)$ ($f(n) \\ge c\\cdot g(n)$)" },
+      { id: 2, q: "ต้องการพิสูจน์ $f(n) = 4n^2 - 12n = \\Omega(n^2)$ หากเลือก $c = 1$ ค่าจำนวนเต็ม $n_0$ <strong>น้อยที่สุด</strong> ที่ทำให้อสมการจริงทุก $n \\ge n_0$ คือเท่าใด?", opts: ["$n_0 = 4$","$n_0 = 3$","$n_0 = 5$","$n_0 = 1$"], ans: 0, s: "แก้ $4n^2 - 12n \\ge 1\\cdot n^2 \\iff 3n^2 \\ge 12n \\iff n \\ge 4$!", d: "ที่ $n=3$ ได้ $36-36 = 0 \\not\\ge 9$ จึงต้องเริ่มที่ $n_0 = 4$" },
+      { id: 3, q: "ฟังก์ชัน $f(n) = n(1 + \\cos n)$ ข้อใดกล่าวถึงขอบเขตล่าง $\\Omega$ ได้ถูกต้อง?", opts: ["ไม่เป็น $\\Omega(n)$ เพราะ $1 + \\cos n$ เข้าใกล้ $0$ ได้เรื่อย ๆ จึงไม่มี $c > 0$ ที่คุมได้ตลอด","เป็น $\\Omega(n)$ โดยเลือก $c = 1$","เป็น $\\Omega(n^2)$","เป็น $\\Theta(n)$"], ans: 0, s: "เมื่อ $n \\approx (2k+1)\\pi$ ค่า $1 + \\cos n \\to 0$ พังทุกค่า $c > 0$!", d: "ต้องระวังฟังก์ชันตรีโกณมิติที่แตะหรือเข้าใกล้ 0 ซ้ำ ๆ" },
+      { id: 4, q: "ขอบเขตล่าง (Lower Bound) ของอัลกอริทึมเรียงลำดับแบบเปรียบเทียบ (Comparison Sort) ทุกชนิดในกรณีเลวร้ายที่สุดคือข้อใด และพิสูจน์จากอะไร?", opts: ["$\\Omega(n\\log n)$ จาก Binary Decision Tree ที่มีใบ $\\ge n!$ ใบ จึงสูง $h \\ge \\lg(n!)$","$\\Omega(n^2)$ จากจำนวนคู่ผกผัน (Inversions)","$\\Omega(n)$ จากการอ่านข้อมูล $n$ ตัว","$\\Omega(\\log n)$ จาก Binary Search"], ans: 0, s: "CLRS Theorem 8.1: $2^h \\ge n! \\implies h \\ge \\lg(n!) = \\Omega(n\\log n)$!", d: "เป็นเหตุผลที่ Merge Sort และ Heapsort เป็น Optimal Comparison Sorts" },
+      { id: 5, q: "ขอบเขตล่างของอัลกอริทึม <strong>ค้นหาในอาร์เรย์เรียงแล้ว</strong> ที่ใช้การเปรียบเทียบเท่านั้น (Comparison-Based Search) ในกรณีเลวร้ายที่สุดคือข้อใด?", opts: ["$\\Omega(\\log n)$","$\\Omega(1)$","$\\Omega(n)$","$\\Omega(\\log\\log n)$"], ans: 0, s: "DPV Ex 2.18: Decision Tree มีอย่างน้อย $n+1$ ผลลัพธ์ $\\implies h \\ge \\lg(n+1) = \\Omega(\\log n)$!", d: "Binary Search จึงเป็น Optimal Comparison Search" },
+      { id: 6, q: "ขอบเขตล่าง Average Case ของอัลกอริทึมเรียงลำดับที่สลับได้ <strong>เฉพาะคู่ที่อยู่ติดกัน (Adjacent Swaps)</strong> เช่น Bubble Sort และ Insertion Sort คือข้อใด?", opts: ["$\\Omega(n^2)$ เพราะข้อมูลสุ่มมี Inversion เฉลี่ย $n(n-1)/4$ คู่ และ 1 swap ลดได้ไม่เกิน 1 คู่","$\\Omega(n\\log n)$","$\\Omega(n)$","$\\Omega(n\\sqrt{n})$"], ans: 0, s: "เฉลี่ย $\\frac{n(n-1)}{4}$ Inversions ÷ ลดได้ทีละ 1 คู่ = อย่างน้อย $\\Omega(n^2)$!", d: "Shell Sort ทำลายขอบเขตล่างนี้ได้เพราะสลับข้ามระยะ $k$ ช่อง" },
+      { id: 7, q: "ข้อใด <strong>สมมูล (Equivalent)</strong> กับ $f(n) = \\Omega(g(n))$ เสมอ?", opts: ["$g(n) = O(f(n))$","$g(n) = \\Omega(f(n))$","$f(n) = O(g(n))$","$f(n) = \\Theta(g(n))$"], ans: 0, s: "Transpose Symmetry: $f \\ge c\\cdot g \\iff g \\le \\frac{1}{c} f \\iff g = O(f)$!", d: "จำคู่สลับ $f = \\Omega(g) \\iff g = O(f)$" },
+      { id: 8, q: "ฟังก์ชัน $f(n) = \\frac{1}{1000}n^3 - 500n^2$ มีขอบเขตล่างที่กระชับที่สุดคือข้อใด?", opts: ["$\\Omega(n^3)$","$\\Omega(n^2)$","$\\Omega(n)$","ไม่เป็น $\\Omega(n^3)$ เพราะติดลบตอน $n$ เล็ก"], ans: 0, s: "Asymptotic สนใจเมื่อ $n \\ge n_0$: เมื่อ $n \\ge 1{,}000{,}000$ จะได้ $f(n) \\ge \\frac{1}{2000}n^3 = \\Omega(n^3)$!", d: "สัมประสิทธิ์เล็กแค่ไหน ($1/1000$) ก็ยังเป็น $\\Omega(n^3)$" },
+      { id: 9, q: "Insertion Sort บนอาร์เรย์ขนาด $n$ ตัว มีขอบเขตล่างของเวลาทำงานบน <strong>ทุกอินพุตที่เป็นไปได้</strong> (Best Case) เท่าใด?", opts: ["$\\Omega(n)$","$\\Omega(n^2)$","$\\Omega(1)$","$\\Omega(n\\log n)$"], ans: 0, s: "แม้ข้อมูลเรียงอยู่แล้ว ลูปนอกยังต้องสแกนครบ $n-1$ รอบ $= \\Omega(n)$!", d: "แยกให้ออกระหว่าง Best Case ($\\Omega(n)$) กับ Worst Case ($\\Omega(n^2)$)" },
+      { id: 10, q: "Selection Sort บนอาร์เรย์ขนาด $n$ ตัว มีขอบเขตล่างของเวลาทำงานบน <strong>ทุกอินพุตที่เป็นไปได้</strong> (แม้เรียงอยู่แล้ว!) เท่าใด?", opts: ["$\\Omega(n^2)$","$\\Omega(n)$","$\\Omega(n\\log n)$","$\\Omega(1)$"], ans: 0, s: "Selection Sort ต้องสแกนหา Min จนสุดอาร์เรย์ทุกรอบ $= \\frac{n(n-1)}{2} = \\Omega(n^2)$ เสมอ!", d: "ต่างจาก Insertion Sort ที่ Best Case เป็น $\\Theta(n)$" },
+      { id: 11, q: "ความลึกของ $d$-ary Tree ที่มี $n$ โหนด (DPV Ex 1.3) มีขอบเขตล่างคือข้อใด?", opts: ["$\\Omega(\\log n / \\log d)$","$\\Omega(n / d)$","$\\Omega(d\\log n)$","$\\Omega(\\log n)$ เสมอแม้ $d = n$"], ans: 0, s: "จำนวนโหนด $\\le \\frac{d^{h+1}-1}{d-1} \\implies h = \\Omega(\\log_d n) = \\Omega(\\log n / \\log d)$!", d: "เมื่อ $d$ ใหญ่ขึ้น ต้นไม้จะเตี้ยลงตามตัวหาร $\\log d$" },
+      { id: 12, q: "เลขฟีโบนัชชี $F_n$ มีขอบเขตล่างแบบ Exponential คือข้อใด (DPV Ex 0.3)?", opts: ["$\\Omega(2^{0.5n})$ (และกระชับสุดคือ $\\Omega(\\phi^n)$)","$\\Omega(2^n)$","$\\Omega(n!)$","$\\Omega(n^2)$ เท่านั้น ไม่เป็น Exponential"], ans: 0, s: "$F_n \\approx \\frac{\\phi^n}{\\sqrt{5}} \\approx 2^{0.694n} \\ge 2^{0.5n}$ (สำหรับ $n \\ge 6$)! แต่ $F_n \\neq \\Omega(2^n)$", d: "ระวัง! $F_n$ โตช้ากว่า $2^n$ จึงไม่เป็น $\\Omega(2^n)$" },
+      { id: 13, q: "สมการ $T(n) = 2T(n/2) + n$ โดยกำหนด <strong>$T(1) = 1$</strong> ถ้าต้องการขอบเขตล่าง $T(n) \\ge c\\cdot n\\lg n$ สำหรับทุก $n = 2^k \\ge 2$ ค่า $c$ ที่ใหญ่ที่สุดที่ใช้ได้คือเท่าใด?", opts: ["$c = 1$","$c = 2$","$c = 1/2$","$c = 4$"], ans: 0, s: "สมการปิดจบคือ $T(n) = n\\lg n + n$ → หารด้วย $n\\lg n$ ได้ $1 + \\frac{1}{\\lg n} \\to 1$ ดังนั้น $c_{\\max} = 1$!", d: "ถ้าเลือก $c > 1$ เมื่อ $n$ ใหญ่พออสมการจะพังทันที" },
+      { id: 14, q: "ฟังก์ชัน $f(n) = \\sum_{i=1}^{n} \\lg i = \\lg(n!)$ พิสูจน์ขอบเขตล่าง $\\Omega(n\\log n)$ โดยไม่ใช้ Stirling ได้จากอสมการใด?", opts: ["$n! \\ge (n/2)^{n/2} \\implies \\lg(n!) \\ge \\frac{n}{2}\\lg(n/2) = \\Omega(n\\log n)$","$n! \\le n^n \\implies \\lg(n!) \\le n\\lg n$","$n! \\ge 2^n \\implies \\lg(n!) \\ge n$","$n! \\ge n^2 \\implies \\lg(n!) \\ge 2\\lg n$"], ans: 0, s: "ตัดครึ่งแรกทิ้ง เหลือ $n/2$ ตัวหลังที่ทุกตัว $\\ge n/2$ → $(n/2)^{n/2}$!", d: "DPV Ex 1.4 และ CLRS Ch. 3.3" },
+      { id: 15, q: "ข้อใด <strong>เป็นจริง</strong> สำหรับความสัมพันธ์ระหว่าง $\\Omega$ และ $\\omega$?", opts: ["ถ้า $f(n) = \\omega(g(n))$ แล้ว $f(n) = \\Omega(g(n))$ และ $f(n) \\neq \\Theta(g(n))$","ถ้า $f(n) = \\Omega(g(n))$ แล้ว $f(n) = \\omega(g(n))$","$f(n) = \\omega(f(n))$ เป็นจริงเสมอ","ถ้า $f(n) = \\omega(g(n))$ แล้ว $\\lim \\frac{f(n)}{g(n)} = 0$"], ans: 0, s: "$\\omega$ คือ <strong>มากกว่าอย่างแท้จริง ($>$)</strong> จึงเป็น $\\Omega$ ($\\ge$) แต่ไม่มีทางเป็น $\\Theta$ ($=$)!", d: "สำหรับ $\\omega$ ค่าลิมิต $\\lim f/g = \\infty$" },
+      { id: 16, q: "ฟังก์ชัน $f(n) = (\\lg n)^{\\lg n}$ กับ $g(n) = n^{10}$ ข้อใดเป็นจริง?", opts: ["$f(n) = \\Omega(g(n))$ (และเป็น $\\omega(g(n))$ ด้วย!)","$f(n) = O(g(n))$ เท่านั้น","$f(n) = \\Theta(g(n))$","เปรียบเทียบไม่ได้"], ans: 0, s: "เทค $\\lg$: $(\\lg n)(\\lg\\lg n)$ ชนะ $10\\lg n$ ขาดลอย → $f(n) = \\omega(n^{10}) \\subset \\Omega(n^{10})$!", d: "Super-polynomial ชนะพหุนามทุกดีกรีเสมอ" },
+      { id: 17, q: "ถ้า $f(n) = \\Omega(g(n))$ และ $g(n) = \\Omega(h(n))$ จะสรุปได้ว่า:", opts: ["$f(n) = \\Omega(h(n))$","$h(n) = \\Omega(f(n))$","$f(n) = \\Theta(h(n))$","$f(n) = O(h(n))$"], ans: 0, s: "สมบัติถ่ายทอด (Transitivity): $f \\ge c_1 g \\ge c_1 c_2 h \\implies f = \\Omega(h)$!", d: "เป็นจริงกับทั้ง $O, \\Omega, \\Theta, o, \\omega$" },
+      { id: 18, q: "การหา Min และ Max พร้อมกันจากอาร์เรย์ที่ยังไม่เรียงขนาด $n$ ตัว มีขอบเขตล่างจำนวนการเปรียบเทียบ (Worst Case) คือข้อใด?", opts: ["$\\lceil 3n/2 \\rceil - 2 = \\Omega(n)$","$n\\lg n = \\Omega(n\\log n)$","$2n - 2$ เท่านั้น","$\\log n = \\Omega(\\log n)$"], ans: 0, s: "CLRS Ch. 9.1: พิสูจน์ด้วย Adversary Argument ได้เป๊ะ $\\lceil 3n/2\\rceil - 2 = \\Omega(n)$!", d: "ดีกว่าวิธีตรง $2n-2$ แต่ยังเป็น $\\Omega(n)$" },
+      { id: 19, q: "สมการ $T(n) = T(n-1) + n^3$ (เมื่อ $T(0) = 1$) มีขอบเขตล่างที่กระชับที่สุดคือข้อใด?", opts: ["$\\Omega(n^4)$","$\\Omega(n^3)$","$\\Omega(n^3\\log n)$","$\\Omega(3^n)$"], ans: 0, s: "$\\sum_{i=1}^{n} i^3 = \\left[\\frac{n(n+1)}{2}\\right]^2 = \\Theta(n^4) \\implies \\Omega(n^4)$!", d: "ซัมกำลังสามได้กำลังสี่" },
+      { id: 20, q: "หากต้องการพิสูจน์ว่า $\\sum_{i=1}^{n} i^2 = \\Omega(n^3)$ ด้วยเทคนิค <strong>Splitting Summations</strong> (ตัดครึ่งแรกทิ้ง) จะได้อสมการใด?", opts: ["$\\sum_{i=n/2}^{n} i^2 \\ge \\frac{n}{2}\\cdot\\left(\\frac{n}{2}\\right)^2 = \\frac{1}{8}n^3 = \\Omega(n^3)$","$\\sum_{i=1}^{n} i^2 \\le n\\cdot n^2 = n^3$","$\\sum_{i=1}^{n} i^2 \\ge n\\cdot 1^2 = n$","$\\sum_{i=1}^{n/2} i^2 \\ge n^3$"], ans: 0, s: "CLRS Appendix A.2: เก็บเฉพาะครึ่งหลัง $n/2$ ตัวที่ทุกตัว $\\ge (n/2)^2$ ได้ $\\frac{1}{8}n^3$ ทันที!", d: "ไม่ต้องจำสูตร $\\frac{n(n+1)(2n+1)}{6}$ ก็พิสูจน์ $\\Omega(n^3)$ ได้ในบรรทัดเดียว!" },
+      { id: 21, q: "ฟังก์ชัน $f(n) = 2^{n+10} + 3^n$ มีขอบเขตล่างที่กระชับที่สุดคือข้อใด?", opts: ["$\\Omega(3^n)$","$\\Omega(2^n)$","$\\Omega(5^n)$","$\\Omega(6^n)$"], ans: 0, s: "พจน์นำคือ $3^n$ (ชนะ $1024\\cdot 2^n$ ขาดลอย!) $\\implies \\Omega(3^n)$!", d: "$f(n) > 3^n$ สำหรับทุก $n \\ge 1$ เลือก $c=1, n_0=1$" },
+      { id: 22, q: "ปัญหาการบวกเลขขนาด $n$ บิตสองจำนวน มีขอบเขตล่างเวลาทำงานคือข้อใด?", opts: ["$\\Omega(n)$ เพราะอย่างน้อยต้องอ่านอินพุต $n$ บิตและเขียนผลลัพธ์ $n$ บิต","$\\Omega(\\log n)$","$\\Omega(1)$","$\\Omega(n^2)$"], ans: 0, s: "DPV Ch. 1.1: อัลกอริทึมบวกเลข $O(n)$ จึงเป็น Optimal แล้ว!", d: "Input-size Lower Bound" },
+      { id: 23, q: "ฟังก์ชัน $f(n) = \\frac{n^4}{\\lg^2 n}$ มีขอบเขตล่างใดที่ <strong>ถูกต้อง</strong>?", opts: ["$\\Omega(n^{3.99})$","$\\Omega(n^4)$","$\\Omega(n^4\\lg n)$","$\\Omega(n^5)$"], ans: 0, s: "$\\frac{n^4/\\lg^2 n}{n^{3.99}} = \\frac{n^{0.01}}{\\lg^2 n} \\to \\infty \\implies \\Omega(n^{3.99})$ (แต่ไม่เป็น $\\Omega(n^4)$ เพราะมีตัวหาร $\\lg^2 n$!)", d: "ข้อนี้หลอกดีมาก! $n^4/\\lg^2 n$ เล็กกว่า $n^4$ แต่ใหญ่กว่า $n^{4-\\epsilon}$ ทุก $\\epsilon > 0$" },
+      { id: 24, q: "สมการ $T(n) = 3T(n/2) + 1$ มีขอบเขตล่างที่กระชับที่สุดคือข้อใด?", opts: ["$\\Omega(n^{\\lg 3})$","$\\Omega(n)$","$\\Omega(n\\log n)$","$\\Omega(n^2)$"], ans: 0, s: "Master Case 1: ใบมี $3^{\\lg n} = n^{\\lg 3} \\approx n^{1.585} \\implies \\Omega(n^{\\lg 3})$!", d: "ใบล่างสุดครอบงำ" },
+      { id: 25, q: "ข้อใดกล่าวถึง $f(n) = 100n$ และ $g(n) = 0.001n^2$ ได้ถูกต้อง?", opts: ["$g(n) = \\Omega(f(n))$ (และ $f(n) = O(g(n))$)","$f(n) = \\Omega(g(n))$ เพราะ $100n$ มากกว่าจนถึง $n = 10^5$","$f(n) = \\Theta(g(n))$","ทั้งคู่เป็น $\\Omega$ ของกันและกัน"], ans: 0, s: "พ้น $n_0 = 100{,}000$ ไปแล้ว $0.001n^2 \\ge 100n$ ตลอดกาล $\\implies g = \\Omega(f)$!", d: "ห้ามโดนค่าคงที่ $100$ กับ $0.001$ หลอก!" },
+      { id: 26, q: "ฟังก์ชัน $f(n) = 5n + 3\\lg n$ กับ $g(n) = n\\lg n$ ข้อใดเป็นจริง?", opts: ["$g(n) = \\Omega(f(n))$ แต่ $f(n) \\neq \\Omega(g(n))$","$f(n) = \\Omega(g(n))$","$f(n) = \\Theta(g(n))$","$g(n) = O(f(n))$"], ans: 0, s: "$n\\lg n$ โตเร็วกว่า $n$ ดังนั้น $g = \\Omega(f)$ แต่กลับด้านไม่จริง!", d: "เช็กลิมิต $\\lim \\frac{g}{f} = \\infty$" },
+      { id: 27, q: "การหา <strong>Maxima Set</strong> ของจุด $n$ จุดที่ <strong>ยังไม่เรียงลำดับ</strong> ด้วยอัลกอริทึมแบบเปรียบเทียบ มีขอบเขตล่างคือข้อใด?", opts: ["$\\Omega(n\\log n)$ (ลดรูปจาก Sorting ด้วยจุด $(x_i, -x_i)$)","$\\Omega(n)$","$\\Omega(n^2)$","$\\Omega(\\log n)$"], ans: 0, s: "ถ้าหา Maxima Set เรียงตาม $x$ ได้เร็วกว่า $n\\log n$ ก็จะเรียงเลข $n$ ตัวได้เร็วกว่า $n\\log n$ (ขัดแย้ง!)", d: "DAC Maxima Set ($O(n\\log n)$) จึงเป็น Optimal แล้ว" },
+      { id: 28, q: "ฟังก์ชัน $f(n) = n! + 2^n$ มีขอบเขตล่างที่กระชับที่สุดคือข้อใด?", opts: ["$\\Omega(n!)$","$\\Omega(2^n)$","$\\Omega(n^n)$","$\\Omega(2^{n^2})$"], ans: 0, s: "$n!$ ชนะ $2^n$ ขาดลอย และแพ้ $n^n$ → กระชับสุดคือ $\\Omega(n!)$!", d: "จาก Stirling $2^n = o(n!)$ และ $n! = o(n^n)$" },
+      { id: 29, q: "โค้ด <code>for(i=1; i<=n; i++) for(j=i; j<=n; j++) s++;</code> มีจำนวนรอบเป๊ะและขอบเขตล่างที่กระชับที่สุดคือข้อใด?", opts: ["$\\frac{n(n+1)}{2} = \\Omega(n^2)$","$\\frac{n(n-1)}{2} = \\Omega(n^2)$","$n^2 = \\Omega(n^2)$","$n\\lg n = \\Omega(n\\log n)$"], ans: 0, s: "รวมหัวท้าย `j=i..n`: $n + (n-1) + \\dots + 1 = \\frac{n(n+1)}{2} = \\Omega(n^2)$!", d: "เช็ก $n=2$: $2 + 1 = 3 = \\frac{2(3)}{2}$ เป๊ะ" },
+      { id: 30, q: "ถ้า $f(n) = \\Omega(n^2)$ และ $g(n) = \\Omega(n\\lg n)$ แล้ว $f(n) \\cdot g(n)$ มีขอบเขตล่างที่รับประกันได้คือข้อใด?", opts: ["$\\Omega(n^3\\log n)$","$\\Omega(n^2)$","$\\Omega(n^3)$ เท่านั้น","$\\Omega(n^4)$"], ans: 0, s: "กฎการคูณ: $\\Omega(f)\\cdot\\Omega(g) = \\Omega(fg) = \\Omega(n^3\\log n)$!", d: "$f\\cdot g \\ge (c_1 c_2) n^3\\lg n$" },
+      { id: 31, q: "สมการ $T(n) = 2T(n/2) + n\\lg n$ มีขอบเขตล่างที่กระชับที่สุดคือข้อใด?", opts: ["$\\Omega(n\\lg^2 n)$","$\\Omega(n\\lg n)$","$\\Omega(n^2)$","$\\Omega(n)$"], ans: 0, s: "Master 4th Ed. Case 2 ($k=1$) ได้ $\\Theta(n\\lg^2 n) \\implies \\Omega(n\\lg^2 n)$!", d: "ทุกชั้น $\\lg n$ ชั้นมีงานรวมประมาณ $n\\lg n$" },
+      { id: 32, q: "ฟังก์ชัน $f(n) = 2^{\\sqrt{\\lg n}}$ กับ $g(n) = \\lg^{50} n$ ข้อใดเป็นจริง?", opts: ["$f(n) = \\Omega(g(n))$","$g(n) = \\Omega(f(n))$","$f(n) = \\Theta(g(n))$","$f(n) = O(\\lg n)$"], ans: 0, s: "เทค $\\lg$: $\\sqrt{\\lg n}$ ชนะ $50\\lg\\lg n$ ขาดลอย $\\implies f = \\omega(g) \\subset \\Omega(g)$!", d: "พหุนามของ $\\lg n$ (คือ $(\\lg n)^{0.5}$) ชนะ $\\lg(\\lg n)$ เสมอ" },
+      { id: 33, q: "หาก $f(n) = \\Omega(g(n))$ ข้อใด <strong>ไม่จำเป็นต้องเป็นจริง</strong>?", opts: ["$f(n) = \\Theta(g(n))$","$g(n) = O(f(n))$","$f(n) + g(n) = \\Omega(g(n))$","$5f(n) = \\Omega(g(n))$"], ans: 0, s: "รู้แค่ขอบเขตล่าง ($\\ge$) ไม่ได้แปลว่ารู้ขอบเขตบน ($\\le$)! เช่น $n^2 = \\Omega(n)$ แต่ $n^2 \\neq \\Theta(n)$", d: "เหมือนฝั่ง $O \\not\\Rightarrow \\Theta$" },
+      { id: 34, q: "ฟังก์ชัน $f(n) = \\sum_{i=1}^{n} \\sqrt{i}$ มีขอบเขตล่างที่กระชับที่สุดคือข้อใด?", opts: ["$\\Omega(n\\sqrt{n})$","$\\Omega(n)$","$\\Omega(\\sqrt{n})$","$\\Omega(n^2)$"], ans: 0, s: "Splitting: ครึ่งหลังมี $n/2$ ตัวที่ทุกตัว $\\ge \\sqrt{n/2}$ → $\\frac{n}{2}\\sqrt{\\frac{n}{2}} = \\Omega(n^{3/2}) = \\Omega(n\\sqrt{n})$!", d: "อินทิเกรต $\\int_0^n x^{1/2} dx = \\frac{2}{3}n^{3/2}$" },
+      { id: 35, q: "สมการ $T(n) = T(n-2) + 2^n$ (เมื่อ $n$ คู่) มีขอบเขตล่างที่กระชับที่สุดคือข้อใด?", opts: ["$\\Omega(2^n)$","$\\Omega(2^{n/2})$","$\\Omega(n\\cdot 2^n)$","$\\Omega(4^n)$"], ans: 0, s: "$2^n + 2^{n-2} + 2^{n-4} + \\dots = 2^n(1 + 1/4 + 1/16 + \\dots) = \\Theta(2^n) \\implies \\Omega(2^n)$!", d: "พจน์แรก $2^n$ ครอบงำทั้งหมด" },
+      { id: 36, q: "โค้ด <code>for(i=1; i<=n; i++) for(j=1; j<=n; j+=2) s++;</code> มีขอบเขตล่างที่กระชับที่สุดคือข้อใด?", opts: ["$\\Omega(n^2)$","$\\Omega(n)$","$\\Omega(n\\log n)$","$\\Omega(n^2/\\log n)$"], ans: 0, s: "ลูปในทำ $n/2$ รอบ × ลูปนอก $n$ รอบ $= n^2/2 = \\Omega(n^2)$!", d: "ระยะกระโดดคงที่ `+= 2` แค่หาร 2 ไม่เปลี่ยน $\\Omega(n^2)$" },
+      { id: 37, q: "ฟังก์ชัน $f(n) = (\\lg n)!$ กับ $g(n) = n^{100}$ ข้อใดเป็นจริง?", opts: ["$f(n) = \\Omega(g(n))$","$g(n) = \\Omega(f(n))$","$f(n) = \\Theta(g(n))$","เปรียบเทียบไม่ได้"], ans: 0, s: "เทค $\\lg$: $(\\lg n)\\lg\\lg n$ ชนะ $100\\lg n$ ขาดลอย $\\implies (\\lg n)! = \\Omega(n^{100})$!", d: "$(\\lg n)!$ โตแซงพหุนามทุกดีกรี!" },
+      { id: 38, q: "ปัญหาการคูณเมทริกซ์ $n \\times n$ สองตัว มีขอบเขตล่างพื้นฐาน (Trivial Lower Bound) จากขนาดอินพุต/เอาต์พุตคือข้อใด?", opts: ["$\\Omega(n^2)$","$\\Omega(n^3)$","$\\Omega(n^{2.807})$","$\\Omega(n)$"], ans: 0, s: "เมทริกซ์ $n\\times n$ มี $n^2$ ช่อง อย่างน้อยต้องอ่านและเขียน $n^2$ ช่อง $= \\Omega(n^2)$!", d: "ยังไม่มีใครพิสูจน์ขอบเขตล่างที่ดีกว่า $\\Omega(n^2)$ ได้สำหรับ Matrix Multiplication" },
+      { id: 39, q: "ฟังก์ชัน $f(n) = n^2 \\sin^2(n) + n$ มีขอบเขตล่างที่กระชับที่สุด (เป็นจริงทุก $n \\ge n_0$) คือข้อใด?", opts: ["$\\Omega(n)$ (ไม่เป็น $\\Omega(n^2)$ เพราะ $\\sin^2(n)$ เข้าใกล้ $0$ ได้เรื่อย ๆ)","$\\Omega(n^2)$","$\\Omega(1)$ เท่านั้น","ไม่เป็น $\\Omega(n)$"], ans: 0, s: "เมื่อ $\\sin^2 n \\to 0$ ค่า $f(n)$ ตกลงมาเหลือแค่ $n$ จึงได้กระชับสุดแค่ $\\Omega(n)$ (แต่ขอบเขตบนเป็น $O(n^2)$)!", d: "ตัวอย่างคลาสสิกที่ $f(n) = O(n^2)$ และ $f(n) = \\Omega(n)$ แต่ไม่เป็น $\\Theta$ ของทั้งคู่!" },
+      { id: 40, q: "หาก $\\lim_{n\\to\\infty} \\frac{f(n)}{g(n)} = 5$ ข้อสรุปใดถูกต้องครบถ้วนที่สุด?", opts: ["$f(n) = \\Theta(g(n))$ (จึงเป็นทั้ง $O(g(n))$ และ $\\Omega(g(n))$ แต่ไม่เป็น $o$ หรือ $\\omega$)","$f(n) = \\omega(g(n))$","$f(n) = o(g(n))$","$f(n) = \\Omega(g(n))$ เท่านั้น ไม่เป็น $O(g(n))$"], ans: 0, s: "ลิมิตเป็นค่าคงที่บวก $0 < 5 < \\infty \\implies \\Theta(g(n)) = O(g(n)) \\cap \\Omega(g(n))$!", d: "สรุปความสัมพันธ์ทั้ง 5 ตัว ($O, \\Omega, \\Theta, o, \\omega$) ได้ครบในข้อเดียว" }
+    ];
+
+    // =========================================================================
+    // PART 2 & 3: IMAGE 1 (20 RECURRENCES) & IMAGE 2 (20 COMPARISON PAIRS)
+    // =========================================================================
+    const REC_ITEMS = [
+      { q: "(1) $T(n) = 4T(n/2) + n^2\\lg n$", opts: ["$\\Theta(n^2\\lg n)$","$\\Theta(n^2\\lg^2 n)$","$\\Theta(n^3)$"], ans: 1, exp: "Master 4th Ed. Case 2 ($k=1$): $n^{\\lg 4}=n^2 \\implies \\Theta(n^2\\lg^2 n)$" },
+      { q: "(2) $T(n) = 2T(n/2) + n/\\lg n$", opts: ["$\\Theta(n)$","$\\Theta(n\\lg\\lg n)$","$\\Theta(n\\lg n)$"], ans: 1, exp: "Recursion Tree: $n H_{\\lg n} = \\Theta(n\\lg\\lg n)$" },
+      { q: "(3) $T(n) = T(n/3) + T(2n/3) + n$", opts: ["$\\Theta(n)$","$\\Theta(n\\lg n)$","$\\Theta(n^2)$"], ans: 1, exp: "$1/3 + 2/3 = 1$: ทุกชั้นทำงาน $n$, สูง $\\Theta(\\lg n) \\implies \\Theta(n\\lg n)$" },
+      { q: "(4) $T(n) = T(n/5) + T(7n/10) + n$", opts: ["$\\Theta(n)$","$\\Theta(n\\lg n)$","$\\Theta(n^2)$"], ans: 0, exp: "$1/5 + 7/10 = 9/10 < 1$: อนุกรมเรขาคณิตลดลง รากชนะ $= \\Theta(n)$" },
+      { q: "(5) $T(n) = 2T(\\sqrt{n}) + \\lg n$", opts: ["$\\Theta(\\lg n\\cdot\\lg\\lg n)$","$\\Theta(\\lg^2 n)$","$\\Theta(\\sqrt{n})$"], ans: 0, exp: "ให้ $n=2^m \\implies S(m)=2S(m/2)+m = \\Theta(m\\lg m) = \\Theta(\\lg n\\cdot\\lg\\lg n)$" },
+      { q: "(6) $T(n) = \\sqrt{n}\\,T(\\sqrt{n}) + n$", opts: ["$\\Theta(n\\lg\\lg n)$","$\\Theta(n\\lg n)$","$\\Theta(n\\sqrt{n})$"], ans: 0, exp: "หาร $n$ ตลอด: $U(n)=U(\\sqrt{n})+1=\\Theta(\\lg\\lg n) \\implies \\Theta(n\\lg\\lg n)$" },
+      { q: "(7) $T(n) = 3T(n/2) + n\\lg n$", opts: ["$\\Theta(n^{\\lg 3})$","$\\Theta(n\\lg^2 n)$","$\\Theta(n^2)$"], ans: 0, exp: "Case 1: $\\lg 3 \\approx 1.585 > 1$, ใบชนะ $= \\Theta(n^{\\lg 3})$" },
+      { q: "(8) $T(n) = 3T(n/4) + n\\lg n$", opts: ["$\\Theta(n^{\\log_4 3})$","$\\Theta(n\\lg n)$","$\\Theta(n\\lg^2 n)$"], ans: 1, exp: "Case 3: $\\log_4 3 \\approx 0.79 < 1$, รากชนะ $= \\Theta(n\\lg n)$" },
+      { q: "(9) $T(n) = 2T(n/4) + \\sqrt{n}\\lg n$", opts: ["$\\Theta(\\sqrt{n}\\lg n)$","$\\Theta(\\sqrt{n}\\lg^2 n)$","$\\Theta(n)$"], ans: 1, exp: "Case 2 ($k=1$): $n^{\\log_4 2}=\\sqrt{n} \\implies \\Theta(\\sqrt{n}\\lg^2 n)$" },
+      { q: "(10) $T(n) = 16T(n/4) + n!$", opts: ["$\\Theta(n^2)$","$\\Theta(n!)$","$\\Theta(n^2\\lg n)$"], ans: 1, exp: "Case 3: $n!$ ชนะ $n^2$ ขาดลอย $= \\Theta(n!)$" },
+      { q: "(11) $T(n) = T(n-1) + \\lg n$", opts: ["$\\Theta(n)$","$\\Theta(n\\lg n)$","$\\Theta(\\lg^2 n)$"], ans: 1, exp: "$\\sum_{i=1}^n \\lg i = \\lg(n!) = \\Theta(n\\lg n)$" },
+      { q: "(12) $T(n) = T(n-2) + n^2$", opts: ["$\\Theta(n^2)$","$\\Theta(n^3)$","$\\Theta(2^n)$"], ans: 1, exp: "ซัมกำลังสอง $n/2$ พจน์ $= \\Theta(n^3)$" },
+      { q: "(13) $T(n) = 2T(n-1) + n^2$", opts: ["$\\Theta(2^n)$","$\\Theta(n^2 2^n)$","$\\Theta(n^3)$"], ans: 0, exp: "ใบ $2^n$ ชนะพหุนาม $n^2$ ได้ $\\Theta(2^n)$" },
+      { q: "(14) $T(n) = 3T(n-1) + 2^n$", opts: ["$\\Theta(2^n)$","$\\Theta(3^n)$","$\\Theta(n 3^n)$"], ans: 1, exp: "ฐาน 3 ชนะฐาน 2 ได้ $\\Theta(3^n)$" },
+      { q: "(15) $T(n) = 2T(n-1) + 2^n$", opts: ["$\\Theta(2^n)$","$\\Theta(n 2^n)$","$\\Theta(4^n)$"], ans: 1, exp: "ทุกชั้นทำงาน $2^n$ มี $n$ ชั้น $= \\Theta(n 2^n)$" },
+      { q: "(16) $T(n) = T(n-\\lg n) + n$", opts: ["$\\Theta(n^2)$","$\\Theta(n^2/\\lg n)$","$\\Theta(n\\lg n)$"], ans: 1, exp: "มี $O(n/\\lg n)$ ชั้น เฉลี่ยชั้นละ $n/2 \\implies \\Theta(n^2/\\lg n)$" },
+      { q: "(17) $T(n) = 7T(n/2) + n^2\\lg n$", opts: ["$\\Theta(n^{\\lg 7})$","$\\Theta(n^2\\lg^2 n)$","$\\Theta(n^3)$"], ans: 0, exp: "Case 1: $\\lg 7 \\approx 2.807 > 2$ ใบชนะ $= \\Theta(n^{\\lg 7})$" },
+      { q: "(18) $T(n) = 3T(2n/3) + 1$", opts: ["$\\Theta(n^{\\log_{3/2} 3})$","$\\Theta(n\\lg n)$","$\\Theta(n^2)$"], ans: 0, exp: "Stooge Sort: Case 1 ได้ $\\Theta(n^{\\log_{3/2} 3}) \\approx \\Theta(n^{2.71})$" },
+      { q: "(19) $T(n) = T(n/2) + T(n/4) + T(n/8) + n$", opts: ["$\\Theta(n)$","$\\Theta(n\\lg n)$","$\\Theta(n^{\\lg 3})$"], ans: 0, exp: "$1/2 + 1/4 + 1/8 = 7/8 < 1$ รากชนะ $= \\Theta(n)$" },
+      { q: "(20) $T(n) = 8T(n/2) + n^3\\lg^2 n$", opts: ["$\\Theta(n^3\\lg^2 n)$","$\\Theta(n^3\\lg^3 n)$","$\\Theta(n^4)$"], ans: 1, exp: "Master 4th Ed. Case 2 ($k=2$): $n^{\\lg 8}=n^3 \\implies \\Theta(n^3\\lg^3 n)$" }
+    ];
+
+    const CMP_ITEMS = [
+      { q: "(1) $n^{1/\\lg n}$ vs $100$", ans: 2, exp: "$n^{1/\\lg n} = 2 = \\Theta(100)$" },
+      { q: "(2) $\\sqrt{2}^{\\lg n}$ vs $n^{0.5}$", ans: 2, exp: "$2^{\\frac{1}{2}\\lg n} = n^{0.5} \\implies \\Theta$" },
+      { q: "(3) $n^{\\lg 7}$ vs $7^{\\lg n}$", ans: 2, exp: "เอกลักษณ์ $a^{\\lg b} = b^{\\lg a} \\implies \\Theta$" },
+      { q: "(4) $(\\lg n)^{\\lg n}$ vs $n^{\\lg\\lg n}$", ans: 2, exp: "เทค $\\lg$ ทั้งคู่ได้ $(\\lg n)(\\lg\\lg n)$ เท่ากันเป๊ะ $\\implies \\Theta$" },
+      { q: "(5) $2^{\\sqrt{2\\lg n}}$ vs $\\lg^{100} n$", ans: 1, exp: "เทค $\\lg$: $\\sqrt{2\\lg n}$ ชนะ $100\\lg\\lg n \\implies \\Omega$" },
+      { q: "(6) $(\\lg n)!$ vs $n^3$", ans: 1, exp: "เทค $\\lg$: $(\\lg n)\\lg\\lg n$ ชนะ $3\\lg n \\implies \\Omega$" },
+      { q: "(7) $(n+1)!$ vs $n!$", ans: 1, exp: "$(n+1)!/n! = n+1 \\to \\infty \\implies \\Omega$" },
+      { q: "(8) $n\\cdot 2^n$ vs $3^n$", ans: 0, exp: "$n/(1.5)^n \\to 0 \\implies O$" },
+      { q: "(9) $2^{2n}$ vs $2^{n+10}$", ans: 1, exp: "$4^n / (1024\\cdot 2^n) \\to \\infty \\implies \\Omega$" },
+      { q: "(10) $\\lg(n!)$ vs $n\\lg n$", ans: 2, exp: "Stirling Approximation $\\implies \\Theta$" },
+      { q: "(11) $\\lg(n^n)$ vs $n\\lg n$", ans: 2, exp: "$\\lg(n^n) = n\\lg n \\implies \\Theta$" },
+      { q: "(12) $\\sum_{i=1}^n 1/i$ vs $\\lg n$", ans: 2, exp: "Harmonic $H_n = \\ln n + O(1) \\implies \\Theta$" },
+      { q: "(13) $\\sum_{i=1}^n 1/i^2$ vs $1$", ans: 2, exp: "ลู่เข้า $\\pi^2/6 \\implies \\Theta$" },
+      { q: "(14) $n^{\\lg n}$ vs $2^{\\sqrt{n}}$", ans: 0, exp: "เทค $\\lg$: $(\\lg n)^2 < \\sqrt{n} \\implies O$" },
+      { q: "(15) $2^{n^2}$ vs $n!$", ans: 1, exp: "เทค $\\lg$: $n^2 > n\\lg n \\implies \\Omega$" },
+      { q: "(16) $(\\lg n)^n$ vs $n!$", ans: 0, exp: "เทค $\\lg$: $n\\lg\\lg n < n\\lg n \\implies O$" },
+      { q: "(17) $n^{1.001}$ vs $n\\lg^5 n$", ans: 1, exp: "$n^{0.001}$ ชนะ $\\lg^5 n \\implies \\Omega$" },
+      { q: "(18) $n^2/\\lg n$ vs $n\\lg^3 n$", ans: 1, exp: "$n$ ชนะ $\\lg^4 n \\implies \\Omega$" },
+      { q: "(19) $2^{\\lg n} + n^{\\lg 2}$ vs $n$", ans: 2, exp: "$n + n = 2n = \\Theta(n)$" },
+      { q: "(20) $\\sum_{i=1}^n i^4$ vs $n^5$", ans: 2, exp: "$\\sum i^k = \\Theta(n^{k+1}) \\implies \\Theta$" }
+    ];
+
+    [MCQS, BIGO_MCQS, OMEGA_MCQS].forEach((arr, si) => {
+      arr.forEach((q, i) => {
+        const shift = (si + i * 3 + 1) % 4;
+        if (shift !== 0) {
+          q.opts = [0, 1, 2, 3].map(k => q.opts[(k + 4 - shift) % 4]);
+          q.ans = (q.ans + shift) % 4;
+        }
+      });
+    });
+
+    const MCQ_BANKS = {
+      theta: {
+        list: MCQS,
+        kicker: "HARD MODE 5X · 40 MCQS FOCUSED ON Θ & EXACT T(n) WITH T(0)/T(1) TRAPS",
+        title: "ข้อสอบปรนัยเน้น $\\Theta$ & สมการปิดจบ $T(n)$ ระดับพลัง 5x (40 ข้อ)",
+        desc: "เน้นหนักกับดักเงื่อนไขเริ่มต้น $T(0)$ vs $T(1)$, ขอบเขตกระชับ $\\Theta$, พยาน $(c_1, c_2, n_0)$ และลูปซ้อนระดับโหด"
+      },
+      bigo: {
+        list: BIGO_MCQS,
+        kicker: "HARD MODE 5X · 40 MCQS FOCUSED ON BIG-O (UPPER BOUNDS)",
+        title: "ข้อสอบปรนัยเน้น Big-O ($O$ — ขอบเขตบน) ระดับพลัง 5x (40 ข้อ)",
+        desc: "เน้นพิสูจน์พยาน $(c, n_0)$ ของ Big-O, ขอบเขตบนที่ใช้ไม่ได้, พีชคณิต Big-O, Substitution $cn - d$ และขอบเขตบนของลูป/สมการเวียนเกิด"
+      },
+      omega: {
+        list: OMEGA_MCQS,
+        kicker: "HARD MODE 5X · 40 MCQS FOCUSED ON BIG-OMEGA (LOWER BOUNDS)",
+        title: "ข้อสอบปรนัยเน้น Big-Omega ($\\Omega$ — ขอบเขตล่าง) ระดับพลัง 5x (40 ข้อ)",
+        desc: "เน้นพิสูจน์พยาน $(c, n_0)$ ของ $\\Omega$, Decision Tree Lower Bounds ($\\Omega(n\\log n), \\Omega(\\log n), \\Omega(n^2)$), Splitting Summations และฟังก์ชันแกว่ง"
+      }
+    };
+
+    // =========================================================================
+    // STATE & RENDERING
+    // =========================================================================
+    let activeView = 'theta';
+    const mcqAns = { theta: {}, bigo: {}, omega: {} };
+    const mcqSc = { theta: {}, bigo: {}, omega: {} };
+    const gridAns = { rec: {}, cmp: {} };
+    const gridSolOpen = { rec: false, cmp: false };
+
+    function escapeHtml(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+    function formatCodeBlock(raw) {
+      let c = raw
+        .replace(/\s*\{\s*/g, ' {\n')
+        .replace(/\s*\}\s*/g, '\n}\n')
+        .replace(/\)\s+(for|while|if|s\+\+)/g, ')\n$1')
+        .replace(/;\s+(?!i|j|k|s\+\+|\})/g, ';\n');
+      const lines = c.split('\n').map(l => l.trim()).filter(Boolean);
+      let indent = 0;
+      const formatted = lines.map(line => {
+        if (line.startsWith('}')) indent = Math.max(0, indent - 1);
+        const out = '  '.repeat(indent) + line;
+        if (line.endsWith('{') || (/^(for|while|if)\s*\(/.test(line) && !line.endsWith(';') && !line.includes('}'))) {
+          indent++;
+        } else if (indent > 0 && !line.endsWith('{') && !line.startsWith('}') && !lines.some(x => x.includes('{'))) {
+          // keep nested loop indentation clean
+        }
+        return out;
+      }).join('\n');
+      return escapeHtml(formatted)
+        .replace(/\b(\d+)\b/g, '<span class="text-amber-300">$1</span>')
+        .replace(/\b(void|int|for|while|if|else|return|break|floor|sqrt)\b/g, '<span class="text-emerald-300 font-semibold">$1</span>');
+    }
+
+    function splitQuestionCode(qHtml) {
+      const m = qHtml.match(/<code>([\s\S]*?)<\/code>/);
+      if (!m) return { text: qHtml, codeHtml: '' };
+      const text = qHtml.replace(/<code>[\s\S]*?<\/code>/, 'ต่อไปนี้').replace(/\s+/g, ' ').trim();
+      const codeHtml = `<pre class="my-3 p-4 rounded-xl bg-slate-900 text-slate-100 font-mono text-xs sm:text-sm overflow-x-auto leading-relaxed"><code>${formatCodeBlock(m[1])}</code></pre>`;
+      return { text, codeHtml };
+    }
+    function renderMath() {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false },
+            { left: "\\(", right: "\\)", display: false },
+            { left: "\\[", right: "\\]", display: true }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    function switchView(v) {
+      activeView = v;
+      ['theta', 'bigo', 'omega', 'rec', 'cmp'].forEach(k => {
+        document.getElementById(`tab-${k}`).setAttribute('aria-selected', String(k === v));
+      });
+      const isMcq = v === 'theta' || v === 'bigo' || v === 'omega';
+      document.getElementById('view-mcq').classList.toggle('hidden', !isMcq);
+      document.getElementById('view-rec').classList.toggle('hidden', v !== 'rec');
+      document.getElementById('view-cmp').classList.toggle('hidden', v !== 'cmp');
+      if (isMcq) renderMcq();
+      else renderGrid(v);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function pickMcq(id, idx) { if (mcqAns[activeView][id] !== undefined) return; mcqAns[activeView][id] = idx; renderMcq(); }
+    function saveMcqSc(id, val) { mcqSc[activeView][id] = val; }
+    function resetMcq() { mcqAns[activeView] = {}; mcqSc[activeView] = {}; renderMcq(); }
+    function scrollToMcq(id) { const el = document.getElementById(`mcard-${id}`); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+
+    function pickGrid(type, idx, oIdx) { if (gridAns[type][idx] !== undefined) return; gridAns[type][idx] = oIdx; renderGrid(type); }
+    function resetGrid(type) { gridAns[type] = {}; renderGrid(type); }
+    function toggleGridSol(type) { gridSolOpen[type] = !gridSolOpen[type]; renderGrid(type); }
+
+    function renderMcq() {
+      const bank = MCQ_BANKS[activeView] || MCQ_BANKS.theta;
+      const list = bank.list;
+      const ansMap = mcqAns[activeView];
+      const scMap = mcqSc[activeView];
+      const LABELS = ['A', 'B', 'C', 'D'];
+
+      document.getElementById('mcq-hero').innerHTML = `
+        <p class="font-mono text-xs tracking-widest text-amber-300 uppercase">${bank.kicker}</p>
+        <h1 class="mt-1 text-2xl sm:text-3xl font-bold font-heading">${bank.title}</h1>
+        <p class="mt-2 text-sm sm:text-base text-emerald-100/90 leading-relaxed max-w-3xl">${bank.desc}</p>`;
+
+      const done = list.filter(q => ansMap[q.id] !== undefined).length;
+      const ok = list.filter(q => ansMap[q.id] === q.ans).length;
+      document.getElementById('mcq-bar').style.width = `${Math.round((done / list.length) * 100)}%`;
+      document.getElementById('mcq-prog').textContent = `ทำแล้ว ${done} / ${list.length} ข้อ (ถูก ${ok})`;
+
+      document.getElementById('mcq-nav').innerHTML = list.map(q => {
+        const u = ansMap[q.id];
+        let cls = 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100';
+        if (u !== undefined) cls = u === q.ans ? 'bg-emerald-600 text-white border-emerald-600 font-semibold' : 'bg-rose-500 text-white border-rose-500 font-semibold';
+        return `<button type="button" onclick="scrollToMcq(${q.id})" class="h-7 rounded-md border text-[11px] font-mono cursor-pointer ${cls}">${q.id}</button>`;
+      }).join('');
+
+      document.getElementById('mcq-list').innerHTML = list.map(q => {
+        const u = ansMap[q.id];
+        const rev = u !== undefined;
+        const isOk = u === q.ans;
+        const ring = rev ? (isOk ? 'border-emerald-400 ring-1 ring-emerald-100' : 'border-rose-400 ring-1 ring-rose-100') : '';
+        const { text, codeHtml } = splitQuestionCode(q.q);
+        return `
+          <article id="mcard-${q.id}" class="q-card p-5 sm:p-6 ${ring}">
+            <div class="mb-2"><span class="px-2.5 py-0.5 rounded-lg bg-emerald-800 text-white font-mono font-bold text-xs">ข้อ ${q.id}</span></div>
+            <div class="text-base font-medium text-slate-900 leading-relaxed">${text}</div>
+            ${codeHtml}
+            <div class="mt-3"><textarea rows="2" oninput="saveMcqSc(${q.id}, this.value)" placeholder="ทดสมการหรือเช็กลิมิตที่นี่..." class="w-full rounded-xl border border-slate-200 bg-[#fafaf7] px-3 py-2 text-xs sm:text-sm text-slate-800 focus:bg-white resize-y">${escapeHtml(scMap[q.id] || '')}</textarea></div>
+            <div class="mt-3 space-y-2">
+              ${q.opts.map((optText, oIdx) => {
+                const sel = u === oIdx, cor = oIdx === q.ans;
+                let wrap = 'bg-white border-slate-200 cursor-pointer', badge = 'bg-slate-100 text-slate-700 border-slate-200', tag = '';
+                if (rev) {
+                  if (cor) { wrap = 'disabled bg-emerald-50 border-emerald-600 cursor-default'; badge = 'bg-emerald-700 text-white border-emerald-700'; tag = '<span class="ml-auto text-xs font-heading font-semibold text-emerald-800 shrink-0">ถูก ✓</span>'; }
+                  else if (sel) { wrap = 'disabled bg-rose-50 border-rose-500 cursor-default'; badge = 'bg-rose-600 text-white border-rose-600'; tag = '<span class="ml-auto text-xs font-heading font-semibold text-rose-800 shrink-0">ที่เลือก ✕</span>'; }
+                  else { wrap = 'disabled bg-slate-50/70 border-slate-200 opacity-65 cursor-default'; }
+                }
+                return `<button type="button" onclick="pickMcq(${q.id}, ${oIdx})" class="option-card w-full text-left p-3 border flex items-center gap-3 ${wrap}" ${rev ? 'disabled' : ''}>
+                  <span class="w-7 h-7 rounded-lg border font-heading font-bold text-xs flex items-center justify-center shrink-0 ${badge}">${LABELS[oIdx]}</span>
+                  <span class="min-w-0 flex-1 break-words text-sm text-slate-800 leading-snug">${optText}</span>${tag}
+                </button>`;
+              }).join('')}
+            </div>
+            ${rev ? `<div class="mt-3.5 space-y-2">
+              <div class="shortcut-box p-3.5 text-sm text-amber-950 leading-relaxed"><strong class="font-heading text-xs uppercase text-amber-900 block mb-0.5">วิธีคิดแบบลัด · ตอบ ${LABELS[q.ans]}</strong>${q.s}</div>
+              <div class="detail-box p-3.5 text-sm text-slate-700 leading-relaxed"><strong class="font-heading text-xs uppercase text-emerald-950 block mb-0.5">เฉลยละเอียด</strong>${q.d}</div>
+            </div>` : ''}
+          </article>`;
+      }).join('');
+      renderMath();
+    }
+
+    function renderGrid(type) {
+      const items = type === 'rec' ? REC_ITEMS : CMP_ITEMS;
+      const ansObj = gridAns[type];
+      const done = items.filter((_, i) => ansObj[i] !== undefined).length;
+      const ok = items.filter((it, i) => ansObj[i] === it.ans).length;
+      document.getElementById(`${type}-score`).textContent = `ตอบแล้ว ${done}/${items.length} (ถูก ${ok})`;
+
+      document.getElementById(`${type}-grid`).innerHTML = items.map((it, idx) => {
+        const u = ansObj[idx];
+        const rev = u !== undefined;
+        const opts = type === 'rec' ? it.opts : ["$O$", "$\\Omega$", "$\\Theta$"];
+        return `<div class="p-3 rounded-xl border ${rev ? (u === it.ans ? 'bg-emerald-50/70 border-emerald-300' : 'bg-rose-50/70 border-rose-300') : 'bg-slate-50/80 border-slate-200'} flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs sm:text-sm font-medium text-slate-800">${it.q}</span>
+          <div class="flex flex-wrap gap-1.5">
+            ${opts.map((oTxt, oIdx) => {
+              let bCls = 'bg-white border-slate-300 text-slate-700 hover:border-emerald-600 cursor-pointer';
+              if (rev) {
+                if (oIdx === it.ans) bCls = 'bg-emerald-700 border-emerald-700 text-white font-semibold cursor-default';
+                else if (oIdx === u) bCls = 'bg-rose-600 border-rose-600 text-white font-semibold cursor-default';
+                else bCls = 'bg-white/60 border-slate-200 text-slate-400 opacity-60 cursor-default';
+              }
+              return `<button type="button" onclick="pickGrid('${type}', ${idx}, ${oIdx})" class="px-2.5 py-1 rounded-lg border text-xs transition ${bCls}" ${rev ? 'disabled' : ''}>${oTxt}</button>`;
+            }).join('')}
+          </div>
+        </div>`;
+      }).join('');
+
+      const solOpen = gridSolOpen[type];
+      document.getElementById(`btn-${type}-sol`).textContent = solOpen ? 'ซ่อนเฉลยละเอียด' : `เปิดดูเฉลยละเอียดครบทั้ง ${items.length} ข้อ`;
+      const solBox = document.getElementById(`${type}-sol-box`);
+      solBox.classList.toggle('hidden', !solOpen);
+      if (solOpen) {
+        solBox.innerHTML = items.map(it => `<div><strong>${it.q}:</strong> ${it.exp}</div>`).join('');
+      }
+      renderMath();
+    }
+
+    window.addEventListener('DOMContentLoaded', renderMcq);
+    window.addEventListener('load', renderMath);
+  </script>
+</body>
+</html>
